@@ -1,82 +1,51 @@
 ---
-import { defaultFlavor, flavorMeta, flavorNames } from '@nightwire/palette'
+import Select from '@astrojs/starlight/components/Select.astro'
+import { flavorMeta, flavorNames } from '@nightwire/palette'
+
+const options = [
+  { label: Astro.locals.t('themeSelect.auto'), value: 'auto', selected: true },
+  ...flavorNames.map((id) => ({ label: flavorMeta[id].label, value: id, selected: false })),
+]
+// Select.astro sizes its text box from `width`; grow it for long localized "Auto" labels.
+const longestLabel = Math.max(...options.map((option) => option.label.length))
+const width = `${Math.max(7.75, 0.56 * longestLabel + 3.2).toFixed(2)}em`
 ---
 
 <nw-starlight-flavor-select>
-  <select aria-label={Astro.locals.t('themeSelect.accessibleLabel')} disabled>
-    {
-      flavorNames.map((flavor) => (
-        <option value={flavor} selected={flavor === defaultFlavor}>
-          {flavorMeta[flavor].label}
-        </option>
-      ))
-    }
-  </select>
+  <Select
+    icon="laptop"
+    label={Astro.locals.t('themeSelect.accessibleLabel')}
+    options={options}
+    width={width}
+  />
 </nw-starlight-flavor-select>
 
+{/* Inlined to show the stored flavor before first paint (runtime from ThemeProvider). */}
+<script is:inline>
+  window.StarlightThemeProvider?.updatePickers()
+</script>
+
 <script>
-  import type {} from '@nightwire/astro'
-  import type { FlavorName } from '@nightwire/palette'
+  import { isFlavorPreference } from '@nightwire/astro'
+  import type {} from '../theme-bridge.ts'
 
-  class NightwireStarlightFlavorSelect extends HTMLElement {
-    readonly #select = this.querySelector('select')
-
-    readonly #sync = () => {
-      const runtime = window.nightwire
-      if (!runtime || !this.#select) return
-      this.#select.value = runtime.getFlavor()
-      this.#select.disabled = false
-    }
-
-    readonly #change = () => {
-      if (this.#select) window.nightwire?.setFlavor(this.#select.value as FlavorName)
+  class NwStarlightFlavorSelect extends HTMLElement {
+    private readonly change = (event: Event) => {
+      const value = event.target instanceof HTMLSelectElement ? event.target.value : undefined
+      if (isFlavorPreference(value)) window.nightwire?.setFlavor(value)
     }
 
     connectedCallback() {
-      this.#sync()
-      this.#select?.addEventListener('change', this.#change)
-      document.addEventListener('nightwire:flavor', this.#sync)
+      this.addEventListener('change', this.change)
+      window.StarlightThemeProvider?.updatePickers()
     }
 
     disconnectedCallback() {
-      this.#select?.removeEventListener('change', this.#change)
-      document.removeEventListener('nightwire:flavor', this.#sync)
+      this.removeEventListener('change', this.change)
     }
   }
 
   if (!customElements.get('nw-starlight-flavor-select')) {
-    customElements.define('nw-starlight-flavor-select', NightwireStarlightFlavorSelect)
+    customElements.define('nw-starlight-flavor-select', NwStarlightFlavorSelect)
   }
 </script>
-
-<style>
-  nw-starlight-flavor-select {
-    flex-shrink: 0;
-  }
-
-  select {
-    min-block-size: calc(var(--nw-control-md) + var(--nw-space-1));
-    padding-inline: var(--nw-space-2);
-    border: var(--nw-space-px) solid var(--nw-line-strong);
-    border-radius: var(--nw-radius-sm);
-    background: var(--nw-canvas);
-    color: var(--nw-fg);
-    font-size: var(--nw-text-sm);
-  }
-
-  select:enabled {
-    cursor: pointer;
-  }
-
-  select:enabled:hover {
-    background: var(--nw-panel);
-  }
-
-  select:enabled:active {
-    background: var(--nw-panel-hover);
-  }
-
-  select:disabled {
-    color: var(--nw-fg-subtle);
-  }
-</style>

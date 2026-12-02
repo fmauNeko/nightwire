@@ -1,12 +1,15 @@
-{/* The shared Nightwire runtime runs in Starlight's Head, before this adapter. */}
-<script is:inline>
-  (() => {
-    const root = document.documentElement
-    const sync = () => {
-      root.dataset.theme = root.dataset.flavor === 'lumen' ? 'light' : 'dark'
-    }
+---
+import { Icon } from '@astrojs/starlight/components'
+import runtime from 'virtual:nightwire/starlight-runtime'
+---
 
-    sync()
-    document.addEventListener('nightwire:flavor', sync)
-  })()
-</script>
+<meta name="theme-color" content={runtime.themeColor} data-nightwire-theme-color />
+{/* Intentionally inline to avoid a flash of the wrong flavor. */}
+<script is:inline set:html={runtime.script}></script>
+
+{/* Label icons for theme pickers (Starlight's ThemeSelect and the Nightwire flavor select). */}
+<template id="theme-icons">
+  <Icon name="sun" class="light" />
+  <Icon name="moon" class="dark" />
+  <Icon name="laptop" class="auto" />
+</template>

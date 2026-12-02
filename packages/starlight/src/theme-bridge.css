@@ -1,6 +1,6 @@
 /* Unlayered so both of Starlight's color modes receive the same semantic roles.
    Repeat on scopes that change Nightwire tokens: custom properties resolve where declared. */
-:where(:root[data-theme], [data-flavor], [data-accent]) {
+:where(:root, [data-flavor], [data-accent]) {
   --sl-color-white: var(--nw-fg);
   --sl-color-gray-1: var(--nw-fg);
   --sl-color-gray-2: var(--nw-fg-muted);
@@ -51,7 +51,7 @@
   --sl-shadow-lg: var(--nw-shadow-lg);
 }
 
-:where(:root[data-theme]) {
+:where(:root) {
   --sl-font: var(--nw-font-sans);
   --sl-font-mono: var(--nw-font-mono);
   --sl-text-2xs: var(--nw-text-2xs);

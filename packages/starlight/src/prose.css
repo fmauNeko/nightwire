@@ -1,0 +1,108 @@
+.sl-markdown-content :is(h1, h2, h3, h4):not(:where(.not-content *)),
+.sl-container > h1#_top {
+  font-weight: 650;
+  letter-spacing: var(--nw-tracking-tight);
+  text-wrap: balance;
+}
+
+.sl-markdown-content h5:not(:where(.not-content *)) {
+  font-family: var(--nw-font-sans);
+  font-weight: 650;
+}
+
+.sl-markdown-content h6:not(:where(.not-content *)) {
+  color: var(--nw-fg-muted);
+  font-family: var(--nw-font-mono);
+  font-size: var(--nw-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--nw-tracking-wide);
+  text-transform: uppercase;
+}
+
+.sl-markdown-content :is(strong, b):not(:where(.not-content *)) {
+  color: var(--nw-fg);
+  font-weight: 650;
+}
+
+.sl-markdown-content a:not(:where(.not-content *, .starlight-aside__content *, .sl-anchor-link)) {
+  text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+  text-decoration-thickness: var(--nw-space-px);
+}
+
+.sl-markdown-content a:hover:not(:where(.not-content *, .sl-anchor-link)) {
+  text-decoration-color: currentColor;
+}
+
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+  border: var(--nw-space-px) solid var(--nw-line);
+  border-radius: var(--nw-radius-xs);
+  color: var(--sl-color-accent-high);
+}
+
+.sl-markdown-content a code:not(:where(.not-content *)) {
+  color: inherit;
+}
+
+.sl-markdown-content kbd:not(:where(.not-content *)) {
+  display: inline-block;
+  min-inline-size: 1.6em;
+  padding: 0.1em 0.4em;
+  border: var(--nw-space-px) solid var(--nw-line-strong);
+  border-block-end-width: var(--nw-ring-width);
+  border-radius: var(--nw-radius-sm);
+  background: var(--nw-panel);
+  color: var(--nw-fg);
+  font: 500 var(--nw-text-xs) / var(--nw-leading-snug) var(--nw-font-mono);
+  text-align: center;
+}
+
+.sl-markdown-content mark:not(:where(.not-content *)) {
+  padding-inline: var(--nw-space-0-5);
+  border-radius: var(--nw-radius-xs);
+  background: var(--nw-warning-soft);
+  color: var(--nw-fg);
+}
+
+.sl-markdown-content li:not(:where(.not-content *))::marker {
+  color: var(--nw-primary);
+}
+
+.sl-markdown-content ol > li:not(:where(.not-content *))::marker {
+  font-family: var(--nw-font-mono);
+}
+
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+  border-inline-start-color: var(--nw-line-strong);
+  color: var(--nw-fg-muted);
+  font-style: italic;
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+  font-size: var(--nw-text-sm);
+  scrollbar-width: thin;
+}
+
+.sl-markdown-content thead th:not(:where(.not-content *)) {
+  border-block-end-color: var(--nw-line-strong);
+  font-family: var(--nw-font-mono);
+  font-size: var(--nw-text-xs);
+  letter-spacing: var(--nw-tracking-wide);
+}
+
+.sl-markdown-content details:not(:where(.not-content *)) {
+  --sl-details-border-color: var(--nw-line-strong);
+  --sl-details-border-color--hover: var(--nw-line-bright);
+  padding: var(--nw-space-2) var(--nw-space-3);
+  border: var(--nw-space-px) solid var(--sl-details-border-color);
+  border-radius: var(--nw-radius-md);
+  background: var(--nw-panel);
+}
+
+.sl-markdown-content details:not(:where(.not-content *)):hover {
+  border-color: var(--sl-details-border-color--hover);
+}
+
+.sl-markdown-content .starlight-aside details:not(:where(.not-content *)) {
+  --sl-details-border-color: var(--sl-color-asides-border);
+  background: transparent;
+}
