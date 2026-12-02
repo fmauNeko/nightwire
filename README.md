@@ -41,6 +41,17 @@ pnpm --filter docs dev   # the documentation site
 pnpm --filter @nightwire/vue dev   # the Vue showcase
 ```
 
-Vue browser tests need Playwright's Chromium once: `pnpm --filter @nightwire/vue exec playwright install chromium`.
+Vue browser tests need Playwright's Chromium once: `pnpm --filter @nightwire/vue exec playwright install chromium`. Set `SITE_URL` when building the docs for deployment to get a sitemap and canonical URLs.
+
+## Container image
+
+The [`Dockerfile`](Dockerfile) builds the docs and serves them with unprivileged nginx on port 8080 (`deploy/nginx.conf`):
+
+```sh
+docker build --build-arg SITE_URL=https://nightwire.example.com -t nightwire .
+docker run --rm -p 8080:8080 nightwire
+```
+
+[`.github/workflows/image.yaml`](.github/workflows/image.yaml) builds the image for amd64 and arm64 on every pull request. On `main` it pushes `ghcr.io/fmauneko/nightwire:sha-<commit>` and commits that tag and digest into [`deploy/kubernetes`](deploy/kubernetes), a Kustomize base with a Deployment (two replicas, non-root, read-only root filesystem, probes on `/healthz`) and a Service on port 80. Point an Argo CD Application at `deploy/kubernetes` and every new pin rolls out on the next sync; to roll back, revert a pin commit. [`deploy/ingress`](deploy/ingress) adds a standard Ingress for clusters without their own route. The workflow needs the `SITE_URL` repository variable.
 
 Open `packages/palette/preview/index.html` in a browser to review every flavor.

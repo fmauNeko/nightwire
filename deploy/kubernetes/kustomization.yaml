@@ -1,0 +1,12 @@
+# The site workload, without a route: point an Argo CD Application here and add your own, or apply
+# deploy/ingress for a standard Ingress. CI (.github/workflows/image.yaml) pins the image tag and
+# digest below each time it publishes a new image from main.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - service.yaml
+images:
+  - name: nightwire
+    newName: ghcr.io/fmauneko/nightwire
+    newTag: unpublished

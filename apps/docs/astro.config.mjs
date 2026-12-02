@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 
 export default defineConfig({
+  // The deployment URL enables the sitemap and canonical links; set SITE_URL in the deploy environment.
+  site: process.env.SITE_URL,
   integrations: [
     starlight({
       title: 'Nightwire',
