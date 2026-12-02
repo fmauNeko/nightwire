@@ -1,0 +1,23 @@
+{
+	"name": "nightwire",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@10.34.1",
+	"engines": {
+		"node": ">=22.18"
+	},
+	"scripts": {
+		"build": "pnpm -r --filter \"./packages/**\" build",
+		"test": "pnpm -r --if-present test",
+		"typecheck": "pnpm -r --if-present typecheck",
+		"check:contrast": "pnpm --filter @nightwire/palette check",
+		"preview": "pnpm --filter @nightwire/palette preview",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
+	},
+	"devDependencies": {
+		"prettier": "catalog:",
+		"typescript": "catalog:",
+		"@types/node": "catalog:"
+	}
+}

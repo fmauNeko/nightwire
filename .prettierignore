@@ -1,0 +1,3 @@
+dist
+pnpm-lock.yaml
+packages/palette/preview/index.html

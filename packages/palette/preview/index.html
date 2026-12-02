@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en" data-flavor="nocturne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightwire · palette validation</title>
+<style>
+[data-flavor="abyss"] {
+  --nw-crust: #030312;
+  --nw-mantle: #050419;
+  --nw-base: #080720;
+  --nw-surface0: #12122f;
+  --nw-surface1: #1b1c3b;
+  --nw-surface2: #262747;
+  --nw-overlay0: #3e415f;
+  --nw-overlay1: #646781;
+  --nw-overlay2: #82849b;
+  --nw-subtext0: #aeb0c1;
+  --nw-subtext1: #d0d2dd;
+  --nw-text: #f0f1f7;
+  --nw-indigo: #848fff;
+  --nw-iris: #cdc0ff;
+  --nw-flux: #d071ff;
+  --nw-synth: #ff47d8;
+  --nw-alarm: #ff5d7b;
+  --nw-flare: #ff9845;
+  --nw-volt: #f8e445;
+  --nw-matrix: #4bf677;
+  --nw-circuit: #17edd5;
+  --nw-ice: #5eddfe;
+  --nw-arc: #4aa9ff;
+  --nw-steel: #b5bdd5;
+  --nw-canvas: var(--nw-base);
+  --nw-canvas-subtle: var(--nw-mantle);
+  --nw-canvas-sunken: var(--nw-crust);
+  --nw-panel: var(--nw-surface0);
+  --nw-panel-hover: var(--nw-surface1);
+  --nw-panel-active: var(--nw-surface2);
+  --nw-fg: var(--nw-text);
+  --nw-fg-muted: var(--nw-subtext1);
+  --nw-fg-subtle: var(--nw-subtext0);
+  --nw-fg-faint: var(--nw-overlay2);
+  --nw-fg-disabled: var(--nw-overlay1);
+  --nw-line: var(--nw-overlay0);
+  --nw-line-strong: var(--nw-overlay1);
+  --nw-line-bright: var(--nw-overlay2);
+  --nw-primary: var(--nw-indigo);
+  --nw-secondary: var(--nw-synth);
+  --nw-tertiary: var(--nw-ice);
+  --nw-info: var(--nw-arc);
+  --nw-success: var(--nw-matrix);
+  --nw-warning: var(--nw-volt);
+  --nw-danger: var(--nw-alarm);
+  --nw-ring: var(--nw-indigo);
+  --nw-link: var(--nw-iris);
+  --nw-on-accent: var(--nw-crust);
+  color-scheme: dark;
+}
+[data-flavor="nocturne"] {
+  --nw-crust: #0a0329;
+  --nw-mantle: #0e0533;
+  --nw-base: #14093e;
+  --nw-surface0: #1d154c;
+  --nw-surface1: #272258;
+  --nw-surface2: #302d60;
+  --nw-overlay0: #464673;
+  --nw-overlay1: #6c6d93;
+  --nw-overlay2: #8b8cab;
+  --nw-subtext0: #b2b4ca;
+  --nw-subtext1: #d4d4e3;
+  --nw-text: #f2f3fa;
+  --nw-indigo: #848fff;
+  --nw-iris: #cdc0ff;
+  --nw-flux: #d071ff;
+  --nw-synth: #ff47d8;
+  --nw-alarm: #ff5d7b;
+  --nw-flare: #ff9845;
+  --nw-volt: #f8e445;
+  --nw-matrix: #4bf677;
+  --nw-circuit: #17edd5;
+  --nw-ice: #5eddfe;
+  --nw-arc: #4aa9ff;
+  --nw-steel: #b5bdd5;
+  --nw-canvas: var(--nw-base);
+  --nw-canvas-subtle: var(--nw-mantle);
+  --nw-canvas-sunken: var(--nw-crust);
+  --nw-panel: var(--nw-surface0);
+  --nw-panel-hover: var(--nw-surface1);
+  --nw-panel-active: var(--nw-surface2);
+  --nw-fg: var(--nw-text);
+  --nw-fg-muted: var(--nw-subtext1);
+  --nw-fg-subtle: var(--nw-subtext0);
+  --nw-fg-faint: var(--nw-overlay2);
+  --nw-fg-disabled: var(--nw-overlay1);
+  --nw-line: var(--nw-overlay0);
+  --nw-line-strong: var(--nw-overlay1);
+  --nw-line-bright: var(--nw-overlay2);
+  --nw-primary: var(--nw-indigo);
+  --nw-secondary: var(--nw-synth);
+  --nw-tertiary: var(--nw-ice);
+  --nw-info: var(--nw-arc);
+  --nw-success: var(--nw-matrix);
+  --nw-warning: var(--nw-volt);
+  --nw-danger: var(--nw-alarm);
+  --nw-ring: var(--nw-indigo);
+  --nw-link: var(--nw-iris);
+  --nw-on-accent: var(--nw-crust);
+  color-scheme: dark;
+}
+[data-flavor="twilight"] {
+  --nw-crust: #1b1136;
+  --nw-mantle: #211540;
+  --nw-base: #271a4b;
+  --nw-surface0: #312457;
+  --nw-surface1: #3b2f61;
+  --nw-surface2: #453b6a;
+  --nw-overlay0: #59517a;
+  --nw-overlay1: #7c7799;
+  --nw-overlay2: #9793af;
+  --nw-subtext0: #bab7cd;
+  --nw-subtext1: #d9d7e4;
+  --nw-text: #f5f4fa;
+  --nw-indigo: #848fff;
+  --nw-iris: #cdc0ff;
+  --nw-flux: #d071ff;
+  --nw-synth: #ff47d8;
+  --nw-alarm: #ff5d7b;
+  --nw-flare: #ff9845;
+  --nw-volt: #f8e445;
+  --nw-matrix: #4bf677;
+  --nw-circuit: #17edd5;
+  --nw-ice: #5eddfe;
+  --nw-arc: #4aa9ff;
+  --nw-steel: #b5bdd5;
+  --nw-canvas: var(--nw-base);
+  --nw-canvas-subtle: var(--nw-mantle);
+  --nw-canvas-sunken: var(--nw-crust);
+  --nw-panel: var(--nw-surface0);
+  --nw-panel-hover: var(--nw-surface1);
+  --nw-panel-active: var(--nw-surface2);
+  --nw-fg: var(--nw-text);
+  --nw-fg-muted: var(--nw-subtext1);
+  --nw-fg-subtle: var(--nw-subtext0);
+  --nw-fg-faint: var(--nw-overlay2);
+  --nw-fg-disabled: var(--nw-overlay1);
+  --nw-line: var(--nw-overlay0);
+  --nw-line-strong: var(--nw-overlay1);
+  --nw-line-bright: var(--nw-overlay2);
+  --nw-primary: var(--nw-indigo);
+  --nw-secondary: var(--nw-synth);
+  --nw-tertiary: var(--nw-ice);
+  --nw-info: var(--nw-arc);
+  --nw-success: var(--nw-matrix);
+  --nw-warning: var(--nw-volt);
+  --nw-danger: var(--nw-alarm);
+  --nw-ring: var(--nw-indigo);
+  --nw-link: var(--nw-iris);
+  --nw-on-accent: var(--nw-crust);
+  color-scheme: dark;
+}
+[data-flavor="lumen"] {
+  --nw-crust: #d3cefa;
+  --nw-mantle: #dedaff;
+  --nw-base: #eae6ff;
+  --nw-surface0: #ddd9ff;
+  --nw-surface1: #d1cdf8;
+  --nw-surface2: #c6c1ef;
+  --nw-overlay0: #b0abd9;
+  --nw-overlay1: #7c76a4;
+  --nw-overlay2: #686191;
+  --nw-subtext0: #524a7e;
+  --nw-subtext1: #3d326b;
+  --nw-text: #1f0e47;
+  --nw-indigo: #4940d7;
+  --nw-iris: #6746a7;
+  --nw-flux: #8c16c5;
+  --nw-synth: #a8008b;
+  --nw-alarm: #b6002c;
+  --nw-flare: #9d3a00;
+  --nw-volt: #6e5700;
+  --nw-matrix: #00680f;
+  --nw-circuit: #006558;
+  --nw-ice: #006081;
+  --nw-arc: #0055b6;
+  --nw-steel: #4d5976;
+  --nw-canvas: var(--nw-base);
+  --nw-canvas-subtle: var(--nw-mantle);
+  --nw-canvas-sunken: var(--nw-crust);
+  --nw-panel: var(--nw-surface0);
+  --nw-panel-hover: var(--nw-surface1);
+  --nw-panel-active: var(--nw-surface2);
+  --nw-fg: var(--nw-text);
+  --nw-fg-muted: var(--nw-subtext1);
+  --nw-fg-subtle: var(--nw-subtext0);
+  --nw-fg-faint: var(--nw-overlay2);
+  --nw-fg-disabled: var(--nw-overlay1);
+  --nw-line: var(--nw-overlay0);
+  --nw-line-strong: var(--nw-overlay1);
+  --nw-line-bright: var(--nw-overlay2);
+  --nw-primary: var(--nw-indigo);
+  --nw-secondary: var(--nw-synth);
+  --nw-tertiary: var(--nw-ice);
+  --nw-info: var(--nw-arc);
+  --nw-success: var(--nw-matrix);
+  --nw-warning: var(--nw-volt);
+  --nw-danger: var(--nw-alarm);
+  --nw-ring: var(--nw-indigo);
+  --nw-link: var(--nw-iris);
+  --nw-on-accent: var(--nw-base);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--nw-canvas); }
+body {
+  margin: 0; min-height: 100vh; color: var(--nw-fg);
+  font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, color-mix(in oklab, var(--nw-indigo) 22%, transparent), transparent 70%),
+    radial-gradient(900px 500px at -10% 30%, color-mix(in oklab, var(--nw-synth) 12%, transparent), transparent 70%),
+    linear-gradient(color-mix(in oklab, var(--nw-line) 25%, transparent) 1px, transparent 1px) 0 0 / 100% 32px,
+    linear-gradient(90deg, color-mix(in oklab, var(--nw-line) 25%, transparent) 1px, transparent 1px) 0 0 / 32px 100%,
+    var(--nw-canvas);
+  transition: background-color .2s, color .2s;
+}
+code, pre, .mono { font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+.top { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: end; justify-content: space-between; margin-bottom: 40px; }
+.brand h1 {
+  margin: 0; font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: .14em; line-height: 1; font-weight: 800;
+  color: var(--nw-text);
+  text-shadow: 0 0 6px color-mix(in oklab, var(--nw-indigo) 90%, transparent), 0 0 24px color-mix(in oklab, var(--nw-indigo) 70%, transparent), 0 0 48px color-mix(in oklab, var(--nw-synth) 40%, transparent);
+}
+[data-flavor="lumen"] .brand h1 { color: var(--nw-indigo); text-shadow: 0 0 18px color-mix(in oklab, var(--nw-indigo) 35%, transparent); }
+.brand h1 b { color: var(--nw-synth); font-weight: inherit; }
+.brand p { margin: 10px 0 0; color: var(--nw-fg-muted); }
+.status { display: inline-flex; gap: 8px; align-items: center; margin-top: 12px; padding: 4px 12px; border-radius: 999px; font-size: 13px;
+  border: 1px solid color-mix(in oklab, var(--nw-matrix) 60%, transparent);
+  color: var(--nw-matrix); background: color-mix(in oklab, var(--nw-matrix) 10%, transparent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.switch { margin: 0; min-width: 0; display: inline-flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--nw-canvas-sunken); border: 1px solid var(--nw-line); }
+.switch button { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 8px; color: var(--nw-fg-muted); font-weight: 600; font-size: 14px; }
+.switch button:hover { color: var(--nw-fg); background: var(--nw-panel); }
+.switch button:focus-visible { outline: 2px solid var(--nw-ring); outline-offset: 2px; }
+.switch button[aria-pressed="true"] { color: var(--nw-on-accent); background: var(--nw-primary); box-shadow: 0 0 18px color-mix(in oklab, var(--nw-primary) 55%, transparent); }
+section { margin-top: 56px; }
+h2 { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--nw-primary); margin: 0 0 6px; }
+h2 + p { margin: 0 0 20px; color: var(--nw-fg-subtle); max-width: 70ch; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(var(--min, 220px), 1fr)); }
+.panel { background: color-mix(in oklab, var(--nw-panel) 88%, transparent); border: 1px solid var(--nw-line); border-radius: 14px; }
+
+.glance { --min: 260px; padding: 18px; border-radius: 16px; background: var(--nw-canvas); color: var(--nw-fg); border: 1px solid var(--nw-line);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--nw-primary) 15%, transparent), 0 18px 40px -24px color-mix(in oklab, var(--nw-primary) 60%, transparent); }
+.glance h3 { margin: 0; font-size: 18px; display: flex; gap: 8px; align-items: center; }
+.glance p { margin: 4px 0 14px; color: var(--nw-fg-subtle); font-size: 13px; }
+.tag { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: var(--nw-primary); border: 1px solid currentColor; letter-spacing: .04em; }
+.ramp { display: grid; grid-template-columns: repeat(12, 1fr); height: 28px; border-radius: 8px; overflow: hidden; border: 1px solid var(--nw-line); }
+.dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 10px -2px currentColor; }
+.glance-ui { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+.glance-hex { display: block; margin-top: 12px; font-size: 12px; color: var(--nw-fg-faint); }
+
+.swatch { overflow: hidden; }
+.swatch .chip { height: 84px; display: flex; align-items: end; justify-content: space-between; padding: 10px 12px; font-weight: 700; font-size: 20px; }
+.swatch .meta { padding: 10px 12px 12px; display: grid; gap: 2px; font-size: 13px; }
+.swatch .name { font-weight: 700; font-size: 14px; }
+.swatch .meta span { display: flex; justify-content: space-between; color: var(--nw-fg-subtle); }
+.swatch .meta b { color: var(--nw-fg); font-weight: 600; }
+.pass { color: var(--nw-success); } .warn { color: var(--nw-warning); } .fail { color: var(--nw-danger); }
+.neutrals { --min: 150px; }
+.neutrals .chip { height: 64px; border-bottom: 1px solid var(--nw-line); }
+.accents { --min: 180px; }
+.accents .chip { box-shadow: inset 0 -1px 0 color-mix(in oklab, #fff 18%, transparent); }
+
+.roles { list-style: none; margin: 0; padding: 16px; display: grid; gap: 10px 24px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.roles li { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.roles i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--nw-line); flex: none; }
+.roles .role { font-weight: 600; } .roles .arrow { color: var(--nw-fg-faint); } .roles code { color: var(--nw-fg-subtle); }
+
+.demo { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+.demo .wide { grid-column: 1 / -1; }
+.card { padding: 20px; }
+.card h3 { margin: 0 0 4px; font-size: 17px; } .card > p { margin: 0 0 16px; color: var(--nw-fg-subtle); font-size: 14px; }
+.neon { border-color: color-mix(in oklab, var(--nw-primary) 70%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--nw-primary) 35%, transparent), 0 0 28px -6px color-mix(in oklab, var(--nw-primary) 70%, transparent), inset 0 0 24px -12px color-mix(in oklab, var(--nw-primary) 60%, transparent); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 10px; font-weight: 650; font-size: 14px; transition: box-shadow .15s, background .15s; }
+.btn:focus-visible { outline: 2px solid var(--nw-ring); outline-offset: 2px; }
+.btn-primary { background: var(--nw-primary); color: var(--nw-on-accent); box-shadow: 0 0 20px -4px color-mix(in oklab, var(--nw-primary) 80%, transparent); }
+.btn-primary:hover { box-shadow: 0 0 28px 0 color-mix(in oklab, var(--nw-primary) 80%, transparent); }
+.btn-secondary { background: var(--nw-secondary); color: var(--nw-on-accent); box-shadow: 0 0 20px -4px color-mix(in oklab, var(--nw-secondary) 80%, transparent); }
+.btn-outline { color: var(--nw-primary); box-shadow: inset 0 0 0 1px var(--nw-primary); }
+.btn-outline:hover { background: color-mix(in oklab, var(--nw-primary) 14%, transparent); }
+.btn-ghost { color: var(--nw-fg-muted); } .btn-ghost:hover { background: var(--nw-panel-hover); color: var(--nw-fg); }
+.btn-danger { color: var(--nw-danger); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--nw-danger) 70%, transparent); }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 650; padding: 2px 10px; border-radius: 999px; }
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.badge-primary { color: var(--nw-primary); background: color-mix(in oklab, var(--nw-primary) 14%, transparent); border: 1px solid color-mix(in oklab, var(--nw-primary) 40%, transparent); }
+.badge-secondary { color: var(--nw-secondary); background: color-mix(in oklab, var(--nw-secondary) 14%, transparent); border: 1px solid color-mix(in oklab, var(--nw-secondary) 40%, transparent); }
+.badge-tertiary { color: var(--nw-tertiary); background: color-mix(in oklab, var(--nw-tertiary) 14%, transparent); border: 1px solid color-mix(in oklab, var(--nw-tertiary) 40%, transparent); }
+.badge-info { color: var(--nw-info); background: color-mix(in oklab, var(--nw-info) 14%, transparent); border: 1px solid color-mix(in oklab, var(--nw-info) 40%, transparent); }
+.badge-success { color: var(--nw-success); background: color-mix(in oklab, var(--nw-success) 14%, transparent); border: 1px solid color-mix(in oklab, var(--nw-success) 40%, transparent); }
+.badge-warning { color: var(--nw-warning); background: color-mix(in oklab, var(--nw-warning) 14%, transparent); border: 1px solid color-mix(in oklab, var(--nw-warning) 40%, transparent); }
+.badge-danger { color: var(--nw-danger); background: color-mix(in oklab, var(--nw-danger) 14%, transparent); border: 1px solid color-mix(in oklab, var(--nw-danger) 40%, transparent); }
+.alert { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; font-size: 14px; border: 1px solid; }
+.alert b { grid-row: span 2; font-size: 16px; line-height: 1.3; } .alert strong { color: var(--nw-fg); } .alert span { color: var(--nw-fg-muted); }
+.alert-info { border-color: color-mix(in oklab, var(--nw-info) 45%, transparent); background: color-mix(in oklab, var(--nw-info) 9%, var(--nw-panel)); } .alert-info b { color: var(--nw-info); }
+.alert-success { border-color: color-mix(in oklab, var(--nw-success) 45%, transparent); background: color-mix(in oklab, var(--nw-success) 9%, var(--nw-panel)); } .alert-success b { color: var(--nw-success); }
+.alert-warning { border-color: color-mix(in oklab, var(--nw-warning) 45%, transparent); background: color-mix(in oklab, var(--nw-warning) 9%, var(--nw-panel)); } .alert-warning b { color: var(--nw-warning); }
+.alert-danger { border-color: color-mix(in oklab, var(--nw-danger) 45%, transparent); background: color-mix(in oklab, var(--nw-danger) 9%, var(--nw-panel)); } .alert-danger b { color: var(--nw-danger); }
+label { display: block; font-size: 13px; font-weight: 600; color: var(--nw-fg-muted); margin-bottom: 6px; }
+.input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--nw-line-strong); background: var(--nw-canvas-sunken); color: var(--nw-fg); font: inherit; }
+.input::placeholder { color: var(--nw-fg-faint); }
+.input:focus { outline: none; border-color: var(--nw-ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--nw-ring) 30%, transparent), 0 0 18px -4px var(--nw-ring); }
+.hint { font-size: 12px; color: var(--nw-fg-subtle); margin-top: 6px; }
+.progress { appearance: none; display: block; width: 100%; height: 8px; border: 0; border-radius: 999px; background: var(--nw-panel-active); overflow: hidden; margin: 14px 0 6px; }
+.progress::-webkit-progress-bar { background: var(--nw-panel-active); border-radius: 999px; }
+.progress::-webkit-progress-value { background: linear-gradient(90deg, var(--nw-primary), var(--nw-secondary)); box-shadow: 0 0 14px var(--nw-primary); border-radius: 999px; }
+.progress::-moz-progress-bar { background: linear-gradient(90deg, var(--nw-primary), var(--nw-secondary)); border-radius: 999px; }
+.toggle { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--nw-fg-muted); cursor: pointer; }
+.toggle input { appearance: none; width: 38px; height: 22px; border-radius: 999px; background: var(--nw-panel-active); border: 1px solid var(--nw-line-strong); position: relative; margin: 0; cursor: pointer; transition: background .15s; }
+.toggle input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--nw-fg-subtle); transition: transform .15s, background .15s; }
+.toggle input:checked { background: color-mix(in oklab, var(--nw-primary) 35%, var(--nw-panel)); border-color: var(--nw-primary); }
+.toggle input:checked::after { transform: translateX(16px); background: var(--nw-primary); box-shadow: 0 0 10px var(--nw-primary); }
+.toggle input:focus-visible { outline: 2px solid var(--nw-ring); outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--nw-line); }
+th { color: var(--nw-fg-subtle); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+tbody tr:hover { background: var(--nw-panel-hover); }
+.table-wrap { overflow-x: auto; }
+a { color: var(--nw-link); text-underline-offset: 3px; } a:hover { text-shadow: 0 0 12px var(--nw-link); }
+pre.code { margin: 0; padding: 18px 20px; overflow-x: auto; background: var(--nw-canvas-sunken); border-radius: 14px; border: 1px solid var(--nw-line); font-size: 13.5px; line-height: 1.65; color: var(--nw-fg); }
+.type-sample { padding: 20px; }
+.type-sample .display { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.01em; margin: 0; }
+.type-sample .display span { color: var(--nw-primary); text-shadow: 0 0 22px color-mix(in oklab, var(--nw-primary) 60%, transparent); }
+.type-sample .lead { color: var(--nw-fg-muted); font-size: 17px; margin: 8px 0 16px; }
+.type-sample .levels { display: grid; gap: 4px; }
+.type-sample .levels span:nth-child(1) { color: var(--nw-fg); } .type-sample .levels span:nth-child(2) { color: var(--nw-fg-muted); }
+.type-sample .levels span:nth-child(3) { color: var(--nw-fg-subtle); } .type-sample .levels span:nth-child(4) { color: var(--nw-fg-faint); }
+.type-sample .levels span:nth-child(5) { color: var(--nw-fg-disabled); }
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--nw-line); color: var(--nw-fg-subtle); font-size: 13px; }
+@media (max-width: 640px) {
+  .wrap { padding: 24px 16px 60px; }
+  .switch { width: 100%; } .switch button { flex: 1; text-align: center; padding: 8px 4px; font-size: 13px; }
+  .neutrals { --min: 140px; } .accents { --min: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <h1>NIGHT<b>/</b>WIRE</h1>
+      <p>Palette validation · 4 flavors × 24 colors · indigo neon</p>
+      <span class="status">Contrast and identity gate: PASS · 2 advisories</span>
+    </div>
+    <fieldset class="switch"><legend class="sr-only">Flavor</legend>
+      <button type="button" data-set="abyss" aria-pressed="false">Abyss</button><button type="button" data-set="nocturne" aria-pressed="true">Nocturne</button><button type="button" data-set="twilight" aria-pressed="false">Twilight</button><button type="button" data-set="lumen" aria-pressed="false">Lumen</button>
+    </fieldset>
+  </div>
+
+  <section>
+    <h2>Flavors at a glance</h2>
+    <p>Each card renders in its own flavor, whatever the switcher says. Neutral ramp from crust to text, then the twelve accents.</p>
+    <div class="grid" style="--min:260px">
+      <article class="glance" data-flavor="abyss">
+        <header>
+          <h3>Abyss</h3>
+          <p>Near-black indigo, for dense dashboards and HUDs</p>
+        </header>
+        <div class="ramp"><i style="background:var(--nw-crust)" title="crust #030312"></i><i style="background:var(--nw-mantle)" title="mantle #050419"></i><i style="background:var(--nw-base)" title="base #080720"></i><i style="background:var(--nw-surface0)" title="surface0 #12122f"></i><i style="background:var(--nw-surface1)" title="surface1 #1b1c3b"></i><i style="background:var(--nw-surface2)" title="surface2 #262747"></i><i style="background:var(--nw-overlay0)" title="overlay0 #3e415f"></i><i style="background:var(--nw-overlay1)" title="overlay1 #646781"></i><i style="background:var(--nw-overlay2)" title="overlay2 #82849b"></i><i style="background:var(--nw-subtext0)" title="subtext0 #aeb0c1"></i><i style="background:var(--nw-subtext1)" title="subtext1 #d0d2dd"></i><i style="background:var(--nw-text)" title="text #f0f1f7"></i></div>
+        <div class="dots"><i style="background:var(--nw-indigo)" title="indigo #848fff"></i><i style="background:var(--nw-iris)" title="iris #cdc0ff"></i><i style="background:var(--nw-flux)" title="flux #d071ff"></i><i style="background:var(--nw-synth)" title="synth #ff47d8"></i><i style="background:var(--nw-alarm)" title="alarm #ff5d7b"></i><i style="background:var(--nw-flare)" title="flare #ff9845"></i><i style="background:var(--nw-volt)" title="volt #f8e445"></i><i style="background:var(--nw-matrix)" title="matrix #4bf677"></i><i style="background:var(--nw-circuit)" title="circuit #17edd5"></i><i style="background:var(--nw-ice)" title="ice #5eddfe"></i><i style="background:var(--nw-arc)" title="arc #4aa9ff"></i><i style="background:var(--nw-steel)" title="steel #b5bdd5"></i></div>
+        <div class="glance-ui">
+          <button class="btn btn-primary" type="button">Jack in</button>
+          <button class="btn btn-outline" type="button">Scan</button>
+          <span class="badge badge-success">online</span>
+        </div>
+        <code class="glance-hex">base #080720 · text #f0f1f7</code>
+      </article>
+      <article class="glance" data-flavor="nocturne">
+        <header>
+          <h3>Nocturne <span class="tag">default</span></h3>
+          <p>Deep electric indigo, the default</p>
+        </header>
+        <div class="ramp"><i style="background:var(--nw-crust)" title="crust #0a0329"></i><i style="background:var(--nw-mantle)" title="mantle #0e0533"></i><i style="background:var(--nw-base)" title="base #14093e"></i><i style="background:var(--nw-surface0)" title="surface0 #1d154c"></i><i style="background:var(--nw-surface1)" title="surface1 #272258"></i><i style="background:var(--nw-surface2)" title="surface2 #302d60"></i><i style="background:var(--nw-overlay0)" title="overlay0 #464673"></i><i style="background:var(--nw-overlay1)" title="overlay1 #6c6d93"></i><i style="background:var(--nw-overlay2)" title="overlay2 #8b8cab"></i><i style="background:var(--nw-subtext0)" title="subtext0 #b2b4ca"></i><i style="background:var(--nw-subtext1)" title="subtext1 #d4d4e3"></i><i style="background:var(--nw-text)" title="text #f2f3fa"></i></div>
+        <div class="dots"><i style="background:var(--nw-indigo)" title="indigo #848fff"></i><i style="background:var(--nw-iris)" title="iris #cdc0ff"></i><i style="background:var(--nw-flux)" title="flux #d071ff"></i><i style="background:var(--nw-synth)" title="synth #ff47d8"></i><i style="background:var(--nw-alarm)" title="alarm #ff5d7b"></i><i style="background:var(--nw-flare)" title="flare #ff9845"></i><i style="background:var(--nw-volt)" title="volt #f8e445"></i><i style="background:var(--nw-matrix)" title="matrix #4bf677"></i><i style="background:var(--nw-circuit)" title="circuit #17edd5"></i><i style="background:var(--nw-ice)" title="ice #5eddfe"></i><i style="background:var(--nw-arc)" title="arc #4aa9ff"></i><i style="background:var(--nw-steel)" title="steel #b5bdd5"></i></div>
+        <div class="glance-ui">
+          <button class="btn btn-primary" type="button">Jack in</button>
+          <button class="btn btn-outline" type="button">Scan</button>
+          <span class="badge badge-success">online</span>
+        </div>
+        <code class="glance-hex">base #14093e · text #f2f3fa</code>
+      </article>
+      <article class="glance" data-flavor="twilight">
+        <header>
+          <h3>Twilight</h3>
+          <p>Dusky violet-indigo, the softest dark</p>
+        </header>
+        <div class="ramp"><i style="background:var(--nw-crust)" title="crust #1b1136"></i><i style="background:var(--nw-mantle)" title="mantle #211540"></i><i style="background:var(--nw-base)" title="base #271a4b"></i><i style="background:var(--nw-surface0)" title="surface0 #312457"></i><i style="background:var(--nw-surface1)" title="surface1 #3b2f61"></i><i style="background:var(--nw-surface2)" title="surface2 #453b6a"></i><i style="background:var(--nw-overlay0)" title="overlay0 #59517a"></i><i style="background:var(--nw-overlay1)" title="overlay1 #7c7799"></i><i style="background:var(--nw-overlay2)" title="overlay2 #9793af"></i><i style="background:var(--nw-subtext0)" title="subtext0 #bab7cd"></i><i style="background:var(--nw-subtext1)" title="subtext1 #d9d7e4"></i><i style="background:var(--nw-text)" title="text #f5f4fa"></i></div>
+        <div class="dots"><i style="background:var(--nw-indigo)" title="indigo #848fff"></i><i style="background:var(--nw-iris)" title="iris #cdc0ff"></i><i style="background:var(--nw-flux)" title="flux #d071ff"></i><i style="background:var(--nw-synth)" title="synth #ff47d8"></i><i style="background:var(--nw-alarm)" title="alarm #ff5d7b"></i><i style="background:var(--nw-flare)" title="flare #ff9845"></i><i style="background:var(--nw-volt)" title="volt #f8e445"></i><i style="background:var(--nw-matrix)" title="matrix #4bf677"></i><i style="background:var(--nw-circuit)" title="circuit #17edd5"></i><i style="background:var(--nw-ice)" title="ice #5eddfe"></i><i style="background:var(--nw-arc)" title="arc #4aa9ff"></i><i style="background:var(--nw-steel)" title="steel #b5bdd5"></i></div>
+        <div class="glance-ui">
+          <button class="btn btn-primary" type="button">Jack in</button>
+          <button class="btn btn-outline" type="button">Scan</button>
+          <span class="badge badge-success">online</span>
+        </div>
+        <code class="glance-hex">base #271a4b · text #f5f4fa</code>
+      </article>
+      <article class="glance" data-flavor="lumen">
+        <header>
+          <h3>Lumen</h3>
+          <p>Lavender daylight, the light flavor</p>
+        </header>
+        <div class="ramp"><i style="background:var(--nw-crust)" title="crust #d3cefa"></i><i style="background:var(--nw-mantle)" title="mantle #dedaff"></i><i style="background:var(--nw-base)" title="base #eae6ff"></i><i style="background:var(--nw-surface0)" title="surface0 #ddd9ff"></i><i style="background:var(--nw-surface1)" title="surface1 #d1cdf8"></i><i style="background:var(--nw-surface2)" title="surface2 #c6c1ef"></i><i style="background:var(--nw-overlay0)" title="overlay0 #b0abd9"></i><i style="background:var(--nw-overlay1)" title="overlay1 #7c76a4"></i><i style="background:var(--nw-overlay2)" title="overlay2 #686191"></i><i style="background:var(--nw-subtext0)" title="subtext0 #524a7e"></i><i style="background:var(--nw-subtext1)" title="subtext1 #3d326b"></i><i style="background:var(--nw-text)" title="text #1f0e47"></i></div>
+        <div class="dots"><i style="background:var(--nw-indigo)" title="indigo #4940d7"></i><i style="background:var(--nw-iris)" title="iris #6746a7"></i><i style="background:var(--nw-flux)" title="flux #8c16c5"></i><i style="background:var(--nw-synth)" title="synth #a8008b"></i><i style="background:var(--nw-alarm)" title="alarm #b6002c"></i><i style="background:var(--nw-flare)" title="flare #9d3a00"></i><i style="background:var(--nw-volt)" title="volt #6e5700"></i><i style="background:var(--nw-matrix)" title="matrix #00680f"></i><i style="background:var(--nw-circuit)" title="circuit #006558"></i><i style="background:var(--nw-ice)" title="ice #006081"></i><i style="background:var(--nw-arc)" title="arc #0055b6"></i><i style="background:var(--nw-steel)" title="steel #4d5976"></i></div>
+        <div class="glance-ui">
+          <button class="btn btn-primary" type="button">Jack in</button>
+          <button class="btn btn-outline" type="button">Scan</button>
+          <span class="badge badge-success">online</span>
+        </div>
+        <code class="glance-hex">base #eae6ff · text #1f0e47</code>
+      </article></div>
+  </section>
+
+  <section>
+    <h2>Accents</h2>
+    <p>Twelve neon accents. Each chip shows on-accent text (crust in dark flavors, base in Lumen). Ratios are WCAG 2 against base and surface0, plus APCA Lc on base. The gate demands 4.5:1 on every background up to surface0.</p>
+    <div class="grid accents" id="accents"></div>
+  </section>
+
+  <section>
+    <h2>Neutrals</h2>
+    <p>Twelve indigo-tinted steps from crust to text. Ratios are against base.</p>
+    <div class="grid neutrals" id="neutrals"></div>
+  </section>
+
+  <section>
+    <h2>Semantic roles</h2>
+    <p>What components will consume. Primary is electric indigo, secondary is hot synth magenta, tertiary is ice.</p>
+    <ul class="roles panel"><li><i style="background:var(--nw-canvas)"></i><span class="role">canvas</span><span class="arrow">→</span><code>base</code></li><li><i style="background:var(--nw-canvas-subtle)"></i><span class="role">canvas-subtle</span><span class="arrow">→</span><code>mantle</code></li><li><i style="background:var(--nw-canvas-sunken)"></i><span class="role">canvas-sunken</span><span class="arrow">→</span><code>crust</code></li><li><i style="background:var(--nw-panel)"></i><span class="role">panel</span><span class="arrow">→</span><code>surface0</code></li><li><i style="background:var(--nw-panel-hover)"></i><span class="role">panel-hover</span><span class="arrow">→</span><code>surface1</code></li><li><i style="background:var(--nw-panel-active)"></i><span class="role">panel-active</span><span class="arrow">→</span><code>surface2</code></li><li><i style="background:var(--nw-fg)"></i><span class="role">fg</span><span class="arrow">→</span><code>text</code></li><li><i style="background:var(--nw-fg-muted)"></i><span class="role">fg-muted</span><span class="arrow">→</span><code>subtext1</code></li><li><i style="background:var(--nw-fg-subtle)"></i><span class="role">fg-subtle</span><span class="arrow">→</span><code>subtext0</code></li><li><i style="background:var(--nw-fg-faint)"></i><span class="role">fg-faint</span><span class="arrow">→</span><code>overlay2</code></li><li><i style="background:var(--nw-fg-disabled)"></i><span class="role">fg-disabled</span><span class="arrow">→</span><code>overlay1</code></li><li><i style="background:var(--nw-line)"></i><span class="role">line</span><span class="arrow">→</span><code>overlay0</code></li><li><i style="background:var(--nw-line-strong)"></i><span class="role">line-strong</span><span class="arrow">→</span><code>overlay1</code></li><li><i style="background:var(--nw-line-bright)"></i><span class="role">line-bright</span><span class="arrow">→</span><code>overlay2</code></li><li><i style="background:var(--nw-primary)"></i><span class="role">primary</span><span class="arrow">→</span><code>indigo</code></li><li><i style="background:var(--nw-secondary)"></i><span class="role">secondary</span><span class="arrow">→</span><code>synth</code></li><li><i style="background:var(--nw-tertiary)"></i><span class="role">tertiary</span><span class="arrow">→</span><code>ice</code></li><li><i style="background:var(--nw-info)"></i><span class="role">info</span><span class="arrow">→</span><code>arc</code></li><li><i style="background:var(--nw-success)"></i><span class="role">success</span><span class="arrow">→</span><code>matrix</code></li><li><i style="background:var(--nw-warning)"></i><span class="role">warning</span><span class="arrow">→</span><code>volt</code></li><li><i style="background:var(--nw-danger)"></i><span class="role">danger</span><span class="arrow">→</span><code>alarm</code></li><li><i style="background:var(--nw-ring)"></i><span class="role">ring</span><span class="arrow">→</span><code>indigo</code></li><li><i style="background:var(--nw-link)"></i><span class="role">link</span><span class="arrow">→</span><code>iris</code></li></ul>
+  </section>
+
+  <section>
+    <h2>In use</h2>
+    <p>A rough preview of how the components will feel. The real component set comes after you accept the palette.</p>
+    <div class="demo">
+      <div class="card panel neon">
+        <h3>Uplink console</h3>
+        <p>Buttons, badges and a primary-to-secondary progress bar.</p>
+        <div class="row">
+          <button class="btn btn-primary" type="button">Deploy</button>
+          <button class="btn btn-secondary" type="button">Overclock</button>
+          <button class="btn btn-outline" type="button">Scan</button>
+          <button class="btn btn-ghost" type="button">Cancel</button>
+          <button class="btn btn-danger" type="button">Purge</button>
+        </div>
+        <div class="row">
+          <span class="badge badge-primary">primary</span><span class="badge badge-secondary">secondary</span><span class="badge badge-tertiary">tertiary</span>
+          <span class="badge badge-info">info</span><span class="badge badge-success">success</span><span class="badge badge-warning">warning</span><span class="badge badge-danger">danger</span>
+        </div>
+        <progress class="progress" value="68" max="100" aria-label="Sync">68%</progress>
+        <div class="hint">Syncing shards · 68%</div>
+      </div>
+      <div class="card panel">
+        <h3>Signals</h3>
+        <p>Alerts tinted from the status roles.</p>
+        <div class="alert alert-info"><b>i</b><strong>New node detected</strong><span>sector-7 joined the mesh.</span></div>
+        <div class="alert alert-success"><b>✓</b><strong>Handshake complete</strong><span>Latency 12 ms.</span></div>
+        <div class="alert alert-warning"><b>!</b><strong>Heat rising</strong><span>Core at 84 °C.</span></div>
+        <div class="alert alert-danger"><b>×</b><strong>Breach blocked</strong><span>ICE rejected 3 packets.</span></div>
+      </div>
+      <div class="card panel">
+        <h3>Form</h3>
+        <p>Input with the indigo focus ring. Click into it.</p>
+        <label for="handle">Handle</label>
+        <input id="handle" class="input" placeholder="neo_runner" value="">
+        <div class="hint">Visible to every node on the grid. <a href="#accents">Read the policy</a>.</div>
+        <div class="row" style="margin-top:16px">
+          <label class="toggle"><input type="checkbox" checked> Stealth mode</label>
+          <label class="toggle"><input type="checkbox"> Telemetry</label>
+        </div>
+      </div>
+      <div class="card panel">
+        <h3>Nodes</h3>
+        <p>A data table with hover rows.</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Node</th><th>Status</th><th>Load</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">nw-01</td><td><span class="badge badge-success">online</span></td><td>32%</td></tr>
+            <tr><td class="mono">nw-02</td><td><span class="badge badge-warning">degraded</span></td><td>87%</td></tr>
+            <tr><td class="mono">nw-03</td><td><span class="badge badge-danger">offline</span></td><td>0%</td></tr>
+            <tr><td class="mono">nw-04</td><td><span class="badge badge-info">syncing</span></td><td>54%</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="panel type-sample">
+        <p class="display">Wired for <span>the night</span>.</p>
+        <p class="lead">Text levels: fg, muted, subtle, faint, disabled.</p>
+        <div class="levels"><span>fg · primary reading text</span><span>fg-muted · secondary copy</span><span>fg-subtle · captions and metadata</span><span>fg-faint · placeholders and comments</span><span>fg-disabled · inactive controls</span></div>
+      </div>
+      <div class="wide">
+        <pre class="code"><span style="color:var(--nw-overlay2);font-style:italic">// route an alert through the night grid</span>
+<span style="color:var(--nw-flux)">import</span> <span style="color:var(--nw-overlay2)">{</span> <span style="color:var(--nw-text)">signal</span> <span style="color:var(--nw-overlay2)">}</span> <span style="color:var(--nw-flux)">from</span> <span style="color:var(--nw-matrix)">'@nightwire/core'</span>
+
+<span style="color:var(--nw-synth)">@traced</span>
+<span style="color:var(--nw-synth)">export</span> <span style="color:var(--nw-synth)">class</span> <span style="color:var(--nw-volt)">Uplink</span> <span style="color:var(--nw-flux)">implements</span> <span style="color:var(--nw-volt)">Channel</span> <span style="color:var(--nw-overlay2)">{</span>
+  <span style="color:var(--nw-synth)">private</span> <span style="color:var(--nw-ice)">retries</span> <span style="color:var(--nw-circuit)">=</span> <span style="color:var(--nw-flare)">3</span>
+  <span style="color:var(--nw-arc)">async</span> <span style="color:var(--nw-arc)">send</span><span style="color:var(--nw-overlay2)">(</span><span style="color:var(--nw-iris)">packet</span><span style="color:var(--nw-overlay2)">:</span> <span style="color:var(--nw-volt)">Packet</span><span style="color:var(--nw-overlay2)">)</span> <span style="color:var(--nw-overlay2)">{</span>
+    <span style="color:var(--nw-flux)">if</span> <span style="color:var(--nw-overlay2)">(</span><span style="color:var(--nw-iris)">packet</span>.<span style="color:var(--nw-ice)">ttl</span> <span style="color:var(--nw-circuit)"><=</span> <span style="color:var(--nw-flare)">0</span><span style="color:var(--nw-overlay2)">)</span> <span style="color:var(--nw-flux)">return</span> <span style="color:var(--nw-alarm)">null</span>
+    <span style="color:var(--nw-flux)">const</span> <span style="color:var(--nw-text)">ok</span> <span style="color:var(--nw-circuit)">=</span> <span style="color:var(--nw-circuit)">/^0x[0-9a-f]+$/i</span>.<span style="color:var(--nw-arc)">test</span><span style="color:var(--nw-overlay2)">(</span><span style="color:var(--nw-iris)">packet</span>.<span style="color:var(--nw-ice)">id</span><span style="color:var(--nw-overlay2)">)</span>
+    <span style="color:var(--nw-flux)">return</span> <span style="color:var(--nw-arc)">signal</span><span style="color:var(--nw-overlay2)">(</span><span style="color:var(--nw-matrix)">`uplink </span><span style="color:var(--nw-synth)">\n</span><span style="color:var(--nw-matrix)">`</span><span style="color:var(--nw-overlay2)">,</span> <span style="color:var(--nw-alarm)">true</span><span style="color:var(--nw-overlay2)">)</span>
+  <span style="color:var(--nw-overlay2)">}</span>
+<span style="color:var(--nw-overlay2)">}</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Gate report</h2>
+    <p>Rules: text ≥ 7:1 and every accent ≥ 4.5:1 on crust, mantle, base and surface0. On-accent text ≥ 4.5:1. Accents at least 0.06 apart in OKLab. Each base at least 0.03 from Static Bloom, Catppuccin, Rosé Pine, Tokyo Night, Dracula, Synthwave '84, Night Owl and Nord (advisory under 0.045).</p>
+    <div class="panel table-wrap">
+      <table>
+        <thead><tr><th>Flavor</th><th>Rule</th><th>Pair</th><th>Distance</th><th>Level</th></tr></thead>
+        <tbody><tr><td>abyss</td><td>identity</td><td>base/Static Bloom Blackout #060910</td><td>0.038</td><td>advisory &lt; 0.045</td></tr><tr><td>lumen</td><td>identity</td><td>base/Catppuccin Latte #eff1f5</td><td>0.036</td><td>advisory &lt; 0.045</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Nightwire palette v0.1 · generated by <code>pnpm preview</code> from <code>packages/palette/src/palette.ts</code>.</footer>
+</div>
+<script>
+const data = {"abyss":{"crust":{"hex":"#030312","base":1.0350437631978642,"lc":0,"surface":1.1244678250475795,"on":1},"mantle":{"hex":"#050419","base":1.0228511364997008,"lc":0,"surface":1.1112217992152593,"on":1.0119202357636203},"base":{"hex":"#080720","base":1,"lc":0,"surface":1.0863964066344705,"on":1.0350437631978642},"surface0":{"hex":"#12122f","base":1.0863964066344705,"lc":0,"surface":1,"on":1.1244678250475795},"surface1":{"hex":"#1b1c3b","base":1.2018551488962117,"lc":0,"surface":1.1062768079465755,"on":1.2439726761322645},"surface2":{"hex":"#262747","base":1.3787158752642215,"lc":0,"surface":1.2690725658190665,"on":1.4270312679141168},"overlay0":{"hex":"#3e415f","base":2.002866974857304,"lc":-9.336347564067928,"surface":1.8435876284439785,"on":2.0730549708410257},"overlay1":{"hex":"#646781","base":3.5786132090852893,"lc":-23.91529511792735,"surface":3.294021581101705,"on":3.7040212829612233},"overlay2":{"hex":"#82849b","base":5.391038809002489,"lc":-37.142231260607275,"surface":4.962312813334222,"on":5.579961096415668},"subtext0":{"hex":"#aeb0c1","base":9.212665278583573,"lc":-59.80521443285082,"surface":8.480021861562795,"on":9.535511739027443},"subtext1":{"hex":"#d0d2dd","base":13.135889146764026,"lc":-79.29142322839033,"surface":12.091248706774978,"on":13.596220135416619},"text":{"hex":"#f0f1f7","base":17.54966237056177,"lc":-98.6142606480598,"surface":16.15401363939391,"on":18.164668582878203},"indigo":{"hex":"#848fff","base":6.92753992249555,"lc":-47.06801859542906,"surface":6.376622639940665,"on":7.170306991083235},"iris":{"hex":"#cdc0ff","base":11.850036836119864,"lc":-73.2350158409989,"surface":10.907654667995358,"on":12.265306720890818},"flux":{"hex":"#d071ff","base":7.053710488585152,"lc":-48.14136106872898,"surface":6.4927594067037875,"on":7.300899048613421},"synth":{"hex":"#ff47d8","base":6.730453119907138,"lc":-47.06392186522317,"surface":6.195209298194659,"on":6.96631352525549},"alarm":{"hex":"#ff5d7b","base":6.691721477153063,"lc":-46.42970828454701,"surface":6.159557815441636,"on":6.926224579984478},"flare":{"hex":"#ff9845","base":9.259115123442575,"lc":-60.46584138225942,"surface":8.522777751195104,"on":9.58358936125026},"volt":{"hex":"#f8e445","base":15.236430648978647,"lc":-88.93246189087621,"surface":14.024743229940658,"on":15.770372516622137},"matrix":{"hex":"#4bf677","base":13.892456423273067,"lc":-83.32119774887909,"surface":12.78764946057791,"on":14.379300376406897},"circuit":{"hex":"#17edd5","base":13.292465543241155,"lc":-80.72018810768499,"surface":12.235373259765895,"on":13.758283558054268},"ice":{"hex":"#5eddfe","base":12.481163101336685,"lc":-76.54921891783233,"surface":11.488590191495454,"on":12.918550025493849},"arc":{"hex":"#4aa9ff","base":7.922539614250889,"lc":-53.06673156238233,"surface":7.292494310427622,"on":8.200175216418396},"steel":{"hex":"#b5bdd5","base":10.554720783881317,"lc":-66.79426113828974,"surface":9.715349498051648,"on":10.92459791965123}},"nocturne":{"crust":{"hex":"#0a0329","base":1.0760238580549637,"lc":0,"surface":1.1946394886166016,"on":1},"mantle":{"hex":"#0e0533","base":1.0461277746106306,"lc":0,"surface":1.1614478065082363,"on":1.0285778507844898},"base":{"hex":"#14093e","base":1,"lc":0,"surface":1.1102351306373908,"on":1.0760238580549637},"surface0":{"hex":"#1d154c","base":1.1102351306373908,"lc":0,"surface":1,"on":1.1946394886166016},"surface1":{"hex":"#272258","base":1.2790059432106755,"lc":0,"surface":1.1520135761479577,"on":1.3762409094887786},"surface2":{"hex":"#302d60","base":1.466941225187628,"lc":0,"surface":1.3212887835259282,"on":1.5784637566662667},"overlay0":{"hex":"#464673","base":2.0942425971019047,"lc":-11.173484796559302,"surface":1.8863054674729949,"on":2.2534549990366384},"overlay1":{"hex":"#6c6d93","base":3.7302162561201127,"lc":-26.44963478717301,"surface":3.359843472056752,"on":4.013801687289706},"overlay2":{"hex":"#8b8cab","base":5.654601172673336,"lc":-40.74714827761722,"surface":5.093156410414616,"on":6.084485769582083},"subtext0":{"hex":"#b2b4ca","base":9.025419756572628,"lc":-61.48449329519631,"surface":8.129286767741798,"on":9.71156698703277},"subtext1":{"hex":"#d4d4e3","base":12.584567817481345,"lc":-80.16104018826893,"surface":11.335047387895653,"on":13.541295214920611},"text":{"hex":"#f2f3fa","base":16.669407975020864,"lc":-99.16988460030188,"surface":15.014304191086879,"on":17.93668068077413},"indigo":{"hex":"#848fff","base":6.46014030788113,"lc":-46.27757168710519,"surface":5.818713648677588,"on":6.951265097662635},"iris":{"hex":"#cdc0ff","base":11.050517423408367,"lc":-72.44456893267501,"surface":9.95331269788249,"on":11.890620391439466},"flux":{"hex":"#d071ff","base":6.577798173268068,"lc":-47.35091416040511,"surface":5.924689276848703,"on":7.077867767906798},"synth":{"hex":"#ff47d8","base":6.2763509090761715,"lc":-46.2734749568993,"surface":5.653172680162707,"on":6.75350331969092},"alarm":{"hex":"#ff5d7b","base":6.2402324818501445,"lc":-45.63926137622314,"surface":5.620640447819014,"on":6.714639030280294},"flare":{"hex":"#ff9845","base":8.634404636201008,"lc":-59.675394473935526,"surface":7.777095497999563,"on":9.290825388652673},"volt":{"hex":"#f8e445","base":14.208431980893524,"lc":-88.14201498255233,"surface":12.797678247432508,"on":15.288611796992578},"matrix":{"hex":"#4bf677","base":12.955135404421931,"lc":-82.5307508405552,"surface":11.668821357674327,"on":13.940034779490539},"circuit":{"hex":"#17edd5","base":12.39562577880884,"lc":-79.9297411993611,"surface":11.164865384589712,"on":13.337989073519452},"ice":{"hex":"#5eddfe","base":11.639061736527376,"lc":-75.75877200950845,"surface":10.483420507370669,"on":12.523908113878091},"arc":{"hex":"#4aa9ff","base":7.388007586446366,"lc":-52.27628465405846,"surface":6.654453081668276,"on":7.949672426507359},"steel":{"hex":"#b5bdd5","base":9.842596064003589,"lc":-66.00381422996587,"surface":8.865325724608365,"on":10.59086819006574}},"twilight":{"crust":{"hex":"#1b1136","base":1.1318372116638196,"lc":0,"surface":1.2885621742246882,"on":1},"mantle":{"hex":"#211540","base":1.0719593405818266,"lc":0,"surface":1.2203930426974279,"on":1.0558583416508065},"base":{"hex":"#271a4b","base":1,"lc":0,"surface":1.1384695263115447,"on":1.1318372116638196},"surface0":{"hex":"#312457","base":1.1384695263115447,"lc":0,"surface":1,"on":1.2885621742246882},"surface1":{"hex":"#3b2f61","base":1.3216144136110721,"lc":0,"surface":1.160869380397811,"on":1.49585237279627},"surface2":{"hex":"#453b6a","base":1.5623768393913995,"lc":0,"surface":1.3723484057173188,"on":1.768356245464893},"overlay0":{"hex":"#59517a","base":2.1583677681053794,"lc":-13.986844951170466,"surface":1.8958502781344868,"on":2.4429209563974545},"overlay1":{"hex":"#7c7799","base":3.7104202423759953,"lc":-29.632766176950426,"surface":3.2591300483879886,"on":4.1995917012318404},"overlay2":{"hex":"#9793af","base":5.322137360468808,"lc":-42.94410525702007,"surface":4.674817584017083,"on":6.023793110164856},"subtext0":{"hex":"#bab7cd","base":8.043255325957453,"lc":-62.03847629143924,"surface":7.0649719997480185,"on":9.103655680831851},"subtext1":{"hex":"#d9d7e4","base":11.074072745926994,"lc":-80.42024355857245,"surface":9.72715781142178,"on":12.534047618512309},"text":{"hex":"#f5f4fa","base":14.377687008337878,"lc":-98.30872014256738,"surface":12.628960789946865,"on":16.273201173692268},"indigo":{"hex":"#848fff","base":5.506105685796176,"lc":-44.537862315747866,"surface":4.836410249499659,"on":6.232015306537848},"iris":{"hex":"#cdc0ff","base":9.41857512626924,"lc":-70.70485956131772,"surface":8.273014699641443,"on":10.660293808762784},"flux":{"hex":"#d071ff","base":5.606387817562776,"lc":-45.61120478904779,"surface":4.924495287745256,"on":6.34551835493626},"synth":{"hex":"#ff47d8","base":5.349458336741778,"lc":-44.533765585541985,"surface":4.698815570473062,"on":6.0547160077695885},"alarm":{"hex":"#ff5d7b","base":5.3186738850064765,"lc":-43.899552004865825,"surface":4.671775363402226,"on":6.019873019754906},"flare":{"hex":"#ff9845","base":7.35927428741011,"lc":-57.935685102578226,"surface":6.464182059622585,"on":8.329500489331503},"volt":{"hex":"#f8e445","base":12.110128323498571,"lc":-86.40230561119503,"surface":10.637200244378441,"on":13.70669387455967},"matrix":{"hex":"#4bf677","base":11.041918799120221,"lc":-80.79104146919789,"surface":9.698914677931024,"on":12.497654585014542},"circuit":{"hex":"#17edd5","base":10.56503765041087,"lc":-78.19003182800378,"surface":9.2800355268532,"on":11.957902755364312},"ice":{"hex":"#5eddfe","base":9.920203114883385,"lc":-74.01906263815114,"surface":8.713630787310771,"on":11.22805503268835},"arc":{"hex":"#4aa9ff","base":6.29694536646682,"lc":-50.536575282701136,"surface":5.531061851842354,"on":7.127117085581214},"steel":{"hex":"#b5bdd5","base":8.38903979916506,"lc":-64.26410485860856,"surface":7.368699473532838,"on":9.49502741482379}},"lumen":{"crust":{"hex":"#d3cefa","base":1.2348201151434097,"lc":10.36318037626297,"surface":1.1047911826368686,"on":1.2348201151434097},"mantle":{"hex":"#dedaff","base":1.1080163263674596,"lc":0,"surface":1.0087355727459246,"on":1.1080163263674596},"base":{"hex":"#eae6ff","base":1,"lc":0,"surface":1.1176954835901147,"on":1},"surface0":{"hex":"#ddd9ff","base":1.1176954835901147,"lc":0,"surface":1,"on":1.1176954835901147},"surface1":{"hex":"#d1cdf8","base":1.250898238107401,"lc":11.104679342627858,"surface":1.1191762483368277,"on":1.250898238107401},"surface2":{"hex":"#c6c1ef","base":1.4061469840301248,"lc":17.568537199718236,"surface":1.2580770027928216,"on":1.4061469840301248},"overlay0":{"hex":"#b0abd9","base":1.7844482525345842,"lc":29.533243913803915,"surface":1.5965424203046914,"on":1.7844482525345842},"overlay1":{"hex":"#7c76a4","base":3.4630067354982472,"lc":55.910357874991654,"surface":3.0983454673851156,"on":3.4630067354982472},"overlay2":{"hex":"#686191","base":4.655935994725529,"lc":65.15207851762233,"surface":4.165656981783931,"on":4.655935994725529},"subtext0":{"hex":"#524a7e","base":6.539449530468875,"lc":74.36694823349845,"surface":5.850832920487174,"on":6.539449530468875},"subtext1":{"hex":"#3d326b","base":9.245583818100853,"lc":82.6546602120339,"surface":8.272006064123477,"on":9.245583818100853},"text":{"hex":"#1f0e47","base":14.241183878128618,"lc":90.66133321280134,"surface":12.74155983200805,"on":14.241183878128618},"indigo":{"hex":"#4940d7","base":5.757745944905221,"lc":70.29690742632312,"surface":5.151444225587228,"on":5.757745944905221},"iris":{"hex":"#6746a7","base":5.733134749823479,"lc":70.6738909617704,"surface":5.1294246366713905,"on":5.733134749823479},"flux":{"hex":"#8c16c5","base":5.685329013881316,"lc":69.02474493577728,"surface":5.08665293664751,"on":5.685329013881316},"synth":{"hex":"#a8008b","base":5.682175200354402,"lc":68.36467606025533,"surface":5.083831225749312,"on":5.682175200354402},"alarm":{"hex":"#b6002c","base":5.7054563493799675,"lc":68.22445159812361,"surface":5.1046608250161745,"on":5.7054563493799675},"flare":{"hex":"#9d3a00","base":5.680193359425179,"lc":69.83747164165132,"surface":5.08205807648073,"on":5.680193359425179},"volt":{"hex":"#6e5700","base":5.703776919508937,"lc":70.67298705686679,"surface":5.103158242339866,"on":5.703776919508937},"matrix":{"hex":"#00680f","base":5.778732362270074,"lc":70.52864812239258,"surface":5.1702207328496925,"on":5.778732362270074},"circuit":{"hex":"#006558","base":5.749160031384393,"lc":70.54781934841189,"surface":5.143762425269623,"on":5.749160031384393},"ice":{"hex":"#006081","base":5.772701663218552,"lc":70.6310023568321,"surface":5.164825078004465,"on":5.772701663218552},"arc":{"hex":"#0055b6","base":5.802322401105588,"lc":70.49950315411093,"surface":5.191326695235565,"on":5.802322401105588},"steel":{"hex":"#4d5976","base":5.7420448358281755,"lc":71.03010362101998,"surface":5.137396473486976,"on":5.7420448358281755}}};
+const neutrals = ["crust","mantle","base","surface0","surface1","surface2","overlay0","overlay1","overlay2","subtext0","subtext1","text"];
+const accents = ["indigo","iris","flux","synth","alarm","flare","volt","matrix","circuit","ice","arc","steel"];
+const fmt = (n) => n.toFixed(2);
+const cls = (n, min) => (n >= min ? 'pass' : n >= 3 ? 'warn' : 'fail');
+function render(flavor) {
+  const d = data[flavor];
+  document.getElementById('accents').innerHTML = accents.map((n) => {
+    const c = d[n];
+    return '<div class="swatch panel"><div class="chip" style="background:var(--nw-' + n + ');color:var(--nw-on-accent)"><span>Aa</span><span style="font-size:12px">' + fmt(c.on) + ':1</span></div>' +
+      '<div class="meta"><span class="name" style="color:var(--nw-' + n + ')">' + n + '</span><span>hex <b class="mono">' + c.hex + '</b></span>' +
+      '<span>on base <b class="' + cls(c.base, 4.5) + '">' + fmt(c.base) + ':1</b></span><span>on surface0 <b class="' + cls(c.surface, 4.5) + '">' + fmt(c.surface) + ':1</b></span>' +
+      '<span>APCA Lc <b>' + Math.round(Math.abs(c.lc)) + '</b></span></div></div>';
+  }).join('');
+  document.getElementById('neutrals').innerHTML = neutrals.map((n) => {
+    const c = d[n];
+    return '<div class="swatch panel"><div class="chip" style="background:var(--nw-' + n + ')"></div>' +
+      '<div class="meta"><span class="name">' + n + '</span><span>hex <b class="mono">' + c.hex + '</b></span><span>on base <b>' + fmt(c.base) + ':1</b></span></div></div>';
+  }).join('');
+}
+function setFlavor(flavor) {
+  document.documentElement.dataset.flavor = flavor;
+  document.querySelectorAll('[data-set]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.set === flavor)); });
+  history.replaceState(null, '', '#' + flavor);
+  render(flavor);
+}
+document.querySelectorAll('[data-set]').forEach((b) => { b.addEventListener('click', () => setFlavor(b.dataset.set)); });
+const initial = location.hash.slice(1);
+setFlavor(data[initial] ? initial : "nocturne");
+</script>
+</body>
+</html>
