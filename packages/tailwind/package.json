@@ -1,0 +1,42 @@
+{
+  "name": "@nightwire/tailwind",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "index.css",
+    "theme.css"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./index.css",
+    "./theme.css": "./theme.css",
+    "./merge": {
+      "types": "./dist/merge.d.ts",
+      "import": "./dist/merge.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "demo": "tailwindcss -i demo/input.css -o demo/output.css && node demo/copy-fonts.ts"
+  },
+  "dependencies": {
+    "@nightwire/css": "workspace:*",
+    "tailwind-merge": "catalog:"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4"
+  },
+  "devDependencies": {
+    "tailwindcss": "catalog:",
+    "@tailwindcss/cli": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

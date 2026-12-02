@@ -1,0 +1,325 @@
+/* Tailwind's mappings only. The entrypoint imports the Nightwire tokens, fonts and base styles;
+   consumers that already load @nightwire/css can import this file directly. */
+@custom-variant abyss (&:where([data-flavor='abyss'], [data-flavor='abyss'] *));
+@custom-variant nocturne (&:where([data-flavor='nocturne'], [data-flavor='nocturne'] *));
+@custom-variant twilight (&:where([data-flavor='twilight'], [data-flavor='twilight'] *));
+@custom-variant lumen (&:where([data-flavor='lumen'], [data-flavor='lumen'] *));
+@custom-variant dark (
+  &:where(
+    [data-flavor='abyss'], [data-flavor='abyss'] *, [data-flavor='nocturne'],
+    [data-flavor='nocturne'] *, [data-flavor='twilight'], [data-flavor='twilight'] *
+  )
+);
+@custom-variant light (&:where([data-flavor='lumen'], [data-flavor='lumen'] *));
+
+@theme inline {
+  /* Raw palette colors are prefixed so the neutral named base cannot capture text-base. */
+  --color-nw-crust: var(--nw-crust);
+  --color-nw-mantle: var(--nw-mantle);
+  --color-nw-base: var(--nw-base);
+  --color-nw-surface0: var(--nw-surface0);
+  --color-nw-surface1: var(--nw-surface1);
+  --color-nw-surface2: var(--nw-surface2);
+  --color-nw-overlay0: var(--nw-overlay0);
+  --color-nw-overlay1: var(--nw-overlay1);
+  --color-nw-overlay2: var(--nw-overlay2);
+  --color-nw-subtext0: var(--nw-subtext0);
+  --color-nw-subtext1: var(--nw-subtext1);
+  --color-nw-text: var(--nw-text);
+  --color-nw-indigo: var(--nw-indigo);
+  --color-nw-iris: var(--nw-iris);
+  --color-nw-flux: var(--nw-flux);
+  --color-nw-synth: var(--nw-synth);
+  --color-nw-alarm: var(--nw-alarm);
+  --color-nw-flare: var(--nw-flare);
+  --color-nw-volt: var(--nw-volt);
+  --color-nw-matrix: var(--nw-matrix);
+  --color-nw-circuit: var(--nw-circuit);
+  --color-nw-ice: var(--nw-ice);
+  --color-nw-arc: var(--nw-arc);
+  --color-nw-steel: var(--nw-steel);
+
+  --color-canvas: var(--nw-canvas);
+  --color-canvas-subtle: var(--nw-canvas-subtle);
+  --color-canvas-sunken: var(--nw-canvas-sunken);
+  --color-panel: var(--nw-panel);
+  --color-panel-hover: var(--nw-panel-hover);
+  --color-panel-active: var(--nw-panel-active);
+  --color-fg: var(--nw-fg);
+  --color-fg-muted: var(--nw-fg-muted);
+  --color-fg-subtle: var(--nw-fg-subtle);
+  --color-fg-faint: var(--nw-fg-faint);
+  --color-fg-disabled: var(--nw-fg-disabled);
+  --color-line: var(--nw-line);
+  --color-line-strong: var(--nw-line-strong);
+  --color-line-bright: var(--nw-line-bright);
+  --color-primary: var(--nw-primary);
+  --color-on-primary: var(--nw-on-primary);
+  --color-primary-soft: var(--nw-primary-soft);
+  --color-secondary: var(--nw-secondary);
+  --color-on-secondary: var(--nw-on-secondary);
+  --color-secondary-soft: var(--nw-secondary-soft);
+  --color-tertiary: var(--nw-tertiary);
+  --color-on-tertiary: var(--nw-on-tertiary);
+  --color-tertiary-soft: var(--nw-tertiary-soft);
+  --color-info: var(--nw-info);
+  --color-on-info: var(--nw-on-info);
+  --color-info-soft: var(--nw-info-soft);
+  --color-success: var(--nw-success);
+  --color-on-success: var(--nw-on-success);
+  --color-success-soft: var(--nw-success-soft);
+  --color-warning: var(--nw-warning);
+  --color-on-warning: var(--nw-on-warning);
+  --color-warning-soft: var(--nw-warning-soft);
+  --color-danger: var(--nw-danger);
+  --color-on-danger: var(--nw-on-danger);
+  --color-danger-soft: var(--nw-danger-soft);
+  --color-ring: var(--nw-ring);
+  --color-link: var(--nw-link);
+  --color-selection: var(--nw-selection);
+  --color-shadow-ink: var(--nw-shadow-ink);
+  --color-backdrop: var(--nw-backdrop);
+  --color-glass: var(--nw-glass);
+
+  --font-display: var(--nw-font-display);
+  --font-sans: var(--nw-font-sans);
+  --font-mono: var(--nw-font-mono);
+  --spacing: var(--nw-space-1);
+
+  --text-2xs: var(--nw-text-2xs);
+  --text-xs: var(--nw-text-xs);
+  --text-xs--line-height: initial;
+  --text-sm: var(--nw-text-sm);
+  --text-sm--line-height: initial;
+  --text-base: var(--nw-text-base);
+  --text-base--line-height: initial;
+  --text-lg: var(--nw-text-lg);
+  --text-lg--line-height: initial;
+  --text-xl: var(--nw-text-xl);
+  --text-xl--line-height: var(--nw-leading-snug);
+  --text-2xl: var(--nw-text-2xl);
+  --text-2xl--line-height: var(--nw-leading-snug);
+  --text-3xl: var(--nw-text-3xl);
+  --text-3xl--line-height: var(--nw-leading-tight);
+  --text-4xl: var(--nw-text-4xl);
+  --text-4xl--line-height: var(--nw-leading-tight);
+  --text-5xl: var(--nw-text-5xl);
+  --text-5xl--line-height: var(--nw-leading-tight);
+  --text-6xl: var(--nw-text-6xl);
+  --text-6xl--line-height: var(--nw-leading-tight);
+  --text-7xl: var(--nw-text-7xl);
+  --text-7xl--line-height: var(--nw-leading-tight);
+
+  --leading-none: var(--nw-leading-none);
+  --leading-tight: var(--nw-leading-tight);
+  --leading-snug: var(--nw-leading-snug);
+  --leading-normal: var(--nw-leading-normal);
+  --leading-relaxed: var(--nw-leading-relaxed);
+  --tracking-tighter: var(--nw-tracking-tighter);
+  --tracking-tight: var(--nw-tracking-tight);
+  --tracking-normal: var(--nw-tracking-normal);
+  --tracking-wide: var(--nw-tracking-wide);
+  --tracking-wider: var(--nw-tracking-wider);
+  --tracking-widest: var(--nw-tracking-widest);
+
+  --radius-xs: var(--nw-radius-xs);
+  --radius-sm: var(--nw-radius-sm);
+  --radius-md: var(--nw-radius-md);
+  --radius-lg: var(--nw-radius-lg);
+  --radius-xl: var(--nw-radius-xl);
+  --radius-2xl: var(--nw-radius-2xl);
+  --radius-full: var(--nw-radius-full);
+
+  --shadow-sm: var(--nw-shadow-sm);
+  --shadow-md: var(--nw-shadow-md);
+  --shadow-lg: var(--nw-shadow-lg);
+  --shadow-glow-sm: var(--nw-glow-sm);
+  --shadow-glow-md: var(--nw-glow-md);
+  --shadow-glow-lg: var(--nw-glow-lg);
+  --shadow-glow-wire: var(--nw-glow-wire);
+  --text-shadow-glow: var(--nw-glow-text);
+
+  --blur-sm: var(--nw-blur-sm);
+  --blur-md: var(--nw-blur-md);
+  --blur-lg: var(--nw-blur-lg);
+  --ease-standard: var(--nw-ease-standard);
+  --ease-out: var(--nw-ease-out);
+  --ease-in: var(--nw-ease-in);
+  --ease-in-out: var(--nw-ease-in-out);
+  --ease-back: var(--nw-ease-back);
+  --default-transition-duration: var(--nw-duration-fast);
+  --default-transition-timing-function: var(--nw-ease-standard);
+
+  --animate-spin: nw-spin 1s linear infinite;
+  --animate-pulse: nw-pulse 2s var(--nw-ease-standard) infinite;
+  --animate-glow-pulse: nw-glow-pulse 2s var(--nw-ease-standard) infinite;
+  --animate-shimmer: nw-shimmer 2s linear infinite;
+  --animate-glitch: nw-glitch 480ms steps(1, end) 1;
+  --animate-fade-in: nw-fade-in var(--nw-duration-base) var(--nw-ease-out) both;
+  --animate-fade-out: nw-fade-out var(--nw-duration-fast) var(--nw-ease-in) both;
+  --animate-zoom-in: nw-zoom-in var(--nw-duration-base) var(--nw-ease-out) both;
+  --animate-zoom-out: nw-zoom-out var(--nw-duration-fast) var(--nw-ease-in) both;
+  --animate-slide-in-from-top: nw-slide-in-from-top var(--nw-duration-base) var(--nw-ease-out) both;
+  --animate-slide-in-from-bottom: nw-slide-in-from-bottom var(--nw-duration-base) var(--nw-ease-out)
+    both;
+  --animate-slide-in-from-left: nw-slide-in-from-left var(--nw-duration-base) var(--nw-ease-out)
+    both;
+  --animate-slide-in-from-right: nw-slide-in-from-right var(--nw-duration-base) var(--nw-ease-out)
+    both;
+  --animate-slide-out-to-top: nw-slide-out-to-top var(--nw-duration-fast) var(--nw-ease-in) both;
+  --animate-slide-out-to-bottom: nw-slide-out-to-bottom var(--nw-duration-fast) var(--nw-ease-in)
+    both;
+  --animate-slide-out-to-left: nw-slide-out-to-left var(--nw-duration-fast) var(--nw-ease-in) both;
+  --animate-slide-out-to-right: nw-slide-out-to-right var(--nw-duration-fast) var(--nw-ease-in) both;
+}
+
+/* The motif recipes mirror @nightwire/css. Paint cut and wire fills through --nw-fill and their
+   edges through --nw-edge, not background-color or border-color. */
+@utility cut {
+  --_cut-edge: var(--nw-edge, var(--nw-line));
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: var(--nw-cut-surface);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--_cut-edge);
+    clip-path: var(--nw-cut-ring);
+  }
+
+  &:where(img, video, canvas, svg, iframe) {
+    background: none;
+    clip-path: var(--nw-cut-path);
+  }
+}
+
+@utility wire {
+  --_wire-fill: var(--nw-fill, var(--nw-panel));
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--_wire-fill), var(--_wire-fill)) padding-box,
+    var(--nw-gradient-wire) border-box;
+
+  &.cut {
+    --_cut-edge: var(--nw-gradient-wire);
+    border: 0;
+    background: var(--nw-cut-surface);
+  }
+}
+
+@utility wire-glow {
+  box-shadow: var(--nw-glow-wire);
+
+  &.cut {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-wire);
+  }
+}
+
+@utility glow-sm {
+  box-shadow: var(--nw-glow-sm);
+
+  &.cut {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-sm);
+  }
+}
+
+@utility glow-md {
+  box-shadow: var(--nw-glow-md);
+
+  &.cut {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-md);
+  }
+}
+
+@utility glow-lg {
+  box-shadow: var(--nw-glow-lg);
+
+  &.cut {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-lg);
+  }
+}
+
+@utility glow-* {
+  --nw-glow-color: --value(--color-*);
+}
+
+@utility text-glow {
+  text-shadow: var(--nw-glow-text);
+}
+
+@utility scanlines {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: var(--nw-scanlines);
+  }
+
+  &.cut::after {
+    clip-path: var(--nw-cut-path);
+  }
+}
+
+@utility grid-bg {
+  background-image:
+    radial-gradient(
+      circle at calc(50% + 0.5px) calc(50% + 0.5px),
+      color-mix(in oklab, var(--nw-primary) 55%, transparent) 1px,
+      transparent 2px
+    ),
+    linear-gradient(to right, var(--nw-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--nw-grid-line) 1px, transparent 1px);
+  background-size:
+    calc(var(--nw-grid-size) * 4) calc(var(--nw-grid-size) * 4),
+    var(--nw-grid-size) var(--nw-grid-size),
+    var(--nw-grid-size) var(--nw-grid-size);
+}
+
+@utility glitch {
+  &:where(a, span, b, strong, i, em, small, code, mark, abbr, cite, label) {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:is(:hover, :focus-visible),
+    :is(a, button):is(:hover, :focus-visible) & {
+      animation: nw-glitch 480ms steps(1, end) 1;
+    }
+  }
+}
+
+@layer utilities {
+  @media (forced-colors: active) {
+    .cut,
+    .wire,
+    .wire.cut {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+
+    .cut::before,
+    .scanlines::after {
+      display: none;
+    }
+
+    .grid-bg {
+      background-image: none;
+    }
+  }
+}

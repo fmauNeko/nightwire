@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-flavor="nocturne" data-accent="indigo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A relay operations dashboard built with the Nightwire Tailwind CSS theme."
+    />
+    <title>Relay operations - Nightwire Tailwind</title>
+    <link rel="stylesheet" href="./output.css" />
+    <script src="./demo.js"></script>
+  </head>
+  <body class="grid-bg bg-canvas font-sans text-fg antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:font-semibold focus:text-on-primary"
+      >Skip to content</a
+    >
+
+    <header class="border-b border-line bg-canvas-sunken lumen:bg-panel">
+      <div
+        class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-6 gap-y-4 px-4 py-4 sm:px-6 lg:px-8"
+      >
+        <a
+          href="./index.html"
+          class="glitch text-glow font-display text-lg font-bold tracking-wider text-fg no-underline"
+          aria-label="Nightwire Tailwind demo"
+          >NIGHT<span class="text-secondary">/</span>WIRE</a
+        >
+
+        <div class="flex flex-wrap items-end gap-3 sm:ml-auto">
+          <div
+            role="radiogroup"
+            aria-label="Flavor"
+            class="flex rounded-md border border-line-strong bg-canvas-sunken p-0.5"
+          >
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              tabindex="-1"
+              data-flavor-option="abyss"
+              class="h-11 rounded-sm px-3 text-sm font-medium text-fg-muted transition-colors hover:bg-panel-hover hover:text-fg aria-checked:bg-primary aria-checked:text-on-primary aria-checked:shadow-glow-sm"
+            >
+              Abyss
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked="true"
+              data-flavor-option="nocturne"
+              class="h-11 rounded-sm px-3 text-sm font-medium text-fg-muted transition-colors hover:bg-panel-hover hover:text-fg aria-checked:bg-primary aria-checked:text-on-primary aria-checked:shadow-glow-sm"
+            >
+              Nocturne
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              tabindex="-1"
+              data-flavor-option="twilight"
+              class="h-11 rounded-sm px-3 text-sm font-medium text-fg-muted transition-colors hover:bg-panel-hover hover:text-fg aria-checked:bg-primary aria-checked:text-on-primary aria-checked:shadow-glow-sm"
+            >
+              Twilight
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              tabindex="-1"
+              data-flavor-option="lumen"
+              class="h-11 rounded-sm px-3 text-sm font-medium text-fg-muted transition-colors hover:bg-panel-hover hover:text-fg aria-checked:bg-primary aria-checked:text-on-primary aria-checked:shadow-glow-sm"
+            >
+              Lumen
+            </button>
+          </div>
+
+          <label class="grid gap-1 text-xs font-medium text-fg-muted">
+            Accent
+            <select
+              data-accent-select
+              class="h-11 rounded-md border border-line-strong bg-panel px-3 text-sm font-medium text-fg"
+            >
+              <option value="indigo">Indigo</option>
+              <option value="iris">Iris</option>
+              <option value="flux">Flux</option>
+              <option value="synth">Synth</option>
+              <option value="alarm">Alarm</option>
+              <option value="flare">Flare</option>
+              <option value="volt">Volt</option>
+              <option value="matrix">Matrix</option>
+              <option value="circuit">Circuit</option>
+              <option value="ice">Ice</option>
+              <option value="arc">Arc</option>
+              <option value="steel">Steel</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="mx-auto grid w-full max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:px-8">
+      <section aria-labelledby="page-title">
+        <h1 id="page-title" class="font-display text-3xl font-bold tracking-tighter sm:text-4xl">
+          Relay operations
+        </h1>
+        <p class="mt-2 max-w-prose text-fg-muted">
+          Europa-3 edge circuit, shown with the
+          <span data-demo-flavor class="font-mono text-fg"></span> flavor and
+          <span data-demo-accent class="font-mono text-fg"></span> accent.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="alert-title"
+        class="cut wire wire-glow scanlines p-6 [--nw-fill:var(--nw-danger-soft)] sm:p-8"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-6">
+          <div class="max-w-prose">
+            <h2 id="alert-title" class="font-display text-xl font-semibold text-danger">
+              S-07 needs attention
+            </h2>
+            <p class="mt-2 text-fg">
+              Three heartbeats were missed. Traffic is rerouted through S-12; the other four relays
+              are operational.
+            </p>
+          </div>
+          <a
+            href="#relay-s07"
+            class="glow-sm inline-flex h-11 shrink-0 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary no-underline transition-colors hover:bg-primary/90 active:bg-primary/80"
+            >Inspect S-07</a
+          >
+        </div>
+      </section>
+
+      <div class="grid items-start gap-6 lg:grid-cols-3">
+        <section
+          aria-labelledby="relays-title"
+          class="min-w-0 overflow-hidden rounded-lg border border-line bg-panel shadow-md lg:col-span-2"
+        >
+          <header class="border-b border-line px-5 py-4">
+            <h2 id="relays-title" class="font-display text-xl font-semibold">Relays</h2>
+          </header>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-2xl border-collapse text-left text-sm">
+              <thead class="dark:bg-canvas-sunken lumen:bg-canvas-subtle">
+                <tr class="text-fg-muted">
+                  <th scope="col" class="px-5 py-3 font-medium">Relay</th>
+                  <th scope="col" class="px-4 py-3 font-medium">Region</th>
+                  <th scope="col" class="px-4 py-3 font-medium">Status</th>
+                  <th scope="col" class="px-4 py-3 text-right font-medium">Latency</th>
+                  <th scope="col" class="px-5 py-3 text-right font-medium">Throughput</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-line">
+                  <th scope="row" class="px-5 py-4 font-mono font-medium">S-01</th>
+                  <td class="px-4 py-4 text-fg-muted">Frankfurt</td>
+                  <td class="px-4 py-4">
+                    <span
+                      class="inline-flex items-center gap-2 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium"
+                    >
+                      <span aria-hidden="true" class="h-2 w-2 rounded-full bg-success"></span>
+                      Operational
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 text-right font-mono tabular-nums">18 ms</td>
+                  <td class="px-5 py-4 text-right font-mono tabular-nums">4.8 Tb/s</td>
+                </tr>
+                <tr class="border-t border-line">
+                  <th scope="row" class="px-5 py-4 font-mono font-medium">S-04</th>
+                  <td class="px-4 py-4 text-fg-muted">Toronto</td>
+                  <td class="px-4 py-4">
+                    <span
+                      class="inline-flex items-center gap-2 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium"
+                    >
+                      <span aria-hidden="true" class="h-2 w-2 rounded-full bg-success"></span>
+                      Operational
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 text-right font-mono tabular-nums">31 ms</td>
+                  <td class="px-5 py-4 text-right font-mono tabular-nums">3.6 Tb/s</td>
+                </tr>
+                <tr id="relay-s07" class="scroll-mt-6 border-t border-line bg-danger-soft">
+                  <th scope="row" class="px-5 py-4 font-mono font-medium">S-07</th>
+                  <td class="px-4 py-4">Oslo</td>
+                  <td class="px-4 py-4">
+                    <span
+                      class="inline-flex items-center gap-2 rounded-full bg-danger-soft px-2.5 py-1 text-xs font-medium"
+                    >
+                      <span aria-hidden="true" class="h-2 w-2 rounded-full bg-danger"></span>
+                      Degraded
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 text-right font-mono tabular-nums">126 ms</td>
+                  <td class="px-5 py-4 text-right font-mono tabular-nums">0.9 Tb/s</td>
+                </tr>
+                <tr class="border-t border-line">
+                  <th scope="row" class="px-5 py-4 font-mono font-medium">S-12</th>
+                  <td class="px-4 py-4 text-fg-muted">Reykjavik</td>
+                  <td class="px-4 py-4">
+                    <span
+                      class="inline-flex items-center gap-2 rounded-full bg-info-soft px-2.5 py-1 text-xs font-medium"
+                    >
+                      <span aria-hidden="true" class="h-2 w-2 rounded-full bg-info"></span>
+                      Rerouting
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 text-right font-mono tabular-nums">44 ms</td>
+                  <td class="px-5 py-4 text-right font-mono tabular-nums">3.2 Tb/s</td>
+                </tr>
+                <tr class="border-t border-line">
+                  <th scope="row" class="px-5 py-4 font-mono font-medium">S-19</th>
+                  <td class="px-4 py-4 text-fg-muted">Helsinki</td>
+                  <td class="px-4 py-4">
+                    <span
+                      class="inline-flex items-center gap-2 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium"
+                    >
+                      <span aria-hidden="true" class="h-2 w-2 rounded-full bg-success"></span>
+                      Operational
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 text-right font-mono tabular-nums">22 ms</td>
+                  <td class="px-5 py-4 text-right font-mono tabular-nums">2.7 Tb/s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="capacity-title"
+          class="rounded-lg border border-line bg-panel p-5 shadow-md"
+        >
+          <h2 id="capacity-title" class="font-display text-xl font-semibold">Circuit load</h2>
+          <p class="mt-5 font-display text-3xl font-bold tabular-nums">
+            12.4 <span class="text-base font-medium text-fg-muted">Tb/s</span>
+          </p>
+          <div
+            role="meter"
+            aria-label="Provisioned capacity in use"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="69"
+            class="mt-4 h-2 overflow-hidden rounded-full bg-canvas-sunken"
+          >
+            <div class="glow-sm h-full w-[69%] rounded-full bg-primary"></div>
+          </div>
+          <p class="mt-3 text-sm text-fg-muted">69% of 18 Tb/s provisioned</p>
+          <dl class="mt-6 grid gap-3 border-t border-line pt-5 text-sm">
+            <div class="flex items-center justify-between gap-4">
+              <dt class="text-fg-muted">Headroom</dt>
+              <dd class="font-mono tabular-nums">5.6 Tb/s</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <dt class="text-fg-muted">Peak today</dt>
+              <dd class="font-mono tabular-nums">14.1 Tb/s</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <dt class="text-fg-muted">Next review</dt>
+              <dd class="font-mono tabular-nums">02:00 UTC</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <footer class="border-t border-line pt-4 text-xs text-fg-subtle">
+        Fixture data only. Flavor and accent choices are stored locally in this browser.
+      </footer>
+    </main>
+  </body>
+</html>
