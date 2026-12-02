@@ -1,0 +1,396 @@
+/* Demo shell shared by every demo page. It sits in the components layer on purpose: unlayered
+   rules would beat the library's utilities, and `class="demo-tile nw-cut"` would then keep the
+   tile's own border and background. Every value comes from a --nw-* token; the three measures
+   below are the only lengths the shell adds. */
+@layer components {
+  :root {
+    --demo-page: 72rem;
+    --demo-label: 9rem;
+    --demo-tile: 12rem;
+  }
+
+  html {
+    background-image: var(--nw-gradient-haze);
+    background-attachment: fixed;
+    scroll-padding-block-start: var(--nw-space-24);
+  }
+
+  /* Header ----------------------------------------------------------------------------------- */
+
+  .demo-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--nw-z-sticky);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nw-space-3) var(--nw-space-8);
+    padding: var(--nw-space-3) var(--nw-space-6);
+    border-block-end: 1px solid var(--nw-line);
+    border-image: linear-gradient(90deg, var(--nw-primary), var(--nw-secondary), transparent) 1;
+    background-color: var(--nw-glass);
+    backdrop-filter: blur(var(--nw-blur-md));
+  }
+
+  .demo-wordmark {
+    font-family: var(--nw-font-display);
+    font-size: var(--nw-text-lg);
+    font-weight: 700;
+    letter-spacing: var(--nw-tracking-wider);
+    color: var(--nw-fg);
+    text-decoration-line: none;
+    text-shadow: var(--nw-glow-text);
+  }
+  .demo-wordmark span {
+    color: var(--nw-secondary);
+  }
+
+  .demo-nav {
+    display: flex;
+    gap: var(--nw-space-1);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    letter-spacing: var(--nw-tracking-wide);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .demo-nav a {
+    padding: var(--nw-space-1-5) var(--nw-space-2-5);
+    border-radius: var(--nw-radius-sm);
+    color: var(--nw-fg-muted);
+    text-decoration-line: none;
+  }
+  .demo-nav a:hover {
+    color: var(--nw-fg);
+    background-color: var(--nw-panel);
+  }
+  .demo-nav a[aria-current='page'] {
+    color: color-mix(in oklab, var(--nw-primary) var(--nw-soft-ink), var(--nw-fg));
+    background-color: var(--nw-primary-soft);
+  }
+
+  .demo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nw-space-3);
+    margin-inline-start: auto;
+  }
+
+  .demo-seg,
+  .demo-accent {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--nw-space-0-5);
+    border: 1px solid var(--nw-line-strong);
+    border-radius: var(--nw-radius-md);
+    background-color: var(--nw-canvas-sunken);
+  }
+  .demo-seg button {
+    min-block-size: var(--nw-control-xs);
+    padding-inline: var(--nw-space-3);
+    border: 0;
+    border-radius: var(--nw-radius-sm);
+    font-size: var(--nw-text-sm);
+    font-weight: 500;
+    color: var(--nw-fg-muted);
+    background: none;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard),
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .demo-seg button:hover {
+    color: var(--nw-fg);
+  }
+  .demo-seg button[aria-checked='true'] {
+    color: var(--nw-on-primary);
+    background-color: var(--nw-primary);
+    box-shadow: var(--nw-glow-sm);
+  }
+
+  .demo-accent {
+    gap: var(--nw-space-2);
+    padding-inline-start: var(--nw-space-2-5);
+  }
+  .demo-accent-dot {
+    inline-size: var(--nw-space-2-5);
+    block-size: var(--nw-space-2-5);
+    border-radius: var(--nw-radius-full);
+    background-color: var(--nw-primary);
+    box-shadow: var(--nw-glow-sm);
+  }
+  .demo-accent select {
+    min-block-size: var(--nw-control-xs);
+    padding-inline: var(--nw-space-1);
+    border: 0;
+    border-radius: var(--nw-radius-sm);
+    font-size: var(--nw-text-sm);
+    font-weight: 500;
+    background: none;
+    cursor: pointer;
+  }
+
+  /* Page blocks, for every demo page ------------------------------------------------------- */
+
+  .demo-main {
+    display: grid;
+    gap: var(--nw-space-24);
+    inline-size: min(var(--demo-page), 100% - 2 * var(--nw-space-6));
+    margin-inline: auto;
+    padding-block: var(--nw-space-16) var(--nw-space-24);
+  }
+
+  .demo-section {
+    display: grid;
+    gap: var(--nw-space-10);
+    min-inline-size: 0;
+    padding-block-start: var(--nw-space-6);
+    border-block-start: 1px solid var(--nw-line);
+  }
+  .demo-section > header {
+    display: grid;
+    gap: var(--nw-space-2);
+    max-inline-size: 44rem;
+  }
+  .demo-block {
+    display: grid;
+    gap: var(--nw-space-4);
+    min-inline-size: 0;
+  }
+
+  .demo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nw-space-3) var(--nw-space-4);
+  }
+  .demo-stack {
+    display: grid;
+    gap: var(--nw-space-3);
+  }
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--demo-tile), 1fr));
+    gap: var(--nw-space-6);
+  }
+  .demo-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--nw-space-10);
+    align-items: start;
+  }
+
+  /* A label beside a sample. */
+  .demo-spec {
+    display: grid;
+    grid-template-columns: var(--demo-label) minmax(0, 1fr);
+    gap: var(--nw-space-1) var(--nw-space-6);
+    align-items: baseline;
+  }
+  .demo-spec + .demo-spec {
+    padding-block-start: var(--nw-space-4);
+    border-block-start: 1px dashed var(--nw-line);
+  }
+  .demo-label {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    letter-spacing: var(--nw-tracking-wide);
+    color: var(--nw-fg-subtle);
+  }
+  /* Keeps an oversized specimen from widening the page. */
+  .demo-clip {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .demo-tile {
+    display: grid;
+    align-content: end;
+    gap: var(--nw-space-1);
+    min-block-size: var(--nw-space-24);
+    padding: var(--nw-space-4);
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-md);
+    font-size: var(--nw-text-sm);
+    font-weight: 500;
+    background-color: var(--nw-panel);
+  }
+  .demo-tile small {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    font-weight: 400;
+    color: color-mix(in oklab, currentColor 72%, transparent);
+  }
+  .demo-tall {
+    min-block-size: calc(var(--nw-space-24) + var(--nw-space-16));
+  }
+
+  /* Foundations page ------------------------------------------------------------------------- */
+
+  .demo-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--nw-space-12);
+    align-items: center;
+  }
+  .demo-hero-copy {
+    display: grid;
+    gap: var(--nw-space-5);
+  }
+  .demo-console {
+    display: grid;
+    gap: var(--nw-space-2);
+    padding: var(--nw-space-8) var(--nw-space-6);
+    translate: 0 var(--nw-space-6);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    line-height: var(--nw-leading-snug);
+    --nw-fill: var(--nw-canvas-sunken);
+    --nw-cut: 20px;
+  }
+  .demo-console div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--nw-space-4);
+    color: var(--nw-fg-subtle);
+  }
+  .demo-console code {
+    font-size: inherit;
+    color: var(--nw-fg);
+  }
+  .demo-console .demo-prompt {
+    padding-block-end: var(--nw-space-2);
+    border-block-end: 1px dashed var(--nw-line);
+    color: var(--nw-primary);
+  }
+
+  /* One card per flavor, each a nested data-flavor scope. */
+  .demo-flavor {
+    display: grid;
+    gap: var(--nw-space-3);
+    padding: var(--nw-space-5);
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-lg);
+    box-shadow: var(--nw-shadow-md);
+  }
+  /* Twelve hard stops: the neutral ramp, then the accents. */
+  .demo-ramp {
+    block-size: var(--nw-space-6);
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-sm);
+    background-image: linear-gradient(
+      90deg,
+      var(--nw-crust) 8.33%,
+      var(--nw-mantle) 0 16.66%,
+      var(--nw-base) 0 25%,
+      var(--nw-surface0) 0 33.33%,
+      var(--nw-surface1) 0 41.66%,
+      var(--nw-surface2) 0 50%,
+      var(--nw-overlay0) 0 58.33%,
+      var(--nw-overlay1) 0 66.66%,
+      var(--nw-overlay2) 0 75%,
+      var(--nw-subtext0) 0 83.33%,
+      var(--nw-subtext1) 0 91.66%,
+      var(--nw-text) 0
+    );
+  }
+  .demo-ramp-accents {
+    background-image: linear-gradient(
+      90deg,
+      var(--nw-indigo) 8.33%,
+      var(--nw-iris) 0 16.66%,
+      var(--nw-flux) 0 25%,
+      var(--nw-synth) 0 33.33%,
+      var(--nw-alarm) 0 41.66%,
+      var(--nw-flare) 0 50%,
+      var(--nw-volt) 0 58.33%,
+      var(--nw-matrix) 0 66.66%,
+      var(--nw-circuit) 0 75%,
+      var(--nw-ice) 0 83.33%,
+      var(--nw-arc) 0 91.66%,
+      var(--nw-steel) 0
+    );
+  }
+
+  /* A swatch or chip in the color its --c names, glowing in that color. */
+  .demo-neon {
+    --nw-glow-color: var(--c);
+    border-color: var(--c);
+    color: var(--c);
+  }
+  .demo-chip {
+    padding: var(--nw-space-1) var(--nw-space-3);
+    border: 1px solid;
+    border-radius: var(--nw-radius-full);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    background-color: var(--nw-canvas-sunken);
+  }
+  /* Something bright for the scanlines to cross. */
+  .demo-screen {
+    color: var(--nw-on-primary);
+    background-image: var(--nw-gradient-wire);
+  }
+
+  .demo-bar {
+    inline-size: var(--w);
+    block-size: var(--nw-space-3);
+    border-radius: var(--nw-radius-xs);
+    background-image: var(--nw-gradient-wire);
+  }
+  .demo-control {
+    display: grid;
+    place-items: center;
+    block-size: var(--h);
+    padding-inline: var(--nw-space-4);
+    border: 1px solid var(--nw-line-strong);
+    border-radius: var(--nw-radius-md);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    background-color: var(--nw-panel);
+  }
+
+  @media (max-width: 60rem) {
+    .demo-header {
+      padding-inline: var(--nw-space-4);
+    }
+    .demo-nav {
+      order: 3;
+      inline-size: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .demo-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .demo-console {
+      translate: none;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    /* Three rows tall here: let it scroll away instead of covering a sixth of the screen. */
+    .demo-header {
+      position: static;
+    }
+    .demo-main {
+      gap: var(--nw-space-16);
+      inline-size: min(var(--demo-page), 100% - 2 * var(--nw-space-4));
+      padding-block-start: var(--nw-space-10);
+    }
+    .demo-controls {
+      inline-size: 100%;
+    }
+    .demo-seg {
+      flex: 1;
+    }
+    .demo-seg button {
+      flex: 1;
+      padding-inline: var(--nw-space-1);
+    }
+    .demo-spec {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

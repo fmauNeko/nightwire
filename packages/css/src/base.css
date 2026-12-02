@@ -1,0 +1,158 @@
+@import './motion.css';
+@import './typography.css';
+
+/* Reset and element defaults. Element selectors sit inside :where(), so every rule here has zero
+   specificity and any class wins. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  :where(html) {
+    font-family: var(--nw-font-sans);
+    line-height: var(--nw-leading-normal);
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    tab-size: 2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* color and background-color inherit as resolved values, so every flavor scope sets them again
+     from its own palette; without this a nested scope would keep its container's ink. */
+  :where(html, [data-flavor]) {
+    color: var(--nw-fg);
+    background-color: var(--nw-canvas);
+    scrollbar-color: var(--nw-line-strong) transparent;
+  }
+  :where(html, [data-flavor], [data-accent]) {
+    accent-color: var(--nw-primary);
+    caret-color: var(--nw-primary);
+  }
+
+  :where(body) {
+    margin: 0;
+    min-block-size: 100dvh;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre, hr) {
+    margin: 0;
+  }
+  :where(ul, ol, menu) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(p, li, dd, figcaption) {
+    text-wrap: pretty;
+  }
+
+  :where(img, picture, video, canvas) {
+    display: block;
+    max-inline-size: 100%;
+  }
+  :where(img, video) {
+    block-size: auto;
+  }
+  :where(iframe) {
+    border: 0;
+  }
+
+  :where(button, input, select, textarea, optgroup) {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :where(button, [type='button'], [type='submit'], [type='reset'], [role='button'], summary) {
+    cursor: pointer;
+  }
+  :where(:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+  }
+  :where(textarea) {
+    resize: vertical;
+  }
+  :where(input, textarea)::placeholder {
+    color: var(--nw-fg-faint);
+    opacity: 1;
+  }
+  :where(fieldset) {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  :where(legend) {
+    padding: 0;
+  }
+  :where(table) {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  :where([hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+
+  ::selection {
+    background-color: var(--nw-selection);
+  }
+
+  :where(:focus-visible) {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+  }
+
+  :where(a) {
+    color: var(--nw-link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  :where(a):hover {
+    text-decoration-color: currentColor;
+  }
+
+  :where(b, strong) {
+    font-weight: 600;
+  }
+  :where(code, kbd, samp, pre) {
+    font-family: var(--nw-font-mono);
+    font-size: 0.875em;
+  }
+  :where(pre) {
+    overflow: auto;
+  }
+  :where(abbr[title]) {
+    text-decoration: underline dotted;
+    text-decoration-color: var(--nw-line-bright);
+  }
+  :where(mark) {
+    padding-inline: var(--nw-space-0-5);
+    border-radius: var(--nw-radius-xs);
+    color: inherit;
+    background-color: color-mix(in oklab, var(--nw-warning) 30%, transparent);
+  }
+  :where(hr) {
+    block-size: 0;
+    border: 0;
+    border-block-start: 1px solid var(--nw-line);
+  }
+  :where(sub, sup) {
+    position: relative;
+    font-size: 0.75em;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+  :where(sub) {
+    inset-block-end: -0.25em;
+  }
+  :where(sup) {
+    inset-block-start: -0.5em;
+  }
+}

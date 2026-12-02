@@ -1,0 +1,85 @@
+/* Semantic roles. Declared again on every flavor and accent scope so a nested scope resolves the
+   var() references against its own palette. */
+@layer theme {
+  :root,
+  [data-flavor],
+  [data-accent] {
+    /* Surfaces */
+    --nw-canvas: var(--nw-base);
+    --nw-canvas-subtle: var(--nw-mantle);
+    --nw-canvas-sunken: var(--nw-crust);
+    --nw-panel: var(--nw-surface0);
+    --nw-panel-hover: var(--nw-surface1);
+    --nw-panel-active: var(--nw-surface2);
+
+    /* Text */
+    --nw-fg: var(--nw-text);
+    --nw-fg-muted: var(--nw-subtext1);
+    --nw-fg-subtle: var(--nw-subtext0);
+    --nw-fg-faint: var(--nw-overlay2);
+    --nw-fg-disabled: var(--nw-overlay1);
+
+    /* Lines. --nw-line is decorative; a control boundary needs --nw-line-strong (3:1 on canvas). */
+    --nw-line: var(--nw-overlay0);
+    --nw-line-strong: var(--nw-overlay1);
+    --nw-line-bright: var(--nw-overlay2);
+
+    /* Intents */
+    --nw-primary: var(--nw-accent);
+    --nw-on-primary: var(--nw-on-accent);
+    --nw-primary-soft: color-mix(in oklab, var(--nw-primary) 16%, transparent);
+    --nw-secondary: var(--nw-synth);
+    --nw-on-secondary: var(--nw-on-accent);
+    --nw-secondary-soft: color-mix(in oklab, var(--nw-secondary) 16%, transparent);
+    --nw-tertiary: var(--nw-ice);
+    --nw-on-tertiary: var(--nw-on-accent);
+    --nw-tertiary-soft: color-mix(in oklab, var(--nw-tertiary) 16%, transparent);
+    --nw-info: var(--nw-arc);
+    --nw-on-info: var(--nw-on-accent);
+    --nw-info-soft: color-mix(in oklab, var(--nw-info) 16%, transparent);
+    --nw-success: var(--nw-matrix);
+    --nw-on-success: var(--nw-on-accent);
+    --nw-success-soft: color-mix(in oklab, var(--nw-success) 16%, transparent);
+    --nw-warning: var(--nw-volt);
+    --nw-on-warning: var(--nw-on-accent);
+    --nw-warning-soft: color-mix(in oklab, var(--nw-warning) 16%, transparent);
+    --nw-danger: var(--nw-alarm);
+    --nw-on-danger: var(--nw-on-accent);
+    --nw-danger-soft: color-mix(in oklab, var(--nw-danger) 16%, transparent);
+
+    /* Interaction and overlays */
+    --nw-ring: var(--nw-primary);
+    --nw-link: var(--nw-iris);
+    --nw-selection: color-mix(in oklab, var(--nw-primary) 32%, transparent);
+    /* Ink of elevation shadows and scrims: crust on the dark flavors, the text ink on lumen. */
+    --nw-shadow-ink: color-mix(
+      in oklab,
+      var(--nw-crust) calc(100% * var(--nw-flavor-dark)),
+      var(--nw-text)
+    );
+    --nw-backdrop: color-mix(
+      in oklab,
+      var(--nw-shadow-ink) calc(35% + 37% * var(--nw-flavor-dark)),
+      transparent
+    );
+    --nw-glass: color-mix(in oklab, var(--nw-canvas) 78%, transparent);
+  }
+
+  /* Soft ink: the share of an intent color in text that sits on its own -soft tint; the rest is
+     --nw-fg. The tint costs contrast, so each flavor gets the most saturated mix that keeps 4.5:1
+     for all twelve accents on canvas-sunken, canvas-subtle, canvas and panel. Set on the flavor
+     scopes only, so an accent scope inherits its flavor's value. */
+  :root,
+  [data-flavor='nocturne'] {
+    --nw-soft-ink: 90%;
+  }
+  [data-flavor='abyss'] {
+    --nw-soft-ink: 100%;
+  }
+  [data-flavor='twilight'] {
+    --nw-soft-ink: 75%;
+  }
+  [data-flavor='lumen'] {
+    --nw-soft-ink: 70%;
+  }
+}

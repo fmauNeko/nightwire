@@ -1,0 +1,177 @@
+/* Shared keyframes and the reduced-motion switch. A keyframe used by one component only belongs
+   in that component's file. */
+@layer base {
+  @keyframes nw-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes nw-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes nw-glow-pulse {
+    0%,
+    100% {
+      box-shadow: var(--nw-glow-sm);
+    }
+    50% {
+      box-shadow: var(--nw-glow-lg);
+    }
+  }
+
+  /* For a background sized 200% wide. */
+  @keyframes nw-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes nw-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes nw-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes nw-zoom-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes nw-zoom-out {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  /* Slides travel --nw-slide-distance: 0.5rem for a popover, 100% for a drawer. */
+  @keyframes nw-slide-in-from-top {
+    from {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--nw-slide-distance, 0.5rem)));
+    }
+  }
+  @keyframes nw-slide-in-from-bottom {
+    from {
+      opacity: 0;
+      transform: translateY(var(--nw-slide-distance, 0.5rem));
+    }
+  }
+  @keyframes nw-slide-in-from-left {
+    from {
+      opacity: 0;
+      transform: translateX(calc(-1 * var(--nw-slide-distance, 0.5rem)));
+    }
+  }
+  @keyframes nw-slide-in-from-right {
+    from {
+      opacity: 0;
+      transform: translateX(var(--nw-slide-distance, 0.5rem));
+    }
+  }
+  @keyframes nw-slide-out-to-top {
+    to {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--nw-slide-distance, 0.5rem)));
+    }
+  }
+  @keyframes nw-slide-out-to-bottom {
+    to {
+      opacity: 0;
+      transform: translateY(var(--nw-slide-distance, 0.5rem));
+    }
+  }
+  @keyframes nw-slide-out-to-left {
+    to {
+      opacity: 0;
+      transform: translateX(calc(-1 * var(--nw-slide-distance, 0.5rem)));
+    }
+  }
+  @keyframes nw-slide-out-to-right {
+    to {
+      opacity: 0;
+      transform: translateX(var(--nw-slide-distance, 0.5rem));
+    }
+  }
+
+  /* Chromatic split in the secondary and tertiary colors, with two frames that keep only a slice
+     of the text. Played with a step timing function, so each frame holds until the next. */
+  @keyframes nw-glitch {
+    0% {
+      transform: translate(0.03em, -0.02em);
+      text-shadow:
+        -0.06em 0 var(--nw-secondary),
+        0.06em 0 var(--nw-tertiary);
+    }
+    15% {
+      transform: translate(-0.05em, 0.02em) skewX(-8deg);
+      text-shadow:
+        0.09em 0 var(--nw-secondary),
+        -0.09em 0 var(--nw-tertiary);
+      clip-path: inset(8% 0 54% 0);
+    }
+    30% {
+      transform: translate(0.04em, 0);
+      text-shadow:
+        -0.05em 0 var(--nw-secondary),
+        0.05em 0 var(--nw-tertiary);
+      clip-path: inset(0);
+    }
+    45% {
+      transform: translate(-0.02em, -0.02em) skewX(6deg);
+      text-shadow:
+        0.07em 0 var(--nw-secondary),
+        -0.07em 0 var(--nw-tertiary);
+      clip-path: inset(58% 0 6% 0);
+    }
+    60% {
+      transform: translate(0.02em, 0.01em);
+      text-shadow:
+        -0.04em 0 var(--nw-secondary),
+        0.04em 0 var(--nw-tertiary);
+      clip-path: inset(0);
+    }
+    80% {
+      transform: translate(-0.01em, 0);
+      text-shadow:
+        0.02em 0 var(--nw-secondary),
+        -0.02em 0 var(--nw-tertiary);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  /* Decorative motion collapses to an instant state change. Durations go to almost zero, not zero,
+     so animationend and transitionend still fire. Motion that carries meaning, such as a spinner
+     for pending work, opts out with .nw-motion-essential. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --nw-duration-instant: 0.01ms;
+      --nw-duration-fast: 0.01ms;
+      --nw-duration-base: 0.01ms;
+      --nw-duration-slow: 0.01ms;
+      --nw-duration-slower: 0.01ms;
+    }
+    :where(*:not(.nw-motion-essential)),
+    :where(*:not(.nw-motion-essential))::before,
+    :where(*:not(.nw-motion-essential))::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

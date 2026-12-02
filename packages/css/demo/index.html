@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en" data-flavor="nocturne" data-accent="indigo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nightwire - Foundations</title>
+    <link rel="stylesheet" href="../dist/nightwire.css" />
+    <link rel="stylesheet" href="./demo.css" />
+    <script src="./demo.js"></script>
+  </head>
+  <body class="nw-grid-bg">
+    <header data-demo-header></header>
+
+    <main class="demo-main">
+      <section class="demo-hero" aria-labelledby="top">
+        <div class="demo-hero-copy">
+          <p class="nw-eyebrow">Foundations / @nightwire/css</p>
+          <h1 id="top" class="nw-display">
+            <span class="nw-glitch nw-text-glow">Wired</span> for the night.
+          </h1>
+          <p class="nw-lead">
+            Tokens, type and five signature motifs: cut corners, wire edges, neon glow, scanlines
+            and glitch. Switch the flavor and the accent in the header. Every value on this page
+            reads from the live cascade.
+          </p>
+        </div>
+        <div
+          class="demo-console nw-cut nw-wire nw-wire-glow nw-scanlines"
+          role="group"
+          aria-label="Live token values"
+        >
+          <div class="demo-prompt"><span>&gt; nw status</span><span>live</span></div>
+          <div><span>flavor</span><code data-demo-flavor></code></div>
+          <div><span>accent</span><code data-demo-accent></code></div>
+          <div><span>--nw-canvas</span><code data-demo-token="--nw-canvas"></code></div>
+          <div><span>--nw-primary</span><code data-demo-token="--nw-primary"></code></div>
+          <div><span>--nw-secondary</span><code data-demo-token="--nw-secondary"></code></div>
+          <div><span>--nw-soft-ink</span><code data-demo-token="--nw-soft-ink"></code></div>
+          <div><span>--nw-flavor-dark</span><code data-demo-token="--nw-flavor-dark"></code></div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="flavors">
+        <header>
+          <p class="nw-eyebrow">01 / Flavors</p>
+          <h2 id="flavors">Four flavors, nested anywhere</h2>
+          <p class="nw-text-muted">
+            Each card sets <code>data-flavor</code> on itself and resolves every token against its
+            own palette, whatever the page uses. The accent you pick carries into all four.
+          </p>
+        </header>
+        <div class="demo-grid" style="--demo-tile: 15rem">
+          <article class="demo-flavor" data-flavor="abyss">
+            <p class="nw-eyebrow">Abyss</p>
+            <h3 class="nw-h4">Near-black indigo</h3>
+            <div class="demo-ramp"></div>
+            <div class="demo-ramp demo-ramp-accents"></div>
+            <p class="nw-text-sm nw-text-muted">
+              For dense dashboards and HUDs. Canvas
+              <code data-demo-token="--nw-canvas"></code>
+            </p>
+          </article>
+          <article class="demo-flavor" data-flavor="nocturne">
+            <p class="nw-eyebrow">Nocturne</p>
+            <h3 class="nw-h4">Deep electric indigo</h3>
+            <div class="demo-ramp"></div>
+            <div class="demo-ramp demo-ramp-accents"></div>
+            <p class="nw-text-sm nw-text-muted">
+              The default. Canvas <code data-demo-token="--nw-canvas"></code>
+            </p>
+          </article>
+          <article class="demo-flavor" data-flavor="twilight">
+            <p class="nw-eyebrow">Twilight</p>
+            <h3 class="nw-h4">Dusky violet-indigo</h3>
+            <div class="demo-ramp"></div>
+            <div class="demo-ramp demo-ramp-accents"></div>
+            <p class="nw-text-sm nw-text-muted">
+              The softest dark. Canvas <code data-demo-token="--nw-canvas"></code>
+            </p>
+          </article>
+          <article class="demo-flavor" data-flavor="lumen">
+            <p class="nw-eyebrow">Lumen</p>
+            <h3 class="nw-h4">Lavender daylight</h3>
+            <div class="demo-ramp"></div>
+            <div class="demo-ramp demo-ramp-accents"></div>
+            <p class="nw-text-sm nw-text-muted">
+              The light flavor. Canvas <code data-demo-token="--nw-canvas"></code>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="type">
+        <header>
+          <p class="nw-eyebrow">02 / Type</p>
+          <h2 id="type">Type scale, headings and prose</h2>
+          <p class="nw-text-muted">
+            Space Grotesk for display, Inter for reading, Martian Mono for labels and code. All
+            three are bundled as local variable fonts.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Scale</h3>
+          <div class="demo-spec">
+            <span class="demo-label">text-7xl <span data-demo-token="--nw-text-7xl"></span></span>
+            <p class="nw-h1 nw-text-7xl demo-clip">Nightwire</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-6xl <span data-demo-token="--nw-text-6xl"></span></span>
+            <p class="nw-h1 nw-text-6xl demo-clip">Nightwire</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-5xl <span data-demo-token="--nw-text-5xl"></span></span>
+            <p class="nw-h1 nw-text-5xl demo-clip">Nightwire</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-4xl <span data-demo-token="--nw-text-4xl"></span></span>
+            <p class="nw-h1 nw-text-4xl demo-clip">Nightwire</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-3xl <span data-demo-token="--nw-text-3xl"></span></span>
+            <p class="nw-h1 nw-text-3xl demo-clip">Nightwire</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-2xl <span data-demo-token="--nw-text-2xl"></span></span>
+            <p class="nw-h1 nw-text-2xl demo-clip">Nightwire</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-xl <span data-demo-token="--nw-text-xl"></span></span>
+            <p class="nw-text-xl">The quick signal jumps the night grid.</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-lg <span data-demo-token="--nw-text-lg"></span></span>
+            <p class="nw-text-lg">The quick signal jumps the night grid.</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-base <span data-demo-token="--nw-text-base"></span></span>
+            <p class="nw-text-base">The quick signal jumps the night grid.</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-sm <span data-demo-token="--nw-text-sm"></span></span>
+            <p class="nw-text-sm">The quick signal jumps the night grid.</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-xs <span data-demo-token="--nw-text-xs"></span></span>
+            <p class="nw-text-xs">The quick signal jumps the night grid.</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">text-2xs <span data-demo-token="--nw-text-2xs"></span></span>
+            <p class="nw-text-2xs">The quick signal jumps the night grid.</p>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Headings and roles</h3>
+          <div class="demo-spec">
+            <span class="demo-label">.nw-display</span>
+            <p class="nw-display">Signal over noise</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">h1 / .nw-h1</span>
+            <p class="nw-h1">Route every packet home</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">h2 / .nw-h2</span>
+            <p class="nw-h2">Quiet surfaces, loud accents</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">h3 / .nw-h3</span>
+            <p class="nw-h3">Readable in every flavor</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">h4 / .nw-h4</span>
+            <p class="nw-h4">Panels, cards and consoles</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">h5 / .nw-h5</span>
+            <p class="nw-h5">A section inside a panel</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">h6 / .nw-h6</span>
+            <p class="nw-h6">The smallest heading</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">.nw-lead</span>
+            <p class="nw-lead">Lead text opens a section at a larger size and in muted ink.</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">.nw-eyebrow</span>
+            <p class="nw-eyebrow">Sector 7 / uplink</p>
+          </div>
+          <div class="demo-spec">
+            <span class="demo-label">.nw-mono</span>
+            <p class="nw-mono nw-text-sm">nw-01 online 32% 0O 1lI != =&gt; 0123456789</p>
+          </div>
+        </div>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Text levels</h3>
+            <div class="demo-stack">
+              <p>Default ink: primary reading text</p>
+              <p class="nw-text-muted">.nw-text-muted: secondary copy</p>
+              <p class="nw-text-subtle">.nw-text-subtle: captions and metadata</p>
+              <p class="nw-text-faint">.nw-text-faint: placeholders and comments</p>
+              <p class="nw-text-disabled">.nw-text-disabled: inactive controls</p>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Intent colors</h3>
+            <div class="demo-stack nw-mono nw-text-sm">
+              <p class="nw-text-primary">.nw-text-primary</p>
+              <p class="nw-text-secondary">.nw-text-secondary</p>
+              <p class="nw-text-tertiary">.nw-text-tertiary</p>
+              <p class="nw-text-info">.nw-text-info</p>
+              <p class="nw-text-success">.nw-text-success</p>
+              <p class="nw-text-warning">.nw-text-warning</p>
+              <p class="nw-text-danger">.nw-text-danger</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Prose</h3>
+          <article class="nw-prose">
+            <h2>Running a node on the night grid</h2>
+            <p>
+              A node is <strong>any element that carries a flavor</strong>. Set
+              <code>data-flavor</code> once on <code>&lt;html&gt;</code>, or again on a single card,
+              and the tokens inside it re-resolve. Read
+              <a href="#flavors">how nested flavors work</a>, or press <kbd>Ctrl</kbd> +
+              <kbd>K</kbd> to search. <em>Nothing else</em> needs configuring.
+            </p>
+            <h3>Before you jack in</h3>
+            <ul>
+              <li>Pick a flavor: abyss, nocturne, twilight or lumen.</li>
+              <li>Pick one of twelve accents, or keep indigo.</li>
+              <li>Leave the glow alone. It dims itself on lumen.</li>
+            </ul>
+            <ol>
+              <li>Import the stylesheet.</li>
+              <li>Put a class on an element.</li>
+            </ol>
+            <blockquote>Neon is a budget. Spend it on the one thing that matters.</blockquote>
+            <pre><code>@import '@nightwire/css';
+
+.uplink {
+  color: var(--nw-primary);
+  box-shadow: var(--nw-glow-md);
+}</code></pre>
+            <hr />
+            <table>
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Token</th>
+                  <th>Now</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Canvas</td>
+                  <td><code>--nw-canvas</code></td>
+                  <td><code data-demo-token="--nw-canvas"></code></td>
+                </tr>
+                <tr>
+                  <td>Primary</td>
+                  <td><code>--nw-primary</code></td>
+                  <td><code data-demo-token="--nw-primary"></code></td>
+                </tr>
+                <tr>
+                  <td>Link</td>
+                  <td><code>--nw-link</code></td>
+                  <td><code data-demo-token="--nw-link"></code></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="motifs">
+        <header>
+          <p class="nw-eyebrow">03 / Motifs</p>
+          <h2 id="motifs">Five signature motifs</h2>
+          <p class="nw-text-muted">
+            Utility classes you can put on any element. All but the grid combine on one element.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">1. Cut corners</h3>
+          <p class="nw-text-muted nw-text-sm">
+            A chamfer on the top-right and bottom-left corners, sized by <code>--nw-cut</code>.
+            Paint through <code>--nw-fill</code> and <code>--nw-edge</code>.
+          </p>
+          <div class="demo-grid">
+            <div class="demo-tile nw-cut">.nw-cut <small>panel fill, line edge</small></div>
+            <div class="demo-tile nw-cut" style="--nw-cut: 20px">
+              --nw-cut: 20px <small>default is 10px</small>
+            </div>
+            <div class="demo-tile nw-cut nw-glow-md" style="--nw-edge: var(--nw-primary)">
+              .nw-glow-md <small>the glow follows the cut</small>
+            </div>
+            <div
+              class="demo-tile nw-cut nw-glow-sm"
+              style="
+                --nw-fill: var(--nw-primary);
+                --nw-edge: transparent;
+                color: var(--nw-on-primary);
+              "
+            >
+              Solid fill <small>--nw-fill: primary</small>
+            </div>
+            <div
+              class="demo-tile nw-cut nw-glow-sm nw-glow-secondary nw-text-secondary"
+              style="--nw-fill: transparent; --nw-edge: var(--nw-secondary)"
+            >
+              Outline <small>transparent fill</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">2. Wire edge</h3>
+          <p class="nw-text-muted nw-text-sm">
+            A 1px border in the primary to secondary gradient,
+            <code>--nw-gradient-wire</code>. On a cut surface the wire follows the chamfer.
+          </p>
+          <div class="demo-grid">
+            <div class="demo-tile nw-wire">.nw-wire</div>
+            <div class="demo-tile nw-wire nw-wire-glow">
+              .nw-wire-glow <small>adds bloom</small>
+            </div>
+            <div class="demo-tile nw-wire" style="border-radius: var(--nw-radius-full)">
+              Any radius
+            </div>
+            <div class="demo-tile nw-cut nw-wire">.nw-cut .nw-wire</div>
+            <div class="demo-tile nw-cut nw-wire nw-wire-glow">
+              Cut, wire and glow <small>the signature panel</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">3. Neon glow</h3>
+          <p class="nw-text-muted nw-text-sm">
+            Three sizes in <code>--nw-glow-color</code>, which defaults to the primary intent. Glows
+            are quieter on lumen.
+          </p>
+          <div class="demo-grid" style="--demo-tile: 10rem">
+            <div class="demo-tile demo-neon nw-glow-sm" style="--c: var(--nw-primary)">
+              .nw-glow-sm
+            </div>
+            <div class="demo-tile demo-neon nw-glow-md" style="--c: var(--nw-primary)">
+              .nw-glow-md
+            </div>
+            <div class="demo-tile demo-neon nw-glow-lg" style="--c: var(--nw-primary)">
+              .nw-glow-lg
+            </div>
+            <div class="demo-tile demo-neon nw-glow-md" style="--c: var(--nw-secondary)">
+              .nw-glow-secondary
+            </div>
+            <div class="demo-tile demo-neon nw-glow-md" style="--c: var(--nw-success)">
+              .nw-glow-success
+            </div>
+            <div class="demo-tile demo-neon nw-glow-md" style="--c: var(--nw-danger)">
+              .nw-glow-danger
+            </div>
+          </div>
+          <div class="demo-row">
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-indigo)">indigo</span>
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-iris)">iris</span>
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-flux)">flux</span>
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-synth)">synth</span>
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-alarm)">alarm</span>
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-flare)">flare</span>
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-volt)">volt</span>
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-matrix)">matrix</span>
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-circuit)"
+              >circuit</span
+            >
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-ice)">ice</span>
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-arc)">arc</span>
+            <span class="demo-chip demo-neon nw-glow-md" style="--c: var(--nw-steel)">steel</span>
+          </div>
+          <p class="nw-h2 nw-text-glow nw-text-primary">.nw-text-glow follows the accent.</p>
+          <p class="nw-h2 nw-text-glow nw-glow-secondary nw-text-secondary">
+            Or any intent you name.
+          </p>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">4. Scanlines and grid</h3>
+          <p class="nw-text-muted nw-text-sm">
+            <code>.nw-scanlines</code> lays lines over the content. <code>.nw-grid-bg</code> draws
+            the circuit grid every <code>--nw-grid-size</code>; this page's background uses it.
+          </p>
+          <div class="demo-grid" style="--demo-tile: 16rem">
+            <div class="demo-tile demo-tall demo-screen nw-scanlines">
+              .nw-scanlines <small>over a bright surface</small>
+            </div>
+            <div
+              class="demo-tile demo-tall nw-cut nw-scanlines"
+              style="
+                --nw-fill: var(--nw-secondary);
+                --nw-edge: transparent;
+                color: var(--nw-on-secondary);
+              "
+            >
+              With a cut <small>the overlay follows it</small>
+            </div>
+            <div class="demo-tile demo-tall nw-grid-bg" style="background-color: var(--nw-canvas)">
+              .nw-grid-bg <small>a node on every fourth crossing</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">5. Glitch</h3>
+          <p class="nw-text-muted nw-text-sm">
+            One burst on hover or keyboard focus, and none at all when the system asks for reduced
+            motion.
+          </p>
+          <p class="nw-h1"><span class="nw-glitch">Hover this signal</span></p>
+          <p>
+            <a href="#motifs"
+              ><span class="nw-glitch">Or focus this link with the keyboard</span></a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="geometry">
+        <header>
+          <p class="nw-eyebrow">04 / Geometry</p>
+          <h2 id="geometry">Radii, spacing and elevation</h2>
+          <p class="nw-text-muted">
+            Space runs on a 0.25rem grid. Controls share four heights. Shadows are tinted with the
+            flavor's own ink.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Radii</h3>
+          <div class="demo-grid" style="--demo-tile: 8rem">
+            <div class="demo-tile" style="border-radius: var(--nw-radius-xs)">
+              xs <small data-demo-token="--nw-radius-xs"></small>
+            </div>
+            <div class="demo-tile" style="border-radius: var(--nw-radius-sm)">
+              sm <small data-demo-token="--nw-radius-sm"></small>
+            </div>
+            <div class="demo-tile" style="border-radius: var(--nw-radius-md)">
+              md <small data-demo-token="--nw-radius-md"></small>
+            </div>
+            <div class="demo-tile" style="border-radius: var(--nw-radius-lg)">
+              lg <small data-demo-token="--nw-radius-lg"></small>
+            </div>
+            <div class="demo-tile" style="border-radius: var(--nw-radius-xl)">
+              xl <small data-demo-token="--nw-radius-xl"></small>
+            </div>
+            <div class="demo-tile" style="border-radius: var(--nw-radius-2xl)">
+              2xl <small data-demo-token="--nw-radius-2xl"></small>
+            </div>
+            <div class="demo-tile" style="border-radius: var(--nw-radius-full)">
+              full <small data-demo-token="--nw-radius-full"></small>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Spacing</h3>
+            <div class="demo-spec">
+              <span class="demo-label">space-1 <span data-demo-token="--nw-space-1"></span></span>
+              <div class="demo-bar" style="--w: var(--nw-space-1)"></div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">space-2 <span data-demo-token="--nw-space-2"></span></span>
+              <div class="demo-bar" style="--w: var(--nw-space-2)"></div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">space-3 <span data-demo-token="--nw-space-3"></span></span>
+              <div class="demo-bar" style="--w: var(--nw-space-3)"></div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">space-4 <span data-demo-token="--nw-space-4"></span></span>
+              <div class="demo-bar" style="--w: var(--nw-space-4)"></div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">space-6 <span data-demo-token="--nw-space-6"></span></span>
+              <div class="demo-bar" style="--w: var(--nw-space-6)"></div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">space-8 <span data-demo-token="--nw-space-8"></span></span>
+              <div class="demo-bar" style="--w: var(--nw-space-8)"></div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">space-12 <span data-demo-token="--nw-space-12"></span></span>
+              <div class="demo-bar" style="--w: var(--nw-space-12)"></div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">space-16 <span data-demo-token="--nw-space-16"></span></span>
+              <div class="demo-bar" style="--w: var(--nw-space-16)"></div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">space-24 <span data-demo-token="--nw-space-24"></span></span>
+              <div class="demo-bar" style="--w: var(--nw-space-24)"></div>
+            </div>
+          </div>
+
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Control heights</h3>
+            <div class="demo-row">
+              <span class="demo-control" style="--h: var(--nw-control-xs)">xs</span>
+              <span class="demo-control" style="--h: var(--nw-control-sm)">sm</span>
+              <span class="demo-control" style="--h: var(--nw-control-md)">md</span>
+              <span class="demo-control" style="--h: var(--nw-control-lg)">lg</span>
+            </div>
+            <h3 class="nw-eyebrow">Elevation</h3>
+            <div class="demo-grid" style="--demo-tile: 8rem">
+              <div class="demo-tile" style="box-shadow: var(--nw-shadow-sm)">shadow-sm</div>
+              <div class="demo-tile" style="box-shadow: var(--nw-shadow-md)">shadow-md</div>
+              <div class="demo-tile" style="box-shadow: var(--nw-shadow-lg)">shadow-lg</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

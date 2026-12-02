@@ -1,0 +1,45 @@
+{
+  "name": "@nightwire/css",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "nightwire.d.ts"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./nightwire.d.ts",
+      "default": "./dist/nightwire.css"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./base.css": "./dist/base.css",
+    "./components.css": "./dist/components.css",
+    "./utilities.css": "./dist/utilities.css",
+    "./fonts/*": "./dist/fonts/*",
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "dev": "node --watch-path=src scripts/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "catalog:",
+    "@fontsource-variable/martian-mono": "catalog:",
+    "@fontsource-variable/space-grotesk": "catalog:",
+    "@nightwire/palette": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "lightningcss": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

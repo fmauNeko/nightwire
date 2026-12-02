@@ -1,0 +1,198 @@
+/* The five signature motifs and the screen-reader helper. Pseudo-element budget: .nw-cut draws its
+   edge with ::before, .nw-scanlines overlays with ::after, and wire, glow, grid and glitch use
+   none. Cut, wire, glow, scanlines and glitch combine on one element; the grid does not combine
+   with cut or wire, because all three paint `background`. */
+@layer base {
+  /* transform has no effect on an inline box. This sits in the base layer so that a component's
+     own display (an inline-flex button, say) still wins. */
+  :where(a, span, b, strong, i, em, small, code, mark, abbr, cite, label).nw-glitch {
+    display: inline-block;
+  }
+}
+
+@layer utilities {
+  /* 1. Cut corners --------------------------------------------------------------------------- */
+
+  /* The element paints the chamfered fill itself and stays unclipped; ::before adds the 1px edge
+     on top of the content. A clip-path on the element would also clip its glow, because filters
+     run before clipping. Paint through --nw-fill (a flat color, default panel) and --nw-edge (any
+     paint, default line), not through background and border. */
+  .nw-cut {
+    --_cut-edge: var(--nw-edge, var(--nw-line));
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: var(--nw-cut-surface);
+  }
+  .nw-cut::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--_cut-edge);
+    clip-path: var(--nw-cut-ring);
+  }
+  /* Replaced elements have no pseudo-elements and no fill to paint, so they are clipped directly.
+     They cannot glow; wrap one to give it a glow. */
+  :where(img, video, canvas, svg, iframe).nw-cut {
+    background: none;
+    clip-path: var(--nw-cut-path);
+  }
+
+  /* 2. Wire edge ----------------------------------------------------------------------------- */
+
+  /* The gradient fills the border box and a fill layer covers all of it but the 1px border, so
+     --nw-fill has to be opaque here. */
+  .nw-wire {
+    --_wire-fill: var(--nw-fill, var(--nw-panel));
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--_wire-fill), var(--_wire-fill)) padding-box,
+      var(--nw-gradient-wire) border-box;
+  }
+  .nw-wire-glow {
+    box-shadow: var(--nw-glow-wire);
+  }
+  /* On a cut surface the wire is the edge paint, which also works over a translucent fill. */
+  .nw-cut.nw-wire {
+    --_cut-edge: var(--nw-gradient-wire);
+    border: 0;
+    background: var(--nw-cut-surface);
+  }
+
+  /* 3. Neon glow ----------------------------------------------------------------------------- */
+
+  .nw-glow-sm {
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-glow-md {
+    box-shadow: var(--nw-glow-md);
+  }
+  .nw-glow-lg {
+    box-shadow: var(--nw-glow-lg);
+  }
+  .nw-text-glow {
+    text-shadow: var(--nw-glow-text);
+  }
+
+  /* A box-shadow would trace the unclipped rectangle; a drop-shadow follows the chamfer. */
+  .nw-cut.nw-glow-sm {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-sm);
+  }
+  .nw-cut.nw-glow-md {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-md);
+  }
+  .nw-cut.nw-glow-lg {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-lg);
+  }
+  .nw-cut.nw-wire-glow {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-wire);
+  }
+
+  /* Glow color; the default is the primary intent. */
+  .nw-glow-primary {
+    --nw-glow-color: var(--nw-primary);
+  }
+  .nw-glow-secondary {
+    --nw-glow-color: var(--nw-secondary);
+  }
+  .nw-glow-tertiary {
+    --nw-glow-color: var(--nw-tertiary);
+  }
+  .nw-glow-info {
+    --nw-glow-color: var(--nw-info);
+  }
+  .nw-glow-success {
+    --nw-glow-color: var(--nw-success);
+  }
+  .nw-glow-warning {
+    --nw-glow-color: var(--nw-warning);
+  }
+  .nw-glow-danger {
+    --nw-glow-color: var(--nw-danger);
+  }
+
+  /* 4. Scanlines and grid -------------------------------------------------------------------- */
+
+  .nw-scanlines {
+    position: relative;
+    isolation: isolate;
+  }
+  .nw-scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: var(--nw-scanlines);
+  }
+  .nw-cut.nw-scanlines::after {
+    clip-path: var(--nw-cut-path);
+  }
+
+  /* Lines every --nw-grid-size, with a node on every fourth crossing. The node tile is four cells
+     wide and centers its dot, which lands on a crossing; 0.5px is the middle of the 1px line. */
+  .nw-grid-bg {
+    background-image:
+      radial-gradient(
+        circle at calc(50% + 0.5px) calc(50% + 0.5px),
+        color-mix(in oklab, var(--nw-primary) 55%, transparent) 1px,
+        transparent 2px
+      ),
+      linear-gradient(to right, var(--nw-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--nw-grid-line) 1px, transparent 1px);
+    background-size:
+      calc(var(--nw-grid-size) * 4) calc(var(--nw-grid-size) * 4),
+      var(--nw-grid-size) var(--nw-grid-size),
+      var(--nw-grid-size) var(--nw-grid-size);
+  }
+
+  /* 5. Glitch -------------------------------------------------------------------------------- */
+
+  /* One burst when the text, or the link or button around it, is hovered or focused. */
+  @media (prefers-reduced-motion: no-preference) {
+    .nw-glitch:is(:hover, :focus-visible),
+    :is(a, button):is(:hover, :focus-visible) .nw-glitch {
+      animation: nw-glitch 480ms steps(1, end) 1;
+    }
+  }
+
+  /* Visually hidden, still read by assistive technology ---------------------------------------- */
+
+  .nw-sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Forced colors drop background images and shadows. The cut and wire surfaces fall back to a
+     plain system-colored box with a real border; the decorative overlays are removed. */
+  @media (forced-colors: active) {
+    .nw-cut,
+    .nw-wire,
+    .nw-cut.nw-wire {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+    .nw-cut::before,
+    .nw-scanlines::after {
+      display: none;
+    }
+    .nw-grid-bg {
+      background-image: none;
+    }
+  }
+}
