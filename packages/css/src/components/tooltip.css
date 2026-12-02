@@ -123,6 +123,7 @@
   }
   [data-tooltip]:not([data-tooltip=''])::after {
     content: attr(data-tooltip);
+    display: none;
     position: absolute;
     z-index: var(--nw-z-tooltip);
     inset-block-end: calc(100% + var(--_offset, var(--nw-space-2)));
@@ -144,13 +145,20 @@
     transform: translate(-50%, var(--nw-space-1));
     transition:
       opacity var(--nw-duration-fast) var(--nw-ease-out),
-      transform var(--nw-duration-fast) var(--nw-ease-out);
+      transform var(--nw-duration-fast) var(--nw-ease-out),
+      display var(--nw-duration-fast) allow-discrete;
     pointer-events: none;
   }
   [data-tooltip]:not([data-tooltip='']):is(:hover, :focus-visible)::after {
+    display: block;
     opacity: 1;
     transform: translate(-50%, 0);
     transition-delay: var(--nw-tooltip-delay, 0ms);
+  }
+  @starting-style {
+    [data-tooltip]:not([data-tooltip='']):is(:hover, :focus-visible)::after {
+      opacity: 0;
+    }
   }
   [data-tooltip][data-side='bottom']::after {
     inset-block: calc(100% + var(--_offset, var(--nw-space-2))) auto;
