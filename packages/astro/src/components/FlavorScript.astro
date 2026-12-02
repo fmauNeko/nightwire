@@ -3,8 +3,9 @@
 import { buildFlavorScript } from '../../dist/index.js'
 import type { NightwireOptions } from '../../dist/index.js'
 
-type Props = Omit<NightwireOptions, 'css'>
-const script = buildFlavorScript(Astro.props)
+type Props = NightwireOptions & { slot?: string }
+const { slot: _slot, ...options } = Astro.props
+const script = buildFlavorScript(options)
 ---
 
 <script is:inline set:html={script} />

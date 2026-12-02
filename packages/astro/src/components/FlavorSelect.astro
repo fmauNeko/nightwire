@@ -13,16 +13,17 @@ const { label = 'Color flavor', class: className } = Astro.props
 <nw-flavor-select class={className}>
 	<div class="nw-flavor-select" role="group" aria-label={label}>
 		{
-			flavorNames.map((id, index) => (
+			(['auto', ...flavorNames] as const).map((id, index) => (
 				<button
 					type="button"
 					class="nw-flavor-option"
 					data-nw-flavor-option={id}
 					aria-pressed="false"
 					tabindex={index === 0 ? 0 : -1}
-					title={flavorMeta[id].mood}
+					title={id === 'auto' ? 'Follow system appearance' : flavorMeta[id].mood}
+					disabled
 				>
-					{flavorMeta[id].label}
+					{id === 'auto' ? 'Auto' : flavorMeta[id].label}
 				</button>
 			))
 		}
@@ -30,8 +31,7 @@ const { label = 'Color flavor', class: className } = Astro.props
 </nw-flavor-select>
 
 <script>
-	import type { FlavorName } from '@nightwire/palette'
-	import type {} from '../../dist/index.js'
+	import { FLAVOR_CHANGE_EVENT, isFlavorPreference } from '../../dist/index.js'
 
 	class NwFlavorSelect extends HTMLElement {
 		private get buttons(): HTMLButtonElement[] {
@@ -39,40 +39,45 @@ const { label = 'Color flavor', class: className } = Astro.props
 		}
 
 		private readonly sync = (): void => {
-			const current = window.nightwire?.getFlavor() ?? document.documentElement.dataset.flavor
+			const runtime = window.nightwire
+			if (!runtime) return
+			const current = runtime.getFlavor()
 			const buttons = this.buttons
 			const active = buttons.find((button) => button.dataset.nwFlavorOption === current) ?? buttons[0]
 			for (const button of buttons) {
 				button.setAttribute('aria-pressed', String(button.dataset.nwFlavorOption === current))
 				button.tabIndex = button === active ? 0 : -1
+				button.disabled = false
 			}
 		}
 
 		private select(button: HTMLButtonElement): void {
-			const flavor = button.dataset.nwFlavorOption as FlavorName
-			if (window.nightwire) window.nightwire.setFlavor(flavor)
-			else document.documentElement.dataset.flavor = flavor
-			this.sync()
+			const flavor = button.dataset.nwFlavorOption
+			if (isFlavorPreference(flavor)) window.nightwire?.setFlavor(flavor)
 		}
 
 		private readonly click = (event: MouseEvent): void => {
-			const button = (event.target as Element).closest<HTMLButtonElement>('button[data-nw-flavor-option]')
+			const button = event.target instanceof Element
+				? event.target.closest<HTMLButtonElement>('button[data-nw-flavor-option]')
+				: null
 			if (button) this.select(button)
 		}
 
 		private readonly keydown = (event: KeyboardEvent): void => {
 			const buttons = this.buttons
-			const index = buttons.indexOf(event.target as HTMLButtonElement)
+			if (!(event.target instanceof HTMLButtonElement)) return
+			const index = buttons.indexOf(event.target)
 			if (index === -1) return
 			const last = buttons.length - 1
-			const next = {
+			const directions: Readonly<Record<string, number>> = {
 				ArrowRight: index === last ? 0 : index + 1,
 				ArrowDown: index === last ? 0 : index + 1,
 				ArrowLeft: index === 0 ? last : index - 1,
 				ArrowUp: index === 0 ? last : index - 1,
 				Home: 0,
 				End: last,
-			}[event.key]
+			}
+			const next = directions[event.key]
 			const target = next === undefined ? undefined : buttons[next]
 			if (!target) return
 			event.preventDefault()
@@ -83,14 +88,14 @@ const { label = 'Color flavor', class: className } = Astro.props
 		connectedCallback(): void {
 			this.addEventListener('click', this.click)
 			this.addEventListener('keydown', this.keydown)
-			document.addEventListener('nightwire:flavor', this.sync)
+			document.addEventListener(FLAVOR_CHANGE_EVENT, this.sync)
 			this.sync()
 		}
 
 		disconnectedCallback(): void {
 			this.removeEventListener('click', this.click)
 			this.removeEventListener('keydown', this.keydown)
-			document.removeEventListener('nightwire:flavor', this.sync)
+			document.removeEventListener(FLAVOR_CHANGE_EVENT, this.sync)
 		}
 	}
 
@@ -125,7 +130,10 @@ const { label = 'Color flavor', class: className } = Astro.props
 			background-color var(--nw-duration-fast) var(--nw-ease-standard),
 			color var(--nw-duration-fast) var(--nw-ease-standard);
 	}
-	.nw-flavor-option:hover {
+	.nw-flavor-option:disabled {
+		cursor: default;
+	}
+	.nw-flavor-option:enabled:hover {
 		background: var(--nw-panel-hover);
 		color: var(--nw-fg);
 	}
@@ -135,12 +143,18 @@ const { label = 'Color flavor', class: className } = Astro.props
 	}
 	/* The html attribute is set before paint, so the active option is correct before this component hydrates. */
 	.nw-flavor-option[aria-pressed='true'],
-	:global(:root[data-flavor='abyss']) .nw-flavor-option[data-nw-flavor-option='abyss'],
-	:global(:root[data-flavor='nocturne']) .nw-flavor-option[data-nw-flavor-option='nocturne'],
-	:global(:root[data-flavor='twilight']) .nw-flavor-option[data-nw-flavor-option='twilight'],
-	:global(:root[data-flavor='lumen']) .nw-flavor-option[data-nw-flavor-option='lumen'] {
+	:global(:root[data-nw-flavor-preference='auto']) .nw-flavor-option[data-nw-flavor-option='auto'],
+	:global(:root[data-nw-flavor-preference='abyss']) .nw-flavor-option[data-nw-flavor-option='abyss'],
+	:global(:root[data-nw-flavor-preference='nocturne']) .nw-flavor-option[data-nw-flavor-option='nocturne'],
+	:global(:root[data-nw-flavor-preference='twilight']) .nw-flavor-option[data-nw-flavor-option='twilight'],
+	:global(:root[data-nw-flavor-preference='lumen']) .nw-flavor-option[data-nw-flavor-option='lumen'] {
 		background: var(--nw-primary);
 		color: var(--nw-on-primary);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.nw-flavor-option {
+			transition: none;
+		}
 	}
 	@media (forced-colors: active) {
 		.nw-flavor-option[aria-pressed='true'] {

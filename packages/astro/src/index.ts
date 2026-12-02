@@ -5,7 +5,12 @@ import type { NightwireOptions } from './options.ts'
 
 export * from './flavor-script.ts'
 export * from './options.ts'
-export type { AccentName, FlavorName } from '@nightwire/palette'
+export type { AccentName, DarkFlavorName, FlavorName } from '@nightwire/palette'
+
+const stylesheet = {
+  full: 'import "@nightwire/css";',
+  tokens: 'import "@nightwire/css/tokens.css";\nimport "@nightwire/css/fonts.css";',
+} as const
 
 export default function nightwire(options: NightwireOptions = {}): AstroIntegration {
   const config = normalizeOptions(options)
@@ -15,7 +20,7 @@ export default function nightwire(options: NightwireOptions = {}): AstroIntegrat
     hooks: {
       'astro:config:setup': ({ injectScript }) => {
         injectScript('head-inline', script)
-        if (config.css) injectScript('page-ssr', 'import "@nightwire/css";')
+        if (config.styles !== false) injectScript('page-ssr', stylesheet[config.styles])
       },
     },
   }

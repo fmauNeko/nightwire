@@ -1,5 +1,5 @@
 ---
-import { defaultFlavor, palette } from '@nightwire/palette'
+import { defaultFlavor, flavorMeta, palette } from '@nightwire/palette'
 import type { AccentName, FlavorName } from '@nightwire/palette'
 
 interface Props {
@@ -16,24 +16,42 @@ const {
 	title = 'Nightwire',
 	description,
 	lang = 'en',
-	flavor = defaultFlavor,
+	flavor,
 	accent,
 	class: className,
 } = Astro.props
 ---
 
 <!doctype html>
-<html lang={lang} data-flavor={flavor} data-accent={accent}>
+<html lang={lang} data-flavor={flavor} data-theme={flavor ? (flavorMeta[flavor].dark ? 'dark' : 'light') : undefined} data-accent={accent}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="color-scheme" content="dark light" />
-		<meta name="theme-color" content={palette[flavor].base} />
+		{flavor ? (
+			<meta name="theme-color" content={palette[flavor].base} data-nightwire-theme-color />
+		) : (
+			<>
+				<meta name="theme-color" content={palette[defaultFlavor].base} media="(prefers-color-scheme: dark)" data-nightwire-theme-color />
+				<meta name="theme-color" content={palette.lumen.base} media="(prefers-color-scheme: light)" data-nightwire-theme-color />
+			</>
+		)}
 		<title>{title}</title>
 		{description && <meta name="description" content={description} />}
 		<slot name="head" />
 	</head>
-	<body class={className}>
+	<body class:list={['nw-body', className]}>
 		<slot />
 	</body>
 </html>
+
+<style>
+	.nw-body {
+		margin: 0;
+		min-block-size: 100vh;
+		background: var(--nw-canvas);
+		color: var(--nw-fg);
+		font-family: var(--nw-font-sans);
+		line-height: var(--nw-leading-normal);
+	}
+</style>

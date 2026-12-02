@@ -1,6 +1,7 @@
 import { runInNewContext } from 'node:vm'
 import { expect, test } from 'vitest'
-import { buildFlavorScript } from '../src/index.ts'
+import { palette } from '@nightwire/palette'
+import { buildFlavorScript, resolveFlavor } from '../src/index.ts'
 import type { FlavorChangeDetail, NightwireOptions, NightwireRuntime } from '../src/index.ts'
 
 interface BrowserSetup {
@@ -18,14 +19,24 @@ function browser(options: NightwireOptions = {}, setup: BrowserSetup = {}) {
   const blocked = () => {
     throw new DOMException('The operation is insecure.', 'SecurityError')
   }
+  const metas: {
+    setAttribute: (name: string, value: string) => unknown
+    removeAttribute: (name: string) => unknown
+  }[] = []
+  const lifecycle = new EventTarget()
+  const style = { colorScheme: '' }
   const window: { nightwire?: NightwireRuntime } = {}
   runInNewContext(buildFlavorScript(options), {
     window,
     document: {
       documentElement: {
         setAttribute: (key: string, value: string) => attributes.set(key, value),
+        getAttribute: (key: string) => attributes.get(key) ?? null,
+        style,
         removeAttribute: (key: string) => attributes.delete(key),
       },
+      querySelectorAll: () => metas,
+      addEventListener: lifecycle.addEventListener.bind(lifecycle),
       dispatchEvent: (event: CustomEvent<FlavorChangeDetail>) => events.push(event),
     },
     localStorage: setup.blockedStorage
@@ -44,7 +55,7 @@ function browser(options: NightwireOptions = {}, setup: BrowserSetup = {}) {
   })
   const runtime = window.nightwire
   if (!runtime) throw new Error('The flavor script did not expose window.nightwire')
-  return { attributes, storage, events, query, runtime }
+  return { attributes, storage, events, query, runtime, style, lifecycle, metas }
 }
 
 test('is a standalone expression that parses on its own', () => {
@@ -103,7 +114,12 @@ test('setFlavor applies, persists and dispatches nightwire:flavor', () => {
   expect(attributes.get('data-flavor')).toBe('abyss')
   expect(storage.get('nightwire-flavor')).toBe('abyss')
   expect(events.at(-1)?.type).toBe('nightwire:flavor')
-  expect(events.at(-1)?.detail).toEqual({ flavor: 'abyss', accent: 'flare' })
+  expect(events.at(-1)?.detail).toEqual({
+    flavor: 'abyss',
+    resolved: 'abyss',
+    theme: 'dark',
+    accent: 'flare',
+  })
   expect(() => runtime.setFlavor('midnight' as never)).toThrow(/unknown flavor "midnight"/)
   expect(runtime.getFlavor()).toBe('abyss')
 })
@@ -129,7 +145,12 @@ test('applies the configured or stored accent and lets setAccent change or clear
   runtime.setAccent('ice')
   expect(attributes.get('data-accent')).toBe('ice')
   expect(storage.get('nightwire-accent')).toBe('ice')
-  expect(events.at(-1)?.detail).toEqual({ flavor: 'nocturne', accent: 'ice' })
+  expect(events.at(-1)?.detail).toEqual({
+    flavor: 'auto',
+    resolved: 'nocturne',
+    theme: 'dark',
+    accent: 'ice',
+  })
   runtime.setAccent(null)
   expect(attributes.has('data-accent')).toBe(false)
   expect(storage.has('nightwire-accent')).toBe(false)
@@ -139,4 +160,49 @@ test('applies the configured or stored accent and lets setAccent change or clear
 test('leaves a server-rendered accent alone when none is configured', () => {
   const { attributes } = browser({}, { attributes: { 'data-accent': 'synth' } })
   expect(attributes.get('data-accent')).toBe('synth')
+})
+
+test.each([
+  ['twilight', true, {}, 'twilight'],
+  ['lumen', false, {}, 'lumen'],
+  ['auto', true, {}, 'lumen'],
+  ['auto', false, { flavors: { dark: 'abyss' } }, 'abyss'],
+  [null, true, { defaultFlavor: 'abyss' }, 'abyss'],
+  ['bad', true, {}, 'lumen'],
+  ['toString', false, { flavors: { dark: 'twilight' } }, 'twilight'],
+] satisfies readonly (readonly [string | null, boolean, NightwireOptions, string])[])(
+  'resolves %j with prefersLight=%s and %j to %s',
+  (stored, prefersLight, options, expected) => {
+    expect(resolveFlavor(stored, prefersLight, options)).toBe(expected)
+  },
+)
+
+test('selecting Auto persists the preference and restores the current system flavor', () => {
+  const { runtime, attributes, style, storage, events } = browser(
+    { flavors: { dark: 'twilight' } },
+    { storage: { 'nightwire-flavor': 'abyss' }, prefersLight: true },
+  )
+  runtime.setFlavor('auto')
+  expect(runtime.getFlavor()).toBe('auto')
+  expect(runtime.resolve()).toBe('lumen')
+  expect(storage.get('nightwire-flavor')).toBe('auto')
+  expect(attributes.get('data-theme')).toBe('light')
+  expect(style.colorScheme).toBe('light')
+  expect(events.at(-1)?.detail).toEqual({
+    flavor: 'auto',
+    resolved: 'lumen',
+    theme: 'light',
+    accent: null,
+  })
+})
+
+test('updates theme-color parsed after the head script on document readiness', () => {
+  const { metas, lifecycle } = browser({ defaultFlavor: 'lumen' })
+  const attributes = new Map([['media', '(prefers-color-scheme: dark)']])
+  metas.push({
+    setAttribute: (name: string, value: string) => attributes.set(name, value),
+    removeAttribute: (name: string) => attributes.delete(name),
+  })
+  lifecycle.dispatchEvent(new Event('DOMContentLoaded'))
+  expect(Object.fromEntries(attributes)).toEqual({ content: palette.lumen.base })
 })

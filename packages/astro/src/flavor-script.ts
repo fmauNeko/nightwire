@@ -1,21 +1,28 @@
-import { accentNames, flavorNames } from '@nightwire/palette'
+import { accentNames, flavorMeta, palette } from '@nightwire/palette'
 import type { AccentName, FlavorName } from '@nightwire/palette'
 import {
   ACCENT_STORAGE_KEY,
-  FLAVOR_EVENT,
+  FLAVOR_CHANGE_EVENT,
   FLAVOR_STORAGE_KEY,
+  isFlavorPreference,
   normalizeOptions,
 } from './options.ts'
-import type { NightwireOptions } from './options.ts'
+import type { FlavorConfig, FlavorPreference, NightwireOptions } from './options.ts'
 
 export interface FlavorChangeDetail {
-  readonly flavor: FlavorName
+  readonly flavor: FlavorPreference
+  readonly resolved: FlavorName
+  readonly theme: 'dark' | 'light'
   readonly accent: AccentName | null
 }
 
-export interface NightwireRuntime {
-  getFlavor(): FlavorName
-  setFlavor(flavor: FlavorName): void
+export interface FlavorController {
+  getFlavor(): FlavorPreference
+  setFlavor(flavor: FlavorPreference): void
+  resolve(): FlavorName
+}
+
+export interface NightwireRuntime extends FlavorController {
   getAccent(): AccentName | null
   /** `null` removes `data-accent`, restoring the palette default. */
   setAccent(accent: AccentName | null): void
@@ -31,21 +38,33 @@ declare global {
 }
 
 export interface FlavorRuntimeConfig {
-  readonly defaultFlavor: FlavorName
+  readonly defaultFlavor: FlavorPreference
   readonly accent: AccentName | null
   readonly persist: boolean
-  readonly flavors: readonly FlavorName[]
+  readonly flavors: FlavorConfig['flavors']
+  readonly palette: Readonly<Record<FlavorName, { readonly dark: boolean; readonly base: string }>>
   readonly accents: readonly AccentName[]
   readonly flavorKey: string
   readonly accentKey: string
   readonly event: string
 }
 
+export function resolveFlavor(
+  stored: unknown,
+  prefersLight: boolean,
+  options: NightwireOptions = {},
+): FlavorName {
+  const { defaultFlavor, flavors } = normalizeOptions(options)
+  const preference = isFlavorPreference(stored) ? stored : defaultFlavor
+  return preference === 'auto' ? flavors[prefersLight ? 'light' : 'dark'] : preference
+}
+
 // Serialized with Function#toString and inlined in <head>: it must stay self-contained.
 export function flavorRuntime(c: FlavorRuntimeConfig): void {
   const root = document.documentElement
   const media = matchMedia('(prefers-color-scheme: light)')
-  const isFlavor = (v: unknown): v is FlavorName => c.flavors.some((f) => f === v)
+  const isPreference = (v: unknown): v is FlavorPreference =>
+    v === 'auto' || (typeof v === 'string' && Object.hasOwn(c.palette, v))
   const isAccent = (v: unknown): v is AccentName => c.accents.some((a) => a === v)
   // Storage throws a DOMException when disabled (privacy mode, sandboxed frames); the page must still paint.
   const read = (key: string): string | null => {
@@ -66,35 +85,46 @@ export function flavorRuntime(c: FlavorRuntimeConfig): void {
       if (!(error instanceof DOMException)) throw error
     }
   }
-  const system = (): FlavorName => (media.matches ? 'lumen' : c.defaultFlavor)
-
   const storedFlavor = read(c.flavorKey)
   const storedAccent = read(c.accentKey)
-  let chosen = isFlavor(storedFlavor)
-  let flavor: FlavorName = isFlavor(storedFlavor) ? storedFlavor : system()
-  let accent: AccentName | null = isAccent(storedAccent) ? storedAccent : c.accent
+  const rootAccent = root.getAttribute('data-accent')
+  let preference = isPreference(storedFlavor) ? storedFlavor : c.defaultFlavor
+  let accent = isAccent(storedAccent)
+    ? storedAccent
+    : (c.accent ?? (isAccent(rootAccent) ? rootAccent : null))
+  const resolve = (): FlavorName =>
+    preference === 'auto' ? c.flavors[media.matches ? 'light' : 'dark'] : preference
 
-  const emit = (): void => {
-    document.dispatchEvent(new CustomEvent(c.event, { detail: { flavor, accent } }))
-  }
-  const applyAccent = (): void => {
-    if (accent === null) root.removeAttribute('data-accent')
-    else root.setAttribute('data-accent', accent)
+  const apply = (): void => {
+    const resolved = resolve()
+    const { dark, base } = c.palette[resolved]
+    const theme = dark ? 'dark' : 'light'
+    root.setAttribute('data-flavor', resolved)
+    root.setAttribute('data-nw-flavor-preference', preference)
+    root.setAttribute('data-theme', theme)
+    root.style.colorScheme = theme
+    for (const meta of document.querySelectorAll('meta[data-nightwire-theme-color]')) {
+      meta.setAttribute('content', base)
+      meta.removeAttribute('media')
+    }
+    document.dispatchEvent(
+      new CustomEvent(c.event, { detail: { flavor: preference, resolved, theme, accent } }),
+    )
   }
 
+  if (accent !== null) root.setAttribute('data-accent', accent)
   window.nightwire = {
-    getFlavor: () => flavor,
+    getFlavor: () => preference,
+    resolve,
     setFlavor(next) {
-      if (!isFlavor(next)) {
+      if (!isPreference(next)) {
         throw new TypeError(
-          `Nightwire: unknown flavor "${String(next)}" (expected ${c.flavors.join(', ')}).`,
+          `Nightwire: unknown flavor "${String(next)}" (expected auto or ${Object.keys(c.palette).join(', ')}).`,
         )
       }
-      flavor = next
-      chosen = true
+      preference = next
       write(c.flavorKey, next)
-      root.setAttribute('data-flavor', flavor)
-      emit()
+      apply()
     },
     getAccent: () => accent,
     setAccent(next) {
@@ -105,33 +135,35 @@ export function flavorRuntime(c: FlavorRuntimeConfig): void {
       }
       accent = next
       write(c.accentKey, next)
-      applyAccent()
-      emit()
+      if (next === null) root.removeAttribute('data-accent')
+      else root.setAttribute('data-accent', next)
+      apply()
     },
   }
   media.addEventListener('change', () => {
-    if (chosen) return
-    flavor = system()
-    root.setAttribute('data-flavor', flavor)
-    emit()
+    if (preference === 'auto') apply()
   })
-
-  root.setAttribute('data-flavor', flavor)
-  // A server-rendered data-accent stays untouched unless a stored or configured accent overrides it.
-  if (accent !== null) applyAccent()
+  document.addEventListener('DOMContentLoaded', apply, { once: true })
+  apply()
 }
 
 export function buildFlavorScript(options: NightwireOptions = {}): string {
-  const { defaultFlavor, accent, persist } = normalizeOptions(options)
+  const { defaultFlavor, flavors, accent, persist } = normalizeOptions(options)
   const config: FlavorRuntimeConfig = {
     defaultFlavor,
     accent,
     persist,
-    flavors: flavorNames,
+    flavors,
+    palette: {
+      abyss: { dark: flavorMeta.abyss.dark, base: palette.abyss.base },
+      nocturne: { dark: flavorMeta.nocturne.dark, base: palette.nocturne.base },
+      twilight: { dark: flavorMeta.twilight.dark, base: palette.twilight.base },
+      lumen: { dark: flavorMeta.lumen.dark, base: palette.lumen.base },
+    },
     accents: accentNames,
     flavorKey: FLAVOR_STORAGE_KEY,
     accentKey: ACCENT_STORAGE_KEY,
-    event: FLAVOR_EVENT,
+    event: FLAVOR_CHANGE_EVENT,
   }
   return `(${flavorRuntime.toString()})(${JSON.stringify(config).replace(/</g, '\\u003c')});`
 }

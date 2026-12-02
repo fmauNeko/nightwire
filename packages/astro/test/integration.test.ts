@@ -37,3 +37,15 @@ test('skips the CSS import when css is false', async () => {
 test('validates options when the integration is created', () => {
   expect(() => nightwire({ defaultFlavor: 'dawn' as never })).toThrow(/defaultFlavor/)
 })
+
+test('injects both token and font imports without the full stylesheet in tokens mode', async () => {
+  const { calls } = await setup({ styles: 'tokens', css: false })
+  expect(calls.filter(([stage]) => stage === 'page-ssr')).toEqual([
+    ['page-ssr', 'import "@nightwire/css/tokens.css";\nimport "@nightwire/css/fonts.css";'],
+  ])
+})
+
+test('skips CSS imports for styles false', async () => {
+  const { calls } = await setup({ styles: false })
+  expect(calls.map(([stage]) => stage)).toEqual(['head-inline'])
+})
