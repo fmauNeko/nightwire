@@ -1,40 +1,38 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { formatRgb, parse } from 'culori'
-import {
-  accentNames,
-  colorNames,
-  defaultFlavor,
-  flavorMeta,
-  flavorNames,
-  palette,
-} from '../src/palette.ts'
-import type { FlavorName } from '../src/palette.ts'
-import { semanticRoles } from '../src/roles.ts'
-import { onAccentFor } from './gate.ts'
+import * as data from '../src/index.ts'
+import type { FlavorName } from '../src/index.ts'
+
+const { accentNames, colorNames, defaultFlavor, flavorNames, flavors, semanticRoles } = data
 
 const out = new URL('../dist/', import.meta.url)
 mkdirSync(new URL('css/', out), { recursive: true })
-writeFileSync(new URL('palette.json', out), JSON.stringify(palette, null, 2) + '\n')
-
-const channels = (hex: string) => {
-  const rgb = parse(hex)
-  if (rgb?.mode !== 'rgb') throw new Error(`not a hex color: ${hex}`)
-  return [rgb.r, rgb.g, rgb.b].map((v) => Math.round(v * 255)).join(' ')
-}
-
-const block = (selector: string, flavor: FlavorName) =>
+writeFileSync(new URL('palette.json', out), JSON.stringify(data, null, 2) + '\n')
+writeFileSync(
+  new URL('index.js', out),
   [
+    "export * from './palette.js'",
+    "export * from './roles.js'",
+    "import { flavorNames } from './palette.js'",
+    `export const flavors = ${JSON.stringify(flavors, null, 2)}`,
+    'export const flavorEntries = flavorNames.map((id) => flavors[id])',
+  ].join('\n') + '\n',
+)
+
+const block = (selector: string, id: FlavorName) => {
+  const { colors, dark, onAccent } = flavors[id]
+  return [
     `  ${selector} {`,
-    `    color-scheme: ${flavorMeta[flavor].dark ? 'dark' : 'light'};`,
-    ...colorNames.flatMap((name) => [
-      `    --nw-${name}: ${palette[flavor][name]};`,
-      `    --nw-${name}-rgb: ${channels(palette[flavor][name])};`,
-    ]),
-    `    --nw-flavor-dark: ${flavorMeta[flavor].dark ? 1 : 0};`,
-    `    --nw-on-accent: var(--nw-${onAccentFor(flavor)});`,
+    `    color-scheme: ${dark ? 'dark' : 'light'};`,
+    ...colorNames.flatMap((name) => {
+      const { hex, rgb } = colors[name]
+      return [`    --nw-${name}: ${hex};`, `    --nw-${name}-rgb: ${rgb.r} ${rgb.g} ${rgb.b};`]
+    }),
+    `    --nw-flavor-dark: ${dark ? 1 : 0};`,
+    `    --nw-on-accent: var(--nw-${onAccent});`,
     `    --nw-accent: var(--nw-${semanticRoles.primary});`,
     '  }',
   ].join('\n')
+}
 
 // A var() is resolved on the element that declares it, so every flavor block resets --nw-accent
 // to its own indigo. The two extra selectors outrank that reset (0,1,0) so a flavor scope nested
@@ -56,8 +54,13 @@ const accentScopes = accentNames
 
 const sheet = (blocks: string[]) => `@layer theme {\n${[...blocks, accentScopes].join('\n')}\n}\n`
 
-// `:root` and `[data-flavor]` tie on specificity, so the default block comes first and an
-// explicit data-flavor on <html> wins by source order.
+// The default comes first so explicit flavors win. :where() keeps the light fallback at the
+// same specificity as a later [data-accent] on <html>, so it doesn't override a selected accent.
+const lightFallback = [
+  '  @media (prefers-color-scheme: light) {',
+  block(':root:where(:not([data-flavor]))', 'lumen').replace(/^/gm, '  '),
+  '  }',
+].join('\n')
 writeFileSync(
   new URL('css/palette.css', out),
   sheet([
@@ -65,10 +68,9 @@ writeFileSync(
     ...flavorNames
       .filter((flavor) => flavor !== defaultFlavor)
       .map((flavor) => block(`[data-flavor="${flavor}"]`, flavor)),
+    lightFallback,
   ]),
 )
 for (const flavor of flavorNames)
   writeFileSync(new URL(`css/${flavor}.css`, out), sheet([block(':root', flavor)]))
-console.log(
-  `built palette.json and css for ${flavorNames.length} flavors (${formatRgb(palette.nocturne.indigo)})`,
-)
+console.log(`built palette data and css for ${flavorNames.length} flavors`)

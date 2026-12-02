@@ -1,7 +1,10 @@
 import { differenceEuclidean, wcagContrast } from 'culori'
 import { calcAPCA } from 'apca-w3'
-import { accentNames, colorNames, flavorMeta, flavorNames } from '../src/palette.ts'
+import { onAccentFor } from '../src/on-accent.ts'
+import { accentNames, colorNames, flavorNames } from '../src/palette.ts'
 import type { ColorName, FlavorName } from '../src/palette.ts'
+
+export { onAccentFor }
 
 export type Palette = Readonly<Record<FlavorName, Readonly<Record<ColorName, string>>>>
 export type Finding = {
@@ -41,10 +44,6 @@ export const identityFloor = 0.03
 export const identityAdvisory = 0.045
 const distance = differenceEuclidean('oklab')
 const backgrounds = ['crust', 'mantle', 'base', 'surface0'] as const
-
-export function onAccentFor(flavor: FlavorName): ColorName {
-  return flavorMeta[flavor].dark ? 'crust' : 'base'
-}
 
 export function evaluatePalette(palette: Palette) {
   const failures: Finding[] = []
