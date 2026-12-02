@@ -2,6 +2,8 @@
 
 An indigo neon design system for web apps: one palette, four flavors, and matching implementations for plain CSS, Tailwind CSS v4, Vue 3, Astro and Starlight. Its signature details are chamfered corners, gradient wire edges, indigo glow, scanlines and a circuit grid, set in Space Grotesk, Inter and Martian Mono.
 
+The documentation is live at [nightwire.dissidence.ovh](https://nightwire.dissidence.ovh).
+
 ## Flavors
 
 | Flavor             | Mood                         | Base      | Text      | Primary (indigo) |
@@ -11,47 +13,142 @@ An indigo neon design system for web apps: one palette, four flavors, and matchi
 | Twilight           | Dusky violet-indigo, softest | `#271a4b` | `#f5f4fa` | `#848fff`        |
 | Lumen              | Lavender daylight, light     | `#eae6ff` | `#1f0e47` | `#4940d7`        |
 
-Every flavor has 24 colors: 12 neutrals (`crust` to `text`) and 12 accents (indigo, iris, flux, synth, alarm, flare, volt, matrix, circuit, ice, arc, steel).
+Every flavor has 24 colors: 12 neutrals (`crust` to `text`) and 12 accents (indigo, iris, flux, synth, alarm, flare, volt, matrix, circuit, ice, arc, steel). Select a flavor with `data-flavor` on any element, and swap the primary accent with `data-accent`.
 
 ## Packages
 
-| Package                                      | What it gives you                                                                                |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [`@nightwire/palette`](packages/palette)     | The colors as TS, JSON and CSS variables, semantic and syntax roles, and the contrast gate       |
-| [`@nightwire/css`](packages/css)             | Tokens, bundled fonts, base, typography, motif utilities and 37 framework-free `nw-*` components |
-| [`@nightwire/tailwind`](packages/tailwind)   | A CSS-first Tailwind v4 theme: semantic colors, flavor variants, motif utilities and `cn()`      |
-| [`@nightwire/vue`](packages/vue)             | 51 `Nw*` Vue 3 components on Reka UI, styled with the Tailwind theme                             |
-| [`@nightwire/astro`](packages/astro)         | An Astro integration with a flash-free flavor runtime, a layout and a flavor select              |
-| [`@nightwire/starlight`](packages/starlight) | A Starlight plugin that themes every surface, adds a flavor picker and palette-based code themes |
+| Package                                      | What it gives you                                                                                                                                      |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`@nightwire/palette`](packages/palette)     | The colors as TS/JS and JSON (hex, RGB, HSL and OKLCH) and as CSS variables, semantic and syntax role maps, the contrast gate and a preview page       |
+| [`@nightwire/css`](packages/css)             | Tokens, locally bundled fonts, a base layer, typography, motif utilities and 38 framework-free `nw-*` components, HUD panels included                  |
+| [`@nightwire/tailwind`](packages/tailwind)   | A CSS-first Tailwind v4 theme: semantic colors, flavor variants, wire, glass, glow and animation utilities, and `cn()`                                 |
+| [`@nightwire/vue`](packages/vue)             | `Nw*` Vue 3 components on Reka UI in seven families (actions, forms, selection, datetime, color, overlays, navigation), styled with the Tailwind theme |
+| [`@nightwire/astro`](packages/astro)         | An Astro integration with a flash-free flavor runtime (Auto follows the system), a layout and a flavor select                                          |
+| [`@nightwire/starlight`](packages/starlight) | A Starlight plugin that themes every surface, adds a flavor select and per-flavor code themes generated from the palette                               |
 
-[`apps/docs`](apps/docs) is the documentation site, built with Starlight and the plugin above.
+| App                      | What it is                                                              |
+| ------------------------ | ----------------------------------------------------------------------- |
+| [`apps/docs`](apps/docs) | The documentation site, built with Starlight and themed with the plugin |
+
+## Quick start
+
+Pick the surface you are building. Each package README has the full setup.
+
+**Plain HTML and CSS**
+
+```css
+@import '@nightwire/css';
+```
+
+```html
+<html data-flavor="nocturne" data-theme="dark">
+  <button class="nw-btn nw-btn-solid nw-btn-primary">Deploy</button>
+</html>
+```
+
+**Tailwind CSS v4** (with `@tailwindcss/vite` or the Tailwind CLI)
+
+```css
+@import 'tailwindcss';
+@import '@nightwire/tailwind';
+@import '@nightwire/vue/tailwind.css'; /* only when you use the Vue components */
+```
+
+**Vue 3**
+
+```vue
+<script setup lang="ts">
+import { NwButton, NwFlavorSelect, NwProvider } from '@nightwire/vue'
+</script>
+
+<template>
+  <NwProvider>
+    <NwFlavorSelect />
+    <NwButton intent="primary">Deploy</NwButton>
+  </NwProvider>
+</template>
+```
+
+**Astro and Starlight**
+
+```js
+// astro.config.mjs (a plain Astro site)
+import { defineConfig } from 'astro/config'
+import nightwire from '@nightwire/astro'
+
+export default defineConfig({ integrations: [nightwire()] })
+```
+
+```js
+// astro.config.mjs (a Starlight site)
+import { defineConfig } from 'astro/config'
+import starlight from '@astrojs/starlight'
+import nightwireStarlight from '@nightwire/starlight'
+
+export default defineConfig({
+  integrations: [starlight({ title: 'Docs', plugins: [nightwireStarlight()] })],
+})
+```
 
 ## Development
 
-Requirements: Node.js 22.18 or newer and pnpm 10.
+Requirements: Node.js 22.18 or newer and pnpm 10 (pinned in `packageManager`).
 
 ```sh
 pnpm install
-pnpm check:contrast # contrast, accent distance and identity gate
-pnpm preview        # regenerate packages/palette/preview/index.html
-pnpm build          # every package (palette -> css -> tailwind -> vue, astro, starlight)
-pnpm test           # Vitest everywhere; Vue tests run in headless Chromium
+pnpm build          # build every package (palette -> css -> tailwind -> vue, astro, starlight)
+pnpm test           # Vitest in every package; Vue tests run in headless Chromium
 pnpm typecheck
-pnpm --filter docs dev   # the documentation site
-pnpm --filter @nightwire/vue dev   # the Vue showcase
+pnpm check:contrast # the palette contrast, accent-distance and identity gate
 ```
 
-Vue browser tests need Playwright's Chromium once: `pnpm --filter @nightwire/vue exec playwright install chromium`. Set `SITE_URL` when building the docs for deployment to get a sitemap and canonical URLs.
+| Script                                                                                                | Purpose                                                                                         |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `pnpm dev:docs`                                                                                       | Docs site with live reload                                                                      |
+| `pnpm dev:vue`                                                                                        | The Vue component showcase (`packages/vue/dev`)                                                 |
+| `pnpm dev:css`                                                                                        | Rebuild `@nightwire/css` whenever its sources change, for the demo pages in `packages/css/demo` |
+| `pnpm preview`                                                                                        | Regenerate the palette preview, `packages/palette/preview/index.html`                           |
+| `pnpm build:docs`                                                                                     | Production build of the docs (run `pnpm build` first)                                           |
+| `pnpm build:css`, `pnpm build:tailwind`, `pnpm build:vue`, `pnpm build:astro`, `pnpm build:starlight` | Rebuild one package and the packages it depends on                                              |
+| `pnpm format`, `pnpm format:check`                                                                    | Prettier                                                                                        |
+
+The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @nightwire/vue exec playwright install chromium`. Set `SITE_URL` when building the docs for deployment to get a sitemap and canonical URLs.
+
+```text
+packages/
+  palette/    colors, roles, contrast gate, preview page
+  css/        tokens, fonts, base, typography, components, demo pages
+  tailwind/   Tailwind v4 theme, merge config and demo
+  vue/        Vue components, tests and dev showcase
+  astro/      Astro integration and components
+  starlight/  Starlight plugin
+apps/
+  docs/       documentation site
+deploy/
+  nginx.conf  nginx configuration of the container image
+  kubernetes/ the site workload (Deployment, Service) with the image CI pins
+  ingress/    the same workload plus a standard Ingress
+scripts/
+  with-lock.mjs  the lock the build:* scripts take
+```
 
 ## Container image
 
-The [`Dockerfile`](Dockerfile) builds the docs and serves them with unprivileged nginx on port 8080 (`deploy/nginx.conf`):
+The [`Dockerfile`](Dockerfile) builds the packages and the docs, and serves the docs from unprivileged nginx on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf)). Pass the public URL of the site as `SITE_URL` to give the docs a sitemap and canonical links:
 
 ```sh
 docker build --build-arg SITE_URL=https://nightwire.example.com -t nightwire .
-docker run --rm -p 8080:8080 nightwire
+docker run --rm -p 8080:8080 nightwire   # http://localhost:8080
 ```
 
-[`.github/workflows/image.yaml`](.github/workflows/image.yaml) builds the image for amd64 and arm64 on every pull request. On `main` it pushes `ghcr.io/fmauneko/nightwire:sha-<commit>` and commits that tag and digest into [`deploy/kubernetes`](deploy/kubernetes), a Kustomize base with a Deployment (two replicas, non-root, read-only root filesystem, probes on `/healthz`) and a Service on port 80. Point an Argo CD Application at `deploy/kubernetes` and every new pin rolls out on the next sync; to roll back, revert a pin commit. [`deploy/ingress`](deploy/ingress) adds a standard Ingress for clusters without their own route. The workflow needs the `SITE_URL` repository variable.
+CI ([`.github/workflows/image.yaml`](.github/workflows/image.yaml)) builds the image for amd64 and arm64 on pull requests and on pushes to `main` that change it. On `main` it pushes `ghcr.io/fmauneko/nightwire:sha-<commit>`, built with the `SITE_URL` repository variable, then commits that tag and its digest to [`deploy/kubernetes/kustomization.yaml`](deploy/kubernetes/kustomization.yaml). That commit lands on `main` after each image build, so pull before you push.
 
-Open `packages/palette/preview/index.html` in a browser to review every flavor.
+## Kubernetes
+
+[`deploy/kubernetes`](deploy/kubernetes) runs the image CI pinned: a Deployment (two replicas, non-root, read-only root filesystem with `/tmp` on an `emptyDir`, probes on `/healthz`) and a Service on port 80. Point an Argo CD Application at it (`path: deploy/kubernetes`, `targetRevision: main`) and every new pin rolls out on the next sync; to roll back, revert a pin commit. The repository and the GHCR image are public, so neither Argo CD nor the pods need credentials.
+
+It ships no route: add your own next to it (for example as a second source of the same Application), or use [`deploy/ingress`](deploy/ingress), the same workload with a standard Ingress. Set your host and TLS Secret in `deploy/ingress/ingress.yaml`, then run `kubectl apply -k deploy/ingress`. nginx listens on IPv4 only; on an IPv6-only or IPv6-first cluster, add `listen [::]:8080;` to `deploy/nginx.conf`.
+
+## License
+
+MIT.
