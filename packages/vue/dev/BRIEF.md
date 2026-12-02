@@ -6,9 +6,12 @@ product dashboard. Reka handles interaction mechanics; this package does not
 reimplement its keyboard, focus, or dismissal behavior.
 
 - Primary action: change the preview flavor. Accent is a secondary control.
-- Reading order: title and preview controls, group links, component examples.
-- Required content: flavor and accent controls, actions and forms, navigation and
-  content, overlays and data, and one example of each public component.
+- Reading order: title and preview controls, family links, component examples.
+- Required content: flavor and accent controls; Foundations, Actions, Forms,
+  Selection, Datetime, Color, Overlays, and Navigation in that order; and every
+  existing specimen, including pending table measurements and portalled toasts.
+- Forms and Selection share the routing-zone value; moving the examples does
+  not reset that value when the preview flavor or accent changes.
 - Left out on purpose: hero metrics, decorative badges, simulated testimonials,
   and animations that don't communicate a component state.
 
