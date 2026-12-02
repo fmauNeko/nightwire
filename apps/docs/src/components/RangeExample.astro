@@ -1,0 +1,26 @@
+<div class="nw-field">
+  <label class="nw-label" for="example-gain">Gain</label>
+  <input
+    class="nw-slider"
+    id="example-gain"
+    type="range"
+    min="0"
+    max="100"
+    value="40"
+    style="--_slider-value: 40%"
+  />
+  <p class="nw-field-hint"><output for="example-gain" id="example-gain-value">40%</output></p>
+</div>
+
+<script>
+  const slider = document.querySelector<HTMLInputElement>('#example-gain')
+  const output = document.querySelector<HTMLOutputElement>('#example-gain-value')
+
+  if (slider && output) {
+    slider.addEventListener('input', () => {
+      const percent = `${slider.value}%`
+      slider.style.setProperty('--_slider-value', percent)
+      output.value = percent
+    })
+  }
+</script>

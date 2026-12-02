@@ -1,0 +1,30 @@
+{
+  "name": "docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "catalog:",
+    "@astrojs/starlight": "catalog:",
+    "@astrojs/vue": "catalog:",
+    "@astrojs/mdx": "catalog:",
+    "vue": "catalog:",
+    "tailwindcss": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@nightwire/palette": "workspace:*",
+    "@nightwire/css": "workspace:*",
+    "@nightwire/tailwind": "workspace:*",
+    "@nightwire/vue": "workspace:*",
+    "@nightwire/astro": "workspace:*",
+    "@nightwire/starlight": "workspace:*"
+  },
+  "devDependencies": {
+    "@astrojs/check": "catalog:",
+    "typescript": "catalog:"
+  }
+}

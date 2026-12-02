@@ -1,0 +1,96 @@
+---
+title: Overlays, feedback, and data
+description: Native overlays, progress, disclosures, and data displays.
+---
+
+import NativeDialogExample from '../../../components/NativeDialogExample.astro'
+
+## Overlays
+
+<div class="not-content nw-cluster">
+  <NativeDialogExample />
+  <button class="nw-btn nw-btn-outline" type="button" popovertarget="example-popover">
+    Show shortcut
+  </button>
+  <div class="nw-popover nw-popover-sm" id="example-popover" popover>
+    <div class="nw-popover-body">
+      Press <kbd class="nw-kbd">Esc</kbd> to dismiss this popover.
+    </div>
+  </div>
+</div>
+
+Use `nw-dialog` on a native `<dialog>` and call `showModal()` to make the background inert. Add `nw-dialog-drawer` to dock the same anatomy to an edge. `nw-popover` styles a floating panel; pair it with the native `popover` attribute for light dismissal. Tooltips (`nw-tooltip` or `data-tooltip`) supplement a named trigger, never replace its name. For `nw-toast`, your code controls the live region, dismissal, and lifetime.
+
+```html
+<dialog class="nw-dialog" aria-labelledby="dialog-title">
+  <header class="nw-dialog-header">
+    <h2 class="nw-dialog-title" id="dialog-title">Connection details</h2>
+  </header>
+  <form method="dialog" class="nw-dialog-footer">
+    <button class="nw-btn nw-btn-outline" autofocus>Close</button>
+  </form>
+</dialog>
+```
+
+## Loading and measurement
+
+<div class="not-content nw-stack">
+  <label class="nw-field" for="example-progress">
+    Upload progress (64%)
+    <progress class="nw-progress" id="example-progress" value="64" max="100"></progress>
+  </label>
+  <label class="nw-field" for="example-meter">
+    Storage used (37 of 100 GB)
+    <meter class="nw-meter" id="example-meter" min="0" max="100" value="37"></meter>
+  </label>
+</div>
+
+Use `nw-progress` for work with a start and finish, and `nw-meter` for a measurement in a known range. For work without a total, pair `nw-spinner` with a status message; use `nw-skeleton` to reserve the shape of content that will replace it. Don’t expose the skeleton as actual content to a screen reader.
+
+## Data and disclosure
+
+<div class="not-content nw-stack">
+  <div class="nw-table-wrap">
+    <table class="nw-table nw-table-striped">
+      <caption>Example delivery times</caption>
+      <thead>
+        <tr>
+          <th scope="col">Route</th>
+          <th class="nw-table-num" scope="col">
+            Time
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">North</th>
+          <td class="nw-table-num">13 ms</td>
+        </tr>
+        <tr>
+          <th scope="row">South</th>
+          <td class="nw-table-num">27 ms</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nw-accordion">
+    <details class="nw-accordion-item">
+      <summary>How are times shown?</summary>
+      <div class="nw-accordion-content">
+        The numeric column uses tabular figures and aligns to the end.
+      </div>
+    </details>
+  </div>
+  <ol class="nw-steps nw-steps-vertical">
+    <li class="nw-step" data-state="complete">
+      <span class="nw-step-marker" aria-hidden="true"></span>
+      <span class="nw-step-title">Connect</span>
+    </li>
+    <li class="nw-step" aria-current="step">
+      <span class="nw-step-marker" aria-hidden="true"></span>
+      <span class="nw-step-title">Check route</span>
+    </li>
+  </ol>
+</div>
+
+Use `nw-table` to compare rows, `nw-accordion` to disclose details, and `nw-steps` to show where a reader is in a sequence. Use `nw-stat` for a standalone reading that informs a decision, and `nw-empty` to explain why an empty result has no rows and what to do next.

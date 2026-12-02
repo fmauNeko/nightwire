@@ -1,0 +1,18 @@
+<button class="nw-btn nw-btn-primary" id="native-dialog-trigger" type="button">Open details</button>
+
+<dialog class="nw-dialog" id="native-dialog" aria-labelledby="native-dialog-title">
+  <header class="nw-dialog-header">
+    <h3 class="nw-dialog-title" id="native-dialog-title">Connection details</h3>
+    <p class="nw-dialog-description">This native dialog closes with Escape or the Close button.</p>
+  </header>
+  <form method="dialog" class="nw-dialog-footer">
+    <button class="nw-btn nw-btn-outline" type="submit" autofocus>Close</button>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#native-dialog')
+  document.querySelector('#native-dialog-trigger')?.addEventListener('click', () => {
+    dialog?.showModal()
+  })
+</script>

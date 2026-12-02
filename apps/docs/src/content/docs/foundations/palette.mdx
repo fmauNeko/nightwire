@@ -1,0 +1,20 @@
+---
+title: Palette
+description: Inspect the twelve neutrals and twelve accents in each flavor.
+---
+
+import PaletteSwatches from '../../../components/PaletteSwatches.astro'
+
+Each flavor has twelve neutrals and twelve accents. The swatches and hex labels below are generated from `@nightwire/palette` at build time.
+
+<PaletteSwatches />
+
+## Read a color in code
+
+```ts
+import { palette } from '@nightwire/palette'
+
+const indigo = palette.nocturne.indigo
+```
+
+With `@nightwire/palette/css`, use `var(--nw-indigo)` for the hex color or `rgb(var(--nw-indigo-rgb) / 0.5)` for a half-opacity color. Prefer [semantic roles](/foundations/color-roles/) for interface decisions.
