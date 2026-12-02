@@ -204,6 +204,12 @@
   }
 
   /* Type-specific ---------------------------------------------------------------------------- */
+  .nw-input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  .nw-input[type='number'] {
+    font-family: var(--nw-font-mono);
+  }
   .nw-input:is(
     [type='number'],
     [type='date'],
@@ -256,6 +262,9 @@
     inline-size: 100%;
     min-inline-size: 0;
     isolation: isolate;
+  }
+  .nw-input-group > :is(.nw-input, .nw-select, .nw-btn) {
+    --_h: var(--nw-control-md);
   }
   .nw-input-group > .nw-input,
   .nw-input-group > .nw-select {

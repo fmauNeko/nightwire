@@ -1,0 +1,212 @@
+@layer components {
+  .nw-hud {
+    --_intent: var(--nw-primary);
+    --_pad: var(--nw-space-4);
+    --_fill: var(--nw-panel);
+    --_edge: var(--nw-line-strong);
+    --_ink: color-mix(in oklab, var(--_intent) 45%, var(--nw-fg));
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: 1px solid var(--_edge);
+    border-radius: var(--nw-radius-md);
+    color: var(--nw-fg);
+    background-color: var(--_fill);
+    box-shadow: var(--nw-shadow-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .nw-hud-header,
+  .nw-hud-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nw-space-2) var(--nw-space-3);
+    padding: var(--nw-space-2-5) var(--_pad);
+  }
+  .nw-hud-header {
+    border-block-end: 1px solid var(--nw-line);
+  }
+  .nw-hud-title {
+    margin: 0;
+    font-family: var(--nw-font-display);
+    font-size: var(--nw-text-lg);
+    font-weight: 600;
+    line-height: var(--nw-leading-snug);
+  }
+  .nw-hud-status {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--nw-space-1-5);
+    font-size: var(--nw-text-xs);
+    font-weight: 600;
+    color: var(--_ink);
+  }
+  .nw-hud-status::before {
+    content: '';
+    flex: none;
+    inline-size: var(--nw-space-1-5);
+    block-size: var(--nw-space-1-5);
+    background: currentColor;
+    rotate: 45deg;
+  }
+  .nw-hud-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nw-space-2);
+    margin-inline-start: auto;
+  }
+  .nw-hud-body {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    padding: var(--_pad);
+    font-size: var(--nw-text-sm);
+    line-height: var(--nw-leading-normal);
+  }
+  .nw-hud-footer {
+    border-block-start: 1px solid var(--nw-line);
+    color: var(--nw-fg-subtle);
+    font-size: var(--nw-text-xs);
+  }
+
+  .nw-hud-primary {
+    --_intent: var(--nw-primary);
+  }
+  .nw-hud-secondary {
+    --_intent: var(--nw-secondary);
+  }
+  .nw-hud-tertiary {
+    --_intent: var(--nw-tertiary);
+  }
+  .nw-hud-neutral {
+    --_intent: var(--nw-fg-muted);
+  }
+  .nw-hud-info {
+    --_intent: var(--nw-info);
+  }
+  .nw-hud-success {
+    --_intent: var(--nw-success);
+  }
+  .nw-hud-warning {
+    --_intent: var(--nw-warning);
+  }
+  .nw-hud-danger {
+    --_intent: var(--nw-danger);
+  }
+
+  .nw-hud-xs {
+    --_pad: var(--nw-space-2-5);
+  }
+  .nw-hud-sm {
+    --_pad: var(--nw-space-3);
+  }
+  .nw-hud-md {
+    --_pad: var(--nw-space-4);
+  }
+  .nw-hud-lg {
+    --_pad: var(--nw-space-6);
+  }
+
+  .nw-hud-solid {
+    --_fill: var(--nw-canvas-sunken);
+  }
+  .nw-hud-wire {
+    --_edge: var(--nw-gradient-wire);
+
+    border-color: transparent;
+    background:
+      linear-gradient(var(--_fill), var(--_fill)) padding-box,
+      var(--_edge) border-box;
+  }
+  /* Only the paint is cut, so focus outlines and child popovers aren't clipped. */
+  .nw-hud-cut {
+    --nw-fill: var(--_fill);
+
+    border-color: transparent;
+    border-radius: 0;
+    background: var(--nw-cut-surface) border-box;
+    box-shadow: none;
+  }
+  .nw-hud-cut::before,
+  .nw-hud-scanlines::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+  }
+  .nw-hud-cut::before {
+    background: var(--_edge);
+    clip-path: var(--nw-cut-ring);
+  }
+  .nw-hud-scanlines::after {
+    z-index: -1;
+    border-radius: inherit;
+    background-image: var(--nw-scanlines);
+  }
+  .nw-hud-cut.nw-hud-scanlines::after {
+    clip-path: var(--nw-cut-path);
+  }
+
+  .nw-hud-interactive {
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .nw-hud-interactive:hover:not(:disabled, [aria-disabled='true']) {
+    --_fill: var(--nw-panel-hover);
+  }
+  .nw-hud-interactive:active:not(:disabled, [aria-disabled='true']) {
+    --_fill: var(--nw-panel-active);
+  }
+  .nw-hud:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+  }
+  .nw-hud:is(:disabled, [aria-disabled='true']) {
+    --_ink: var(--nw-fg-disabled);
+    --_edge: var(--nw-line);
+
+    color: var(--nw-fg-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* Keep the status text steady; only its decorative marker pulses. */
+  .nw-hud-alarm:not(:disabled, [aria-disabled='true']) .nw-hud-status::before {
+    animation: nw-pulse calc(3 * var(--nw-duration-slower)) var(--nw-ease-standard) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nw-hud-alarm:not(:disabled, [aria-disabled='true']) .nw-hud-status::before {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .nw-hud,
+    .nw-hud-wire,
+    .nw-hud-cut {
+      border-color: CanvasText;
+      color: CanvasText;
+      background: Canvas;
+      box-shadow: none;
+    }
+    .nw-hud-header,
+    .nw-hud-footer {
+      border-color: CanvasText;
+    }
+    .nw-hud:focus-visible {
+      outline-color: Highlight;
+    }
+    .nw-hud-cut::before,
+    .nw-hud-scanlines::after,
+    .nw-hud-status::before {
+      display: none;
+    }
+    .nw-hud:is(:disabled, [aria-disabled='true']) {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}

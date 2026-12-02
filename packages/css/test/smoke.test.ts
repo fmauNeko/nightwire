@@ -4,7 +4,7 @@ import { classNames, find, read, rules } from './helpers.ts'
 
 const LAYER_ORDER = '@layer theme, base, components, utilities;'
 const COMPONENTS = {
-  a: 'btn badge chip card alert field input select checkbox switch slider',
+  a: 'btn badge chip card hud alert field input select checkbox switch slider',
   b: 'link tabs breadcrumbs pagination menu navbar sidenav kbd divider layout code avatar list',
   c: 'dialog popover tooltip toast progress meter spinner skeleton table accordion stat empty steps',
 }
@@ -173,7 +173,7 @@ describe('component files', () => {
       ),
     ].map((match) => match[1] ?? '')
     const planned = Object.values(COMPONENTS).flatMap((group) => group.split(' '))
-    expect(planned).toHaveLength(37)
+    expect(planned).toHaveLength(38)
     expect([...imported].sort()).toEqual([...planned].sort())
     for (const name of planned)
       expect(existsSync(source(`components/${name}.css`)), name).toBe(true)

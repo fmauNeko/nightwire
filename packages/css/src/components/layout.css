@@ -4,37 +4,47 @@
 @layer components {
   /* Container: a centered column with gutters. */
   .nw-container {
-    --_max: 72rem;
-    --_gutter: var(--nw-space-6);
+    --_max: var(--nw-container-max, 72rem);
+    --_gutter: var(--nw-container-pad, var(--nw-space-4));
     inline-size: min(var(--_max), 100% - 2 * var(--_gutter));
     margin-inline: auto;
   }
   .nw-container-xs {
-    --_max: 32rem;
+    --_max: var(--nw-container-max, 32rem);
   }
   .nw-container-sm {
-    --_max: 40rem;
+    --_max: var(--nw-container-max, 40rem);
   }
   .nw-container-md {
-    --_max: 56rem;
+    --_max: var(--nw-container-max, 56rem);
   }
   .nw-container-lg {
-    --_max: 72rem;
+    --_max: var(--nw-container-max, 72rem);
   }
   .nw-container-xl {
-    --_max: 90rem;
+    --_max: var(--nw-container-max, 90rem);
   }
   .nw-container-prose {
-    --_max: 68ch;
+    --_max: var(--nw-container-max, 68ch);
   }
   .nw-container-fluid {
     --_max: 100%;
   }
-  .nw-container-flush {
-    --_gutter: 0px;
-  }
   .nw-container-start {
     margin-inline-start: 0;
+  }
+  @media (min-width: 40rem) {
+    .nw-container {
+      --_gutter: var(--nw-container-pad, var(--nw-space-6));
+    }
+  }
+  @media (min-width: 64rem) {
+    .nw-container {
+      --_gutter: var(--nw-container-pad, var(--nw-space-8));
+    }
+  }
+  .nw-container-flush {
+    --_gutter: 0px;
   }
 
   /* Stack: a column of boxes. */
@@ -268,9 +278,6 @@
   }
 
   @media (max-width: 48rem) {
-    .nw-container {
-      --_gutter: var(--nw-space-4);
-    }
     .nw-grid-3,
     .nw-grid-4 {
       grid-template-columns: repeat(2, minmax(0, 1fr));

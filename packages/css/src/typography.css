@@ -77,16 +77,57 @@
   /* Long-form content: gives bare elements their rhythm, markers and code styling. Descendant
      selectors stay inside :where(), so a role class or a component inside prose wins. */
   .nw-prose {
-    max-inline-size: 68ch;
-    font-size: var(--nw-text-base);
+    --_prose-measure: 68ch;
+    --_prose-size: var(--nw-text-base);
+
+    max-inline-size: var(--_prose-measure);
+    font-family: var(--nw-font-sans);
+    font-size: var(--_prose-size);
     line-height: var(--nw-leading-relaxed);
     color: var(--nw-fg-muted);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .nw-prose-sm {
+    --_prose-size: var(--nw-text-sm);
+  }
+  .nw-prose-lg {
+    --_prose-size: var(--nw-text-lg);
+  }
+  .nw-prose-wide {
+    --_prose-measure: none;
   }
   .nw-prose > :where(* + *) {
     margin-block-start: var(--nw-space-5);
   }
   .nw-prose :where(h1, h2, h3, h4, h5, h6) {
     color: var(--nw-fg);
+    scroll-margin-block-start: var(--nw-space-20);
+  }
+  :where(.nw-prose) :where(h1) {
+    font-size: 2.5em;
+  }
+  :where(.nw-prose) :where(h2) {
+    padding-block-end: var(--nw-space-2);
+    border-block-end: 1px solid var(--nw-line);
+    font-size: 2em;
+  }
+  :where(.nw-prose) :where(h3) {
+    font-size: 1.6em;
+  }
+  :where(.nw-prose) :where(h4) {
+    font-size: 1.28em;
+  }
+  :where(.nw-prose) :where(h5) {
+    font-size: 1.125em;
+  }
+  :where(.nw-prose) :where(h6) {
+    font-size: 1em;
+    letter-spacing: var(--nw-tracking-wide);
+    text-transform: uppercase;
+  }
+  .nw-prose :where(h1 code, h2 code, h3 code) {
+    font-size: 0.8em;
   }
   .nw-prose > :where(* + :is(h1, h2, h3, h4, h5, h6)) {
     margin-block-start: var(--nw-space-10);
@@ -97,11 +138,37 @@
   .nw-prose :where(strong, b, dt) {
     color: var(--nw-fg);
   }
+  .nw-prose :where(.nw-lead) {
+    font-size: 1.25em;
+  }
+  .nw-prose :where(a:focus-visible) {
+    border-radius: var(--nw-radius-xs);
+  }
+  .nw-prose :where(small) {
+    color: var(--nw-fg-subtle);
+    font-size: 0.875em;
+  }
+  .nw-prose :where(abbr[title]) {
+    text-underline-offset: 0.2em;
+    cursor: help;
+  }
+  .nw-prose :where(del, s) {
+    text-decoration-color: var(--nw-danger);
+  }
+  .nw-prose :where(ins) {
+    text-decoration-color: var(--nw-success);
+  }
+  .nw-prose :where(code, kbd, samp) {
+    font-variant-ligatures: none;
+  }
   .nw-prose :where(ul, ol) {
     padding-inline-start: var(--nw-space-6);
   }
   .nw-prose :where(ul) {
     list-style: disc;
+  }
+  .nw-prose :where(ul ul) {
+    list-style: circle;
   }
   .nw-prose :where(ol) {
     list-style: decimal;
@@ -117,18 +184,41 @@
     font-family: var(--nw-font-mono);
     font-size: var(--nw-text-xs);
   }
+  .nw-prose :where(li > p + p) {
+    margin-block-start: var(--nw-space-2);
+  }
+  .nw-prose :where(ul.contains-task-list, ul:has(> li > input[type='checkbox'])) {
+    padding-inline-start: var(--nw-space-1);
+  }
+  .nw-prose :where(li:has(> input[type='checkbox'])) {
+    list-style: none;
+  }
   .nw-prose :where(dd) {
     margin-block-start: var(--nw-space-1);
+    margin-inline-start: var(--nw-space-6);
   }
   .nw-prose :where(dd + dt) {
     margin-block-start: var(--nw-space-4);
   }
   .nw-prose :where(blockquote) {
     padding-inline-start: var(--nw-space-5);
-    border-inline-start: 2px solid var(--nw-primary);
-    border-image: linear-gradient(to bottom, var(--nw-primary), var(--nw-secondary)) 1;
+    border-inline-start: 1px solid var(--nw-line-strong);
     font-size: var(--nw-text-lg);
+    font-style: italic;
     color: var(--nw-fg);
+  }
+  .nw-prose :where(blockquote p:first-of-type)::before {
+    content: open-quote;
+  }
+  .nw-prose :where(blockquote p:last-of-type)::after {
+    content: close-quote;
+  }
+  .nw-prose :where(blockquote cite, blockquote footer) {
+    display: block;
+    margin-block-start: var(--nw-space-2);
+    font-size: var(--nw-text-xs);
+    font-style: normal;
+    color: var(--nw-fg-subtle);
   }
   .nw-prose :where(:not(pre) > code, kbd) {
     padding: var(--nw-space-0-5) var(--nw-space-1-5);
@@ -137,9 +227,15 @@
     color: var(--nw-fg);
     background-color: var(--nw-panel);
   }
+  .nw-prose :where(a code) {
+    color: inherit;
+  }
   .nw-prose :where(kbd) {
+    display: inline-block;
+    min-inline-size: 1.6em;
     border-block-end-width: 2px;
     border-color: var(--nw-line-strong);
+    text-align: center;
   }
   .nw-prose :where(pre) {
     padding: var(--nw-space-4) var(--nw-space-5);
@@ -150,6 +246,8 @@
     line-height: var(--nw-leading-normal);
     color: var(--nw-fg);
     background-color: var(--nw-canvas-sunken);
+    scrollbar-width: thin;
+    scrollbar-color: var(--nw-line-strong) transparent;
   }
   .nw-prose :where(pre code) {
     font-size: inherit;
@@ -161,12 +259,27 @@
     background-image: var(--nw-gradient-wire);
   }
   .nw-prose :where(img, video) {
+    border: 1px solid var(--nw-line);
     border-radius: var(--nw-radius-md);
+  }
+  .nw-prose :where(figure > :is(svg, canvas, iframe)) {
+    display: block;
+    max-inline-size: 100%;
+  }
+  .nw-prose :where(figure > svg) {
+    block-size: auto;
   }
   .nw-prose :where(figcaption) {
     margin-block-start: var(--nw-space-2);
     font-size: var(--nw-text-sm);
     color: var(--nw-fg-subtle);
+    text-align: center;
+  }
+  .nw-prose :where(.nw-prose-scroll) {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--nw-line-strong) transparent;
   }
   .nw-prose :where(table) {
     inline-size: 100%;
@@ -182,11 +295,50 @@
     font-weight: 600;
     color: var(--nw-fg);
   }
+  .nw-prose :where(thead th) {
+    border-block-end-color: var(--nw-line-strong);
+    font-size: var(--nw-text-xs);
+    letter-spacing: var(--nw-tracking-wide);
+    text-transform: uppercase;
+    vertical-align: bottom;
+  }
+  .nw-prose :where(tbody td, tbody th) {
+    vertical-align: top;
+  }
+  .nw-prose :where(tbody tr:hover) {
+    background-color: var(--nw-panel-hover);
+  }
+  .nw-prose :where(tfoot td, tfoot th) {
+    border-block-start: 1px solid var(--nw-line-strong);
+    font-weight: 600;
+  }
+  .nw-prose :where(caption) {
+    padding-block: var(--nw-space-2);
+    caption-side: bottom;
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-subtle);
+    text-align: start;
+  }
+  .nw-prose :where(details) {
+    padding: var(--nw-space-3) var(--nw-space-4);
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-md);
+    background-color: var(--nw-panel);
+  }
+  .nw-prose :where(summary) {
+    min-block-size: var(--nw-space-6);
+    font-weight: 600;
+    color: var(--nw-fg);
+    cursor: pointer;
+  }
+  .nw-prose :where(details[open] > summary) {
+    margin-block-end: var(--nw-space-3);
+  }
+  .nw-prose :where(summary ~ * + *) {
+    margin-block-start: var(--nw-space-3);
+  }
 
   @media (forced-colors: active) {
-    .nw-prose :where(blockquote) {
-      border-image: none;
-    }
     .nw-prose :where(hr) {
       background: CanvasText;
     }

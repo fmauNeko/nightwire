@@ -62,6 +62,21 @@
     color: var(--nw-fg-disabled);
     cursor: not-allowed;
   }
+  .nw-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nw-space-2);
+    min-block-size: var(--nw-space-6);
+    font-family: var(--nw-font-sans);
+    font-size: var(--nw-text-sm);
+    line-height: var(--nw-leading-normal);
+    color: var(--nw-fg);
+    cursor: pointer;
+  }
+  .nw-choice:has(> :disabled) {
+    color: var(--nw-fg-disabled);
+    cursor: not-allowed;
+  }
   .nw-label-required::after {
     content: '*';
     color: var(--nw-danger);
