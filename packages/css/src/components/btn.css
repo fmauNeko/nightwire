@@ -1,2 +1,517 @@
+/* Button. An intent class sets the palette, a variant class sets the paint and a size class sets
+   the geometry. Defaults: solid + primary + md. Every state only swaps the private paint
+   variables, so the box keeps its height, padding and width in all of them.
+
+   Paint model: --_fill/--_line/--_ink rest, --_fill-hover/... hover, --_fill-active/... pressed,
+   --_fill-on/... pressed or expanded, --_fill-off/... disabled. Each is declared on the button
+   itself, never inherited, so the same names used by other components cannot leak in.
+
+   .nw-btn-cut keeps the chamfer in the cascade instead of on the host, so a glow survives;
+   .nw-btn-wire draws the primary-to-secondary edge over an opaque fill. Both are opt-in. */
 @layer components {
+  .nw-btn {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_h: var(--nw-control-md);
+    --_px: var(--nw-space-4);
+    --_gap: var(--nw-space-2);
+    --_fs: var(--nw-text-sm);
+    --_radius: var(--nw-radius-md);
+    /* A length, never a reference to --nw-cut: the cut variant assigns --nw-cut from this, and a
+       self-reference would invalidate the whole cut recipe. Inline --nw-cut still wins. */
+    --_cut-size: var(--nw-space-2-5);
+    --_tint-ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_fill: var(--_intent);
+    --_line: transparent;
+    --_ink: var(--_on);
+    --_fill-hover: color-mix(in oklab, var(--_intent) 86%, var(--nw-fg));
+    --_line-hover: transparent;
+    --_ink-hover: var(--_on);
+    --_fill-active: color-mix(in oklab, var(--_intent) 74%, var(--nw-fg));
+    --_line-active: transparent;
+    --_ink-active: var(--_on);
+    --_fill-on: var(--_fill-active);
+    --_line-on: var(--_intent);
+    --_ink-on: var(--_on);
+    --_fill-off: var(--nw-panel-hover);
+    --_line-off: transparent;
+    --_ink-off: var(--nw-fg-disabled);
+    --_glow: none;
+    --_drop: none;
+    --_text-glow: none;
+    --_wire: var(--nw-gradient-wire);
+    --_ring: var(--_intent);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_gap);
+    flex: none;
+    box-sizing: border-box;
+    min-inline-size: var(--_h);
+    block-size: var(--_h);
+    padding-inline: var(--_px);
+    border: 1px solid var(--_line);
+    border-radius: var(--_radius);
+    font-family: var(--nw-font-sans);
+    font-size: var(--_fs);
+    font-weight: 600;
+    line-height: var(--nw-leading-none);
+    letter-spacing: var(--nw-tracking-tight);
+    color: var(--_ink);
+    background-color: var(--_fill);
+    box-shadow: var(--_glow);
+    text-shadow: var(--_text-glow);
+    text-decoration-line: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--nw-duration-fast) var(--nw-ease-standard),
+      border-color var(--nw-duration-fast) var(--nw-ease-standard),
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard),
+      filter var(--nw-duration-fast) var(--nw-ease-standard),
+      text-shadow var(--nw-duration-fast) var(--nw-ease-standard),
+      text-decoration-color var(--nw-duration-fast) var(--nw-ease-standard),
+      translate var(--nw-duration-instant) var(--nw-ease-standard);
+  }
+  .nw-btn > svg {
+    flex: none;
+    inline-size: 1.2em;
+    block-size: 1.2em;
+  }
+  .nw-btn:where(:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+  }
+
+  /* Intents -------------------------------------------------------------------------------- */
+  /* Neutral is the only intent whose paint is not an accent: its soft, outline and ghost text
+     stays readable on any surface, and a solid neutral button is a quiet inverted one. */
+  .nw-btn-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-btn-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-btn-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-btn-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg-muted) 16%, transparent);
+  }
+  .nw-btn-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-btn-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-btn-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-btn-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  /* Variants ------------------------------------------------------------------------------- */
+  .nw-btn-solid {
+    --_fill: var(--_intent);
+    --_line: transparent;
+    --_ink: var(--_on);
+    --_fill-hover: color-mix(in oklab, var(--_intent) 86%, var(--nw-fg));
+    --_line-hover: transparent;
+    --_ink-hover: var(--_on);
+    --_fill-active: color-mix(in oklab, var(--_intent) 74%, var(--nw-fg));
+    --_line-active: transparent;
+    --_ink-active: var(--_on);
+    --_fill-on: var(--_fill-active);
+    --_line-on: var(--_intent);
+    --_ink-on: var(--_on);
+  }
+  .nw-btn-soft {
+    --_fill: var(--_soft);
+    --_line: color-mix(in oklab, var(--_intent) 30%, transparent);
+    --_ink: var(--_tint-ink);
+    --_fill-hover: var(--_soft);
+    --_line-hover: var(--_intent);
+    --_ink-hover: var(--_tint-ink);
+    --_fill-active: var(--_soft);
+    --_line-active: var(--_intent);
+    --_ink-active: var(--_tint-ink);
+    --_fill-on: var(--_soft);
+    --_line-on: var(--_intent);
+    --_ink-on: var(--_tint-ink);
+  }
+  /* Outline and link text sit on plain surfaces, where the full intent color keeps 4.5:1 in every
+     flavor; the moment they gain a tint they switch to the mixed tint ink. A 70% border would
+     drop below 3:1 against panel fills, so the wire is the full intent color. */
+  .nw-btn-outline {
+    --_fill: transparent;
+    --_line: var(--_intent);
+    --_ink: var(--_intent);
+    --_fill-hover: var(--_soft);
+    --_line-hover: var(--_intent);
+    --_ink-hover: var(--_tint-ink);
+    --_fill-active: var(--_soft);
+    --_line-active: var(--_intent);
+    --_ink-active: var(--_tint-ink);
+    --_fill-on: var(--_soft);
+    --_line-on: var(--_intent);
+    --_ink-on: var(--_tint-ink);
+  }
+  .nw-btn-ghost {
+    --_fill: transparent;
+    --_line: transparent;
+    --_ink: var(--_intent);
+    --_fill-hover: var(--_soft);
+    --_line-hover: transparent;
+    --_ink-hover: var(--_tint-ink);
+    --_fill-active: var(--_soft);
+    --_line-active: transparent;
+    --_ink-active: var(--_tint-ink);
+    --_fill-on: var(--_soft);
+    --_line-on: transparent;
+    --_ink-on: var(--_tint-ink);
+  }
+  .nw-btn-link {
+    --_h: auto;
+    --_px: var(--nw-space-0);
+    --_radius: var(--nw-radius-xs);
+    --_fill: transparent;
+    --_line: transparent;
+    --_ink: var(--_intent);
+    --_fill-hover: transparent;
+    --_line-hover: transparent;
+    --_ink-hover: var(--_intent);
+    --_fill-active: transparent;
+    --_line-active: transparent;
+    --_ink-active: var(--_intent);
+    --_fill-on: transparent;
+    --_line-on: transparent;
+    --_ink-on: var(--_intent);
+    min-inline-size: 0;
+    line-height: var(--nw-leading-normal);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklab, var(--_intent) 40%, transparent);
+    text-underline-offset: 0.2em;
+  }
+  .nw-btn-wire {
+    --_fill: var(--nw-canvas-sunken);
+    --_line: transparent;
+    --_ink: var(--nw-fg);
+    --_fill-hover: var(--nw-panel-hover);
+    --_line-hover: transparent;
+    --_ink-hover: var(--nw-fg);
+    --_fill-active: var(--nw-panel-active);
+    --_line-active: transparent;
+    --_ink-active: var(--nw-fg);
+    --_fill-on: var(--nw-panel-hover);
+    --_line-on: transparent;
+    --_ink-on: var(--nw-fg);
+    background:
+      linear-gradient(var(--_fill), var(--_fill)) padding-box,
+      var(--_wire) border-box;
+  }
+
+  /* States --------------------------------------------------------------------------------- */
+  /* Held on. The pressed fill survives the pointer leaving the button. */
+  .nw-btn:is(
+      [aria-pressed='true'],
+      [aria-checked='true'],
+      [aria-selected='true'],
+      [data-state='on']
+    ):not(:disabled, [aria-disabled='true'], [aria-busy='true']) {
+    --_fill: var(--_fill-on);
+    --_line: var(--_line-on);
+    --_ink: var(--_ink-on);
+  }
+  /* Hover, and an expanded trigger while its popup is open. :active is excluded so pressing a
+     button drops the bloom instead of stacking a second one on the active fill. */
+  .nw-btn:is(:hover, [aria-expanded='true'], [data-state='open']):not(
+      :active,
+      :disabled,
+      [aria-disabled='true'],
+      [aria-busy='true']
+    ) {
+    --_fill: var(--_fill-hover);
+    --_line: var(--_line-hover);
+    --_ink: var(--_ink-hover);
+    --_glow: var(--nw-glow-sm);
+    --_drop: var(--nw-glow-drop-sm);
+  }
+  /* A transparent fill has no halo to spend; the link glows in its text, the wire along its edge. */
+  .nw-btn-ghost:is(:hover, [aria-expanded='true'], [data-state='open']):not(
+      :active,
+      :disabled,
+      [aria-disabled='true'],
+      [aria-busy='true']
+    ) {
+    --_glow: none;
+    --_drop: none;
+  }
+  .nw-btn-wire:is(:hover, [aria-expanded='true'], [data-state='open']):not(
+      :active,
+      :disabled,
+      [aria-disabled='true'],
+      [aria-busy='true']
+    ) {
+    --_glow: var(--nw-glow-wire);
+    --_drop: var(--nw-glow-drop-wire);
+  }
+  .nw-btn-link:is(:hover, [aria-expanded='true'], [data-state='open']):not(
+      :active,
+      :disabled,
+      [aria-disabled='true'],
+      [aria-busy='true']
+    ) {
+    --_glow: none;
+    --_drop: none;
+    --_text-glow: var(--nw-glow-text);
+    text-decoration-color: currentColor;
+  }
+  .nw-btn:active:not(:disabled, [aria-disabled='true'], [aria-busy='true']) {
+    --_fill: var(--_fill-active);
+    --_line: var(--_line-active);
+    --_ink: var(--_ink-active);
+    translate: 0 1px;
+  }
+  .nw-btn:focus-visible {
+    outline: var(--nw-ring-width) solid var(--_ring);
+    outline-offset: var(--nw-ring-offset);
+    box-shadow: var(--_glow);
+  }
+  /* Only a cut surface glows through a filter; on a rounded box the drop-shadow would double the
+     box-shadow bloom. */
+  .nw-btn-cut,
+  .nw-btn-cut:focus-visible {
+    filter: var(--_drop);
+  }
+  .nw-btn:disabled,
+  .nw-btn[aria-disabled='true'] {
+    --_fill: var(--_fill-off);
+    --_line: var(--_line-off);
+    --_ink: var(--_ink-off);
+    --_glow: none;
+    --_drop: none;
+    --_text-glow: none;
+    --_wire: var(--nw-line);
+    translate: none;
+  }
+  .nw-btn-outline:disabled,
+  .nw-btn-outline[aria-disabled='true'],
+  .nw-btn-ghost:disabled,
+  .nw-btn-ghost[aria-disabled='true'],
+  .nw-btn-link:disabled,
+  .nw-btn-link[aria-disabled='true'] {
+    --_fill-off: transparent;
+    --_line-off: transparent;
+    --_text-glow: none;
+    text-shadow: none;
+  }
+  .nw-btn-link:disabled,
+  .nw-btn-link[aria-disabled='true'] {
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  }
+
+  /* Busy: the label keeps its slot so the box does not change size, and the ring spins over it. */
+  .nw-btn[aria-busy='true'] {
+    --_glow: none;
+    --_drop: none;
+    --_text-glow: none;
+    color: transparent;
+    text-shadow: none;
+    cursor: progress;
+    pointer-events: none;
+    translate: none;
+  }
+  .nw-btn[aria-busy='true'] > * {
+    visibility: hidden;
+  }
+  .nw-btn[aria-busy='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    border: 2px solid color-mix(in oklab, var(--_ink) 30%, transparent);
+    border-block-start-color: var(--_ink);
+    border-radius: var(--nw-radius-full);
+    animation: nw-spin var(--nw-duration-slower) linear infinite;
+  }
+
+  /* Sizes ---------------------------------------------------------------------------------- */
+  .nw-btn-xs {
+    --_h: var(--nw-control-xs);
+    --_px: var(--nw-space-2-5);
+    --_gap: var(--nw-space-1-5);
+    --_fs: var(--nw-text-xs);
+    --_radius: var(--nw-radius-sm);
+    --_cut-size: var(--nw-space-2);
+  }
+  .nw-btn-sm {
+    --_h: var(--nw-control-sm);
+    --_px: var(--nw-space-3);
+    --_gap: var(--nw-space-1-5);
+    --_fs: var(--nw-text-sm);
+    --_radius: var(--nw-radius-sm);
+    --_cut-size: var(--nw-space-2);
+  }
+  .nw-btn-md {
+    --_h: var(--nw-control-md);
+    --_px: var(--nw-space-4);
+    --_gap: var(--nw-space-2);
+    --_fs: var(--nw-text-sm);
+    --_radius: var(--nw-radius-md);
+  }
+  .nw-btn-lg {
+    --_h: var(--nw-control-lg);
+    --_px: var(--nw-space-5);
+    --_gap: var(--nw-space-2-5);
+    --_fs: var(--nw-text-base);
+    --_radius: var(--nw-radius-lg);
+    --_cut-size: var(--nw-space-3);
+  }
+  .nw-btn-icon {
+    --_px: var(--nw-space-0);
+    inline-size: var(--_h);
+    padding: 0;
+  }
+  .nw-btn-block {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  /* Cut corners and the wire edge ----------------------------------------------------------- */
+  .nw-btn-cut {
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: var(--nw-cut-surface);
+    --nw-cut: var(--_cut-size);
+    --nw-fill: var(--_fill);
+    box-shadow: none;
+    filter: var(--_drop);
+  }
+  .nw-btn-cut::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--_line);
+    clip-path: var(--nw-cut-ring);
+  }
+  /* The wire ring is the gradient itself, so the state rules that swap --_line cannot erase it. */
+  .nw-btn-cut.nw-btn-wire::before {
+    background: var(--_wire);
+  }
+  .nw-btn-glow {
+    --_glow: var(--nw-glow-md);
+    --_drop: var(--nw-glow-drop-md);
+  }
+
+  /* Group ---------------------------------------------------------------------------------- */
+  .nw-btn-group {
+    display: inline-flex;
+    align-items: stretch;
+    isolation: isolate;
+    vertical-align: middle;
+  }
+  .nw-btn-group > .nw-btn {
+    flex: 0 1 auto;
+  }
+  .nw-btn-group > .nw-btn:not(:first-child) {
+    margin-inline-start: -1px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .nw-btn-group > .nw-btn:not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  /* Joined solid buttons keep a visible seam; overlapping variant borders already make one. */
+  .nw-btn-group > .nw-btn:not(:first-child) {
+    border-inline-start-color: color-mix(in oklab, var(--_on) 25%, transparent);
+  }
+  .nw-btn-group > .nw-btn-soft:not(:first-child),
+  .nw-btn-group > .nw-btn-outline:not(:first-child) {
+    border-inline-start-color: var(--_line);
+  }
+  .nw-btn-group > .nw-btn-ghost:not(:first-child),
+  .nw-btn-group > .nw-btn-link:not(:first-child) {
+    margin-inline-start: 0;
+    border-inline-start-color: transparent;
+  }
+  .nw-btn-group > .nw-btn:is(:hover, :focus-visible, [aria-expanded='true'], [data-state='open']) {
+    z-index: 1;
+  }
+  .nw-btn-group > .nw-btn-cut {
+    --_cut-size: var(--nw-space-0-5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nw-btn:active:not(:disabled, [aria-disabled='true']) {
+      translate: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-btn,
+    .nw-btn-cut,
+    .nw-btn-wire {
+      background: ButtonFace;
+      color: ButtonText;
+      border: 1px solid ButtonText;
+      box-shadow: none;
+      filter: none;
+      text-shadow: none;
+    }
+    .nw-btn-cut::before {
+      display: none;
+    }
+    .nw-btn:is(
+        [aria-pressed='true'],
+        [aria-checked='true'],
+        [aria-selected='true'],
+        [aria-expanded='true'],
+        [data-state='on'],
+        [data-state='open']
+      ):not(:disabled, [aria-disabled='true']) {
+      background: Highlight;
+      color: HighlightText;
+    }
+    .nw-btn[aria-busy='true']::after {
+      border-color: GrayText;
+      border-block-start-color: ButtonText;
+    }
+    .nw-btn:disabled,
+    .nw-btn[aria-disabled='true'] {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
 }

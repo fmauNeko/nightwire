@@ -1,2 +1,309 @@
+/* Navbar: the top bar. <header class="nw-navbar"> with a brand, a .nw-navbar-collapse region
+   (holding .nw-navbar-nav links and .nw-navbar-actions) and a .nw-navbar-toggle that opens the
+   region under 48rem through data-state="open". Variants: sticky, glass, wire, floating, solid. */
 @layer components {
+  .nw-navbar {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_h: var(--nw-space-16);
+    --_px: var(--nw-space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nw-space-2) var(--nw-space-6);
+    align-items: center;
+    min-block-size: var(--_h);
+    padding-inline: var(--_px);
+    border-block-end: 1px solid var(--nw-line);
+    color: var(--nw-fg);
+    background-color: var(--nw-canvas);
+  }
+  /* Optional width limit for the content of a full-bleed bar. */
+  .nw-navbar-inner {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--nw-space-2) var(--nw-space-6);
+    align-items: center;
+    inline-size: 100%;
+    max-inline-size: var(--nw-navbar-max, 100%);
+    margin-inline: auto;
+  }
+
+  .nw-navbar-brand {
+    display: inline-flex;
+    gap: var(--nw-space-2);
+    align-items: center;
+    border-radius: var(--nw-radius-xs);
+    font-family: var(--nw-font-display);
+    font-size: var(--nw-text-lg);
+    font-weight: 700;
+    letter-spacing: var(--nw-tracking-wider);
+    color: var(--nw-fg);
+    text-decoration-line: none;
+    white-space: nowrap;
+  }
+  .nw-navbar-brand > svg {
+    inline-size: var(--nw-space-6);
+    block-size: var(--nw-space-6);
+    color: var(--_intent);
+  }
+  .nw-navbar-brand:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+  }
+  /* One accent glyph in the wordmark, in the secondary ink: NIGHT/WIRE. */
+  .nw-navbar-brand-mark {
+    color: var(--nw-secondary);
+  }
+  .nw-navbar-brand-glow {
+    text-shadow: var(--nw-glow-text);
+  }
+
+  .nw-navbar-nav {
+    display: flex;
+    gap: var(--nw-space-1);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nw-navbar-link {
+    display: inline-flex;
+    gap: var(--nw-space-1-5);
+    align-items: center;
+    min-block-size: var(--nw-control-sm);
+    padding-inline: var(--nw-space-3);
+    border: 0;
+    border-radius: var(--nw-radius-sm);
+    font: inherit;
+    font-size: var(--nw-text-sm);
+    font-weight: 500;
+    color: var(--nw-fg-muted);
+    text-decoration-line: none;
+    white-space: nowrap;
+    background: none;
+    cursor: pointer;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-navbar-link > svg {
+    inline-size: 1.15em;
+    block-size: 1.15em;
+  }
+  .nw-navbar-link:hover:not([aria-disabled='true'], :disabled) {
+    color: var(--nw-fg);
+    background-color: var(--nw-panel);
+  }
+  .nw-navbar-link:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: 0;
+  }
+  .nw-navbar-link:is([aria-current='page'], [aria-current='true'], .nw-navbar-link-active) {
+    color: var(--_ink);
+    background-color: var(--_soft);
+  }
+  .nw-navbar-link:is([aria-disabled='true'], :disabled) {
+    color: var(--nw-fg-disabled);
+    cursor: not-allowed;
+  }
+
+  .nw-navbar-actions {
+    display: flex;
+    gap: var(--nw-space-2);
+    align-items: center;
+    margin-inline-start: auto;
+  }
+  .nw-navbar-spacer {
+    flex: 1;
+  }
+
+  /* The toggle only exists on narrow screens; its glyph swaps when the region is open. */
+  .nw-navbar-toggle {
+    display: none;
+    place-items: center;
+    inline-size: var(--nw-control-md);
+    block-size: var(--nw-control-md);
+    margin-inline-start: auto;
+    padding: 0;
+    border: 1px solid var(--nw-line-strong);
+    border-radius: var(--nw-radius-sm);
+    color: var(--nw-fg);
+    background: none;
+    cursor: pointer;
+  }
+  .nw-navbar-toggle::before {
+    content: '';
+    inline-size: var(--nw-space-5);
+    block-size: var(--nw-space-5);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16'/%3E%3Cpath d='M4 12h16'/%3E%3Cpath d='M4 18h16'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  .nw-navbar-toggle[aria-expanded='true']::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  }
+  .nw-navbar-toggle:hover {
+    background-color: var(--nw-panel);
+  }
+  .nw-navbar-toggle:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+  }
+
+  /* On wide screens the region has no box of its own: its nav and actions sit in the bar. */
+  .nw-navbar-collapse {
+    display: contents;
+  }
+
+  /* Variants */
+  .nw-navbar-sticky {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--nw-z-sticky);
+  }
+  .nw-navbar-solid {
+    background-color: var(--nw-canvas-subtle);
+  }
+  .nw-navbar-glass {
+    background-color: var(--nw-glass);
+    backdrop-filter: blur(var(--nw-blur-md));
+  }
+  /* The bottom edge becomes the wire gradient, fading out toward the end. */
+  .nw-navbar-wire {
+    border-block-end-color: transparent;
+    border-image: linear-gradient(90deg, var(--nw-primary), var(--nw-secondary), transparent) 1;
+  }
+  .nw-navbar-floating {
+    margin: var(--nw-space-4);
+    border: 1px solid var(--nw-line-strong);
+    border-radius: var(--nw-radius-lg);
+    box-shadow: var(--nw-shadow-md);
+  }
+  .nw-navbar-floating.nw-navbar-sticky {
+    inset-block-start: var(--nw-space-4);
+  }
+
+  /* Intents color the current link. */
+  .nw-navbar-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-navbar-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-navbar-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-navbar-neutral {
+    --_intent: var(--nw-fg);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 12%, transparent);
+  }
+  .nw-navbar-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-navbar-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-navbar-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-navbar-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  /* Sizes */
+  .nw-navbar-sm {
+    --_h: var(--nw-space-12);
+    --_px: var(--nw-space-4);
+  }
+  .nw-navbar-md {
+    --_h: var(--nw-space-16);
+    --_px: var(--nw-space-6);
+  }
+  .nw-navbar-lg {
+    --_h: var(--nw-space-20);
+    --_px: var(--nw-space-8);
+  }
+
+  @media (max-width: 48rem) {
+    .nw-navbar {
+      padding-inline: var(--nw-space-4);
+    }
+    .nw-navbar-toggle {
+      display: grid;
+    }
+    .nw-navbar-collapse {
+      display: none;
+      flex-direction: column;
+      flex-basis: 100%;
+      gap: var(--nw-space-3);
+      padding-block: var(--nw-space-3) var(--nw-space-4);
+      border-block-start: 1px solid var(--nw-line);
+    }
+    .nw-navbar-collapse:is([data-state='open'], .nw-navbar-collapse-open) {
+      display: flex;
+      animation: nw-slide-in-from-top var(--nw-duration-base) var(--nw-ease-out);
+    }
+    .nw-navbar-collapse .nw-navbar-nav {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .nw-navbar-collapse .nw-navbar-link {
+      min-block-size: var(--nw-control-md);
+    }
+    .nw-navbar-collapse .nw-navbar-actions {
+      flex-wrap: wrap;
+      margin-inline-start: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nw-navbar-collapse:is([data-state='open'], .nw-navbar-collapse-open) {
+      animation-name: nw-fade-in;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-navbar,
+    .nw-navbar-floating {
+      border-color: CanvasText;
+      border-image: none;
+      background: Canvas;
+      box-shadow: none;
+    }
+    .nw-navbar-brand-glow {
+      text-shadow: none;
+    }
+    .nw-navbar-link:is([aria-current='page'], [aria-current='true'], .nw-navbar-link-active) {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background-color: Highlight;
+    }
+    .nw-navbar-link:is([aria-disabled='true'], :disabled) {
+      color: GrayText;
+    }
+    .nw-navbar-toggle {
+      border-color: ButtonText;
+    }
+    .nw-navbar-toggle::before {
+      background-color: ButtonText;
+    }
+  }
 }

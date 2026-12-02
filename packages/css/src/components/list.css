@@ -1,2 +1,353 @@
+/* List: rows of content. <ul class="nw-list"> of .nw-list-item rows (or <li><a class="nw-list-item">
+   for navigable rows), with icon, media, content, meta and end slots. Variants: divided, bordered,
+   interactive, bullet, ordered, check, inline. .nw-dl is the description list. */
 @layer components {
+  .nw-list {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_py: var(--nw-space-3);
+    --_px: var(--nw-space-3);
+    --_fs: var(--nw-text-sm);
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    font-size: var(--_fs);
+    line-height: var(--nw-leading-snug);
+    color: var(--nw-fg);
+    list-style: none;
+  }
+  /* A bare <li> is a wrapper; an <li> that is itself the item keeps the row layout. */
+  .nw-list > li:not(.nw-list-item) {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .nw-list-item {
+    display: flex;
+    gap: var(--nw-space-3);
+    align-items: center;
+    min-inline-size: 0;
+    padding: var(--_py) var(--_px);
+    border: 0;
+    border-radius: var(--nw-radius-sm);
+    font: inherit;
+    text-align: start;
+    color: inherit;
+    text-decoration-line: none;
+    background: none;
+  }
+
+  /* Slots */
+  .nw-list-item-icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--nw-fg-subtle);
+  }
+  .nw-list-item-icon > svg {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+  .nw-list-item-media {
+    display: inline-flex;
+    flex: none;
+  }
+  .nw-list-item-content {
+    display: grid;
+    flex: 1;
+    gap: var(--nw-space-0-5);
+    min-inline-size: 0;
+  }
+  .nw-list-item-title {
+    font-weight: 500;
+    color: var(--nw-fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nw-list-item-description {
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-subtle);
+  }
+  .nw-list-item-meta {
+    flex: none;
+    margin-inline-start: auto;
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--nw-tracking-wide);
+    color: var(--nw-fg-faint);
+    white-space: nowrap;
+  }
+  .nw-list-item-end {
+    display: flex;
+    flex: none;
+    gap: var(--nw-space-2);
+    align-items: center;
+    margin-inline-start: auto;
+  }
+  .nw-list-item-meta + .nw-list-item-end {
+    margin-inline-start: 0;
+  }
+
+  /* Divided: a hairline between rows. Bordered: a panel with hairlines inside. */
+  .nw-list-divided > * + * {
+    border-block-start: 1px solid var(--nw-line);
+  }
+  .nw-list-bordered {
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-md);
+    background-color: var(--nw-panel);
+    overflow: hidden;
+  }
+  .nw-list-bordered > * + * {
+    border-block-start: 1px solid var(--nw-line);
+  }
+  .nw-list-bordered .nw-list-item {
+    border-radius: 0;
+  }
+
+  /* Interactive rows: links, buttons and selectable options. */
+  :is(.nw-list-interactive .nw-list-item, .nw-list :is(a, button).nw-list-item) {
+    cursor: pointer;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  :is(.nw-list-interactive .nw-list-item, .nw-list :is(a, button).nw-list-item):hover:not(
+      [aria-disabled='true'],
+      :disabled
+    ) {
+    background-color: var(--nw-panel);
+  }
+  .nw-list-bordered
+    :is(.nw-list-interactive .nw-list-item, :is(a, button).nw-list-item):hover:not(
+      [aria-disabled='true'],
+      :disabled
+    ) {
+    background-color: var(--nw-panel-hover);
+  }
+  :is(.nw-list-interactive .nw-list-item, .nw-list :is(a, button).nw-list-item):active:not(
+      [aria-disabled='true'],
+      :disabled
+    ) {
+    background-color: var(--nw-panel-active);
+  }
+  :is(.nw-list-interactive .nw-list-item, .nw-list :is(a, button).nw-list-item):focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: calc(-1 * var(--nw-ring-width));
+  }
+  .nw-list .nw-list-item:is([aria-current], [aria-selected='true'], .nw-list-item-active) {
+    color: var(--_ink);
+    background-color: var(--_soft);
+  }
+  .nw-list
+    .nw-list-item:is([aria-current], [aria-selected='true'], .nw-list-item-active)
+    :is(.nw-list-item-title, .nw-list-item-icon) {
+    color: inherit;
+  }
+  .nw-list .nw-list-item:is([aria-disabled='true'], :disabled) {
+    color: var(--nw-fg-disabled);
+    cursor: not-allowed;
+  }
+  .nw-list
+    .nw-list-item:is([aria-disabled='true'], :disabled)
+    :is(.nw-list-item-title, .nw-list-item-description, .nw-list-item-icon, .nw-list-item-meta) {
+    color: inherit;
+  }
+
+  /* Markers: bullets and numbers in the intent ink; checks as a glyph. */
+  .nw-list-bullet,
+  .nw-list-ordered {
+    gap: var(--nw-space-2);
+    padding-inline-start: var(--nw-space-5);
+  }
+  .nw-list-bullet {
+    list-style: disc;
+  }
+  .nw-list-ordered {
+    list-style: decimal;
+  }
+  :is(.nw-list-bullet, .nw-list-ordered) > li {
+    display: list-item;
+    padding-inline-start: var(--nw-space-1);
+  }
+  :is(.nw-list-bullet, .nw-list-ordered) > li::marker {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    color: var(--_intent);
+  }
+  .nw-list-check {
+    gap: var(--nw-space-2);
+  }
+  .nw-list-check > li {
+    display: flex;
+    flex-direction: row;
+    gap: var(--nw-space-2-5);
+    align-items: flex-start;
+  }
+  .nw-list-check > li::before {
+    content: '';
+    flex: none;
+    inline-size: 1.2em;
+    block-size: 1.2em;
+    margin-block-start: calc((1lh - 1.2em) / 2);
+    background-color: var(--_intent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  /* Inline: items flow in a row. */
+  .nw-list-inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--nw-space-2) var(--nw-space-4);
+  }
+  .nw-list-inline > li {
+    flex-direction: row;
+  }
+
+  /* Intents color markers and the selected row. */
+  .nw-list-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-list-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-list-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-list-neutral {
+    --_intent: var(--nw-fg);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 12%, transparent);
+  }
+  .nw-list-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-list-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-list-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-list-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  /* Sizes */
+  .nw-list-xs {
+    --_py: var(--nw-space-1);
+    --_px: var(--nw-space-2);
+    --_fs: var(--nw-text-xs);
+  }
+  .nw-list-sm {
+    --_py: var(--nw-space-2);
+    --_px: var(--nw-space-2-5);
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-list-md {
+    --_py: var(--nw-space-3);
+    --_px: var(--nw-space-3);
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-list-lg {
+    --_py: var(--nw-space-4);
+    --_px: var(--nw-space-4);
+    --_fs: var(--nw-text-base);
+  }
+
+  /* Description list: terms in the mono eyebrow face beside their details. */
+  .nw-dl {
+    display: grid;
+    grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr);
+    gap: var(--nw-space-2) var(--nw-space-6);
+    margin: 0;
+    font-size: var(--nw-text-sm);
+    line-height: var(--nw-leading-snug);
+  }
+  .nw-dl > dt {
+    padding-block-start: var(--nw-space-0-5);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--nw-tracking-wider);
+    text-transform: uppercase;
+    color: var(--nw-fg-subtle);
+  }
+  .nw-dl > dd {
+    margin: 0;
+    min-inline-size: 0;
+    color: var(--nw-fg);
+    overflow-wrap: anywhere;
+  }
+  .nw-dl-stacked {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nw-space-1);
+  }
+  .nw-dl-stacked > dd + dt {
+    margin-block-start: var(--nw-space-3);
+  }
+  .nw-dl-divided {
+    row-gap: 0;
+  }
+  .nw-dl-divided > :is(dt, dd) {
+    padding-block: var(--nw-space-2-5);
+    border-block-start: 1px solid var(--nw-line);
+  }
+  .nw-dl-divided > :is(dt:first-child, dt:first-child + dd) {
+    border-block-start: 0;
+  }
+
+  @media (max-width: 40rem) {
+    .nw-dl:not(.nw-dl-stacked) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--nw-space-1);
+    }
+    .nw-dl:not(.nw-dl-stacked) > dd + dt {
+      margin-block-start: var(--nw-space-3);
+    }
+    .nw-dl-divided > dd {
+      border-block-start: 0;
+      padding-block-start: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-list-divided > * + *,
+    .nw-list-bordered,
+    .nw-list-bordered > * + *,
+    .nw-dl-divided > :is(dt, dd) {
+      border-color: CanvasText;
+    }
+    .nw-list .nw-list-item:is([aria-current], [aria-selected='true'], .nw-list-item-active) {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background-color: Highlight;
+    }
+    .nw-list .nw-list-item:is([aria-disabled='true'], :disabled) {
+      color: GrayText;
+    }
+    .nw-list-check > li::before {
+      background-color: CanvasText;
+    }
+  }
 }

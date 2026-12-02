@@ -1,2 +1,176 @@
+/* Alert: a message with one intent. Solid by default (the loud variant); soft for inline form and
+   panel messages, outline for a quiet one. No side stripe: the intent reads from the fill, the
+   icon and the title.
+   Markup: .nw-alert > .nw-alert-icon, .nw-alert-content (title + description), .nw-alert-actions.
+   The actions wrap under the content on a narrow screen instead of squeezing the text.
+   role='alert' for something that just happened, role='status' for a passive change. */
 @layer components {
+  .nw-alert {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+    --_pad: var(--nw-space-4);
+    --_fs: var(--nw-text-sm);
+    --_tint-ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_fill: var(--_intent);
+    --_line: transparent;
+    --_ink: var(--_on);
+    --_accent: var(--_on);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--nw-space-3);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--_pad);
+    border: 1px solid var(--_line);
+    border-radius: var(--nw-radius-md);
+    color: var(--_ink);
+    background-color: var(--_fill);
+    font-size: var(--_fs);
+    line-height: var(--nw-leading-normal);
+  }
+
+  /* Intents -------------------------------------------------------------------------------- */
+  .nw-alert-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-alert-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-alert-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-alert-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg-muted) 16%, transparent);
+  }
+  .nw-alert-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-alert-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-alert-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-alert-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  /* Variants ------------------------------------------------------------------------------- */
+  .nw-alert-solid {
+    --_fill: var(--_intent);
+    --_line: transparent;
+    --_ink: var(--_on);
+    --_accent: var(--_on);
+  }
+  .nw-alert-soft {
+    --_fill: var(--_soft);
+    --_line: color-mix(in oklab, var(--_intent) 35%, transparent);
+    --_ink: var(--nw-fg);
+    --_accent: var(--_tint-ink);
+  }
+  .nw-alert-outline {
+    --_fill: transparent;
+    --_line: var(--_intent);
+    --_ink: var(--nw-fg);
+    --_accent: var(--_intent);
+  }
+
+  /* Sizes ---------------------------------------------------------------------------------- */
+  .nw-alert-sm {
+    --_pad: var(--nw-space-3);
+    --_fs: var(--nw-text-xs);
+    gap: var(--nw-space-2);
+  }
+  .nw-alert-md {
+    --_pad: var(--nw-space-4);
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-alert-lg {
+    --_pad: var(--nw-space-5);
+    --_fs: var(--nw-text-base);
+  }
+
+  /* Parts ---------------------------------------------------------------------------------- */
+  .nw-alert-icon {
+    flex: none;
+    inline-size: var(--nw-space-5);
+    block-size: var(--nw-space-5);
+    /* Center the glyph on the first line of the title. */
+    margin-block: calc((1lh - var(--nw-space-5)) / 2);
+    color: var(--_accent);
+  }
+  .nw-alert-content {
+    display: grid;
+    gap: var(--nw-space-1);
+    flex: 1 1 18rem;
+    min-inline-size: 0;
+  }
+  .nw-alert-title {
+    margin: 0;
+    font-family: var(--nw-font-display);
+    font-size: var(--_fs);
+    font-weight: 600;
+    line-height: var(--nw-leading-snug);
+    letter-spacing: var(--nw-tracking-tight);
+    color: var(--_accent);
+  }
+  .nw-alert-description {
+    margin: 0;
+    color: inherit;
+  }
+  .nw-alert-description a {
+    color: inherit;
+    font-weight: 500;
+  }
+  .nw-alert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nw-space-2);
+    margin-inline-start: auto;
+  }
+  /* On a solid fill the on-intent ink is the only readable button ink. The extra intent class in
+     the negation keeps this below the specificity of a button's own intent class. */
+  .nw-alert-solid .nw-btn-ghost:not(.nw-btn-primary),
+  .nw-alert-solid .nw-btn-link:not(.nw-btn-primary),
+  .nw-alert:not(.nw-alert-soft, .nw-alert-outline) .nw-btn-ghost:not(.nw-btn-primary),
+  .nw-alert:not(.nw-alert-soft, .nw-alert-outline) .nw-btn-link:not(.nw-btn-primary) {
+    --_intent: var(--_on);
+    --_tint-ink: var(--_on);
+  }
+  .nw-alert-solid .nw-btn-outline:not(.nw-btn-primary),
+  .nw-alert:not(.nw-alert-soft, .nw-alert-outline) .nw-btn-outline:not(.nw-btn-primary) {
+    --_intent: var(--_on);
+    --_tint-ink: var(--_on);
+    --_soft: color-mix(in oklab, var(--_on) 24%, transparent);
+  }
+
+  @media (forced-colors: active) {
+    .nw-alert {
+      border-color: CanvasText;
+    }
+    .nw-alert-title,
+    .nw-alert-icon {
+      color: inherit;
+    }
+  }
 }

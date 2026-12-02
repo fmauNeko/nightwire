@@ -1,2 +1,197 @@
+/* Kbd: a keycap. <kbd class="nw-kbd">K</kbd>; a chord is a .nw-kbd-combo of keycaps joined by a
+   plus; a hotkey hint (.nw-hotkey) pairs a chord with its label. The 2px lower edge gives the cap
+   its depth and flattens when pressed. */
 @layer components {
+  .nw-kbd {
+    --_intent: var(--nw-fg);
+    --_soft: var(--nw-panel);
+    --_edge: var(--nw-line-strong);
+    --_fs: var(--nw-text-xs);
+    --_h: 1.75em;
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: var(--_h);
+    block-size: var(--_h);
+    padding-inline: var(--nw-space-1-5);
+    border: 1px solid var(--_edge);
+    border-block-end-width: 2px;
+    border-radius: var(--nw-radius-sm);
+    font-family: var(--nw-font-mono);
+    font-size: var(--_fs);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: var(--nw-tracking-wide);
+    color: var(--_intent);
+    background-color: var(--_soft);
+    vertical-align: middle;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      translate var(--nw-duration-instant) var(--nw-ease-standard),
+      border-width var(--nw-duration-instant) var(--nw-ease-standard),
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-kbd > svg {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+  /* Pressed: the cap travels one pixel and loses its lower edge. */
+  .nw-kbd:is([aria-pressed='true'], .nw-kbd-pressed, :active) {
+    translate: 0 1px;
+    border-block-end-width: 1px;
+    margin-block-end: 1px;
+    background-color: var(--nw-panel-active);
+  }
+  .nw-kbd:is([aria-disabled='true'], .nw-kbd-disabled) {
+    --_intent: var(--nw-fg-disabled);
+    --_edge: var(--nw-line);
+    background-color: var(--nw-canvas-subtle);
+  }
+
+  /* Intents: the cap takes the intent ink on its tint, with a tinted edge. */
+  .nw-kbd-primary {
+    --_intent: color-mix(in oklab, var(--nw-primary) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-primary-soft);
+    --_edge: color-mix(in oklab, var(--nw-primary) 50%, transparent);
+  }
+  .nw-kbd-secondary {
+    --_intent: color-mix(in oklab, var(--nw-secondary) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-secondary-soft);
+    --_edge: color-mix(in oklab, var(--nw-secondary) 50%, transparent);
+  }
+  .nw-kbd-tertiary {
+    --_intent: color-mix(in oklab, var(--nw-tertiary) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-tertiary-soft);
+    --_edge: color-mix(in oklab, var(--nw-tertiary) 50%, transparent);
+  }
+  .nw-kbd-neutral {
+    --_intent: var(--nw-fg);
+    --_soft: var(--nw-panel);
+    --_edge: var(--nw-line-strong);
+  }
+  .nw-kbd-info {
+    --_intent: color-mix(in oklab, var(--nw-info) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-info-soft);
+    --_edge: color-mix(in oklab, var(--nw-info) 50%, transparent);
+  }
+  .nw-kbd-success {
+    --_intent: color-mix(in oklab, var(--nw-success) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-success-soft);
+    --_edge: color-mix(in oklab, var(--nw-success) 50%, transparent);
+  }
+  .nw-kbd-warning {
+    --_intent: color-mix(in oklab, var(--nw-warning) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-warning-soft);
+    --_edge: color-mix(in oklab, var(--nw-warning) 50%, transparent);
+  }
+  .nw-kbd-danger {
+    --_intent: color-mix(in oklab, var(--nw-danger) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-danger-soft);
+    --_edge: color-mix(in oklab, var(--nw-danger) 50%, transparent);
+  }
+
+  /* Variants. solid: filled cap. outline: no fill. glow: lit cap, brighter when pressed. */
+  .nw-kbd-solid {
+    --_intent: var(--nw-on-primary);
+    --_soft: var(--nw-primary);
+    --_edge: color-mix(in oklab, var(--nw-primary) 60%, var(--nw-crust));
+  }
+  .nw-kbd-outline {
+    --_soft: transparent;
+  }
+  .nw-kbd-glow {
+    --nw-glow-color: var(--nw-primary);
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-kbd-glow:is([aria-pressed='true'], .nw-kbd-pressed, :active) {
+    box-shadow: var(--nw-glow-md);
+  }
+
+  /* Sizes */
+  .nw-kbd-xs {
+    --_fs: var(--nw-text-2xs);
+  }
+  .nw-kbd-sm {
+    --_fs: var(--nw-text-xs);
+  }
+  .nw-kbd-md {
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-kbd-lg {
+    --_fs: var(--nw-text-base);
+    --_h: 2em;
+  }
+
+  /* A chord: Ctrl + K. The plus is generated between caps. */
+  .nw-kbd-combo {
+    display: inline-flex;
+    gap: var(--nw-space-4);
+    align-items: center;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .nw-kbd-combo > .nw-kbd {
+    position: relative;
+  }
+  /* The plus fills the gap before this cap. */
+  .nw-kbd-combo > .nw-kbd + .nw-kbd::before {
+    content: '+';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-1 * var(--nw-space-4) - 1px);
+    display: grid;
+    place-items: center;
+    inline-size: var(--nw-space-4);
+    font-size: 0.85em;
+    color: var(--nw-fg-faint);
+  }
+  .nw-kbd-combo-plain > .nw-kbd + .nw-kbd::before {
+    content: none;
+  }
+
+  /* A hotkey hint: "Esc  Close". */
+  .nw-hotkey {
+    display: inline-flex;
+    gap: var(--nw-space-2);
+    align-items: center;
+    font-size: var(--nw-text-sm);
+    color: var(--nw-fg-muted);
+  }
+  .nw-hotkey-label {
+    white-space: nowrap;
+  }
+  .nw-hotkeys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nw-space-2) var(--nw-space-5);
+  }
+  .nw-hotkeys-vertical {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nw-kbd:is([aria-pressed='true'], .nw-kbd-pressed, :active) {
+      translate: none;
+      margin-block-end: 0;
+      border-block-end-width: 2px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-kbd {
+      border-color: CanvasText;
+      background: Canvas;
+      box-shadow: none;
+    }
+    .nw-kbd:is([aria-disabled='true'], .nw-kbd-disabled) {
+      color: GrayText;
+      border-color: GrayText;
+    }
+    .nw-kbd-solid {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background: Highlight;
+    }
+  }
 }

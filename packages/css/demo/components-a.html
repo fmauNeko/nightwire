@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="en" data-flavor="nocturne" data-accent="indigo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nightwire - Actions and forms</title>
+    <link rel="stylesheet" href="../dist/nightwire.css" />
+    <link rel="stylesheet" href="./demo.css" />
+    <script src="./demo.js"></script>
+  </head>
+  <body class="nw-grid-bg">
+    <header data-demo-header></header>
+
+    <!-- One icon set (Lucide geometry), referenced by <use> so no path is repeated. -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4M12 8h.01" />
+      </symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+        <path d="M12 9v4M12 17h.01" />
+      </symbol>
+      <symbol id="i-ok" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-error" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m15 9-6 6M9 9l6 6" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="13" height="13" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path
+          d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+        />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+      </symbol>
+      <symbol id="i-tune" viewBox="0 0 24 24">
+        <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></symbol>
+    </svg>
+    <style>
+      /* Lucide geometry is stroked. Set here so the demo's other inline SVG keeps its own paint. */
+      svg:has(> use) {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+
+    <main class="demo-main">
+      <section class="demo-section" aria-labelledby="buttons">
+        <header>
+          <p class="nw-eyebrow">01 / Buttons</p>
+          <h2 id="buttons">Buttons</h2>
+          <p class="nw-text-muted">
+            <code>.nw-btn</code> is solid, primary and md by default. An intent class sets the
+            palette, a variant class the paint, a size class the geometry. Hover a row, press a
+            button, tab to it: the box never changes size.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Intents, solid</h3>
+          <div class="demo-row">
+            <button class="nw-btn" type="button">Primary</button>
+            <button class="nw-btn nw-btn-secondary" type="button">Secondary</button>
+            <button class="nw-btn nw-btn-tertiary" type="button">Tertiary</button>
+            <button class="nw-btn nw-btn-neutral" type="button">Neutral</button>
+            <button class="nw-btn nw-btn-info" type="button">Info</button>
+            <button class="nw-btn nw-btn-success" type="button">Success</button>
+            <button class="nw-btn nw-btn-warning" type="button">Warning</button>
+            <button class="nw-btn nw-btn-danger" type="button">Danger</button>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Variants</h3>
+          <div class="demo-stack">
+            <div class="demo-row">
+              <span class="demo-label">solid</span>
+              <button class="nw-btn nw-btn-solid" type="button">Deploy</button>
+              <button class="nw-btn nw-btn-solid nw-btn-danger" type="button">Delete</button>
+              <button class="nw-btn nw-btn-solid nw-btn-neutral" type="button">Archive</button>
+            </div>
+            <div class="demo-row">
+              <span class="demo-label">soft</span>
+              <button class="nw-btn nw-btn-soft" type="button">Deploy</button>
+              <button class="nw-btn nw-btn-soft nw-btn-success" type="button">Approve</button>
+              <button class="nw-btn nw-btn-soft nw-btn-danger" type="button">Delete</button>
+              <button class="nw-btn nw-btn-soft nw-btn-neutral" type="button">Archive</button>
+            </div>
+            <div class="demo-row">
+              <span class="demo-label">outline</span>
+              <button class="nw-btn nw-btn-outline" type="button">Deploy</button>
+              <button class="nw-btn nw-btn-outline nw-btn-secondary" type="button">Preview</button>
+              <button class="nw-btn nw-btn-outline nw-btn-danger" type="button">Delete</button>
+              <button class="nw-btn nw-btn-outline nw-btn-neutral" type="button">Archive</button>
+            </div>
+            <div class="demo-row">
+              <span class="demo-label">ghost</span>
+              <button class="nw-btn nw-btn-ghost" type="button">Deploy</button>
+              <button class="nw-btn nw-btn-ghost nw-btn-neutral" type="button">Archive</button>
+              <button class="nw-btn nw-btn-ghost nw-btn-danger" type="button">Delete</button>
+            </div>
+            <div class="demo-row">
+              <span class="demo-label">link</span>
+              <button class="nw-btn nw-btn-link" type="button">Read the logs</button>
+              <button class="nw-btn nw-btn-link nw-btn-danger" type="button">Revoke access</button>
+            </div>
+            <div class="demo-row">
+              <span class="demo-label">wire</span>
+              <button class="nw-btn nw-btn-wire" type="button">
+                Open console
+                <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+              </button>
+              <button class="nw-btn nw-btn-wire nw-btn-sm" type="button">Small wire</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Sizes and icon buttons</h3>
+          <div class="demo-row">
+            <button class="nw-btn nw-btn-xs" type="button">Extra small</button>
+            <button class="nw-btn nw-btn-sm" type="button">Small</button>
+            <button class="nw-btn nw-btn-md" type="button">Medium</button>
+            <button class="nw-btn nw-btn-lg" type="button">Large</button>
+          </div>
+          <div class="demo-row">
+            <button class="nw-btn nw-btn-xs" type="button">
+              <svg aria-hidden="true"><use href="#i-plus" /></svg>
+              Add node
+            </button>
+            <button class="nw-btn nw-btn-lg nw-btn-wire" type="button">
+              <svg aria-hidden="true"><use href="#i-bolt" /></svg>
+              Jack in
+            </button>
+            <button class="nw-btn nw-btn-icon nw-btn-xs" type="button" aria-label="Add">
+              <svg aria-hidden="true"><use href="#i-plus" /></svg>
+            </button>
+            <button
+              class="nw-btn nw-btn-icon nw-btn-sm nw-btn-outline"
+              type="button"
+              aria-label="Copy"
+            >
+              <svg aria-hidden="true"><use href="#i-copy" /></svg>
+            </button>
+            <button
+              class="nw-btn nw-btn-icon nw-btn-md nw-btn-ghost"
+              type="button"
+              aria-label="Tune"
+            >
+              <svg aria-hidden="true"><use href="#i-tune" /></svg>
+            </button>
+            <button
+              class="nw-btn nw-btn-icon nw-btn-lg nw-btn-soft nw-btn-danger"
+              type="button"
+              aria-label="Delete"
+            >
+              <svg aria-hidden="true"><use href="#i-trash" /></svg>
+            </button>
+          </div>
+          <button
+            class="nw-btn nw-btn-block nw-btn-soft"
+            type="button"
+            style="max-inline-size: 24rem"
+          >
+            Block button
+          </button>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">States</h3>
+          <div class="demo-stack">
+            <div class="demo-spec">
+              <span class="demo-label">:disabled</span>
+              <div class="demo-row">
+                <button class="nw-btn" type="button" disabled>Solid</button>
+                <button class="nw-btn nw-btn-soft" type="button" disabled>Soft</button>
+                <button class="nw-btn nw-btn-outline" type="button" disabled>Outline</button>
+                <button class="nw-btn nw-btn-link" type="button" disabled>Link</button>
+                <button class="nw-btn nw-btn-wire" type="button" disabled>Wire</button>
+              </div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">aria-disabled</span>
+              <div class="demo-row">
+                <button class="nw-btn" type="button" aria-disabled="true">Still focusable</button>
+                <button class="nw-btn nw-btn-ghost" type="button" aria-disabled="true">
+                  Ghost
+                </button>
+              </div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">aria-busy</span>
+              <div class="demo-row">
+                <button class="nw-btn" type="button" aria-busy="true">Deploying</button>
+                <button class="nw-btn nw-btn-outline" type="button" aria-busy="true">
+                  Deploying
+                </button>
+                <button class="nw-btn nw-btn-soft nw-btn-success" type="button" aria-busy="true">
+                  Saving
+                </button>
+              </div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">aria-pressed</span>
+              <div class="demo-row">
+                <button class="nw-btn" type="button" aria-pressed="true">Solid</button>
+                <button class="nw-btn nw-btn-soft" type="button" aria-pressed="true">Soft</button>
+                <button class="nw-btn nw-btn-outline" type="button" aria-pressed="true">
+                  Outline
+                </button>
+                <button class="nw-btn nw-btn-ghost" type="button" aria-pressed="true">Ghost</button>
+              </div>
+            </div>
+            <div class="demo-spec">
+              <span class="demo-label">aria-expanded</span>
+              <div class="demo-row">
+                <button class="nw-btn nw-btn-outline" type="button" aria-expanded="true">
+                  Filters
+                  <svg aria-hidden="true"><use href="#i-down" /></svg>
+                </button>
+                <button class="nw-btn nw-btn-ghost" type="button" data-state="open">
+                  Open menu
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Cut corners and glow, opt in</h3>
+          <p class="nw-text-muted nw-text-sm">
+            <code>.nw-btn-cut</code> chamfers the top-right and bottom-left corners;
+            <code>.nw-btn-glow</code> gives a resting bloom. On a cut surface the bloom is a
+            drop-shadow, so it follows the chamfer. <code>--nw-cut</code> sets the size inline.
+          </p>
+          <div class="demo-row">
+            <button class="nw-btn nw-btn-cut" type="button">Cut</button>
+            <button class="nw-btn nw-btn-cut nw-btn-soft" type="button">Cut soft</button>
+            <button class="nw-btn nw-btn-cut nw-btn-outline" type="button">Cut outline</button>
+            <button class="nw-btn nw-btn-cut nw-btn-wire" type="button">Cut wire</button>
+            <button class="nw-btn nw-btn-cut nw-btn-sm" type="button" style="--nw-cut: 4px">
+              Small, 4px
+            </button>
+            <button class="nw-btn nw-btn-cut nw-btn-glow" type="button">Cut glow</button>
+            <button class="nw-btn nw-btn-cut" type="button" disabled>Cut disabled</button>
+            <button class="nw-btn nw-btn-glow nw-btn-success" type="button">Resting glow</button>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Button group</h3>
+          <div class="demo-row">
+            <div class="nw-btn-group" role="group" aria-label="Range">
+              <button class="nw-btn nw-btn-sm" type="button">Day</button>
+              <button class="nw-btn nw-btn-sm" type="button" aria-pressed="true">Week</button>
+              <button class="nw-btn nw-btn-sm" type="button">Month</button>
+            </div>
+            <div class="nw-btn-group" role="group" aria-label="Alignment">
+              <button class="nw-btn nw-btn-outline" type="button">Left</button>
+              <button class="nw-btn nw-btn-outline" type="button">Center</button>
+              <button class="nw-btn nw-btn-outline" type="button">Right</button>
+            </div>
+            <div class="nw-btn-group" role="group" aria-label="Export">
+              <button class="nw-btn nw-btn-soft" type="button">Export</button>
+              <button
+                class="nw-btn nw-btn-soft nw-btn-icon"
+                type="button"
+                aria-label="Download export"
+              >
+                <svg aria-hidden="true"><use href="#i-download" /></svg>
+              </button>
+            </div>
+            <div class="nw-btn-group" role="group" aria-label="Cut group">
+              <button class="nw-btn nw-btn-cut nw-btn-outline" type="button">One</button>
+              <button class="nw-btn nw-btn-cut nw-btn-outline" type="button">Two</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="badges">
+        <header>
+          <p class="nw-eyebrow">02 / Badges</p>
+          <h2 id="badges">Badges</h2>
+          <p class="nw-text-muted">
+            A badge states a status, a count or a category. It is not a button; use a chip or a
+            button when it does something.
+          </p>
+        </header>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Intents and variants</h3>
+          <div class="demo-row">
+            <span class="nw-badge">Primary</span>
+            <span class="nw-badge nw-badge-secondary">Secondary</span>
+            <span class="nw-badge nw-badge-tertiary">Tertiary</span>
+            <span class="nw-badge nw-badge-neutral">Neutral</span>
+            <span class="nw-badge nw-badge-info">Info</span>
+            <span class="nw-badge nw-badge-success">Success</span>
+            <span class="nw-badge nw-badge-warning">Warning</span>
+            <span class="nw-badge nw-badge-danger">Danger</span>
+          </div>
+          <div class="demo-row">
+            <span class="nw-badge nw-badge-soft">Soft</span>
+            <span class="nw-badge nw-badge-soft nw-badge-secondary">Soft</span>
+            <span class="nw-badge nw-badge-soft nw-badge-neutral">Soft</span>
+            <span class="nw-badge nw-badge-soft nw-badge-info">Soft</span>
+            <span class="nw-badge nw-badge-soft nw-badge-success">Soft</span>
+            <span class="nw-badge nw-badge-soft nw-badge-warning">Soft</span>
+            <span class="nw-badge nw-badge-soft nw-badge-danger">Soft</span>
+          </div>
+          <div class="demo-row">
+            <span class="nw-badge nw-badge-outline">Outline</span>
+            <span class="nw-badge nw-badge-outline nw-badge-tertiary">Outline</span>
+            <span class="nw-badge nw-badge-outline nw-badge-neutral">Outline</span>
+            <span class="nw-badge nw-badge-outline nw-badge-success">Outline</span>
+            <span class="nw-badge nw-badge-outline nw-badge-danger">Outline</span>
+          </div>
+        </div>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Sizes, dots and counts</h3>
+          <div class="demo-row">
+            <span class="nw-badge nw-badge-xs nw-badge-soft">Extra small</span>
+            <span class="nw-badge nw-badge-sm nw-badge-soft">Small</span>
+            <span class="nw-badge nw-badge-md nw-badge-soft">Medium</span>
+            <span class="nw-badge nw-badge-lg nw-badge-soft">Large</span>
+          </div>
+          <div class="demo-row">
+            <span class="nw-badge nw-badge-soft nw-badge-success nw-badge-dot">Online</span>
+            <span class="nw-badge nw-badge-soft nw-badge-warning nw-badge-dot">Degraded</span>
+            <span class="nw-badge nw-badge-soft nw-badge-danger nw-badge-dot nw-badge-pulse">
+              Relay lost
+            </span>
+            <span class="nw-badge nw-badge-outline nw-badge-dot">Idle</span>
+            <span class="nw-badge nw-badge-round nw-badge-info">Round</span>
+            <span class="nw-badge nw-badge-count nw-badge-danger">4</span>
+            <span class="nw-badge nw-badge-count nw-badge-soft">12</span>
+            <span class="nw-badge nw-badge-soft">
+              <svg aria-hidden="true"><use href="#i-bolt" /></svg>
+              12 ms
+            </span>
+          </div>
+        </div>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Interactive badges</h3>
+          <div class="demo-row">
+            <a class="nw-badge nw-badge-soft" href="#badges">Link badge</a>
+            <button class="nw-badge nw-badge-outline" type="button">Button badge</button>
+            <button class="nw-badge nw-badge-soft" type="button" disabled>Disabled</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="chips">
+        <header>
+          <p class="nw-eyebrow">03 / Chips</p>
+          <h2 id="chips">Chips</h2>
+          <p class="nw-text-muted">
+            Chips filter, select or hold a removable value. Rest is quiet; the selected state
+            carries the intent. Click the toggle chips, or use the label chips: those are real
+            checkboxes and radios and need no script.
+          </p>
+        </header>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Toggle chips</h3>
+          <div class="demo-row" data-chip-group>
+            <button class="nw-chip" type="button" aria-pressed="true">
+              <span class="nw-chip-check" aria-hidden="true"></span>
+              Solid
+            </button>
+            <button class="nw-chip nw-chip-soft" type="button" aria-pressed="true">
+              <span class="nw-chip-check" aria-hidden="true"></span>
+              Soft
+            </button>
+            <button class="nw-chip nw-chip-outline" type="button" aria-pressed="true">
+              <span class="nw-chip-check" aria-hidden="true"></span>
+              Outline
+            </button>
+            <button class="nw-chip" type="button" aria-pressed="false">Unselected</button>
+            <button class="nw-chip nw-chip-secondary" type="button" aria-pressed="true">
+              Secondary
+            </button>
+            <button class="nw-chip nw-chip-soft nw-chip-success" type="button" aria-pressed="true">
+              Success
+            </button>
+            <button
+              class="nw-chip nw-chip-outline nw-chip-danger"
+              type="button"
+              aria-pressed="true"
+            >
+              Danger
+            </button>
+            <button class="nw-chip nw-chip-neutral" type="button" aria-pressed="true">
+              Neutral
+            </button>
+          </div>
+        </div>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Label chips, native input</h3>
+          <div class="demo-row">
+            <label class="nw-chip nw-chip-soft">
+              <input type="checkbox" checked />
+              <span class="nw-chip-check" aria-hidden="true"></span>
+              Checkbox chip
+            </label>
+            <label class="nw-chip nw-chip-soft">
+              <input type="checkbox" />
+              <span class="nw-chip-check" aria-hidden="true"></span>
+              Unchecked
+            </label>
+            <label class="nw-chip nw-chip-soft nw-chip-info">
+              <input type="radio" name="chip-demo" checked />
+              Radio A
+            </label>
+            <label class="nw-chip nw-chip-soft nw-chip-info">
+              <input type="radio" name="chip-demo" />
+              Radio B
+            </label>
+            <label class="nw-chip nw-chip-soft">
+              <input type="checkbox" disabled />
+              Disabled
+            </label>
+            <label class="nw-chip nw-chip-soft">
+              <input type="checkbox" checked disabled />
+              Checked disabled
+            </label>
+          </div>
+        </div>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Removable values and sizes</h3>
+          <div class="demo-row">
+            <span class="nw-chip nw-chip-soft">
+              flavor: nocturne
+              <button
+                class="nw-chip-remove"
+                type="button"
+                aria-label="Remove flavor nocturne"
+              ></button>
+            </span>
+            <span class="nw-chip nw-chip-outline nw-chip-tertiary">
+              region: eu-night
+              <button class="nw-chip-remove" type="button" aria-label="Remove region"></button>
+            </span>
+            <span class="nw-chip" aria-selected="true">
+              accent: indigo
+              <button class="nw-chip-remove" type="button" aria-label="Remove accent"></button>
+            </span>
+            <span class="nw-chip" aria-disabled="true">
+              locked
+              <button
+                class="nw-chip-remove"
+                type="button"
+                aria-label="Remove locked"
+                disabled
+              ></button>
+            </span>
+          </div>
+          <div class="demo-row">
+            <span class="nw-chip nw-chip-xs nw-chip-soft">Extra small</span>
+            <span class="nw-chip nw-chip-sm nw-chip-soft">Small</span>
+            <span class="nw-chip nw-chip-md nw-chip-soft">Medium</span>
+            <span class="nw-chip nw-chip-lg nw-chip-soft">Large</span>
+            <a class="nw-chip nw-chip-sm" href="#chips">Link chip</a>
+            <button class="nw-chip nw-chip-sm" type="button" disabled>Disabled</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="cards">
+        <header>
+          <p class="nw-eyebrow">04 / Cards</p>
+          <h2 id="cards">Cards</h2>
+          <p class="nw-text-muted">
+            One padded surface with a grid gap: content can go straight in, or use the header,
+            title, description, body and footer parts. An intent class stays invisible until the
+            card is interactive or soft.
+          </p>
+        </header>
+        <div class="demo-grid" style="--demo-tile: 17rem">
+          <article class="nw-card">
+            <h3 class="nw-card-title">Relay 07</h3>
+            <p class="nw-card-description">
+              Default card: panel fill, hairline, small shadow, medium padding.
+            </p>
+            <p class="nw-text-sm nw-text-muted">Uptime 99.98% over the last 30 nights.</p>
+            <div class="nw-card-footer">
+              <button class="nw-btn nw-btn-sm" type="button">Open</button>
+              <button class="nw-btn nw-btn-sm nw-btn-ghost" type="button">Logs</button>
+            </div>
+          </article>
+          <article class="nw-card nw-card-soft nw-card-secondary">
+            <h3 class="nw-card-title">Soft variant</h3>
+            <p class="nw-card-description">
+              A wash of the card's intent with a 1px tinted edge. Body text stays in foreground ink.
+            </p>
+            <div class="nw-card-footer">
+              <span class="nw-badge nw-badge-soft nw-badge-secondary">secondary</span>
+            </div>
+          </article>
+          <article class="nw-card nw-card-outline">
+            <div class="nw-card-header">
+              <h3 class="nw-card-title">Outline</h3>
+              <span class="nw-badge nw-badge-xs nw-badge-outline">draft</span>
+            </div>
+            <p class="nw-card-description">Transparent fill, strong hairline, no shadow.</p>
+            <div class="nw-card-body">
+              <p>The header row wraps its action under the title on a narrow card.</p>
+            </div>
+          </article>
+          <article class="nw-card nw-card-ghost">
+            <h3 class="nw-card-title">Ghost</h3>
+            <p class="nw-card-description">
+              No fill, no border, no inline padding. For a section that only needs the gap.
+            </p>
+          </article>
+          <a class="nw-card nw-card-interactive" href="#cards">
+            <h3 class="nw-card-title">Interactive card</h3>
+            <p class="nw-card-description">
+              A link card: hover lifts it and lights the edge, focus shows the ring, active settles
+              it back.
+            </p>
+            <div class="nw-card-footer">
+              <span class="nw-badge nw-badge-soft nw-badge-dot nw-badge-success">live</span>
+            </div>
+          </a>
+          <button
+            class="nw-card nw-card-interactive nw-card-info"
+            type="button"
+            aria-pressed="true"
+          >
+            <h3 class="nw-card-title">Selected</h3>
+            <p class="nw-card-description">
+              aria-pressed, aria-selected or data-state='on' paints a tonal wash with a 1px intent
+              edge. This one is a button.
+            </p>
+          </button>
+          <article class="nw-card nw-card-sm">
+            <h3 class="nw-card-title">Small padding</h3>
+            <p class="nw-card-description">nw-card-sm, tighter gap and radius.</p>
+          </article>
+          <article class="nw-card nw-card-lg">
+            <h3 class="nw-card-title">Large padding</h3>
+            <p class="nw-card-description">nw-card-lg for a hero panel or a settings page.</p>
+            <div class="nw-card-footer nw-card-footer-divided nw-card-footer-end">
+              <button class="nw-btn nw-btn-sm nw-btn-ghost" type="button">Cancel</button>
+              <button class="nw-btn nw-btn-sm" type="button">Save</button>
+            </div>
+          </article>
+          <article class="nw-card nw-card-cut">
+            <h3 class="nw-card-title">Cut card</h3>
+            <p class="nw-card-description">
+              nw-card-cut. The surface is painted, not clipped, so a glow survives.
+            </p>
+          </article>
+          <article class="nw-card nw-card-cut nw-card-wire nw-card-glow">
+            <h3 class="nw-card-title">Cut, wire and glow</h3>
+            <p class="nw-card-description">
+              The signature panel: chamfer, gradient edge, bloom along the chamfer.
+            </p>
+          </article>
+          <article class="nw-card" aria-disabled="true">
+            <h3 class="nw-card-title">Disabled</h3>
+            <p class="nw-card-description">aria-disabled on an interactive card.</p>
+          </article>
+          <article class="nw-card nw-card-sm">
+            <h3 class="nw-card-title">Media</h3>
+            <p class="nw-card-description">Media below the text, full bleed.</p>
+            <svg
+              class="nw-card-media"
+              viewBox="0 0 320 180"
+              role="img"
+              aria-label="Relay signal trace"
+              preserveAspectRatio="none"
+            >
+              <rect width="320" height="180" fill="var(--nw-canvas-sunken)" />
+              <path
+                d="M0 120h60l20-60 20 90 20-120 20 150 20-90 20 30h140"
+                fill="none"
+                stroke="var(--nw-primary)"
+                stroke-width="2"
+              />
+              <path d="M0 150h320" stroke="var(--nw-secondary)" stroke-width="1" />
+            </svg>
+          </article>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="alerts">
+        <header>
+          <p class="nw-eyebrow">05 / Alerts</p>
+          <h2 id="alerts">Alerts</h2>
+          <p class="nw-text-muted">
+            One intent per message. Solid is the loud default, soft is for inline panel messages,
+            outline for a quiet one. No side stripe: the fill, the icon and the title carry it.
+          </p>
+        </header>
+        <div class="demo-stack">
+          <div class="nw-alert" role="alert">
+            <svg class="nw-alert-icon" aria-hidden="true"><use href="#i-info" /></svg>
+            <div class="nw-alert-content">
+              <p class="nw-alert-title">Solid info, the default</p>
+              <p class="nw-alert-description">
+                A scheduled maintenance window opens at 02:00 UTC. Reads and writes keep working.
+              </p>
+            </div>
+            <div class="nw-alert-actions">
+              <button class="nw-btn nw-btn-sm nw-btn-ghost" type="button">Dismiss</button>
+            </div>
+          </div>
+          <div class="nw-alert nw-alert-soft nw-alert-success" role="status">
+            <svg class="nw-alert-icon" aria-hidden="true"><use href="#i-ok" /></svg>
+            <div class="nw-alert-content">
+              <p class="nw-alert-title">Soft success</p>
+              <p class="nw-alert-description">Node 07 rejoined the grid with all 128 shards.</p>
+            </div>
+          </div>
+          <div class="nw-alert nw-alert-soft nw-alert-warning" role="alert">
+            <svg class="nw-alert-icon" aria-hidden="true"><use href="#i-warn" /></svg>
+            <div class="nw-alert-content">
+              <p class="nw-alert-title">Soft warning, with an action</p>
+              <p class="nw-alert-description">
+                Certificate for relay-07 expires in 6 days. Rotate it before the next window.
+              </p>
+            </div>
+            <div class="nw-alert-actions">
+              <button class="nw-btn nw-btn-sm nw-btn-outline nw-btn-warning" type="button">
+                Rotate
+              </button>
+              <button class="nw-btn nw-btn-sm nw-btn-ghost" type="button">Later</button>
+            </div>
+          </div>
+          <div class="nw-alert nw-alert-outline nw-alert-danger" role="alert">
+            <svg class="nw-alert-icon" aria-hidden="true"><use href="#i-error" /></svg>
+            <div class="nw-alert-content">
+              <p class="nw-alert-title">Outline danger</p>
+              <p class="nw-alert-description">
+                Three shards failed their checksum. <a href="#alerts">Open the incident</a>.
+              </p>
+            </div>
+          </div>
+          <div class="demo-cols">
+            <div class="nw-alert nw-alert-sm nw-alert-soft" role="status">
+              <div class="nw-alert-content">
+                <p class="nw-alert-title">Small, no icon</p>
+                <p class="nw-alert-description">For a dense settings panel.</p>
+              </div>
+            </div>
+            <div class="nw-alert nw-alert-lg nw-alert-secondary" role="status">
+              <div class="nw-alert-content">
+                <p class="nw-alert-title">Large, secondary</p>
+                <p class="nw-alert-description">
+                  Actions wrap under the text instead of squeezing it on a phone.
+                </p>
+              </div>
+              <div class="nw-alert-actions">
+                <button class="nw-btn nw-btn-sm nw-btn-link" type="button">Details</button>
+              </div>
+            </div>
+          </div>
+          <div class="demo-row">
+            <span class="nw-alert nw-alert-sm nw-alert-soft nw-alert-neutral" role="status">
+              <span class="nw-alert-content"><span class="nw-alert-title">Neutral</span></span>
+            </span>
+            <span class="nw-alert nw-alert-sm nw-alert-soft nw-alert-primary" role="status">
+              <span class="nw-alert-content"><span class="nw-alert-title">Primary</span></span>
+            </span>
+            <span class="nw-alert nw-alert-sm nw-alert-soft nw-alert-tertiary" role="status">
+              <span class="nw-alert-content"><span class="nw-alert-title">Tertiary</span></span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="fields">
+        <header>
+          <p class="nw-eyebrow">06 / Fields</p>
+          <h2 id="fields">Fields, inputs and textareas</h2>
+          <p class="nw-text-muted">
+            A field is a label, a control, a hint and an error. The error appears only while the
+            control is invalid. Text controls share one well with selects, so an intent or a size
+            means the same thing on each.
+          </p>
+        </header>
+        <div class="demo-cols">
+          <div class="demo-stack">
+            <div class="nw-field">
+              <label class="nw-label" for="f-handle">Handle</label>
+              <input
+                class="nw-input"
+                id="f-handle"
+                placeholder="night-owl"
+                aria-describedby="f-handle-hint"
+              />
+              <p class="nw-field-hint" id="f-handle-hint">
+                Lowercase letters, digits and dashes. 3 to 24 characters.
+              </p>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label nw-label-required" for="f-key">Access key</label>
+              <input class="nw-input" id="f-key" value="nw_live_9f27c1" readonly />
+              <p class="nw-field-hint">Read-only: a dashed border and no fill.</p>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="f-bad">Callsign</label>
+              <input
+                class="nw-input"
+                id="f-bad"
+                value="a"
+                aria-invalid="true"
+                aria-describedby="f-bad-error"
+              />
+              <p class="nw-field-error" id="f-bad-error">
+                <svg aria-hidden="true"><use href="#i-error" /></svg>
+                Callsign needs at least 3 characters.
+              </p>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="f-off">Decommissioned relay</label>
+              <input class="nw-input" id="f-off" value="relay-00" disabled />
+              <p class="nw-field-hint">Disabled: quiet fill, disabled ink, no hover.</p>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="f-ghost">Inline rename</label>
+              <input class="nw-input nw-input-ghost" id="f-ghost" value="Ghost input" />
+            </div>
+          </div>
+          <div class="demo-stack">
+            <div class="nw-field nw-field-sm">
+              <label class="nw-label" for="f-sm">Small field</label>
+              <input class="nw-input nw-input-sm" id="f-sm" placeholder="nw-input-sm" />
+            </div>
+            <div class="nw-field nw-field-lg">
+              <label class="nw-label" for="f-lg">Large field</label>
+              <input class="nw-input nw-input-lg" id="f-lg" placeholder="nw-input-lg" />
+            </div>
+            <div class="demo-row">
+              <input class="nw-input nw-input-xs" aria-label="Extra small" placeholder="xs" />
+              <input class="nw-input nw-input-md" aria-label="Medium" placeholder="md" />
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="f-intent-success">Verified</label>
+              <input class="nw-input nw-input-success" id="f-intent-success" value="signed" />
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="f-intent-warning">Expiring</label>
+              <input class="nw-input nw-input-warning" id="f-intent-warning" value="6 days left" />
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="f-notes">Notes</label>
+              <textarea
+                class="nw-input"
+                id="f-notes"
+                rows="3"
+                placeholder="A textarea is the same well without the fixed height."
+              ></textarea>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="f-count">Shards</label>
+              <input
+                class="nw-input"
+                id="f-count"
+                type="number"
+                min="1"
+                max="128"
+                value="128"
+                style="max-inline-size: 10rem"
+              />
+              <p class="nw-field-hint">Numeric controls use tabular figures.</p>
+            </div>
+          </div>
+        </div>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Input groups</h3>
+          <div class="demo-cols">
+            <div class="nw-input-group">
+              <span class="nw-input-addon">
+                <svg aria-hidden="true"><use href="#i-search" /></svg>
+              </span>
+              <input class="nw-input" aria-label="Search nodes" placeholder="Search nodes" />
+              <button class="nw-btn" type="button">Search</button>
+            </div>
+            <div class="nw-input-group">
+              <span class="nw-input-addon">https://</span>
+              <input class="nw-input" aria-label="Endpoint" value="relay-07.nightwire" />
+              <span class="nw-input-addon">:9443</span>
+            </div>
+            <div class="nw-input-group nw-input-group-sm">
+              <span class="nw-input-addon">key</span>
+              <input class="nw-input" aria-label="Key" value="nw_live_9f27c1" />
+              <button class="nw-btn nw-btn-outline" type="button" aria-label="Copy key">
+                <svg aria-hidden="true"><use href="#i-copy" /></svg>
+              </button>
+            </div>
+            <div class="nw-input-group nw-input-group-lg">
+              <input class="nw-input" aria-label="Large group" placeholder="Large group" />
+              <button class="nw-btn nw-btn-wire" type="button">Connect</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="selects">
+        <header>
+          <p class="nw-eyebrow">07 / Selects</p>
+          <h2 id="selects">Selects</h2>
+          <p class="nw-text-muted">
+            A native select keeps its own popup, which the browser owns. The same class also styles
+            a custom listbox trigger, where aria-expanded and data-state describe it.
+          </p>
+        </header>
+        <div class="demo-cols">
+          <div class="demo-stack">
+            <div class="nw-field">
+              <label class="nw-label" for="s-flavor">Flavor</label>
+              <select class="nw-select" id="s-flavor">
+                <option>abyss</option>
+                <option selected>nocturne</option>
+                <option>twilight</option>
+                <option>lumen</option>
+              </select>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="s-placeholder">Region</label>
+              <select class="nw-select" id="s-placeholder" data-placeholder>
+                <option>Pick a region</option>
+              </select>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="s-invalid">Shard count</label>
+              <select class="nw-select" id="s-invalid" aria-invalid="true">
+                <option>0 shards</option>
+              </select>
+              <p class="nw-field-error">Pick at least one shard.</p>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="s-disabled">Locked flavor</label>
+              <select class="nw-select" id="s-disabled" disabled>
+                <option>nocturne</option>
+              </select>
+            </div>
+          </div>
+          <div class="demo-stack">
+            <div class="demo-row">
+              <select class="nw-select nw-select-xs" aria-label="Extra small select">
+                <option>xs</option>
+              </select>
+              <select class="nw-select nw-select-sm" aria-label="Small select">
+                <option>sm</option>
+              </select>
+              <select class="nw-select nw-select-lg" aria-label="Large select">
+                <option>lg</option>
+              </select>
+            </div>
+            <select class="nw-select nw-select-success" aria-label="Success select">
+              <option>Healthy</option>
+            </select>
+            <button class="nw-select" type="button" aria-expanded="true" aria-haspopup="listbox">
+              Open listbox trigger
+              <svg aria-hidden="true"><use href="#i-down" /></svg>
+            </button>
+            <button class="nw-select" type="button" data-state="open" data-placeholder>
+              Placeholder trigger
+              <svg aria-hidden="true"><use href="#i-down" /></svg>
+            </button>
+            <div class="nw-field">
+              <label class="nw-label" for="s-multi">Channels, multiple</label>
+              <select class="nw-select" id="s-multi" multiple size="4">
+                <option selected>relay</option>
+                <option>uplink</option>
+                <option selected>telemetry</option>
+                <option>archive</option>
+                <option disabled>offline</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="choices">
+        <header>
+          <p class="nw-eyebrow">08 / Choices</p>
+          <h2 id="choices">Checkboxes and radios</h2>
+          <p class="nw-text-muted">
+            Drawn on the native input, so keyboard and assistive technology keep working. Wrap one
+            in <code>.nw-label</code> to make its text clickable; the control aligns to the first
+            line. The hit area is larger than the visible box.
+          </p>
+        </header>
+        <div class="demo-cols">
+          <fieldset class="nw-field-group">
+            <legend class="nw-field-legend">Channels</legend>
+            <label class="nw-label">
+              <input class="nw-checkbox" type="checkbox" checked />
+              <span class="nw-label-text">Telemetry</span>
+            </label>
+            <label class="nw-label">
+              <input class="nw-checkbox" type="checkbox" />
+              <span class="nw-label-text">Archive</span>
+            </label>
+            <label class="nw-label">
+              <input class="nw-checkbox" type="checkbox" data-indeterminate />
+              <span class="nw-label-text">
+                Partial selection
+                <span class="nw-field-hint">Indeterminate, set by the page.</span>
+              </span>
+            </label>
+            <label class="nw-label">
+              <input class="nw-checkbox" type="checkbox" aria-invalid="true" />
+              <span class="nw-label-text">Required, not accepted</span>
+            </label>
+            <label class="nw-label">
+              <input class="nw-checkbox" type="checkbox" disabled />
+              <span class="nw-label-text">Disabled</span>
+            </label>
+            <label class="nw-label">
+              <input class="nw-checkbox" type="checkbox" checked disabled />
+              <span class="nw-label-text">Checked disabled</span>
+            </label>
+          </fieldset>
+          <fieldset class="nw-field-group">
+            <legend class="nw-field-legend">Routing</legend>
+            <label class="nw-label">
+              <input class="nw-radio" type="radio" name="route" checked />
+              <span class="nw-label-text">Nearest relay</span>
+            </label>
+            <label class="nw-label">
+              <input class="nw-radio" type="radio" name="route" />
+              <span class="nw-label-text">Fastest path</span>
+            </label>
+            <label class="nw-label">
+              <input class="nw-radio" type="radio" name="route" disabled />
+              <span class="nw-label-text">Manual, disabled</span>
+            </label>
+          </fieldset>
+          <div class="demo-stack">
+            <div class="demo-row">
+              <label class="nw-label nw-label-sm">
+                <input class="nw-checkbox nw-checkbox-sm" type="checkbox" checked />
+                Small
+              </label>
+              <label class="nw-label">
+                <input class="nw-checkbox nw-checkbox-md" type="checkbox" checked />
+                Medium
+              </label>
+              <label class="nw-label nw-label-lg">
+                <input class="nw-checkbox nw-checkbox-lg" type="checkbox" checked />
+                Large
+              </label>
+            </div>
+            <div class="demo-row">
+              <label class="nw-label">
+                <input class="nw-checkbox nw-checkbox-secondary" type="checkbox" checked />
+                Secondary
+              </label>
+              <label class="nw-label">
+                <input class="nw-checkbox nw-checkbox-tertiary" type="checkbox" checked />
+                Tertiary
+              </label>
+              <label class="nw-label">
+                <input class="nw-checkbox nw-checkbox-neutral" type="checkbox" checked />
+                Neutral
+              </label>
+              <label class="nw-label">
+                <input class="nw-checkbox nw-checkbox-info" type="checkbox" checked />
+                Info
+              </label>
+              <label class="nw-label">
+                <input class="nw-checkbox nw-checkbox-success" type="checkbox" checked />
+                Success
+              </label>
+              <label class="nw-label">
+                <input class="nw-checkbox nw-checkbox-warning" type="checkbox" checked />
+                Warning
+              </label>
+              <label class="nw-label">
+                <input class="nw-checkbox nw-checkbox-danger" type="checkbox" checked />
+                Danger
+              </label>
+            </div>
+            <div class="demo-row">
+              <label class="nw-label">
+                <input class="nw-radio nw-radio-secondary" type="radio" name="ri" checked />
+                Secondary
+              </label>
+              <label class="nw-label">
+                <input class="nw-radio nw-radio-success" type="radio" name="ri" />
+                Success
+              </label>
+              <label class="nw-label">
+                <input class="nw-radio nw-radio-danger" type="radio" name="ri" />
+                Danger
+              </label>
+            </div>
+            <p class="nw-text-sm nw-text-muted">
+              A long label wraps beside the control and the box stays on the first line. Click
+              anywhere on this sentence to toggle it.
+              <label class="nw-label" style="display: inline-flex">
+                <input class="nw-checkbox" type="checkbox" />
+                <span class="nw-label-text">Inline label</span>
+              </label>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="switches">
+        <header>
+          <p class="nw-eyebrow">09 / Switches</p>
+          <h2 id="switches">Switches</h2>
+          <p class="nw-text-muted">
+            A switch applies a boolean setting at once. Toggle these; the thumb moves on the
+            compositor and squashes under the pointer. Use a checkbox when the setting needs a
+            submit.
+          </p>
+        </header>
+        <div class="demo-cols">
+          <div class="demo-stack">
+            <label class="nw-label">
+              <input class="nw-switch" type="checkbox" role="switch" checked />
+              <span class="nw-label-text">
+                Live telemetry
+                <span class="nw-field-hint">Streams while the relay is awake.</span>
+              </span>
+            </label>
+            <label class="nw-label">
+              <input class="nw-switch" type="checkbox" role="switch" />
+              <span class="nw-label-text">Off by default</span>
+            </label>
+            <label class="nw-label">
+              <input class="nw-switch" type="checkbox" role="switch" checked disabled />
+              <span class="nw-label-text">On, disabled</span>
+            </label>
+            <label class="nw-label">
+              <input class="nw-switch" type="checkbox" role="switch" disabled />
+              <span class="nw-label-text">Off, disabled</span>
+            </label>
+          </div>
+          <div class="demo-stack">
+            <div class="demo-row">
+              <label class="nw-label nw-label-sm">
+                <input class="nw-switch nw-switch-sm" type="checkbox" role="switch" checked />
+                Small
+              </label>
+              <label class="nw-label">
+                <input class="nw-switch nw-switch-md" type="checkbox" role="switch" checked />
+                Medium
+              </label>
+              <label class="nw-label nw-label-lg">
+                <input class="nw-switch nw-switch-lg" type="checkbox" role="switch" checked />
+                Large
+              </label>
+            </div>
+            <div class="demo-row">
+              <input
+                class="nw-switch nw-switch-secondary"
+                type="checkbox"
+                role="switch"
+                checked
+                aria-label="Secondary"
+              />
+              <input
+                class="nw-switch nw-switch-tertiary"
+                type="checkbox"
+                role="switch"
+                checked
+                aria-label="Tertiary"
+              />
+              <input
+                class="nw-switch nw-switch-neutral"
+                type="checkbox"
+                role="switch"
+                checked
+                aria-label="Neutral"
+              />
+              <input
+                class="nw-switch nw-switch-info"
+                type="checkbox"
+                role="switch"
+                checked
+                aria-label="Info"
+              />
+              <input
+                class="nw-switch nw-switch-success"
+                type="checkbox"
+                role="switch"
+                checked
+                aria-label="Success"
+              />
+              <input
+                class="nw-switch nw-switch-warning"
+                type="checkbox"
+                role="switch"
+                checked
+                aria-label="Warning"
+              />
+              <input
+                class="nw-switch nw-switch-danger"
+                type="checkbox"
+                role="switch"
+                checked
+                aria-label="Danger"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="sliders">
+        <header>
+          <p class="nw-eyebrow">10 / Sliders</p>
+          <h2 id="sliders">Sliders</h2>
+          <p class="nw-text-muted">
+            A native range input. WebKit and Blink have no progress pseudo-element, so the fill
+            position is an input: <code>--_slider-value</code>, updated on input. Firefox paints its
+            own progress underneath. Drag one, or focus it and use the arrow keys.
+          </p>
+        </header>
+        <div class="demo-cols">
+          <div class="demo-stack">
+            <div class="nw-field">
+              <label class="nw-label" for="r-gain">Gain</label>
+              <input
+                class="nw-slider"
+                id="r-gain"
+                type="range"
+                min="0"
+                max="100"
+                value="40"
+                style="--_slider-value: 40%"
+                data-slider
+              />
+              <p class="nw-field-hint"><output for="r-gain" data-slider-out>40</output> %</p>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="r-secondary">Secondary</label>
+              <input
+                class="nw-slider nw-slider-secondary"
+                id="r-secondary"
+                type="range"
+                min="0"
+                max="100"
+                value="70"
+                style="--_slider-value: 70%"
+                data-slider
+              />
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="r-danger">Danger</label>
+              <input
+                class="nw-slider nw-slider-danger"
+                id="r-danger"
+                type="range"
+                min="0"
+                max="100"
+                value="25"
+                style="--_slider-value: 25%"
+                data-slider
+              />
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="r-off">Disabled</label>
+              <input
+                class="nw-slider"
+                id="r-off"
+                type="range"
+                min="0"
+                max="100"
+                value="60"
+                style="--_slider-value: 60%"
+                disabled
+              />
+            </div>
+          </div>
+          <div class="demo-stack">
+            <label class="nw-label" for="r-sm">Small</label>
+            <input
+              class="nw-slider nw-slider-sm nw-slider-success"
+              id="r-sm"
+              type="range"
+              min="0"
+              max="100"
+              value="55"
+              style="--_slider-value: 55%"
+              data-slider
+            />
+            <label class="nw-label" for="r-lg">Large</label>
+            <input
+              class="nw-slider nw-slider-lg nw-slider-tertiary"
+              id="r-lg"
+              type="range"
+              min="0"
+              max="100"
+              value="80"
+              style="--_slider-value: 80%"
+              data-slider
+            />
+            <label class="nw-label" for="r-neutral">Neutral, steps of 10</label>
+            <input
+              class="nw-slider nw-slider-neutral"
+              id="r-neutral"
+              type="range"
+              min="0"
+              max="100"
+              step="10"
+              value="30"
+              style="--_slider-value: 30%"
+              data-slider
+            />
+            <div class="demo-row">
+              <input
+                class="nw-slider nw-slider-vertical"
+                type="range"
+                min="0"
+                max="100"
+                value="65"
+                style="--_slider-value: 65%; block-size: 10rem"
+                aria-label="Vertical level"
+                data-slider
+              />
+              <p class="nw-text-sm nw-text-muted">
+                Vertical is the same input with a writing mode and an explicit height.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="context">
+        <header>
+          <p class="nw-eyebrow">11 / In context</p>
+          <h2 id="context">One form, four flavors</h2>
+          <p class="nw-text-muted">
+            The same components on a panel, and the same panel in every flavor. Submit the form
+            empty to see its validation state; fill it in to see the success state.
+          </p>
+        </header>
+        <div class="demo-cols">
+          <form class="nw-card" data-deploy-form novalidate>
+            <div class="nw-card-header">
+              <h3 class="nw-card-title">Deploy a node</h3>
+              <span class="nw-badge nw-badge-soft nw-badge-info nw-badge-dot">draft</span>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label nw-label-required" for="d-name">Node name</label>
+              <input
+                class="nw-input"
+                id="d-name"
+                name="name"
+                placeholder="relay-08"
+                aria-describedby="d-name-error"
+                required
+              />
+              <p class="nw-field-error" id="d-name-error">
+                <svg aria-hidden="true"><use href="#i-error" /></svg>
+                Name the node before deploying.
+              </p>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="d-region">Region</label>
+              <select class="nw-select" id="d-region" name="region">
+                <option>eu-night</option>
+                <option>us-dusk</option>
+                <option>ap-dawn</option>
+              </select>
+            </div>
+            <div class="nw-field">
+              <label class="nw-label" for="d-shards">Shards</label>
+              <input
+                class="nw-slider nw-slider-success"
+                id="d-shards"
+                type="range"
+                min="0"
+                max="128"
+                value="64"
+                style="--_slider-value: 50%"
+                data-slider
+              />
+              <p class="nw-field-hint"><output for="d-shards" data-slider-out>64</output> of 128</p>
+            </div>
+            <fieldset class="nw-field-group">
+              <legend class="nw-field-legend">uplink</legend>
+              <label class="nw-label">
+                <input class="nw-checkbox" type="checkbox" checked />
+                <span class="nw-label-text">Telemetry</span>
+              </label>
+              <label class="nw-label">
+                <input class="nw-switch nw-switch-success" type="checkbox" role="switch" checked />
+                <span class="nw-label-text">Auto-scale</span>
+              </label>
+            </fieldset>
+            <div class="demo-row">
+              <span class="nw-chip nw-chip-soft nw-chip-info" aria-selected="true">
+                eu-night
+                <button class="nw-chip-remove" type="button" aria-label="Clear region"></button>
+              </span>
+            </div>
+            <div class="nw-card-footer nw-card-footer-divided nw-card-footer-end">
+              <button class="nw-btn nw-btn-ghost" type="reset">Reset</button>
+              <button class="nw-btn nw-btn-wire" type="submit">
+                Deploy
+                <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+              </button>
+            </div>
+            <div
+              class="nw-alert nw-alert-soft nw-alert-success"
+              role="status"
+              data-deploy-success
+              hidden
+            >
+              <svg class="nw-alert-icon" aria-hidden="true"><use href="#i-ok" /></svg>
+              <div class="nw-alert-content">
+                <p class="nw-alert-title">Node queued</p>
+                <p class="nw-alert-description">The deploy is on the grid.</p>
+              </div>
+            </div>
+          </form>
+          <div class="demo-stack">
+            <div class="demo-grid" style="--demo-tile: 15rem">
+              <div class="nw-card nw-card-sm" data-flavor="abyss">
+                <h3 class="nw-card-title">Abyss</h3>
+                <div class="demo-row">
+                  <button class="nw-btn nw-btn-sm" type="button">Solid</button>
+                  <button class="nw-btn nw-btn-sm nw-btn-soft" type="button">Soft</button>
+                </div>
+                <input class="nw-input nw-input-sm" aria-label="Abyss input" placeholder="Input" />
+                <div class="demo-row">
+                  <span class="nw-badge nw-badge-sm nw-badge-soft nw-badge-success nw-badge-dot">
+                    Online
+                  </span>
+                  <input
+                    class="nw-switch nw-switch-sm"
+                    type="checkbox"
+                    role="switch"
+                    checked
+                    aria-label="Abyss switch"
+                  />
+                </div>
+                <input
+                  class="nw-slider nw-slider-sm"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="45"
+                  style="--_slider-value: 45%"
+                  aria-label="Abyss level"
+                  data-slider
+                />
+              </div>
+              <div class="nw-card nw-card-sm" data-flavor="nocturne">
+                <h3 class="nw-card-title">Nocturne</h3>
+                <div class="demo-row">
+                  <button class="nw-btn nw-btn-sm" type="button">Solid</button>
+                  <button class="nw-btn nw-btn-sm nw-btn-soft" type="button">Soft</button>
+                </div>
+                <input
+                  class="nw-input nw-input-sm"
+                  aria-label="Nocturne input"
+                  placeholder="Input"
+                />
+                <div class="demo-row">
+                  <span class="nw-badge nw-badge-sm nw-badge-soft nw-badge-success nw-badge-dot">
+                    Online
+                  </span>
+                  <input
+                    class="nw-switch nw-switch-sm"
+                    type="checkbox"
+                    role="switch"
+                    checked
+                    aria-label="Nocturne switch"
+                  />
+                </div>
+                <input
+                  class="nw-slider nw-slider-sm"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="45"
+                  style="--_slider-value: 45%"
+                  aria-label="Nocturne level"
+                  data-slider
+                />
+              </div>
+              <div class="nw-card nw-card-sm" data-flavor="twilight">
+                <h3 class="nw-card-title">Twilight</h3>
+                <div class="demo-row">
+                  <button class="nw-btn nw-btn-sm" type="button">Solid</button>
+                  <button class="nw-btn nw-btn-sm nw-btn-soft" type="button">Soft</button>
+                </div>
+                <input
+                  class="nw-input nw-input-sm"
+                  aria-label="Twilight input"
+                  placeholder="Input"
+                />
+                <div class="demo-row">
+                  <span class="nw-badge nw-badge-sm nw-badge-soft nw-badge-success nw-badge-dot">
+                    Online
+                  </span>
+                  <input
+                    class="nw-switch nw-switch-sm"
+                    type="checkbox"
+                    role="switch"
+                    checked
+                    aria-label="Twilight switch"
+                  />
+                </div>
+                <input
+                  class="nw-slider nw-slider-sm"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="45"
+                  style="--_slider-value: 45%"
+                  aria-label="Twilight level"
+                  data-slider
+                />
+              </div>
+              <div class="nw-card nw-card-sm" data-flavor="lumen">
+                <h3 class="nw-card-title">Lumen</h3>
+                <div class="demo-row">
+                  <button class="nw-btn nw-btn-sm" type="button">Solid</button>
+                  <button class="nw-btn nw-btn-sm nw-btn-soft" type="button">Soft</button>
+                </div>
+                <input class="nw-input nw-input-sm" aria-label="Lumen input" placeholder="Input" />
+                <div class="demo-row">
+                  <span class="nw-badge nw-badge-sm nw-badge-soft nw-badge-success nw-badge-dot">
+                    Online
+                  </span>
+                  <input
+                    class="nw-switch nw-switch-sm"
+                    type="checkbox"
+                    role="switch"
+                    checked
+                    aria-label="Lumen switch"
+                  />
+                </div>
+                <input
+                  class="nw-slider nw-slider-sm"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="45"
+                  style="--_slider-value: 45%"
+                  aria-label="Lumen level"
+                  data-slider
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Page-only behavior. demo.js owns the shell; this owns the specimens.
+      ;(() => {
+        'use strict'
+        for (const el of document.querySelectorAll('[data-indeterminate]')) el.indeterminate = true
+
+        // The fill position of a range input is an input to the component, not a measurement.
+        const paint = (el) => {
+          const min = Number(el.min || 0)
+          const max = Number(el.max || 100)
+          const value = ((Number(el.value) - min) / (max - min)) * 100
+          el.style.setProperty('--_slider-value', `${value}%`)
+          const out = document.querySelector(`[data-slider-out][for="${el.id}"]`)
+          if (out) out.textContent = el.value
+        }
+        for (const el of document.querySelectorAll('[data-slider]')) {
+          paint(el)
+          el.addEventListener('input', () => paint(el))
+        }
+
+        for (const el of document.querySelectorAll('[data-chip-group] .nw-chip'))
+          el.addEventListener('click', () =>
+            el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true')),
+          )
+
+        const form = document.querySelector('[data-deploy-form]')
+        const name = form.querySelector('#d-name')
+        const success = form.querySelector('[data-deploy-success]')
+        form.addEventListener('submit', (event) => {
+          event.preventDefault()
+          const empty = name.value.trim() === ''
+          name.setAttribute('aria-invalid', String(empty))
+          success.hidden = empty
+          if (empty) name.focus()
+        })
+        name.addEventListener('input', () => {
+          name.removeAttribute('aria-invalid')
+          success.hidden = true
+        })
+        form.addEventListener('reset', () => {
+          name.removeAttribute('aria-invalid')
+          success.hidden = true
+        })
+      })()
+    </script>
+  </body>
+</html>

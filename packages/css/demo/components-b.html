@@ -1,0 +1,2033 @@
+<!doctype html>
+<html lang="en" data-flavor="nocturne" data-accent="indigo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nightwire - Navigation and content</title>
+    <link rel="stylesheet" href="../dist/nightwire.css" />
+    <link rel="stylesheet" href="./demo.css" />
+    <script src="./demo.js"></script>
+    <style>
+      /* Page-specific helpers, in the components layer so the library's utilities still win. */
+      @layer components {
+        .demo-frame {
+          border: 1px solid var(--nw-line);
+          border-radius: var(--nw-radius-md);
+          background-color: var(--nw-canvas);
+          overflow: hidden;
+        }
+        .demo-frame-pad {
+          padding: var(--nw-space-5);
+        }
+        .demo-shell {
+          block-size: 26rem;
+          min-block-size: 0;
+        }
+        .demo-shell .nw-shell-main {
+          overflow: auto;
+        }
+        .demo-side-frame {
+          display: flex;
+          block-size: 30rem;
+        }
+        .demo-side-frame > .nw-sidenav {
+          block-size: 100%;
+        }
+        .demo-box {
+          display: grid;
+          place-items: center;
+          min-block-size: var(--nw-space-12);
+          padding: var(--nw-space-2) var(--nw-space-3);
+          border: 1px dashed var(--nw-line-strong);
+          border-radius: var(--nw-radius-sm);
+          font-family: var(--nw-font-mono);
+          font-size: var(--nw-text-2xs);
+          color: var(--nw-fg-subtle);
+          background-color: var(--nw-panel);
+        }
+        .demo-width {
+          block-size: var(--nw-space-5);
+          border-radius: var(--nw-radius-xs);
+          background-image: var(--nw-gradient-wire);
+        }
+        .demo-icons {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="nw-grid-bg">
+    <svg class="demo-icons" xmlns="http://www.w3.org/2000/svg">
+      <symbol
+        id="i-home"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+        <path
+          d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+        />
+      </symbol>
+      <symbol
+        id="i-settings"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol
+        id="i-bell"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+        <path
+          d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+        />
+      </symbol>
+      <symbol
+        id="i-user"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </symbol>
+      <symbol
+        id="i-search"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol
+        id="i-file"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      </symbol>
+      <symbol
+        id="i-folder"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+        />
+      </symbol>
+      <symbol
+        id="i-terminal"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m4 17 6-6-6-6" />
+        <path d="M12 19h8" />
+      </symbol>
+      <symbol
+        id="i-copy"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </symbol>
+      <symbol
+        id="i-plus"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol
+        id="i-left"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m15 18-6-6 6-6" />
+      </symbol>
+      <symbol
+        id="i-right"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol
+        id="i-zap"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+        />
+      </symbol>
+      <symbol
+        id="i-layers"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+        />
+        <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+        <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+      </symbol>
+      <symbol
+        id="i-check"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+    </svg>
+
+    <header data-demo-header></header>
+
+    <main class="demo-main">
+      <section class="demo-hero" aria-labelledby="top">
+        <div class="demo-hero-copy">
+          <p class="nw-eyebrow">Components B / Navigation and content</p>
+          <h1 id="top" class="nw-display">
+            <span class="nw-glitch nw-text-glow">Routes</span> and rows.
+          </h1>
+          <p class="nw-lead">
+            Thirteen components: link, tabs, breadcrumbs, pagination, menu, navbar, sidenav, kbd,
+            divider, layout, code, avatar and list. Every control carries its hover, focus, current,
+            disabled and reduced-motion behavior; switch the flavor and accent in the header.
+          </p>
+        </div>
+        <pre
+          class="nw-pre nw-pre-cut nw-pre-wire nw-pre-terminal nw-pre-sm"
+          aria-label="Component list"
+        ><div class="nw-pre-header"><span class="nw-pre-filename"><svg><use href="#i-terminal"/></svg>nw status --group b</span><span class="nw-pre-lang">sh</span></div><code><span class="nw-prompt">ls components/</span><span class="nw-output">link tabs breadcrumbs pagination menu navbar sidenav</span><span class="nw-output">kbd divider layout code avatar list</span><span class="nw-prompt">nw flavor</span><span class="nw-output"><span data-demo-flavor></span> / <span data-demo-accent></span></span></code></pre>
+      </section>
+
+      <!-- 01 Link ---------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="link">
+        <header>
+          <p class="nw-eyebrow">01 / Link</p>
+          <h2 id="link">Link</h2>
+          <p class="nw-text-muted">
+            <code>.nw-link</code> on an anchor or a button. Intents recolor it, variants change how
+            much it announces itself.
+          </p>
+        </header>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">In text</h3>
+          <p>
+            A node is any element that carries a flavor; read
+            <a class="nw-link" href="#link">how nested flavors work</a>, open the
+            <a class="nw-link nw-link-external" href="#link">palette source</a>, or
+            <button type="button" class="nw-link">run it as a button</button>. A
+            <a class="nw-link nw-link-subtle" href="#link">subtle link</a> waits for the hover, a
+            <a class="nw-link nw-link-quiet" href="#link">quiet one</a> hides its underline, and a
+            <a class="nw-link nw-link-glow" href="#link">glowing link</a> blooms in its own ink.
+            <a class="nw-link" aria-disabled="true" href="#link">This one is disabled.</a>
+          </p>
+          <p class="nw-h4">
+            Headings keep their ink with
+            <a class="nw-link nw-link-inherit" href="#link">an inherited link</a>.
+          </p>
+        </div>
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Intents</h3>
+            <div class="demo-row">
+              <a class="nw-link nw-link-primary" href="#link">primary</a>
+              <a class="nw-link nw-link-secondary" href="#link">secondary</a>
+              <a class="nw-link nw-link-tertiary" href="#link">tertiary</a>
+              <a class="nw-link nw-link-neutral" href="#link">neutral</a>
+              <a class="nw-link nw-link-info" href="#link">info</a>
+              <a class="nw-link nw-link-success" href="#link">success</a>
+              <a class="nw-link nw-link-warning" href="#link">warning</a>
+              <a class="nw-link nw-link-danger" href="#link">danger</a>
+            </div>
+            <h3 class="nw-eyebrow">Sizes and icon</h3>
+            <div class="demo-row">
+              <a class="nw-link nw-link-xs" href="#link">xs</a>
+              <a class="nw-link nw-link-sm" href="#link">sm</a>
+              <a class="nw-link nw-link-md" href="#link">md</a>
+              <a class="nw-link nw-link-lg" href="#link">lg</a>
+              <a class="nw-link nw-link-icon" href="#link"
+                ><svg><use href="#i-file" /></svg>With an icon</a
+              >
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Nav links</h3>
+            <nav aria-label="Example" class="demo-row" style="gap: var(--nw-space-1)">
+              <a class="nw-link nw-link-nav" href="#link" aria-current="page">Overview</a>
+              <a class="nw-link nw-link-nav" href="#link">Tokens</a>
+              <a class="nw-link nw-link-nav" href="#link">Components</a>
+              <a class="nw-link nw-link-nav" href="#link" aria-disabled="true">Changelog</a>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Tabs ---------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="tabs">
+        <header>
+          <p class="nw-eyebrow">02 / Tabs</p>
+          <h2 id="tabs">Tabs</h2>
+          <p class="nw-text-muted">
+            ARIA roles alone inside <code>.nw-tabs</code>, or the <code>.nw-tabs-list</code>,
+            <code>.nw-tab</code> and <code>.nw-tabs-panel</code> classes. The selected tab is set in
+            the intent ink on its wash. Click to switch.
+          </p>
+        </header>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Line, with icon, count and a disabled tab</h3>
+          <div class="nw-tabs" data-demo-tabs>
+            <div role="tablist" aria-label="Signal">
+              <button type="button" role="tab" aria-selected="true" aria-controls="tp-1" id="tb-1">
+                <span class="nw-tab-icon"
+                  ><svg><use href="#i-zap" /></svg></span
+                >Live<span class="nw-tab-count">12</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tp-2"
+                id="tb-2"
+                tabindex="-1"
+              >
+                Archive<span class="nw-tab-count">340</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tp-3"
+                id="tb-3"
+                tabindex="-1"
+              >
+                Settings
+              </button>
+              <button type="button" role="tab" aria-selected="false" disabled>Offline</button>
+            </div>
+            <div role="tabpanel" id="tp-1" aria-labelledby="tb-1" tabindex="0">
+              <p class="nw-text-muted">Twelve live signals on the night grid.</p>
+            </div>
+            <div role="tabpanel" id="tp-2" aria-labelledby="tb-2" tabindex="0" hidden>
+              <p class="nw-text-muted">Archived packets, kept for ninety days.</p>
+            </div>
+            <div role="tabpanel" id="tp-3" aria-labelledby="tb-3" tabindex="0" hidden>
+              <p class="nw-text-muted">Uplink settings for this node.</p>
+            </div>
+          </div>
+        </div>
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Pill (segmented), secondary intent</h3>
+            <div class="nw-tabs nw-tabs-pill nw-tabs-secondary" data-demo-tabs>
+              <div class="nw-tabs-list" role="tablist" aria-label="Range">
+                <button type="button" class="nw-tab" role="tab" aria-selected="true">Day</button>
+                <button type="button" class="nw-tab" role="tab" aria-selected="false" tabindex="-1">
+                  Week
+                </button>
+                <button type="button" class="nw-tab" role="tab" aria-selected="false" tabindex="-1">
+                  Month<span class="nw-tab-count">3</span>
+                </button>
+              </div>
+            </div>
+            <h3 class="nw-eyebrow">Cut (folder tabs)</h3>
+            <div class="nw-tabs nw-tabs-cut" data-demo-tabs>
+              <div class="nw-tabs-list" role="tablist" aria-label="Files">
+                <button type="button" class="nw-tab" role="tab" aria-selected="true">
+                  index.css
+                </button>
+                <button type="button" class="nw-tab" role="tab" aria-selected="false" tabindex="-1">
+                  tokens.css
+                </button>
+                <button type="button" class="nw-tab" role="tab" aria-selected="false" tabindex="-1">
+                  base.css
+                </button>
+              </div>
+            </div>
+            <h3 class="nw-eyebrow">Stretch, success intent</h3>
+            <div class="nw-tabs nw-tabs-stretch nw-tabs-success" data-demo-tabs>
+              <div class="nw-tabs-list" role="tablist" aria-label="Stage">
+                <button type="button" class="nw-tab" role="tab" aria-selected="false" tabindex="-1">
+                  Build
+                </button>
+                <button type="button" class="nw-tab" role="tab" aria-selected="true">Test</button>
+                <button type="button" class="nw-tab" role="tab" aria-selected="false" tabindex="-1">
+                  Deploy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Vertical</h3>
+            <div class="nw-tabs nw-tabs-vertical" data-demo-tabs>
+              <div
+                class="nw-tabs-list"
+                role="tablist"
+                aria-label="Section"
+                aria-orientation="vertical"
+              >
+                <button
+                  type="button"
+                  class="nw-tab"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="tpv-1"
+                >
+                  General
+                </button>
+                <button
+                  type="button"
+                  class="nw-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tpv-2"
+                  tabindex="-1"
+                >
+                  Members<span class="nw-tab-count">8</span>
+                </button>
+                <button
+                  type="button"
+                  class="nw-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tpv-3"
+                  tabindex="-1"
+                >
+                  Billing
+                </button>
+              </div>
+              <div class="nw-tabs-panel" role="tabpanel" id="tpv-1" tabindex="0">
+                <p class="nw-text-muted">Name, flavor and accent of the workspace.</p>
+              </div>
+              <div class="nw-tabs-panel" role="tabpanel" id="tpv-2" tabindex="0" hidden>
+                <p class="nw-text-muted">Eight members, two pending invites.</p>
+              </div>
+              <div class="nw-tabs-panel" role="tabpanel" id="tpv-3" tabindex="0" hidden>
+                <p class="nw-text-muted">Billed monthly.</p>
+              </div>
+            </div>
+            <h3 class="nw-eyebrow">Sizes</h3>
+            <div class="demo-stack">
+              <div class="nw-tabs nw-tabs-xs" data-demo-tabs>
+                <div class="nw-tabs-list" role="tablist" aria-label="xs">
+                  <button type="button" class="nw-tab" role="tab" aria-selected="true">xs</button
+                  ><button
+                    type="button"
+                    class="nw-tab"
+                    role="tab"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    Tab
+                  </button>
+                </div>
+              </div>
+              <div class="nw-tabs nw-tabs-sm" data-demo-tabs>
+                <div class="nw-tabs-list" role="tablist" aria-label="sm">
+                  <button type="button" class="nw-tab" role="tab" aria-selected="true">sm</button
+                  ><button
+                    type="button"
+                    class="nw-tab"
+                    role="tab"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    Tab
+                  </button>
+                </div>
+              </div>
+              <div class="nw-tabs nw-tabs-md" data-demo-tabs>
+                <div class="nw-tabs-list" role="tablist" aria-label="md">
+                  <button type="button" class="nw-tab" role="tab" aria-selected="true">md</button
+                  ><button
+                    type="button"
+                    class="nw-tab"
+                    role="tab"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    Tab
+                  </button>
+                </div>
+              </div>
+              <div class="nw-tabs nw-tabs-lg" data-demo-tabs>
+                <div class="nw-tabs-list" role="tablist" aria-label="lg">
+                  <button type="button" class="nw-tab" role="tab" aria-selected="true">lg</button
+                  ><button
+                    type="button"
+                    class="nw-tab"
+                    role="tab"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    Tab
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Breadcrumbs --------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="breadcrumbs">
+        <header>
+          <p class="nw-eyebrow">03 / Breadcrumbs</p>
+          <h2 id="breadcrumbs">Breadcrumbs</h2>
+          <p class="nw-text-muted">
+            A slash in the mono face by default; chevron, arrow and dot are alternatives. The
+            current page carries <code>aria-current="page"</code>.
+          </p>
+        </header>
+        <div class="demo-stack">
+          <nav class="nw-breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <a href="#breadcrumbs"
+                  ><span class="nw-breadcrumbs-icon"
+                    ><svg><use href="#i-home" /></svg></span
+                  >Home</a
+                >
+              </li>
+              <li><a href="#breadcrumbs">Components</a></li>
+              <li><a href="#breadcrumbs">Navigation</a></li>
+              <li aria-current="page">Breadcrumbs</li>
+            </ol>
+          </nav>
+          <nav class="nw-breadcrumbs nw-breadcrumbs-chevron" aria-label="Breadcrumb, chevron">
+            <ol>
+              <li><a href="#breadcrumbs">Home</a></li>
+              <li>
+                <button
+                  type="button"
+                  class="nw-breadcrumbs-ellipsis"
+                  aria-label="Show hidden pages"
+                >
+                  ...
+                </button>
+              </li>
+              <li><a href="#breadcrumbs">Navigation</a></li>
+              <li aria-current="page">Chevron</li>
+            </ol>
+          </nav>
+          <nav
+            class="nw-breadcrumbs nw-breadcrumbs-arrow nw-breadcrumbs-primary"
+            aria-label="Breadcrumb, arrow"
+          >
+            <ol>
+              <li><a href="#breadcrumbs">Home</a></li>
+              <li><a href="#breadcrumbs">Navigation</a></li>
+              <li aria-current="page">Arrow, primary current</li>
+            </ol>
+          </nav>
+          <nav
+            class="nw-breadcrumbs nw-breadcrumbs-dot nw-breadcrumbs-secondary"
+            aria-label="Breadcrumb, dot"
+          >
+            <ol>
+              <li><a href="#breadcrumbs">Home</a></li>
+              <li><a href="#breadcrumbs">Navigation</a></li>
+              <li aria-current="page">Dot, secondary current</li>
+            </ol>
+          </nav>
+          <nav class="nw-breadcrumbs" aria-label="Breadcrumb, custom separator">
+            <ol>
+              <li><a href="#breadcrumbs">Home</a></li>
+              <li>
+                <span class="nw-breadcrumbs-separator" aria-hidden="true"
+                  ><svg><use href="#i-zap" /></svg></span
+                ><a href="#breadcrumbs">Custom</a>
+              </li>
+              <li>
+                <span class="nw-breadcrumbs-separator" aria-hidden="true"
+                  ><svg><use href="#i-zap" /></svg></span
+                ><span aria-current="page">Separator element</span>
+              </li>
+            </ol>
+          </nav>
+          <nav class="nw-breadcrumbs nw-breadcrumbs-eyebrow" aria-label="Breadcrumb, eyebrow">
+            <ol>
+              <li><a href="#breadcrumbs">Sector 7</a></li>
+              <li><a href="#breadcrumbs">Uplink</a></li>
+              <li aria-current="page">Node 12</li>
+            </ol>
+          </nav>
+          <div class="demo-row">
+            <nav class="nw-breadcrumbs nw-breadcrumbs-xs" aria-label="xs">
+              <ol>
+                <li><a href="#breadcrumbs">xs</a></li>
+                <li aria-current="page">Page</li>
+              </ol>
+            </nav>
+            <nav class="nw-breadcrumbs nw-breadcrumbs-sm" aria-label="sm">
+              <ol>
+                <li><a href="#breadcrumbs">sm</a></li>
+                <li aria-current="page">Page</li>
+              </ol>
+            </nav>
+            <nav class="nw-breadcrumbs nw-breadcrumbs-md" aria-label="md">
+              <ol>
+                <li><a href="#breadcrumbs">md</a></li>
+                <li aria-current="page">Page</li>
+              </ol>
+            </nav>
+            <nav class="nw-breadcrumbs nw-breadcrumbs-lg" aria-label="lg">
+              <ol>
+                <li><a href="#breadcrumbs">lg</a></li>
+                <li aria-current="page">Page</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 Pagination ---------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="pagination">
+        <header>
+          <p class="nw-eyebrow">04 / Pagination</p>
+          <h2 id="pagination">Pagination</h2>
+          <p class="nw-text-muted">
+            Mono, tabular numerals keep every page the same width. Variants: solid, outline, pill,
+            cut.
+          </p>
+        </header>
+        <div class="demo-stack">
+          <nav class="nw-pagination nw-pagination-between" aria-label="Pagination">
+            <p class="nw-pagination-summary">21-40 of 134</p>
+            <ul class="nw-pagination-list">
+              <li>
+                <a class="nw-pagination-item nw-pagination-prev" href="#pagination"
+                  ><svg><use href="#i-left" /></svg>Prev</a
+                >
+              </li>
+              <li><a class="nw-pagination-item" href="#pagination">1</a></li>
+              <li><a class="nw-pagination-item" href="#pagination" aria-current="page">2</a></li>
+              <li><a class="nw-pagination-item" href="#pagination">3</a></li>
+              <li><span class="nw-pagination-ellipsis" aria-hidden="true">...</span></li>
+              <li><a class="nw-pagination-item" href="#pagination">7</a></li>
+              <li>
+                <a class="nw-pagination-item nw-pagination-next" href="#pagination"
+                  >Next<svg><use href="#i-right" /></svg
+                ></a>
+              </li>
+            </ul>
+          </nav>
+          <nav class="nw-pagination nw-pagination-solid" aria-label="Pagination, solid">
+            <ul class="nw-pagination-list">
+              <li>
+                <button
+                  type="button"
+                  class="nw-pagination-item"
+                  aria-label="Previous page"
+                  disabled
+                >
+                  <svg><use href="#i-left" /></svg>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nw-pagination-item" aria-current="page">1</button>
+              </li>
+              <li><button type="button" class="nw-pagination-item">2</button></li>
+              <li><button type="button" class="nw-pagination-item">3</button></li>
+              <li>
+                <button type="button" class="nw-pagination-item" aria-label="Next page">
+                  <svg><use href="#i-right" /></svg>
+                </button>
+              </li>
+            </ul>
+          </nav>
+          <nav
+            class="nw-pagination nw-pagination-outline nw-pagination-secondary"
+            aria-label="Pagination, outline"
+          >
+            <ul class="nw-pagination-list">
+              <li><a class="nw-pagination-item" href="#pagination">1</a></li>
+              <li><a class="nw-pagination-item" href="#pagination">2</a></li>
+              <li><a class="nw-pagination-item" href="#pagination" aria-current="page">3</a></li>
+              <li><a class="nw-pagination-item" href="#pagination" aria-disabled="true">4</a></li>
+            </ul>
+          </nav>
+          <nav
+            class="nw-pagination nw-pagination-pill nw-pagination-solid nw-pagination-success"
+            aria-label="Pagination, pill"
+          >
+            <ul class="nw-pagination-list">
+              <li><a class="nw-pagination-item" href="#pagination">1</a></li>
+              <li><a class="nw-pagination-item" href="#pagination" aria-current="page">2</a></li>
+              <li><a class="nw-pagination-item" href="#pagination">3</a></li>
+            </ul>
+          </nav>
+          <nav class="nw-pagination nw-pagination-cut" aria-label="Pagination, cut">
+            <ul class="nw-pagination-list">
+              <li><a class="nw-pagination-item" href="#pagination">1</a></li>
+              <li><a class="nw-pagination-item" href="#pagination">2</a></li>
+              <li><a class="nw-pagination-item" href="#pagination" aria-current="page">3</a></li>
+              <li><a class="nw-pagination-item" href="#pagination">4</a></li>
+            </ul>
+          </nav>
+          <div class="demo-row">
+            <nav class="nw-pagination nw-pagination-xs" aria-label="xs">
+              <ul class="nw-pagination-list">
+                <li><a class="nw-pagination-item" href="#pagination" aria-current="page">xs</a></li>
+                <li><a class="nw-pagination-item" href="#pagination">2</a></li>
+              </ul>
+            </nav>
+            <nav class="nw-pagination nw-pagination-sm" aria-label="sm">
+              <ul class="nw-pagination-list">
+                <li><a class="nw-pagination-item" href="#pagination" aria-current="page">sm</a></li>
+                <li><a class="nw-pagination-item" href="#pagination">2</a></li>
+              </ul>
+            </nav>
+            <nav class="nw-pagination nw-pagination-md" aria-label="md">
+              <ul class="nw-pagination-list">
+                <li><a class="nw-pagination-item" href="#pagination" aria-current="page">md</a></li>
+                <li><a class="nw-pagination-item" href="#pagination">2</a></li>
+              </ul>
+            </nav>
+            <nav class="nw-pagination nw-pagination-lg" aria-label="lg">
+              <ul class="nw-pagination-list">
+                <li><a class="nw-pagination-item" href="#pagination" aria-current="page">lg</a></li>
+                <li><a class="nw-pagination-item" href="#pagination">2</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Menu ---------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="menu">
+        <header>
+          <p class="nw-eyebrow">05 / Menu</p>
+          <h2 id="menu">Menu</h2>
+          <p class="nw-text-muted">
+            Commands in a floating panel: labels, groups, icons, shortcuts, check and radio items, a
+            submenu trigger, a destructive item. Opens as a <code>[popover]</code> or through
+            <code>data-state</code>.
+          </p>
+        </header>
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Anatomy</h3>
+            <div class="nw-menu" role="menu" aria-label="Node">
+              <div class="nw-menu-label">Node</div>
+              <button type="button" class="nw-menu-item" role="menuitem">
+                <span class="nw-menu-icon"
+                  ><svg><use href="#i-zap" /></svg></span
+                ><span class="nw-menu-item-text">Connect</span
+                ><span class="nw-menu-shortcut">Ctrl C</span>
+              </button>
+              <button type="button" class="nw-menu-item" role="menuitem" data-highlighted>
+                <span class="nw-menu-icon"
+                  ><svg><use href="#i-copy" /></svg></span
+                ><span class="nw-menu-item-text"
+                  >Duplicate<span class="nw-menu-item-description"
+                    >Copies tokens and flavor</span
+                  ></span
+                ><span class="nw-menu-shortcut">Ctrl D</span>
+              </button>
+              <button
+                type="button"
+                class="nw-menu-item"
+                role="menuitem"
+                aria-haspopup="menu"
+                aria-expanded="false"
+              >
+                <span class="nw-menu-icon"
+                  ><svg><use href="#i-layers" /></svg></span
+                ><span class="nw-menu-item-text">Move to</span>
+              </button>
+              <hr class="nw-menu-separator" />
+              <button
+                type="button"
+                class="nw-menu-item"
+                role="menuitemcheckbox"
+                aria-checked="true"
+              >
+                <span class="nw-menu-item-text">Scanlines</span>
+              </button>
+              <button
+                type="button"
+                class="nw-menu-item"
+                role="menuitemcheckbox"
+                aria-checked="false"
+              >
+                <span class="nw-menu-item-text">Grid</span>
+              </button>
+              <button
+                type="button"
+                class="nw-menu-item"
+                role="menuitemcheckbox"
+                aria-checked="mixed"
+              >
+                <span class="nw-menu-item-text">Glow</span>
+              </button>
+              <hr class="nw-menu-separator" />
+              <div class="nw-menu-label">Flavor</div>
+              <button type="button" class="nw-menu-item" role="menuitemradio" aria-checked="true">
+                <span class="nw-menu-item-text">Nocturne</span>
+              </button>
+              <button type="button" class="nw-menu-item" role="menuitemradio" aria-checked="false">
+                <span class="nw-menu-item-text">Abyss</span>
+              </button>
+              <button
+                type="button"
+                class="nw-menu-item"
+                role="menuitemradio"
+                aria-checked="false"
+                disabled
+              >
+                <span class="nw-menu-item-text">Lumen</span>
+              </button>
+              <hr class="nw-menu-separator" />
+              <button type="button" class="nw-menu-item nw-menu-item-danger" role="menuitem">
+                <span class="nw-menu-item-text">Disconnect</span
+                ><span class="nw-menu-shortcut">Del</span>
+              </button>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Soft highlight, secondary intent, wire edge</h3>
+            <div
+              class="nw-menu nw-menu-soft nw-menu-secondary nw-menu-wire"
+              role="menu"
+              aria-label="Soft menu"
+            >
+              <div class="nw-menu-group">
+                <button type="button" class="nw-menu-item" role="menuitem" data-highlighted>
+                  <span class="nw-menu-item-text">Highlighted</span>
+                </button>
+                <button type="button" class="nw-menu-item" role="menuitem">
+                  <span class="nw-menu-item-text">Default</span>
+                </button>
+              </div>
+              <div class="nw-menu-group">
+                <button
+                  type="button"
+                  class="nw-menu-item"
+                  role="menuitem"
+                  aria-haspopup="menu"
+                  aria-expanded="true"
+                >
+                  <span class="nw-menu-item-text">Expanded</span
+                  ><span class="nw-menu-shortcut">Ctrl E</span>
+                </button>
+                <button type="button" class="nw-menu-item" role="menuitem" aria-disabled="true">
+                  <span class="nw-menu-item-text">Disabled</span>
+                </button>
+              </div>
+            </div>
+            <h3 class="nw-eyebrow">Menubar with popover menus</h3>
+            <div class="nw-menubar" role="menubar" aria-label="App">
+              <button
+                type="button"
+                class="nw-menu-item"
+                role="menuitem"
+                aria-haspopup="menu"
+                popovertarget="menu-file"
+                style="anchor-name: --menu-file"
+              >
+                File
+              </button>
+              <button
+                type="button"
+                class="nw-menu-item"
+                role="menuitem"
+                aria-haspopup="menu"
+                popovertarget="menu-edit"
+                style="anchor-name: --menu-edit"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                class="nw-menu-item"
+                role="menuitem"
+                aria-haspopup="menu"
+                data-menu-toggle="menu-view"
+                aria-expanded="false"
+              >
+                View
+              </button>
+            </div>
+            <div
+              class="nw-menu nw-menu-sm"
+              role="menu"
+              id="menu-file"
+              popover
+              style="
+                position-anchor: --menu-file;
+                inset-block-start: anchor(bottom);
+                inset-inline-start: anchor(left);
+                margin-block-start: var(--nw-space-1);
+              "
+            >
+              <button type="button" class="nw-menu-item" role="menuitem">
+                <span class="nw-menu-item-text">New node</span
+                ><span class="nw-menu-shortcut">Ctrl N</span>
+              </button>
+              <button type="button" class="nw-menu-item" role="menuitem">
+                <span class="nw-menu-item-text">Open</span
+                ><span class="nw-menu-shortcut">Ctrl O</span>
+              </button>
+            </div>
+            <div
+              class="nw-menu nw-menu-sm"
+              role="menu"
+              id="menu-edit"
+              popover
+              style="
+                position-anchor: --menu-edit;
+                inset-block-start: anchor(bottom);
+                inset-inline-start: anchor(left);
+                margin-block-start: var(--nw-space-1);
+              "
+            >
+              <button type="button" class="nw-menu-item" role="menuitem">
+                <span class="nw-menu-item-text">Undo</span
+                ><span class="nw-menu-shortcut">Ctrl Z</span>
+              </button>
+              <button type="button" class="nw-menu-item" role="menuitem">
+                <span class="nw-menu-item-text">Redo</span
+                ><span class="nw-menu-shortcut">Ctrl Y</span>
+              </button>
+            </div>
+            <div class="nw-menu nw-menu-sm" role="menu" id="menu-view" data-state="closed" hidden>
+              <button
+                type="button"
+                class="nw-menu-item"
+                role="menuitemcheckbox"
+                aria-checked="true"
+              >
+                <span class="nw-menu-item-text">Sidebar</span>
+              </button>
+              <button
+                type="button"
+                class="nw-menu-item"
+                role="menuitemcheckbox"
+                aria-checked="false"
+              >
+                <span class="nw-menu-item-text">Console</span>
+              </button>
+            </div>
+            <h3 class="nw-eyebrow">Sizes</h3>
+            <div class="demo-row" style="align-items: flex-start">
+              <div
+                class="nw-menu nw-menu-xs"
+                role="menu"
+                aria-label="xs"
+                style="min-inline-size: 7rem"
+              >
+                <button type="button" class="nw-menu-item" role="menuitem" data-highlighted>
+                  xs item</button
+                ><button type="button" class="nw-menu-item" role="menuitem">Item</button>
+              </div>
+              <div
+                class="nw-menu nw-menu-sm"
+                role="menu"
+                aria-label="sm"
+                style="min-inline-size: 7rem"
+              >
+                <button type="button" class="nw-menu-item" role="menuitem" data-highlighted>
+                  sm item</button
+                ><button type="button" class="nw-menu-item" role="menuitem">Item</button>
+              </div>
+              <div
+                class="nw-menu nw-menu-md"
+                role="menu"
+                aria-label="md"
+                style="min-inline-size: 7rem"
+              >
+                <button type="button" class="nw-menu-item" role="menuitem" data-highlighted>
+                  md item</button
+                ><button type="button" class="nw-menu-item" role="menuitem">Item</button>
+              </div>
+              <div
+                class="nw-menu nw-menu-lg"
+                role="menu"
+                aria-label="lg"
+                style="min-inline-size: 7rem"
+              >
+                <button type="button" class="nw-menu-item" role="menuitem" data-highlighted>
+                  lg item</button
+                ><button type="button" class="nw-menu-item" role="menuitem">Item</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 Navbar -------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="navbar">
+        <header>
+          <p class="nw-eyebrow">06 / Navbar</p>
+          <h2 id="navbar">Navbar</h2>
+          <p class="nw-text-muted">
+            Brand, links and actions in one bar. Under 48rem the links move into a region the toggle
+            opens. Variants: sticky, glass, wire, floating, solid.
+          </p>
+        </header>
+        <div class="demo-stack">
+          <div class="demo-frame">
+            <header class="nw-navbar">
+              <a class="nw-navbar-brand nw-navbar-brand-glow" href="#navbar"
+                >NIGHT<span class="nw-navbar-brand-mark">/</span>WIRE</a
+              >
+              <button
+                type="button"
+                class="nw-navbar-toggle"
+                aria-expanded="false"
+                aria-controls="nav-1"
+                aria-label="Menu"
+              ></button>
+              <div class="nw-navbar-collapse" id="nav-1">
+                <nav aria-label="Primary">
+                  <ul class="nw-navbar-nav">
+                    <li><a class="nw-navbar-link" href="#navbar" aria-current="page">Docs</a></li>
+                    <li><a class="nw-navbar-link" href="#navbar">Components</a></li>
+                    <li><a class="nw-navbar-link" href="#navbar">Tokens</a></li>
+                    <li><a class="nw-navbar-link" href="#navbar" aria-disabled="true">Blog</a></li>
+                  </ul>
+                </nav>
+                <div class="nw-navbar-actions">
+                  <span class="nw-hotkey"
+                    ><kbd class="nw-kbd-combo"
+                      ><kbd class="nw-kbd">Ctrl</kbd><kbd class="nw-kbd">K</kbd></kbd
+                    ><span class="nw-hotkey-label">Search</span></span
+                  >
+                  <a class="nw-link nw-link-nav" href="#navbar">Sign in</a>
+                </div>
+              </div>
+            </header>
+          </div>
+          <div class="demo-frame" style="background-image: var(--nw-gradient-haze)">
+            <header class="nw-navbar nw-navbar-glass nw-navbar-wire nw-navbar-secondary">
+              <a class="nw-navbar-brand" href="#navbar"
+                ><svg><use href="#i-zap" /></svg>Glass + wire</a
+              >
+              <button
+                type="button"
+                class="nw-navbar-toggle"
+                aria-expanded="false"
+                aria-controls="nav-2"
+                aria-label="Menu"
+              ></button>
+              <div class="nw-navbar-collapse" id="nav-2">
+                <ul class="nw-navbar-nav">
+                  <li><a class="nw-navbar-link" href="#navbar">Overview</a></li>
+                  <li>
+                    <a class="nw-navbar-link" href="#navbar" aria-current="page"
+                      >Secondary current</a
+                    >
+                  </li>
+                  <li>
+                    <a class="nw-navbar-link" href="#navbar"
+                      ><svg><use href="#i-bell" /></svg>Alerts</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </header>
+            <div style="block-size: var(--nw-space-12)"></div>
+          </div>
+          <div class="demo-frame" style="padding-block-end: var(--nw-space-4)">
+            <header class="nw-navbar nw-navbar-floating nw-navbar-solid nw-navbar-sm">
+              <a class="nw-navbar-brand" href="#navbar">Floating sm</a>
+              <button
+                type="button"
+                class="nw-navbar-toggle"
+                aria-expanded="false"
+                aria-controls="nav-3"
+                aria-label="Menu"
+              ></button>
+              <div class="nw-navbar-collapse" id="nav-3">
+                <ul class="nw-navbar-nav">
+                  <li><a class="nw-navbar-link" href="#navbar" aria-current="page">Home</a></li>
+                  <li><a class="nw-navbar-link" href="#navbar">Pricing</a></li>
+                </ul>
+                <div class="nw-navbar-actions">
+                  <a class="nw-link nw-link-nav" href="#navbar">Start</a>
+                </div>
+              </div>
+            </header>
+          </div>
+          <div class="demo-frame">
+            <header class="nw-navbar nw-navbar-lg nw-navbar-tertiary">
+              <div class="nw-navbar-inner" style="--nw-navbar-max: 48rem">
+                <a class="nw-navbar-brand" href="#navbar">Large, inner 48rem</a>
+                <button
+                  type="button"
+                  class="nw-navbar-toggle"
+                  aria-expanded="false"
+                  aria-controls="nav-4"
+                  aria-label="Menu"
+                ></button>
+                <div class="nw-navbar-collapse" id="nav-4">
+                  <ul class="nw-navbar-nav">
+                    <li><a class="nw-navbar-link" href="#navbar">One</a></li>
+                    <li><a class="nw-navbar-link" href="#navbar" aria-current="page">Two</a></li>
+                  </ul>
+                </div>
+              </div>
+            </header>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 Sidenav ------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="sidenav">
+        <header>
+          <p class="nw-eyebrow">07 / Sidenav</p>
+          <h2 id="sidenav">Sidenav</h2>
+          <p class="nw-text-muted">
+            Sections, labels, links with icons and counts, a collapsible group, header and footer.
+            <code>.nw-sidenav-collapsed</code> turns it into an icon rail.
+          </p>
+        </header>
+        <div class="demo-grid" style="--demo-tile: 16rem">
+          <div class="demo-frame demo-side-frame">
+            <nav class="nw-sidenav" aria-label="Workspace" data-demo-sidenav>
+              <div class="nw-sidenav-header">
+                <span class="nw-avatar nw-avatar-sm nw-avatar-solid"
+                  ><span class="nw-avatar-fallback">NW</span></span
+                >
+                <div class="nw-stack nw-stack-xs" style="min-inline-size: 0">
+                  <strong class="nw-text-sm">Nightwire</strong
+                  ><span class="nw-text-2xs nw-text-subtle nw-mono">node-12</span>
+                </div>
+              </div>
+              <div class="nw-sidenav-section">
+                <ul class="nw-sidenav-list">
+                  <li>
+                    <a class="nw-sidenav-link" href="#sidenav" aria-current="page"
+                      ><span class="nw-sidenav-icon"
+                        ><svg><use href="#i-home" /></svg></span
+                      ><span class="nw-sidenav-text">Overview</span></a
+                    >
+                  </li>
+                  <li>
+                    <a class="nw-sidenav-link" href="#sidenav"
+                      ><span class="nw-sidenav-icon"
+                        ><svg><use href="#i-bell" /></svg></span
+                      ><span class="nw-sidenav-text">Alerts</span
+                      ><span class="nw-sidenav-badge">4</span></a
+                    >
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      class="nw-sidenav-link"
+                      aria-expanded="true"
+                      aria-controls="sub-1"
+                    >
+                      <span class="nw-sidenav-icon"
+                        ><svg><use href="#i-folder" /></svg></span
+                      ><span class="nw-sidenav-text">Projects</span
+                      ><span class="nw-sidenav-badge">3</span>
+                    </button>
+                    <ul class="nw-sidenav-sub" id="sub-1">
+                      <li>
+                        <a class="nw-sidenav-link" href="#sidenav"
+                          ><span class="nw-sidenav-text">Uplink</span></a
+                        >
+                      </li>
+                      <li>
+                        <a class="nw-sidenav-link" href="#sidenav"
+                          ><span class="nw-sidenav-text">Night grid</span></a
+                        >
+                      </li>
+                      <li>
+                        <a class="nw-sidenav-link" href="#sidenav" aria-disabled="true"
+                          ><span class="nw-sidenav-text">Archive</span></a
+                        >
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+              <div class="nw-sidenav-section">
+                <div class="nw-sidenav-label">Workspace</div>
+                <ul class="nw-sidenav-list">
+                  <li>
+                    <a class="nw-sidenav-link" href="#sidenav"
+                      ><span class="nw-sidenav-icon"
+                        ><svg><use href="#i-user" /></svg></span
+                      ><span class="nw-sidenav-text">Members</span></a
+                    >
+                  </li>
+                  <li>
+                    <a class="nw-sidenav-link" href="#sidenav"
+                      ><span class="nw-sidenav-icon"
+                        ><svg><use href="#i-settings" /></svg></span
+                      ><span class="nw-sidenav-text">Settings</span></a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="nw-sidenav-footer">
+                <button type="button" class="nw-sidenav-link" data-demo-rail aria-pressed="false">
+                  <span class="nw-sidenav-icon"
+                    ><svg><use href="#i-left" /></svg></span
+                  ><span class="nw-sidenav-text">Collapse rail</span>
+                </button>
+              </div>
+            </nav>
+          </div>
+          <div class="demo-frame demo-side-frame">
+            <nav
+              class="nw-sidenav nw-sidenav-solid nw-sidenav-secondary nw-sidenav-sm"
+              aria-label="Solid"
+            >
+              <div class="nw-sidenav-section">
+                <div class="nw-sidenav-label">Solid, secondary, sm</div>
+                <ul class="nw-sidenav-list">
+                  <li>
+                    <a class="nw-sidenav-link" href="#sidenav"
+                      ><span class="nw-sidenav-icon"
+                        ><svg><use href="#i-home" /></svg></span
+                      ><span class="nw-sidenav-text">Overview</span></a
+                    >
+                  </li>
+                  <li>
+                    <a class="nw-sidenav-link" href="#sidenav" aria-current="page"
+                      ><span class="nw-sidenav-icon"
+                        ><svg><use href="#i-layers" /></svg></span
+                      ><span class="nw-sidenav-text">Layers</span
+                      ><span class="nw-sidenav-badge">12</span></a
+                    >
+                  </li>
+                  <li>
+                    <a class="nw-sidenav-link" href="#sidenav"
+                      ><span class="nw-sidenav-icon"
+                        ><svg><use href="#i-terminal" /></svg></span
+                      ><span class="nw-sidenav-text">Console</span></a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+          <div class="demo-frame demo-side-frame">
+            <nav class="nw-sidenav nw-sidenav-collapsed nw-sidenav-lg" aria-label="Rail">
+              <div class="nw-sidenav-section">
+                <ul class="nw-sidenav-list">
+                  <li>
+                    <a class="nw-sidenav-link" href="#sidenav" aria-current="page"
+                      ><span class="nw-sidenav-icon"
+                        ><svg><use href="#i-home" /></svg></span
+                      ><span class="nw-sidenav-text">Overview</span></a
+                    >
+                  </li>
+                  <li>
+                    <a class="nw-sidenav-link" href="#sidenav"
+                      ><span class="nw-sidenav-icon"
+                        ><svg><use href="#i-bell" /></svg></span
+                      ><span class="nw-sidenav-text">Alerts</span
+                      ><span class="nw-sidenav-badge">4</span></a
+                    >
+                  </li>
+                  <li>
+                    <a class="nw-sidenav-link" href="#sidenav"
+                      ><span class="nw-sidenav-icon"
+                        ><svg><use href="#i-settings" /></svg></span
+                      ><span class="nw-sidenav-text">Settings</span></a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </nav>
+            <p class="nw-text-sm nw-text-muted" style="padding: var(--nw-space-4)">
+              Collapsed rail, lg. Labels stay in the accessibility tree.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 Kbd ----------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="kbd">
+        <header>
+          <p class="nw-eyebrow">08 / Kbd</p>
+          <h2 id="kbd">Kbd</h2>
+          <p class="nw-text-muted">A keycap with a 2px lower edge that flattens when pressed.</p>
+        </header>
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Sizes and states</h3>
+            <div class="demo-row">
+              <kbd class="nw-kbd nw-kbd-xs">xs</kbd>
+              <kbd class="nw-kbd nw-kbd-sm">sm</kbd>
+              <kbd class="nw-kbd nw-kbd-md">md</kbd>
+              <kbd class="nw-kbd nw-kbd-lg">lg</kbd>
+              <kbd class="nw-kbd" aria-pressed="true">pressed</kbd>
+              <kbd class="nw-kbd" aria-disabled="true">disabled</kbd>
+            </div>
+            <h3 class="nw-eyebrow">Intents</h3>
+            <div class="demo-row">
+              <kbd class="nw-kbd nw-kbd-primary">P</kbd>
+              <kbd class="nw-kbd nw-kbd-secondary">S</kbd>
+              <kbd class="nw-kbd nw-kbd-tertiary">T</kbd>
+              <kbd class="nw-kbd nw-kbd-neutral">N</kbd>
+              <kbd class="nw-kbd nw-kbd-info">I</kbd>
+              <kbd class="nw-kbd nw-kbd-success">OK</kbd>
+              <kbd class="nw-kbd nw-kbd-warning">W</kbd>
+              <kbd class="nw-kbd nw-kbd-danger">D</kbd>
+            </div>
+            <h3 class="nw-eyebrow">Variants</h3>
+            <div class="demo-row">
+              <kbd class="nw-kbd nw-kbd-solid">Enter</kbd>
+              <kbd class="nw-kbd nw-kbd-outline">Esc</kbd>
+              <kbd class="nw-kbd nw-kbd-glow">Space</kbd>
+              <kbd class="nw-kbd nw-kbd-glow nw-kbd-pressed">Pressed glow</kbd>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Combos and hotkeys</h3>
+            <div class="demo-row">
+              <kbd class="nw-kbd-combo"
+                ><kbd class="nw-kbd">Ctrl</kbd><kbd class="nw-kbd">Shift</kbd
+                ><kbd class="nw-kbd">P</kbd></kbd
+              >
+              <kbd class="nw-kbd-combo nw-kbd-combo-plain"
+                ><kbd class="nw-kbd">G</kbd><kbd class="nw-kbd">D</kbd></kbd
+              >
+            </div>
+            <div class="nw-hotkeys">
+              <span class="nw-hotkey"
+                ><kbd class="nw-kbd">Esc</kbd><span class="nw-hotkey-label">Close</span></span
+              >
+              <span class="nw-hotkey"
+                ><kbd class="nw-kbd-combo"
+                  ><kbd class="nw-kbd">Ctrl</kbd><kbd class="nw-kbd">K</kbd></kbd
+                ><span class="nw-hotkey-label">Search</span></span
+              >
+              <span class="nw-hotkey"
+                ><kbd class="nw-kbd">?</kbd><span class="nw-hotkey-label">Shortcuts</span></span
+              >
+            </div>
+            <div class="nw-hotkeys nw-hotkeys-vertical">
+              <span class="nw-hotkey"
+                ><kbd class="nw-kbd nw-kbd-primary">J</kbd
+                ><span class="nw-hotkey-label">Next item</span></span
+              >
+              <span class="nw-hotkey"
+                ><kbd class="nw-kbd nw-kbd-primary">K</kbd
+                ><span class="nw-hotkey-label">Previous item</span></span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 Divider ------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="divider">
+        <header>
+          <p class="nw-eyebrow">09 / Divider</p>
+          <h2 id="divider">Divider</h2>
+          <p class="nw-text-muted">
+            A hairline on <code>hr</code> or a <code>div</code> with role separator; text inside it
+            sits in the line.
+          </p>
+        </header>
+        <div class="demo-cols">
+          <div class="demo-block">
+            <hr class="nw-divider nw-divider-sm" />
+            <div class="nw-divider nw-divider-sm" role="separator">Centered text</div>
+            <div class="nw-divider nw-divider-sm nw-divider-start" role="separator">Start</div>
+            <div class="nw-divider nw-divider-sm nw-divider-end" role="separator">End</div>
+            <hr class="nw-divider nw-divider-sm nw-divider-dashed" />
+            <hr class="nw-divider nw-divider-sm nw-divider-strong" />
+            <hr class="nw-divider nw-divider-sm nw-divider-bright" />
+            <hr class="nw-divider nw-divider-sm nw-divider-fade" />
+            <div class="nw-divider nw-divider-sm nw-divider-fade" role="separator">
+              Fade with text
+            </div>
+          </div>
+          <div class="demo-block">
+            <hr class="nw-divider nw-divider-sm nw-divider-wire" />
+            <div class="nw-divider nw-divider-sm nw-divider-wire nw-divider-glow" role="separator">
+              Wire with glow
+            </div>
+            <div
+              class="nw-divider nw-divider-sm nw-divider-primary nw-divider-glow"
+              role="separator"
+            >
+              <svg><use href="#i-zap" /></svg>Primary glow
+            </div>
+            <div class="nw-divider nw-divider-sm nw-divider-secondary" role="separator">
+              Secondary
+            </div>
+            <div
+              class="nw-divider nw-divider-sm nw-divider-success nw-divider-dashed"
+              role="separator"
+            >
+              Success dashed
+            </div>
+            <div class="nw-divider nw-divider-sm nw-divider-danger" role="separator">Danger</div>
+            <div class="demo-row" style="min-block-size: var(--nw-space-12); align-items: stretch">
+              <span class="demo-box">a</span>
+              <div class="nw-divider nw-divider-vertical nw-divider-xs" role="separator"></div>
+              <span class="demo-box">b</span>
+              <div
+                class="nw-divider nw-divider-vertical nw-divider-xs nw-divider-wire"
+                role="separator"
+              ></div>
+              <span class="demo-box">c</span>
+              <div
+                class="nw-divider nw-divider-vertical nw-divider-xs nw-divider-dashed"
+                role="separator"
+              ></div>
+              <span class="demo-box">d</span>
+            </div>
+            <p class="nw-text-xs nw-text-subtle">
+              Sizes xs, sm, md and lg set the space around the line:
+              <span data-demo-token="--nw-space-2"></span>,
+              <span data-demo-token="--nw-space-4"></span>,
+              <span data-demo-token="--nw-space-6"></span>,
+              <span data-demo-token="--nw-space-10"></span>.
+            </p>
+            <hr class="nw-divider nw-divider-xs" />
+            <hr class="nw-divider nw-divider-md" />
+            <hr class="nw-divider nw-divider-lg" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 Layout -------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="layout">
+        <header>
+          <p class="nw-eyebrow">10 / Layout</p>
+          <h2 id="layout">Layout</h2>
+          <p class="nw-text-muted">
+            Container, stack, cluster, grid, sidebar, center, frame and the app shell. Gaps come
+            from the space scale.
+          </p>
+        </header>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Container widths</h3>
+          <div class="nw-stack nw-stack-sm">
+            <div
+              class="nw-container nw-container-xs nw-container-flush demo-width"
+              title="xs 32rem"
+            ></div>
+            <div
+              class="nw-container nw-container-sm nw-container-flush demo-width"
+              title="sm 40rem"
+            ></div>
+            <div
+              class="nw-container nw-container-md nw-container-flush demo-width"
+              title="md 56rem"
+            ></div>
+            <div
+              class="nw-container nw-container-lg nw-container-flush demo-width"
+              title="lg 72rem"
+            ></div>
+            <div
+              class="nw-container nw-container-prose nw-container-flush demo-width"
+              title="prose 68ch"
+            ></div>
+          </div>
+        </div>
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Stack and cluster</h3>
+            <div class="nw-stack nw-stack-sm">
+              <div class="demo-box">stack sm</div>
+              <div class="demo-box">gap <span data-demo-token="--nw-space-2"></span></div>
+              <div class="demo-box">third</div>
+            </div>
+            <div class="nw-cluster nw-cluster-between">
+              <span class="demo-box">cluster</span>
+              <span class="demo-box">between</span>
+              <span class="demo-box">items</span>
+            </div>
+            <div class="nw-cluster nw-cluster-center nw-cluster-xs">
+              <span class="demo-box">xs</span><span class="demo-box">gap</span
+              ><span class="demo-box">center</span>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Grid: auto-fit, fixed columns, spans</h3>
+            <div class="nw-grid nw-grid-sm" style="--nw-grid-min: 6rem">
+              <div class="demo-box">auto</div>
+              <div class="demo-box">fit</div>
+              <div class="demo-box">6rem</div>
+              <div class="demo-box">min</div>
+            </div>
+            <div class="nw-grid nw-grid-3 nw-grid-sm">
+              <div class="demo-box nw-span-2">span 2</div>
+              <div class="demo-box">1</div>
+              <div class="demo-box">1</div>
+              <div class="demo-box nw-span-2">span 2</div>
+              <div class="demo-box nw-span-full">span full</div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Sidebar</h3>
+            <div class="nw-sidebar nw-sidebar-top" style="--nw-sidebar-size: 8rem">
+              <div class="demo-box">aside 8rem</div>
+              <div class="demo-box" style="min-block-size: var(--nw-space-20)">
+                content takes the rest and wraps under
+              </div>
+            </div>
+            <h3 class="nw-eyebrow">Center and frame</h3>
+            <div class="nw-center nw-center-text" style="--nw-center-max: 24ch">
+              <p class="nw-text-sm nw-text-muted">Centered, measure 24ch, text centered.</p>
+            </div>
+            <div class="nw-frame nw-frame-wide demo-box">frame 21 / 9</div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Shell: navbar, sidenav, main</h3>
+            <div class="nw-shell demo-frame demo-shell">
+              <header class="nw-navbar nw-navbar-sm nw-shell-nav">
+                <a class="nw-navbar-brand" href="#layout">Shell</a>
+                <button
+                  type="button"
+                  class="nw-navbar-toggle"
+                  aria-expanded="false"
+                  aria-label="Menu"
+                  data-demo-shell-toggle
+                ></button>
+                <div class="nw-navbar-collapse">
+                  <ul class="nw-navbar-nav">
+                    <li><a class="nw-navbar-link" href="#layout" aria-current="page">Grid</a></li>
+                    <li><a class="nw-navbar-link" href="#layout">Nodes</a></li>
+                  </ul>
+                </div>
+              </header>
+              <aside class="nw-shell-side" data-demo-shell-side>
+                <nav
+                  class="nw-sidenav nw-sidenav-sm"
+                  aria-label="Shell"
+                  style="--nw-sidenav-size: 11rem"
+                >
+                  <ul class="nw-sidenav-list">
+                    <li>
+                      <a class="nw-sidenav-link" href="#layout" aria-current="page"
+                        ><span class="nw-sidenav-icon"
+                          ><svg><use href="#i-home" /></svg></span
+                        ><span class="nw-sidenav-text">Overview</span></a
+                      >
+                    </li>
+                    <li>
+                      <a class="nw-sidenav-link" href="#layout"
+                        ><span class="nw-sidenav-icon"
+                          ><svg><use href="#i-layers" /></svg></span
+                        ><span class="nw-sidenav-text">Layers</span></a
+                      >
+                    </li>
+                  </ul>
+                </nav>
+              </aside>
+              <main class="nw-shell-main">
+                <p class="nw-eyebrow">Main</p>
+                <p class="nw-text-sm nw-text-muted">
+                  Under 48rem the side leaves the grid; the toggle brings it back as an overlay.
+                </p>
+              </main>
+              <footer
+                class="nw-shell-foot nw-text-2xs nw-text-subtle nw-mono"
+                style="
+                  padding: var(--nw-space-2) var(--nw-space-4);
+                  border-block-start: 1px solid var(--nw-line);
+                "
+              >
+                foot
+              </footer>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 Code ---------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="code">
+        <header>
+          <p class="nw-eyebrow">11 / Code</p>
+          <h2 id="code">Code</h2>
+          <p class="nw-text-muted">
+            Inline <code class="nw-code">.nw-code</code> and the
+            <code class="nw-code">.nw-pre</code> block with header, line numbers, highlights, diff
+            lines, a terminal mode and the cut console.
+          </p>
+        </header>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Inline</h3>
+          <div class="demo-row">
+            <code class="nw-code">default</code>
+            <code class="nw-code nw-code-primary">primary</code>
+            <code class="nw-code nw-code-secondary">secondary</code>
+            <code class="nw-code nw-code-tertiary">tertiary</code>
+            <code class="nw-code nw-code-neutral">neutral</code>
+            <code class="nw-code nw-code-info">info</code>
+            <code class="nw-code nw-code-success">success</code>
+            <code class="nw-code nw-code-warning">warning</code>
+            <code class="nw-code nw-code-danger">danger</code>
+            <code class="nw-code nw-code-plain">plain</code>
+          </div>
+          <div class="demo-row">
+            <code class="nw-code nw-code-xs">xs</code>
+            <code class="nw-code nw-code-sm">sm</code>
+            <code class="nw-code nw-code-md">md</code>
+            <code class="nw-code nw-code-lg">lg</code>
+            <code class="nw-code nw-code-wrap"
+              >wrap: a long token that may break across lines when the row runs out of room</code
+            >
+          </div>
+        </div>
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Block with header, line numbers and diff lines</h3>
+            <pre
+              class="nw-pre nw-pre-lines"
+            ><div class="nw-pre-header"><span class="nw-pre-filename"><svg><use href="#i-file"/></svg>uplink.css</span><span class="nw-pre-lang">css</span><span class="nw-pre-actions"><button type="button" class="nw-link nw-link-nav nw-link-xs">Copy</button></span></div><code><span class="nw-line">.uplink {</span><span class="nw-line nw-line-del">  color: #6c7086;</span><span class="nw-line nw-line-add">  color: var(--nw-primary);</span><span class="nw-line nw-line-highlight">  box-shadow: var(--nw-glow-md);</span><span class="nw-line">}</span></code><div class="nw-pre-caption">Lines are counted in CSS; the gutter marks added and removed lines.</div></pre>
+            <h3 class="nw-eyebrow">Focus lines, wrap, sm</h3>
+            <pre
+              class="nw-pre nw-pre-wrap nw-pre-sm"
+            ><code><span class="nw-line">@import '@nightwire/css';</span><span class="nw-line nw-line-focus">.node { --nw-cut: 14px; --nw-fill: var(--nw-canvas-sunken); background: var(--nw-cut-surface); }</span><span class="nw-line">.node::before { clip-path: var(--nw-cut-ring); }</span></code></pre>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Terminal</h3>
+            <pre
+              class="nw-pre nw-pre-terminal"
+            ><code><span class="nw-prompt">pnpm --filter @nightwire/css build</span><span class="nw-output">built 6 stylesheets and 8 font files</span><span class="nw-prompt">pnpm --filter @nightwire/css test</span><span class="nw-output">Test Files  4 passed</span></code></pre>
+            <h3 class="nw-eyebrow">Cut console with wire edge, lg</h3>
+            <pre
+              class="nw-pre nw-pre-cut nw-pre-wire nw-pre-lg"
+            ><div class="nw-pre-header"><span class="nw-pre-filename">console</span></div><code><span class="nw-line">&gt; nw status</span><span class="nw-line nw-line-highlight">  flavor <span data-demo-flavor></span></span><span class="nw-line">  accent <span data-demo-accent></span></span></code></pre>
+            <pre class="nw-pre nw-pre-wire nw-pre-xs"><code>wire without a cut, xs</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 Avatar -------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="avatar">
+        <header>
+          <p class="nw-eyebrow">12 / Avatar</p>
+          <h2 id="avatar">Avatar</h2>
+          <p class="nw-text-muted">
+            Initials or an icon until the image arrives. Round, square or cut; solid, outline, ring,
+            glow; a status dot; overlapping groups.
+          </p>
+        </header>
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Intents (soft) and solid</h3>
+            <div class="demo-row">
+              <span class="nw-avatar nw-avatar-primary"
+                ><span class="nw-avatar-fallback">PR</span></span
+              >
+              <span class="nw-avatar nw-avatar-secondary"
+                ><span class="nw-avatar-fallback">SE</span></span
+              >
+              <span class="nw-avatar nw-avatar-tertiary"
+                ><span class="nw-avatar-fallback">TE</span></span
+              >
+              <span class="nw-avatar nw-avatar-neutral"
+                ><span class="nw-avatar-fallback">NE</span></span
+              >
+              <span class="nw-avatar nw-avatar-info"
+                ><span class="nw-avatar-fallback">IN</span></span
+              >
+              <span class="nw-avatar nw-avatar-success"
+                ><span class="nw-avatar-fallback">SU</span></span
+              >
+              <span class="nw-avatar nw-avatar-warning"
+                ><span class="nw-avatar-fallback">WA</span></span
+              >
+              <span class="nw-avatar nw-avatar-danger"
+                ><span class="nw-avatar-fallback">DA</span></span
+              >
+            </div>
+            <div class="demo-row">
+              <span class="nw-avatar nw-avatar-solid"
+                ><span class="nw-avatar-fallback">NW</span></span
+              >
+              <span class="nw-avatar nw-avatar-solid nw-avatar-secondary"
+                ><span class="nw-avatar-fallback">SY</span></span
+              >
+              <span class="nw-avatar nw-avatar-outline"
+                ><span class="nw-avatar-fallback"
+                  ><svg><use href="#i-plus" /></svg></span
+              ></span>
+              <span class="nw-avatar"
+                ><span class="nw-avatar-fallback"
+                  ><svg><use href="#i-user" /></svg></span
+              ></span>
+              <span class="nw-avatar"
+                ><img
+                  class="nw-avatar-img"
+                  alt=""
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237287fd'/%3E%3Cstop offset='1' stop-color='%23f5c2e7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='26' r='11' fill='%2311111b' fill-opacity='.6'/%3E%3Cellipse cx='32' cy='56' rx='20' ry='14' fill='%2311111b' fill-opacity='.6'/%3E%3C/svg%3E"
+                /><span class="nw-avatar-fallback">IM</span></span
+              >
+            </div>
+            <h3 class="nw-eyebrow">Shapes, ring, glow, status</h3>
+            <div class="demo-row">
+              <span class="nw-avatar nw-avatar-square"
+                ><span class="nw-avatar-fallback">SQ</span></span
+              >
+              <span class="nw-avatar nw-avatar-cut"
+                ><span class="nw-avatar-fallback">CU</span></span
+              >
+              <span
+                class="nw-avatar nw-avatar-cut nw-avatar-solid nw-avatar-glow nw-avatar-secondary"
+                ><span class="nw-avatar-fallback">CG</span></span
+              >
+              <span class="nw-avatar nw-avatar-ring"
+                ><span class="nw-avatar-fallback">RI</span></span
+              >
+              <span class="nw-avatar nw-avatar-glow"
+                ><span class="nw-avatar-fallback">GL</span></span
+              >
+              <span class="nw-avatar nw-avatar-ring nw-avatar-glow nw-avatar-success"
+                ><span class="nw-avatar-fallback">RG</span></span
+              >
+              <span class="nw-avatar"
+                ><span class="nw-avatar-fallback">ON</span
+                ><span
+                  class="nw-avatar-status nw-avatar-status-online"
+                  role="img"
+                  aria-label="Online"
+                ></span
+              ></span>
+              <span class="nw-avatar"
+                ><span class="nw-avatar-fallback">AW</span
+                ><span
+                  class="nw-avatar-status nw-avatar-status-away"
+                  role="img"
+                  aria-label="Away"
+                ></span
+              ></span>
+              <span class="nw-avatar"
+                ><span class="nw-avatar-fallback">BU</span
+                ><span
+                  class="nw-avatar-status nw-avatar-status-busy"
+                  role="img"
+                  aria-label="Busy"
+                ></span
+              ></span>
+              <span class="nw-avatar nw-avatar-square"
+                ><span class="nw-avatar-fallback">OF</span
+                ><span
+                  class="nw-avatar-status nw-avatar-status-offline"
+                  role="img"
+                  aria-label="Offline"
+                ></span
+              ></span>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Sizes</h3>
+            <div class="demo-row">
+              <span class="nw-avatar nw-avatar-xs"><span class="nw-avatar-fallback">xs</span></span>
+              <span class="nw-avatar nw-avatar-sm"><span class="nw-avatar-fallback">sm</span></span>
+              <span class="nw-avatar nw-avatar-md"><span class="nw-avatar-fallback">md</span></span>
+              <span class="nw-avatar nw-avatar-lg"><span class="nw-avatar-fallback">lg</span></span>
+              <span class="nw-avatar nw-avatar-xl"
+                ><span class="nw-avatar-fallback">xl</span
+                ><span
+                  class="nw-avatar-status nw-avatar-status-online"
+                  role="img"
+                  aria-label="Online"
+                ></span
+              ></span>
+              <span class="nw-avatar nw-avatar-2xl nw-avatar-cut nw-avatar-secondary"
+                ><span class="nw-avatar-fallback">2xl</span></span
+              >
+            </div>
+            <h3 class="nw-eyebrow">Group and interactive</h3>
+            <div class="demo-row">
+              <div class="nw-avatar-group">
+                <span class="nw-avatar nw-avatar-primary"
+                  ><span class="nw-avatar-fallback">A</span></span
+                >
+                <span class="nw-avatar nw-avatar-secondary"
+                  ><span class="nw-avatar-fallback">B</span></span
+                >
+                <span class="nw-avatar nw-avatar-tertiary"
+                  ><span class="nw-avatar-fallback">C</span></span
+                >
+                <span class="nw-avatar nw-avatar-success"
+                  ><span class="nw-avatar-fallback">D</span></span
+                >
+                <span class="nw-avatar nw-avatar-group-count"
+                  ><span class="nw-avatar-fallback">+5</span></span
+                >
+              </div>
+              <a class="nw-avatar" href="#avatar" aria-label="Open profile"
+                ><span class="nw-avatar-fallback">LK</span></a
+              >
+              <button
+                type="button"
+                class="nw-avatar nw-avatar-sm nw-avatar-outline"
+                aria-label="Add member"
+              >
+                <span class="nw-avatar-fallback"
+                  ><svg><use href="#i-plus" /></svg
+                ></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 List ---------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="list">
+        <header>
+          <p class="nw-eyebrow">13 / List</p>
+          <h2 id="list">List</h2>
+          <p class="nw-text-muted">
+            Rows with icon, media, content, meta and end slots. Divided, bordered, interactive;
+            bullet, ordered, check and inline markers; the description list.
+          </p>
+        </header>
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Bordered, interactive, with current and disabled rows</h3>
+            <ul class="nw-list nw-list-bordered nw-list-interactive">
+              <li>
+                <a class="nw-list-item" href="#list" aria-current="true"
+                  ><span class="nw-list-item-icon"
+                    ><svg><use href="#i-zap" /></svg></span
+                  ><span class="nw-list-item-content"
+                    ><span class="nw-list-item-title">Uplink</span
+                    ><span class="nw-list-item-description">Primary node, nocturne</span></span
+                  ><span class="nw-list-item-meta">12 ms</span></a
+                >
+              </li>
+              <li>
+                <a class="nw-list-item" href="#list"
+                  ><span class="nw-list-item-icon"
+                    ><svg><use href="#i-layers" /></svg></span
+                  ><span class="nw-list-item-content"
+                    ><span class="nw-list-item-title">Night grid</span
+                    ><span class="nw-list-item-description">Three relays, one idle</span></span
+                  ><span class="nw-list-item-meta">48 ms</span></a
+                >
+              </li>
+              <li>
+                <a class="nw-list-item" href="#list"
+                  ><span class="nw-list-item-media"
+                    ><span class="nw-avatar nw-avatar-sm nw-avatar-secondary"
+                      ><span class="nw-avatar-fallback">RK</span></span
+                    ></span
+                  ><span class="nw-list-item-content"
+                    ><span class="nw-list-item-title">Rook Kade</span
+                    ><span class="nw-list-item-description">Operator</span></span
+                  ><span class="nw-list-item-end"><kbd class="nw-kbd nw-kbd-xs">R</kbd></span></a
+                >
+              </li>
+              <li>
+                <a class="nw-list-item" href="#list" aria-disabled="true"
+                  ><span class="nw-list-item-icon"
+                    ><svg><use href="#i-folder" /></svg></span
+                  ><span class="nw-list-item-content"
+                    ><span class="nw-list-item-title">Archive</span
+                    ><span class="nw-list-item-description">Read-only</span></span
+                  ><span class="nw-list-item-meta">-</span></a
+                >
+              </li>
+            </ul>
+            <h3 class="nw-eyebrow">Divided, selectable options, sm, secondary</h3>
+            <ul
+              class="nw-list nw-list-divided nw-list-interactive nw-list-sm nw-list-secondary"
+              role="listbox"
+              aria-label="Flavor"
+            >
+              <li class="nw-list-item" role="option" aria-selected="false">Abyss</li>
+              <li class="nw-list-item" role="option" aria-selected="true">Nocturne</li>
+              <li class="nw-list-item" role="option" aria-selected="false">Twilight</li>
+              <li class="nw-list-item" role="option" aria-selected="false">Lumen</li>
+            </ul>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Markers</h3>
+            <div class="demo-cols" style="gap: var(--nw-space-6)">
+              <ul class="nw-list nw-list-bullet">
+                <li>Pick a flavor</li>
+                <li>Pick an accent</li>
+                <li>Leave the glow alone</li>
+              </ul>
+              <ol class="nw-list nw-list-ordered nw-list-secondary">
+                <li>Import the stylesheet</li>
+                <li>Put a class on an element</li>
+                <li>Ship</li>
+              </ol>
+              <ul class="nw-list nw-list-check nw-list-success">
+                <li>Tokens</li>
+                <li>Base and typography</li>
+                <li>Thirteen components</li>
+              </ul>
+            </div>
+            <ul class="nw-list nw-list-inline nw-list-xs">
+              <li><span class="nw-list-item nw-code">inline</span></li>
+              <li><span class="nw-list-item nw-code">xs</span></li>
+              <li><span class="nw-list-item nw-code">items</span></li>
+            </ul>
+            <h3 class="nw-eyebrow">Description list</h3>
+            <dl class="nw-dl nw-dl-divided">
+              <dt>Flavor</dt>
+              <dd data-demo-flavor></dd>
+              <dt>Accent</dt>
+              <dd data-demo-accent></dd>
+              <dt>Canvas</dt>
+              <dd><code class="nw-code" data-demo-token="--nw-canvas"></code></dd>
+              <dt>Primary</dt>
+              <dd><code class="nw-code nw-code-primary" data-demo-token="--nw-primary"></code></dd>
+            </dl>
+            <dl class="nw-dl nw-dl-stacked">
+              <dt>Stacked</dt>
+              <dd>Term above its details, for narrow columns.</dd>
+              <dt>Sizes</dt>
+              <dd>List sizes xs, sm, md and lg set row padding and type.</dd>
+            </dl>
+            <ul class="nw-list nw-list-lg nw-list-divided">
+              <li class="nw-list-item">
+                <span class="nw-list-item-content"
+                  ><span class="nw-list-item-title">Large row</span></span
+                ><span class="nw-list-item-meta">lg</span>
+              </li>
+              <li class="nw-list-item nw-list-item-active">
+                <span class="nw-list-item-content"
+                  ><span class="nw-list-item-title">Active row</span></span
+                ><span class="nw-list-item-meta">lg</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Interaction the components expect from the host: tab selection, menu and navbar toggles,
+      // collapsible sidenav groups and the rail switch.
+      ;(() => {
+        'use strict'
+        for (const tabs of document.querySelectorAll('[data-demo-tabs]')) {
+          tabs.addEventListener('click', (event) => {
+            const tab = event.target.closest('[role="tab"]')
+            if (!tab || tab.disabled) return
+            for (const other of tabs.querySelectorAll('[role="tab"]')) {
+              const on = other === tab
+              other.setAttribute('aria-selected', String(on))
+              other.tabIndex = on ? 0 : -1
+              const panel = other.getAttribute('aria-controls')
+              if (panel) document.getElementById(panel).hidden = !on
+            }
+          })
+        }
+        for (const toggle of document.querySelectorAll('[data-menu-toggle]')) {
+          const menu = document.getElementById(toggle.dataset.menuToggle)
+          toggle.addEventListener('click', () => {
+            const open = menu.dataset.state !== 'open'
+            menu.hidden = false
+            menu.dataset.state = open ? 'open' : 'closed'
+            toggle.setAttribute('aria-expanded', String(open))
+            if (!open)
+              menu.addEventListener('animationend', () => (menu.hidden = true), { once: true })
+          })
+        }
+        for (const toggle of document.querySelectorAll('.nw-navbar-toggle[aria-controls]')) {
+          const region = document.getElementById(toggle.getAttribute('aria-controls'))
+          toggle.addEventListener('click', () => {
+            const open = toggle.getAttribute('aria-expanded') !== 'true'
+            toggle.setAttribute('aria-expanded', String(open))
+            region.dataset.state = open ? 'open' : 'closed'
+          })
+        }
+        const shellToggle = document.querySelector('[data-demo-shell-toggle]')
+        const shellSide = document.querySelector('[data-demo-shell-side]')
+        shellToggle.addEventListener('click', () => {
+          const open = shellSide.dataset.state !== 'open'
+          shellSide.dataset.state = open ? 'open' : 'closed'
+          shellToggle.setAttribute('aria-expanded', String(open))
+        })
+        for (const trigger of document.querySelectorAll(
+          '.nw-sidenav-link[aria-expanded][aria-controls]',
+        )) {
+          const sub = document.getElementById(trigger.getAttribute('aria-controls'))
+          trigger.addEventListener('click', () => {
+            const open = trigger.getAttribute('aria-expanded') !== 'true'
+            trigger.setAttribute('aria-expanded', String(open))
+            sub.hidden = !open
+          })
+        }
+        const rail = document.querySelector('[data-demo-rail]')
+        rail.addEventListener('click', () => {
+          const nav = rail.closest('[data-demo-sidenav]')
+          const collapsed = nav.classList.toggle('nw-sidenav-collapsed')
+          rail.setAttribute('aria-pressed', String(collapsed))
+        })
+      })()
+    </script>
+  </body>
+</html>

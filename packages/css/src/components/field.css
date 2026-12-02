@@ -1,2 +1,146 @@
+/* Field: the label, the control, the hint and the error of one form value.
+   <div class="nw-field">
+     <label class="nw-label" for="x">Label</label>
+     <input class="nw-input" id="x" aria-describedby="x-hint" />
+     <p class="nw-field-hint" id="x-hint">Hint</p>
+     <p class="nw-field-error">Error</p>   shown only while the field is invalid
+   </div>
+   A field is invalid when a descendant has aria-invalid='true', or with .nw-field-invalid.
+   .nw-field-group is a fieldset of related fields; .nw-field-legend styles its legend.
+   A .nw-label also wraps a checkbox, radio or switch: the control aligns to the first text line
+   through the lh unit, and the text stays clickable. */
 @layer components {
+  .nw-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nw-space-1-5);
+    min-inline-size: 0;
+  }
+  .nw-field-sm {
+    --_label-fs: var(--nw-text-xs);
+  }
+  .nw-field-md {
+    --_label-fs: var(--nw-text-sm);
+  }
+  .nw-field-lg {
+    --_label-fs: var(--nw-text-base);
+  }
+
+  /* Label ---------------------------------------------------------------------------------- */
+  .nw-label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--nw-space-2);
+    min-inline-size: 0;
+    font-family: var(--nw-font-sans);
+    font-size: var(--_label-fs, var(--nw-text-sm));
+    font-weight: 500;
+    line-height: var(--nw-leading-normal);
+    color: var(--nw-fg);
+    cursor: default;
+  }
+  .nw-label[for],
+  label.nw-label {
+    cursor: pointer;
+  }
+  .nw-label-sm {
+    --_label-fs: var(--nw-text-xs);
+  }
+  .nw-label-md {
+    --_label-fs: var(--nw-text-sm);
+  }
+  .nw-label-lg {
+    --_label-fs: var(--nw-text-base);
+  }
+  /* Text column of a wrapping label, so a hint can sit under the label text. */
+  .nw-label-text {
+    display: grid;
+    gap: var(--nw-space-0-5);
+    min-inline-size: 0;
+  }
+  .nw-label:has(> :disabled) {
+    color: var(--nw-fg-disabled);
+    cursor: not-allowed;
+  }
+  .nw-label-required::after {
+    content: '*';
+    color: var(--nw-danger);
+  }
+
+  /* Hint and error ------------------------------------------------------------------------- */
+  .nw-field-hint,
+  .nw-field-error {
+    margin: 0;
+    font-size: var(--nw-text-xs);
+    font-weight: 400;
+    line-height: var(--nw-leading-normal);
+  }
+  .nw-field-hint {
+    color: var(--nw-fg-subtle);
+  }
+  .nw-field-error {
+    display: none;
+    align-items: flex-start;
+    gap: var(--nw-space-1-5);
+    color: var(--nw-danger);
+    font-weight: 500;
+  }
+  .nw-field-error > svg {
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-block: calc((1lh - 1em) / 2);
+  }
+  .nw-field:has([aria-invalid='true']) > .nw-field-error,
+  .nw-field-invalid > .nw-field-error {
+    display: flex;
+  }
+  /* Outside a field the error is a standalone message and always shows. */
+  .nw-field-error:not(.nw-field > *) {
+    display: flex;
+  }
+  .nw-field:has([aria-invalid='true']) > .nw-label,
+  .nw-field-invalid > .nw-label {
+    color: var(--nw-danger);
+  }
+  .nw-field:has(:disabled) > .nw-label,
+  .nw-field-disabled > .nw-label,
+  .nw-field:has(:disabled) > .nw-field-hint,
+  .nw-field-disabled > .nw-field-hint {
+    color: var(--nw-fg-disabled);
+  }
+
+  /* A fieldset of related fields ----------------------------------------------------------- */
+  .nw-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nw-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .nw-field-legend {
+    margin-block-end: var(--nw-space-1);
+    padding: 0;
+    font-size: var(--nw-text-sm);
+    font-weight: 600;
+    line-height: var(--nw-leading-snug);
+    color: var(--nw-fg);
+  }
+  .nw-field-group:disabled > .nw-field-legend {
+    color: var(--nw-fg-disabled);
+  }
+
+  @media (forced-colors: active) {
+    .nw-field-error,
+    .nw-field:has([aria-invalid='true']) > .nw-label,
+    .nw-field-invalid > .nw-label {
+      color: CanvasText;
+    }
+    .nw-field-error::before {
+      content: '!';
+      font-weight: 700;
+    }
+  }
 }

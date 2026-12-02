@@ -1,2 +1,271 @@
+/* Tabs: a tablist of tabs over tabpanels. Works with ARIA roles alone inside .nw-tabs, or with the
+   .nw-tabs-list / .nw-tab / .nw-tabs-panel classes. The selected tab is set in the intent ink on
+   its tonal wash; variants: pill (segmented), cut (chamfered folder tabs), vertical, stretch. */
 @layer components {
+  .nw-tabs {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_h: var(--nw-control-md);
+    --_fs: var(--nw-text-sm);
+    --_px: var(--nw-space-3);
+    display: grid;
+    gap: var(--nw-space-4);
+    min-inline-size: 0;
+  }
+
+  :is(.nw-tabs [role='tablist'], .nw-tabs-list) {
+    display: flex;
+    gap: var(--nw-space-1);
+    align-items: flex-end;
+    margin: 0;
+    padding: 0;
+    border-block-end: 1px solid var(--nw-line);
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  :is(.nw-tabs [role='tab'], .nw-tab) {
+    position: relative;
+    display: inline-flex;
+    gap: var(--nw-space-2);
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--_h);
+    padding-inline: var(--_px);
+    border: 0;
+    border-radius: var(--nw-radius-sm) var(--nw-radius-sm) 0 0;
+    font: inherit;
+    font-size: var(--_fs);
+    font-weight: 500;
+    line-height: var(--nw-leading-snug);
+    color: var(--nw-fg-muted);
+    text-decoration-line: none;
+    white-space: nowrap;
+    background: none;
+    cursor: pointer;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard),
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  :is(.nw-tabs [role='tab'], .nw-tab):hover:not(:disabled, [aria-disabled='true']) {
+    color: var(--nw-fg);
+    background-color: var(--nw-panel);
+  }
+  :is(.nw-tabs [role='tab'], .nw-tab):focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: calc(-1 * var(--nw-ring-width));
+  }
+  :is(.nw-tabs [role='tab'], .nw-tab):is(
+    [aria-selected='true'],
+    [data-state='active'],
+    .nw-tab-active
+  ) {
+    color: var(--_ink);
+    background-color: var(--_soft);
+  }
+  :is(.nw-tabs [role='tab'], .nw-tab):is(:disabled, [aria-disabled='true']) {
+    color: var(--nw-fg-disabled);
+    cursor: not-allowed;
+  }
+
+  .nw-tab-icon {
+    display: inline-flex;
+    flex: none;
+  }
+  .nw-tab-icon > svg {
+    inline-size: 1.15em;
+    block-size: 1.15em;
+  }
+  /* A count is a value that changes, so it may sit on the tab. */
+  .nw-tab-count {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.6em;
+    padding: 0 var(--nw-space-1-5);
+    border-radius: var(--nw-radius-full);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+    color: var(--nw-fg-subtle);
+    background-color: var(--nw-panel-active);
+  }
+  :is([aria-selected='true'], [data-state='active'], .nw-tab-active) > .nw-tab-count {
+    color: var(--_on);
+    background-color: var(--_intent);
+  }
+
+  :is(.nw-tabs [role='tabpanel'], .nw-tabs-panel) {
+    min-inline-size: 0;
+    border-radius: var(--nw-radius-sm);
+  }
+  :is(.nw-tabs [role='tabpanel'], .nw-tabs-panel):focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+  }
+  :is(.nw-tabs [role='tabpanel'], .nw-tabs-panel):is([hidden], [data-state='inactive']) {
+    display: none;
+  }
+
+  /* Intents */
+  .nw-tabs-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-tabs-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-tabs-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-tabs-neutral {
+    --_intent: var(--nw-fg);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 12%, transparent);
+  }
+  .nw-tabs-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-tabs-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-tabs-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-tabs-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  /* Pill: a segmented control on a sunken track; the selected segment is solid and glows. */
+  .nw-tabs-pill :is([role='tablist'], .nw-tabs-list) {
+    gap: var(--nw-space-0-5);
+    align-items: stretch;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: var(--nw-space-0-5);
+    border: 1px solid var(--nw-line-strong);
+    border-radius: var(--nw-radius-md);
+    background-color: var(--nw-canvas-sunken);
+  }
+  .nw-tabs-pill :is([role='tab'], .nw-tab) {
+    min-block-size: calc(var(--_h) - 2 * var(--nw-space-0-5) - 2px);
+    border-radius: var(--nw-radius-sm);
+  }
+  .nw-tabs-pill
+    :is([role='tab'], .nw-tab):is([aria-selected='true'], [data-state='active'], .nw-tab-active) {
+    --nw-glow-color: var(--_intent);
+    color: var(--_on);
+    background-color: var(--_intent);
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-tabs-pill :is([aria-selected='true'], [data-state='active'], .nw-tab-active) > .nw-tab-count {
+    color: var(--_intent);
+    background-color: var(--_on);
+  }
+
+  /* Cut: folder tabs with the top-right corner chamfered by --nw-cut. The selected tab is a solid
+     panel in the intent ink; the clip takes the place of a radius, so there is no edge line. */
+  .nw-tabs-cut :is([role='tab'], .nw-tab) {
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - var(--nw-cut)) 0, 100% var(--nw-cut), 100% 100%, 0 100%);
+  }
+  .nw-tabs-cut
+    :is([role='tab'], .nw-tab):is([aria-selected='true'], [data-state='active'], .nw-tab-active) {
+    color: var(--_ink);
+    background-color: var(--nw-panel);
+  }
+
+  /* Vertical: the list runs down the inline-start side. */
+  .nw-tabs-vertical {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .nw-tabs-vertical :is([role='tablist'], .nw-tabs-list) {
+    flex-direction: column;
+    align-items: stretch;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--nw-line);
+    overflow: visible;
+  }
+  .nw-tabs-vertical :is([role='tab'], .nw-tab) {
+    justify-content: flex-start;
+    border-radius: var(--nw-radius-sm) 0 0 var(--nw-radius-sm);
+  }
+  .nw-tabs-vertical.nw-tabs-pill :is([role='tablist'], .nw-tabs-list) {
+    border: 1px solid var(--nw-line-strong);
+  }
+  .nw-tabs-vertical.nw-tabs-pill :is([role='tab'], .nw-tab) {
+    border-radius: var(--nw-radius-sm);
+  }
+  .nw-tabs-vertical.nw-tabs-cut :is([role='tab'], .nw-tab) {
+    border-radius: 0;
+  }
+
+  /* Stretch: tabs share the list width. */
+  .nw-tabs-stretch :is([role='tab'], .nw-tab) {
+    flex: 1;
+  }
+
+  /* Sizes */
+  .nw-tabs-xs {
+    --_h: var(--nw-control-xs);
+    --_fs: var(--nw-text-xs);
+    --_px: var(--nw-space-2);
+  }
+  .nw-tabs-sm {
+    --_h: var(--nw-control-sm);
+    --_fs: var(--nw-text-sm);
+    --_px: var(--nw-space-2-5);
+  }
+  .nw-tabs-md {
+    --_h: var(--nw-control-md);
+    --_fs: var(--nw-text-sm);
+    --_px: var(--nw-space-3);
+  }
+  .nw-tabs-lg {
+    --_h: var(--nw-control-lg);
+    --_fs: var(--nw-text-base);
+    --_px: var(--nw-space-4);
+  }
+
+  @media (forced-colors: active) {
+    :is(.nw-tabs [role='tab'], .nw-tab):is(
+      [aria-selected='true'],
+      [data-state='active'],
+      .nw-tab-active
+    ) {
+      color: Highlight;
+      text-decoration: underline 2px;
+    }
+    .nw-tabs-pill
+      :is([role='tab'], .nw-tab):is([aria-selected='true'], [data-state='active'], .nw-tab-active) {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background-color: Highlight;
+      box-shadow: none;
+    }
+    .nw-tabs-cut :is([role='tab'], .nw-tab) {
+      clip-path: none;
+    }
+    :is(.nw-tabs [role='tab'], .nw-tab):is(:disabled, [aria-disabled='true']) {
+      color: GrayText;
+    }
+  }
 }

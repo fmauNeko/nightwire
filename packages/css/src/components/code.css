@@ -1,2 +1,340 @@
+/* Code: inline <code class="nw-code"> and the <pre class="nw-pre"> block with an optional header
+   (filename, language, actions), line numbers, highlighted, added and removed lines, a terminal
+   mode and the cut-corner console. */
 @layer components {
+  .nw-code {
+    --_intent: var(--nw-fg);
+    --_soft: var(--nw-panel);
+    --_edge: var(--nw-line);
+    --_fs: 0.875em;
+    display: inline;
+    padding: var(--nw-space-0-5) var(--nw-space-1-5);
+    border: 1px solid var(--_edge);
+    border-radius: var(--nw-radius-sm);
+    font-family: var(--nw-font-mono);
+    font-size: var(--_fs);
+    font-weight: 400;
+    line-height: inherit;
+    color: var(--_intent);
+    background-color: var(--_soft);
+    white-space: nowrap;
+    overflow-wrap: anywhere;
+  }
+  .nw-code-wrap {
+    white-space: normal;
+  }
+  .nw-code-plain {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  /* Intents: ink on tint, like the keycap. */
+  .nw-code-primary {
+    --_intent: color-mix(in oklab, var(--nw-primary) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-primary-soft);
+    --_edge: color-mix(in oklab, var(--nw-primary) 35%, transparent);
+  }
+  .nw-code-secondary {
+    --_intent: color-mix(in oklab, var(--nw-secondary) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-secondary-soft);
+    --_edge: color-mix(in oklab, var(--nw-secondary) 35%, transparent);
+  }
+  .nw-code-tertiary {
+    --_intent: color-mix(in oklab, var(--nw-tertiary) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-tertiary-soft);
+    --_edge: color-mix(in oklab, var(--nw-tertiary) 35%, transparent);
+  }
+  .nw-code-neutral {
+    --_intent: var(--nw-fg);
+    --_soft: var(--nw-panel);
+    --_edge: var(--nw-line);
+  }
+  .nw-code-info {
+    --_intent: color-mix(in oklab, var(--nw-info) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-info-soft);
+    --_edge: color-mix(in oklab, var(--nw-info) 35%, transparent);
+  }
+  .nw-code-success {
+    --_intent: color-mix(in oklab, var(--nw-success) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-success-soft);
+    --_edge: color-mix(in oklab, var(--nw-success) 35%, transparent);
+  }
+  .nw-code-warning {
+    --_intent: color-mix(in oklab, var(--nw-warning) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-warning-soft);
+    --_edge: color-mix(in oklab, var(--nw-warning) 35%, transparent);
+  }
+  .nw-code-danger {
+    --_intent: color-mix(in oklab, var(--nw-danger) var(--nw-soft-ink), var(--nw-fg));
+    --_soft: var(--nw-danger-soft);
+    --_edge: color-mix(in oklab, var(--nw-danger) 35%, transparent);
+  }
+
+  /* Sizes: inline code follows its text by default; these pin it. */
+  .nw-code-xs {
+    --_fs: var(--nw-text-2xs);
+  }
+  .nw-code-sm {
+    --_fs: var(--nw-text-xs);
+  }
+  .nw-code-md {
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-code-lg {
+    --_fs: var(--nw-text-base);
+  }
+
+  /* Block --------------------------------------------------------------------------------------- */
+
+  .nw-pre {
+    --_fs: var(--nw-text-sm);
+    --_px: var(--nw-space-5);
+    --_py: var(--nw-space-4);
+    position: relative;
+    display: grid;
+    margin: 0;
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-md);
+    font-family: var(--nw-font-mono);
+    font-size: var(--_fs);
+    line-height: var(--nw-leading-normal);
+    color: var(--nw-fg);
+    background-color: var(--nw-canvas-sunken);
+    tab-size: 2;
+    overflow: hidden;
+  }
+  /* The scrolling box is the <code> (or .nw-pre-body) so the header stays put. */
+  .nw-pre > :is(code, .nw-pre-body) {
+    display: block;
+    padding: var(--_py) var(--_px);
+    font: inherit;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--nw-line-strong) transparent;
+  }
+  .nw-pre:focus-visible,
+  .nw-pre > :is(code, .nw-pre-body):focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: calc(-1 * var(--nw-ring-width));
+  }
+  .nw-pre-wrap > :is(code, .nw-pre-body) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .nw-pre-header {
+    display: flex;
+    gap: var(--nw-space-3);
+    align-items: center;
+    min-block-size: var(--nw-control-sm);
+    padding-inline: var(--_px) var(--nw-space-2);
+    border-block-end: 1px solid var(--nw-line);
+    font-size: var(--nw-text-2xs);
+    letter-spacing: var(--nw-tracking-wide);
+    color: var(--nw-fg-subtle);
+    background-color: var(--nw-canvas-subtle);
+  }
+  .nw-pre-filename {
+    display: inline-flex;
+    gap: var(--nw-space-1-5);
+    align-items: center;
+    min-inline-size: 0;
+    color: var(--nw-fg-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nw-pre-filename > svg {
+    flex: none;
+    inline-size: 1.2em;
+    block-size: 1.2em;
+  }
+  .nw-pre-lang {
+    padding: var(--nw-space-0-5) var(--nw-space-1-5);
+    border-radius: var(--nw-radius-xs);
+    text-transform: uppercase;
+    color: var(--nw-primary);
+    background-color: var(--nw-primary-soft);
+  }
+  .nw-pre-actions {
+    display: flex;
+    gap: var(--nw-space-1);
+    align-items: center;
+    margin-inline-start: auto;
+    font-family: var(--nw-font-sans);
+    letter-spacing: normal;
+  }
+  .nw-pre-caption {
+    padding: var(--nw-space-2) var(--_px);
+    border-block-start: 1px solid var(--nw-line);
+    font-family: var(--nw-font-sans);
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-subtle);
+  }
+
+  /* Lines: one .nw-line per source line, spanning the block's full width so a wash reaches the
+     edges. Highlights are tonal washes; added and removed lines carry their sign in the gutter. */
+  .nw-line {
+    display: block;
+    margin-inline: calc(-1 * var(--_px));
+    padding-inline: var(--_px);
+    min-block-size: 1lh;
+  }
+  .nw-line-highlight {
+    background-color: var(--nw-primary-soft);
+  }
+  .nw-line-add {
+    background-color: var(--nw-success-soft);
+  }
+  .nw-line-del {
+    background-color: var(--nw-danger-soft);
+  }
+  .nw-pre:has(.nw-line-focus) .nw-line:not(.nw-line-focus) {
+    opacity: 0.45;
+    filter: blur(0.3px);
+    transition:
+      opacity var(--nw-duration-base) var(--nw-ease-standard),
+      filter var(--nw-duration-base) var(--nw-ease-standard);
+  }
+  .nw-pre:has(.nw-line-focus):hover .nw-line {
+    opacity: 1;
+    filter: none;
+  }
+
+  /* Line numbers, counted in CSS so the source stays clean. */
+  .nw-pre-lines > :is(code, .nw-pre-body) {
+    counter-reset: nw-line var(--nw-line-start, 0);
+  }
+  .nw-pre-lines .nw-line {
+    display: grid;
+    grid-template-columns: var(--nw-space-8) minmax(0, 1fr);
+    gap: var(--nw-space-4);
+  }
+  .nw-pre-lines .nw-line::before {
+    content: counter(nw-line);
+    counter-increment: nw-line;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-fg-faint);
+    user-select: none;
+  }
+  .nw-pre-lines .nw-line-highlight::before {
+    color: var(--nw-primary);
+  }
+  .nw-pre-lines .nw-line-add::before {
+    content: '+';
+    color: var(--nw-success);
+  }
+  .nw-pre-lines .nw-line-del::before {
+    content: '-';
+    color: var(--nw-danger);
+  }
+
+  /* Terminal: a prompt glyph before each command line; output lines carry no prompt. */
+  .nw-pre-terminal .nw-prompt {
+    display: block;
+    color: var(--nw-fg);
+  }
+  .nw-pre-terminal .nw-prompt::before {
+    content: '>';
+    margin-inline-end: var(--nw-space-2);
+    color: var(--nw-primary);
+    user-select: none;
+  }
+  .nw-pre-terminal .nw-output {
+    display: block;
+    color: var(--nw-fg-muted);
+  }
+
+  /* Cut: the chamfered console, drawn with the shared cut recipe and the wire as its edge. */
+  .nw-pre-cut {
+    --nw-fill: var(--nw-canvas-sunken);
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: var(--nw-cut-surface);
+    overflow: visible;
+  }
+  .nw-pre-cut::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--nw-line-strong);
+    clip-path: var(--nw-cut-ring);
+  }
+  .nw-pre-cut.nw-pre-wire::before {
+    background: var(--nw-gradient-wire);
+  }
+  .nw-pre-cut.nw-pre-wire {
+    filter: var(--nw-glow-drop-wire);
+  }
+  .nw-pre-cut > .nw-pre-header {
+    background: none;
+    padding-inline-end: calc(var(--nw-cut) + var(--nw-space-2));
+  }
+  /* Wire without a cut: the gradient border around the block. */
+  .nw-pre-wire:not(.nw-pre-cut) {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--nw-canvas-sunken), var(--nw-canvas-sunken)) padding-box,
+      var(--nw-gradient-wire) border-box;
+    box-shadow: var(--nw-glow-wire);
+  }
+
+  /* Sizes */
+  .nw-pre-xs {
+    --_fs: var(--nw-text-2xs);
+    --_px: var(--nw-space-3);
+    --_py: var(--nw-space-2);
+  }
+  .nw-pre-sm {
+    --_fs: var(--nw-text-xs);
+    --_px: var(--nw-space-4);
+    --_py: var(--nw-space-3);
+  }
+  .nw-pre-md {
+    --_fs: var(--nw-text-sm);
+    --_px: var(--nw-space-5);
+    --_py: var(--nw-space-4);
+  }
+  .nw-pre-lg {
+    --_fs: var(--nw-text-base);
+    --_px: var(--nw-space-6);
+    --_py: var(--nw-space-5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nw-pre:has(.nw-line-focus) .nw-line:not(.nw-line-focus) {
+      filter: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-code,
+    .nw-pre,
+    .nw-pre-header,
+    .nw-pre-caption {
+      border-color: CanvasText;
+      background: Canvas;
+      box-shadow: none;
+    }
+    .nw-pre-cut {
+      border: 1px solid CanvasText;
+      filter: none;
+    }
+    .nw-pre-cut::before {
+      display: none;
+    }
+    .nw-line-highlight,
+    .nw-line-add,
+    .nw-line-del {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background-color: Highlight;
+    }
+  }
 }

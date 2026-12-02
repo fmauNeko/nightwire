@@ -1,2 +1,209 @@
+/* Breadcrumbs: <nav class="nw-breadcrumbs"><ol><li><a>..</a></li>...</ol></nav>. A slash in the
+   mono face separates the crumbs; chevron, arrow and dot are alternatives. The current page is
+   the <li> or <a> carrying aria-current="page". */
 @layer components {
+  .nw-breadcrumbs {
+    --_intent: var(--nw-fg);
+    --_fs: var(--nw-text-sm);
+    --_gap: var(--nw-space-2);
+    --_separator: '/';
+    display: flex;
+    min-inline-size: 0;
+    font-size: var(--_fs);
+    line-height: var(--nw-leading-snug);
+    color: var(--nw-fg-muted);
+  }
+
+  :is(.nw-breadcrumbs ol, .nw-breadcrumbs ul, .nw-breadcrumbs-list) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nw-space-1) var(--_gap);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :is(.nw-breadcrumbs li, .nw-breadcrumbs-item) {
+    display: inline-flex;
+    gap: var(--_gap);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  /* The separator precedes every crumb but the first. */
+  :is(.nw-breadcrumbs li, .nw-breadcrumbs-item) + :is(li, .nw-breadcrumbs-item)::before {
+    content: var(--_separator);
+    flex: none;
+    font-family: var(--nw-font-mono);
+    font-size: 0.85em;
+    color: var(--nw-fg-faint);
+  }
+  /* Glyph separators paint an icon through a mask instead of a character. */
+  :is(.nw-breadcrumbs-chevron, .nw-breadcrumbs-arrow)
+    :is(li, .nw-breadcrumbs-item)
+    + :is(li, .nw-breadcrumbs-item)::before {
+    content: '';
+    inline-size: 0.9em;
+    block-size: 0.9em;
+    background-color: currentColor;
+    mask: var(--_glyph) center / contain no-repeat;
+  }
+  .nw-breadcrumbs-chevron {
+    --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+  }
+  .nw-breadcrumbs-arrow {
+    --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+  }
+  .nw-breadcrumbs-dot {
+    --_separator: '\00B7';
+  }
+  /* A custom separator element inside the <li> replaces the generated one. */
+  .nw-breadcrumbs-separator {
+    display: inline-flex;
+    flex: none;
+    color: var(--nw-fg-faint);
+  }
+  .nw-breadcrumbs-separator > svg {
+    inline-size: 0.9em;
+    block-size: 0.9em;
+  }
+  .nw-breadcrumbs :is(li, .nw-breadcrumbs-item):has(> .nw-breadcrumbs-separator)::before {
+    content: none;
+  }
+
+  :is(.nw-breadcrumbs a, .nw-breadcrumbs-link) {
+    display: inline-flex;
+    gap: var(--nw-space-1);
+    align-items: center;
+    max-inline-size: 100%;
+    padding: var(--nw-space-0-5) var(--nw-space-1);
+    margin-inline: calc(-1 * var(--nw-space-1));
+    border-radius: var(--nw-radius-xs);
+    color: var(--nw-fg-muted);
+    text-decoration-line: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  :is(.nw-breadcrumbs a, .nw-breadcrumbs-link):hover {
+    color: var(--nw-fg);
+    background-color: var(--nw-panel);
+  }
+  :is(.nw-breadcrumbs a, .nw-breadcrumbs-link):focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: 0;
+  }
+  :is(.nw-breadcrumbs [aria-current='page'], .nw-breadcrumbs [aria-current='page'] a) {
+    font-weight: 500;
+    color: var(--_intent);
+    pointer-events: none;
+  }
+  .nw-breadcrumbs [aria-current='page'] a {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .nw-breadcrumbs-icon {
+    display: inline-flex;
+    flex: none;
+  }
+  .nw-breadcrumbs-icon > svg {
+    inline-size: 1.1em;
+    block-size: 1.1em;
+  }
+
+  /* Collapsed middle crumbs: a button or a static mark. */
+  .nw-breadcrumbs-ellipsis {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.75em;
+    block-size: 1.75em;
+    padding: 0;
+    border: 0;
+    border-radius: var(--nw-radius-xs);
+    font: inherit;
+    letter-spacing: 0.1em;
+    color: var(--nw-fg-subtle);
+    background: none;
+    cursor: pointer;
+  }
+  .nw-breadcrumbs-ellipsis:hover {
+    color: var(--nw-fg);
+    background-color: var(--nw-panel);
+  }
+  .nw-breadcrumbs-ellipsis:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: 0;
+  }
+
+  /* Eyebrow: the mono, uppercase trail of a page header. */
+  .nw-breadcrumbs-eyebrow {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    letter-spacing: var(--nw-tracking-wider);
+    text-transform: uppercase;
+  }
+  .nw-breadcrumbs-eyebrow [aria-current='page'] {
+    color: var(--nw-primary);
+  }
+
+  /* Intents color the current crumb. */
+  .nw-breadcrumbs-primary {
+    --_intent: var(--nw-primary);
+  }
+  .nw-breadcrumbs-secondary {
+    --_intent: var(--nw-secondary);
+  }
+  .nw-breadcrumbs-tertiary {
+    --_intent: var(--nw-tertiary);
+  }
+  .nw-breadcrumbs-neutral {
+    --_intent: var(--nw-fg);
+  }
+  .nw-breadcrumbs-info {
+    --_intent: var(--nw-info);
+  }
+  .nw-breadcrumbs-success {
+    --_intent: var(--nw-success);
+  }
+  .nw-breadcrumbs-warning {
+    --_intent: var(--nw-warning);
+  }
+  .nw-breadcrumbs-danger {
+    --_intent: var(--nw-danger);
+  }
+
+  /* Sizes */
+  .nw-breadcrumbs-xs {
+    --_fs: var(--nw-text-xs);
+    --_gap: var(--nw-space-1-5);
+  }
+  .nw-breadcrumbs-sm {
+    --_fs: var(--nw-text-sm);
+    --_gap: var(--nw-space-2);
+  }
+  .nw-breadcrumbs-md {
+    --_fs: var(--nw-text-base);
+    --_gap: var(--nw-space-2-5);
+  }
+  .nw-breadcrumbs-lg {
+    --_fs: var(--nw-text-lg);
+    --_gap: var(--nw-space-3);
+  }
+
+  @media (forced-colors: active) {
+    :is(.nw-breadcrumbs li, .nw-breadcrumbs-item) + :is(li, .nw-breadcrumbs-item)::before,
+    .nw-breadcrumbs-separator {
+      color: GrayText;
+    }
+    :is(.nw-breadcrumbs a, .nw-breadcrumbs-link) {
+      color: LinkText;
+    }
+    :is(.nw-breadcrumbs [aria-current='page'], .nw-breadcrumbs [aria-current='page'] a) {
+      color: CanvasText;
+    }
+  }
 }

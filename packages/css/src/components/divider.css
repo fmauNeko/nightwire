@@ -1,2 +1,201 @@
+/* Divider: a hairline between regions, on <hr> or <div role="separator">. Text inside it sits in
+   the line, set in the mono eyebrow face. Variants: dashed, strong, bright, wire (the gradient),
+   glow, fade, vertical; sizes are the space around it. */
 @layer components {
+  .nw-divider {
+    --_line: var(--nw-line);
+    --_glow: var(--nw-primary);
+    --_my: var(--nw-space-6);
+    display: flex;
+    gap: var(--nw-space-3);
+    align-items: center;
+    inline-size: 100%;
+    block-size: auto;
+    margin: var(--_my) 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    font-weight: 500;
+    line-height: var(--nw-leading-snug);
+    letter-spacing: var(--nw-tracking-wider);
+    text-transform: uppercase;
+    color: var(--nw-fg-subtle);
+    white-space: nowrap;
+    background: none;
+  }
+  .nw-divider::before,
+  .nw-divider::after {
+    content: '';
+    flex: 1;
+    block-size: 1px;
+    background: var(--_line);
+  }
+  /* With no text, one line runs the whole way. */
+  .nw-divider:empty {
+    gap: 0;
+  }
+  .nw-divider:empty::after {
+    display: none;
+  }
+  .nw-divider > svg {
+    inline-size: 1.2em;
+    block-size: 1.2em;
+  }
+
+  /* Where the text sits. */
+  .nw-divider-start::before {
+    flex: 0 0 var(--nw-space-6);
+  }
+  .nw-divider-end::after {
+    flex: 0 0 var(--nw-space-6);
+  }
+
+  /* Line styles */
+  .nw-divider-dashed::before,
+  .nw-divider-dashed::after {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--_line) 0 var(--nw-space-1),
+      transparent var(--nw-space-1) var(--nw-space-2)
+    );
+  }
+  .nw-divider-strong {
+    --_line: var(--nw-line-strong);
+  }
+  .nw-divider-bright {
+    --_line: var(--nw-line-bright);
+  }
+  .nw-divider-fade::before {
+    background: linear-gradient(90deg, transparent, var(--_line));
+  }
+  .nw-divider-fade::after {
+    background: linear-gradient(90deg, var(--_line), transparent);
+  }
+  .nw-divider-fade:empty::before {
+    background: linear-gradient(90deg, transparent, var(--_line), transparent);
+  }
+  /* The signature wire: primary to secondary across the whole rule. */
+  .nw-divider-wire {
+    color: var(--nw-fg-muted);
+  }
+  .nw-divider-wire::before {
+    background: linear-gradient(90deg, var(--nw-primary), var(--nw-secondary));
+  }
+  .nw-divider-wire::after {
+    background: linear-gradient(90deg, var(--nw-secondary), var(--nw-primary));
+  }
+  .nw-divider-wire:empty::before {
+    background: var(--nw-gradient-wire);
+  }
+  .nw-divider-glow::before,
+  .nw-divider-glow::after {
+    --nw-glow-color: var(--_glow);
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-divider-wire.nw-divider-glow::before,
+  .nw-divider-wire.nw-divider-glow::after {
+    box-shadow: var(--nw-glow-wire);
+  }
+
+  /* Intents color the line and the text. */
+  .nw-divider-primary {
+    --_line: color-mix(in oklab, var(--nw-primary) 60%, transparent);
+    --_glow: var(--nw-primary);
+    color: var(--nw-primary);
+  }
+  .nw-divider-secondary {
+    --_line: color-mix(in oklab, var(--nw-secondary) 60%, transparent);
+    --_glow: var(--nw-secondary);
+    color: var(--nw-secondary);
+  }
+  .nw-divider-tertiary {
+    --_line: color-mix(in oklab, var(--nw-tertiary) 60%, transparent);
+    --_glow: var(--nw-tertiary);
+    color: var(--nw-tertiary);
+  }
+  .nw-divider-neutral {
+    --_line: var(--nw-line-strong);
+    --_glow: var(--nw-fg);
+    color: var(--nw-fg-muted);
+  }
+  .nw-divider-info {
+    --_line: color-mix(in oklab, var(--nw-info) 60%, transparent);
+    --_glow: var(--nw-info);
+    color: var(--nw-info);
+  }
+  .nw-divider-success {
+    --_line: color-mix(in oklab, var(--nw-success) 60%, transparent);
+    --_glow: var(--nw-success);
+    color: var(--nw-success);
+  }
+  .nw-divider-warning {
+    --_line: color-mix(in oklab, var(--nw-warning) 60%, transparent);
+    --_glow: var(--nw-warning);
+    color: var(--nw-warning);
+  }
+  .nw-divider-danger {
+    --_line: color-mix(in oklab, var(--nw-danger) 60%, transparent);
+    --_glow: var(--nw-danger);
+    color: var(--nw-danger);
+  }
+
+  /* Vertical: between items in a row; stretches to the row's height. */
+  .nw-divider-vertical {
+    flex-direction: column;
+    align-self: stretch;
+    inline-size: auto;
+    min-block-size: 1em;
+    margin: 0 var(--_my);
+  }
+  .nw-divider-vertical::before,
+  .nw-divider-vertical::after {
+    inline-size: 1px;
+    block-size: auto;
+  }
+  .nw-divider-vertical.nw-divider-dashed::before,
+  .nw-divider-vertical.nw-divider-dashed::after {
+    background: repeating-linear-gradient(
+      180deg,
+      var(--_line) 0 var(--nw-space-1),
+      transparent var(--nw-space-1) var(--nw-space-2)
+    );
+  }
+  .nw-divider-vertical.nw-divider-fade::before {
+    background: linear-gradient(180deg, transparent, var(--_line));
+  }
+  .nw-divider-vertical.nw-divider-fade::after {
+    background: linear-gradient(180deg, var(--_line), transparent);
+  }
+  .nw-divider-vertical.nw-divider-wire::before {
+    background: linear-gradient(180deg, var(--nw-primary), var(--nw-secondary));
+  }
+  .nw-divider-vertical.nw-divider-wire::after {
+    background: linear-gradient(180deg, var(--nw-secondary), var(--nw-primary));
+  }
+
+  /* Sizes: the space the divider takes around itself. */
+  .nw-divider-xs {
+    --_my: var(--nw-space-2);
+  }
+  .nw-divider-sm {
+    --_my: var(--nw-space-4);
+  }
+  .nw-divider-md {
+    --_my: var(--nw-space-6);
+  }
+  .nw-divider-lg {
+    --_my: var(--nw-space-10);
+  }
+
+  @media (forced-colors: active) {
+    .nw-divider {
+      color: CanvasText;
+    }
+    .nw-divider::before,
+    .nw-divider::after {
+      background: CanvasText;
+      box-shadow: none;
+    }
+  }
 }

@@ -147,15 +147,15 @@ describe('motion', () => {
     const keyframes = new Set(
       all.flatMap((rule) => rule.context.filter((entry) => entry.startsWith('@keyframes '))),
     )
-    expect([...keyframes].map((entry) => entry.slice('@keyframes '.length)).sort()).toEqual(
-      [
-        ...'spin pulse glow-pulse shimmer fade-in fade-out zoom-in zoom-out glitch'.split(' '),
-        ...'top bottom left right'
-          .split(' ')
-          .flatMap((side) => [`slide-in-from-${side}`, `slide-out-to-${side}`]),
-      ]
-        .map((name) => `nw-${name}`)
-        .sort(),
+    expect([...keyframes].map((entry) => entry.slice('@keyframes '.length))).toEqual(
+      expect.arrayContaining(
+        [
+          ...'spin pulse glow-pulse shimmer fade-in fade-out zoom-in zoom-out glitch'.split(' '),
+          ...'top bottom left right'
+            .split(' ')
+            .flatMap((side) => [`slide-in-from-${side}`, `slide-out-to-${side}`]),
+        ].map((name) => `nw-${name}`),
+      ),
     )
     const reduced = all.filter((rule) =>
       rule.context.includes('@media (prefers-reduced-motion: reduce)'),

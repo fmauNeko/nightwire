@@ -1,2 +1,193 @@
+/* Badge: a short status label, not an action. Solid by default; soft and outline for dense lists.
+   The dot variant is for a live status, the pulse only while that status is changing.
+   An <a> or <button> badge is interactive and gains hover, focus and disabled states. */
 @layer components {
+  .nw-badge {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_h: var(--nw-space-5);
+    --_px: var(--nw-space-2);
+    --_fs: var(--nw-text-xs);
+    --_radius: var(--nw-radius-sm);
+    --_fill: var(--_intent);
+    --_line: transparent;
+    --_ink: var(--_on);
+    --_tint-ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nw-space-1-5);
+    box-sizing: border-box;
+    inline-size: fit-content;
+    min-inline-size: var(--_h);
+    block-size: var(--_h);
+    padding-inline: var(--_px);
+    border: 1px solid var(--_line);
+    border-radius: var(--_radius);
+    font-family: var(--nw-font-sans);
+    font-size: var(--_fs);
+    font-weight: 600;
+    line-height: var(--nw-leading-none);
+    letter-spacing: var(--nw-tracking-wide);
+    color: var(--_ink);
+    background-color: var(--_fill);
+    white-space: nowrap;
+    vertical-align: middle;
+    text-decoration-line: none;
+  }
+  .nw-badge > svg {
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  /* Intents -------------------------------------------------------------------------------- */
+  .nw-badge-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-badge-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-badge-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-badge-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg-muted) 16%, transparent);
+  }
+  .nw-badge-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-badge-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-badge-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-badge-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  /* Variants ------------------------------------------------------------------------------- */
+  .nw-badge-solid {
+    --_fill: var(--_intent);
+    --_line: transparent;
+    --_ink: var(--_on);
+  }
+  .nw-badge-soft {
+    --_fill: var(--_soft);
+    --_line: color-mix(in oklab, var(--_intent) 30%, transparent);
+    --_ink: var(--_tint-ink);
+  }
+  .nw-badge-outline {
+    --_fill: transparent;
+    --_line: var(--_intent);
+    --_ink: var(--_intent);
+  }
+  .nw-badge-round {
+    --_radius: var(--nw-radius-full);
+  }
+  /* A single digit or letter: square the padding so the pill stays a circle. */
+  .nw-badge-count {
+    --_radius: var(--nw-radius-full);
+    --_px: var(--nw-space-0);
+    inline-size: var(--_h);
+    padding-inline: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sizes ---------------------------------------------------------------------------------- */
+  .nw-badge-xs {
+    --_h: var(--nw-space-4);
+    --_px: var(--nw-space-1-5);
+    --_fs: var(--nw-text-2xs);
+  }
+  .nw-badge-sm {
+    --_h: var(--nw-space-5);
+    --_px: var(--nw-space-2);
+    --_fs: var(--nw-text-xs);
+  }
+  .nw-badge-md {
+    --_h: var(--nw-space-6);
+    --_px: var(--nw-space-2-5);
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-badge-lg {
+    --_h: var(--nw-control-xs);
+    --_px: var(--nw-space-3);
+    --_fs: var(--nw-text-sm);
+  }
+
+  /* Status dot ----------------------------------------------------------------------------- */
+  .nw-badge-dot::before {
+    content: '';
+    flex: none;
+    inline-size: var(--nw-space-1-5);
+    block-size: var(--nw-space-1-5);
+    border-radius: var(--nw-radius-full);
+    background-color: currentColor;
+  }
+  .nw-badge-pulse::before {
+    animation: nw-pulse var(--nw-duration-slower) var(--nw-ease-in-out) infinite;
+  }
+
+  /* Interactive badges --------------------------------------------------------------------- */
+  .nw-badge:is(a, button) {
+    cursor: pointer;
+    transition:
+      background-color var(--nw-duration-fast) var(--nw-ease-standard),
+      border-color var(--nw-duration-fast) var(--nw-ease-standard),
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-badge:is(a, button):hover:not(:disabled, [aria-disabled='true']) {
+    --_line: var(--_intent);
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-badge:is(a, button):active:not(:disabled, [aria-disabled='true']) {
+    box-shadow: none;
+  }
+  .nw-badge:is(a, button):focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+  }
+  .nw-badge:is(a, button):disabled,
+  .nw-badge:is(a, button)[aria-disabled='true'] {
+    --_fill: var(--nw-panel-hover);
+    --_line: transparent;
+    --_ink: var(--nw-fg-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    .nw-badge {
+      border-color: ButtonText;
+    }
+    .nw-badge:is(a, button):disabled,
+    .nw-badge:is(a, button)[aria-disabled='true'] {
+      color: GrayText;
+      border-color: GrayText;
+    }
+    /* A status dot is a background image to forced colors; give it a real border instead. */
+    .nw-badge-dot::before {
+      border: 1px solid currentColor;
+    }
+  }
 }

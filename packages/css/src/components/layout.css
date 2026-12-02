@@ -1,2 +1,337 @@
+/* Layout primitives: container, stack, cluster, grid, sidebar, center, frame, spacer and the app
+   shell. They only place boxes; the gaps and widths come from the space tokens, and each one
+   takes a public --nw-* input where a measure has to vary per page. */
 @layer components {
+  /* Container: a centered column with gutters. */
+  .nw-container {
+    --_max: 72rem;
+    --_gutter: var(--nw-space-6);
+    inline-size: min(var(--_max), 100% - 2 * var(--_gutter));
+    margin-inline: auto;
+  }
+  .nw-container-xs {
+    --_max: 32rem;
+  }
+  .nw-container-sm {
+    --_max: 40rem;
+  }
+  .nw-container-md {
+    --_max: 56rem;
+  }
+  .nw-container-lg {
+    --_max: 72rem;
+  }
+  .nw-container-xl {
+    --_max: 90rem;
+  }
+  .nw-container-prose {
+    --_max: 68ch;
+  }
+  .nw-container-fluid {
+    --_max: 100%;
+  }
+  .nw-container-flush {
+    --_gutter: 0px;
+  }
+  .nw-container-start {
+    margin-inline-start: 0;
+  }
+
+  /* Stack: a column of boxes. */
+  .nw-stack {
+    --_gap: var(--nw-space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--_gap);
+    min-inline-size: 0;
+  }
+  .nw-stack-split > :last-child {
+    margin-block-start: auto;
+  }
+  .nw-stack-start {
+    align-items: flex-start;
+  }
+  .nw-stack-center {
+    align-items: center;
+  }
+  .nw-stack-end {
+    align-items: flex-end;
+  }
+
+  /* Cluster: a wrapping row of boxes. */
+  .nw-cluster {
+    --_gap: var(--nw-space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--_gap);
+    align-items: center;
+    min-inline-size: 0;
+  }
+  .nw-cluster-start {
+    justify-content: flex-start;
+  }
+  .nw-cluster-center {
+    justify-content: center;
+  }
+  .nw-cluster-end {
+    justify-content: flex-end;
+  }
+  .nw-cluster-between {
+    justify-content: space-between;
+  }
+  .nw-cluster-baseline {
+    align-items: baseline;
+  }
+  .nw-cluster-top {
+    align-items: flex-start;
+  }
+  .nw-cluster-nowrap {
+    flex-wrap: nowrap;
+  }
+
+  /* Grid: as many columns as fit --nw-grid-min, or a fixed count that folds on narrow screens. */
+  .nw-grid {
+    --_gap: var(--nw-space-6);
+    --_min: var(--nw-grid-min, 16rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_min)), 1fr));
+    gap: var(--_gap);
+    min-inline-size: 0;
+  }
+  .nw-grid-fill {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_min)), 1fr));
+  }
+  .nw-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nw-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .nw-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .nw-grid-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .nw-grid-dense {
+    grid-auto-flow: dense;
+  }
+  .nw-grid-start {
+    align-items: start;
+  }
+  .nw-grid-center {
+    align-items: center;
+  }
+  .nw-span-2 {
+    grid-column: span 2;
+  }
+  .nw-span-3 {
+    grid-column: span 3;
+  }
+  .nw-span-full {
+    grid-column: 1 / -1;
+  }
+
+  /* Gap sizes, shared by stack, cluster and grid. */
+  :is(.nw-stack, .nw-cluster, .nw-grid).nw-gap-none {
+    --_gap: 0;
+  }
+  :is(.nw-stack-xs, .nw-cluster-xs, .nw-grid-xs) {
+    --_gap: var(--nw-space-1);
+  }
+  :is(.nw-stack-sm, .nw-cluster-sm, .nw-grid-sm) {
+    --_gap: var(--nw-space-2);
+  }
+  :is(.nw-stack-md, .nw-cluster-md, .nw-grid-md) {
+    --_gap: var(--nw-space-4);
+  }
+  :is(.nw-stack-lg, .nw-cluster-lg, .nw-grid-lg) {
+    --_gap: var(--nw-space-6);
+  }
+  :is(.nw-stack-xl, .nw-cluster-xl, .nw-grid-xl) {
+    --_gap: var(--nw-space-10);
+  }
+
+  /* Sidebar: a fixed-measure aside beside content that takes the rest, stacking when the content
+     would fall under half the width. */
+  .nw-sidebar {
+    --_gap: var(--nw-space-6);
+    --_size: var(--nw-sidebar-size, 16rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--_gap);
+    align-items: stretch;
+  }
+  .nw-sidebar > :first-child {
+    flex: 1 1 var(--_size);
+  }
+  .nw-sidebar > :last-child {
+    flex: 999 1 0;
+    min-inline-size: 50%;
+  }
+  .nw-sidebar-end > :first-child {
+    flex: 999 1 0;
+    min-inline-size: 50%;
+  }
+  .nw-sidebar-end > :last-child {
+    flex: 1 1 var(--_size);
+    min-inline-size: 0;
+  }
+  .nw-sidebar-top {
+    align-items: flex-start;
+  }
+
+  /* Center: a measure-limited, centered block. */
+  .nw-center {
+    box-sizing: content-box;
+    max-inline-size: var(--nw-center-max, 60ch);
+    margin-inline: auto;
+  }
+  .nw-center-text {
+    text-align: center;
+  }
+  .nw-center-intrinsic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .nw-center-xy {
+    display: grid;
+    place-items: center;
+  }
+
+  .nw-spacer {
+    flex: 1;
+  }
+
+  /* Frame: a box with a fixed ratio whose media covers it. */
+  .nw-frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: var(--nw-frame-ratio, 16 / 9);
+    overflow: hidden;
+    border-radius: var(--nw-radius-md);
+  }
+  .nw-frame > :is(img, video, picture, canvas, iframe) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .nw-frame-square {
+    --nw-frame-ratio: 1;
+  }
+  .nw-frame-portrait {
+    --nw-frame-ratio: 3 / 4;
+  }
+  .nw-frame-wide {
+    --nw-frame-ratio: 21 / 9;
+  }
+
+  /* Shell: navbar on top, sidenav at the side, main content, optional footer. Under 48rem the side
+     leaves the grid and comes back as an overlay when its data-state is open. */
+  .nw-shell {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'nav nav'
+      'side main'
+      'foot foot';
+    min-block-size: 100dvh;
+  }
+  .nw-shell-side-end {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'nav nav'
+      'main side'
+      'foot foot';
+  }
+  .nw-shell-nav {
+    grid-area: nav;
+  }
+  .nw-shell-side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+  .nw-shell-side > * {
+    flex: 1;
+  }
+  .nw-shell-main {
+    grid-area: main;
+    min-inline-size: 0;
+    padding: var(--nw-space-6);
+  }
+  .nw-shell-foot {
+    grid-area: foot;
+  }
+
+  @media (max-width: 48rem) {
+    .nw-container {
+      --_gutter: var(--nw-space-4);
+    }
+    .nw-grid-3,
+    .nw-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .nw-grid-6 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .nw-shell,
+    .nw-shell-side-end {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'nav'
+        'main'
+        'foot';
+    }
+    .nw-shell-side {
+      display: none;
+    }
+    .nw-shell-side:is([data-state='open'], .nw-shell-side-open) {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: var(--nw-z-overlay);
+      display: flex;
+      max-inline-size: calc(100vw - var(--nw-space-12));
+      box-shadow: var(--nw-shadow-lg);
+      animation: nw-slide-in-from-left var(--nw-duration-base) var(--nw-ease-out);
+      --nw-slide-distance: 100%;
+    }
+    .nw-shell-side-end .nw-shell-side:is([data-state='open'], .nw-shell-side-open) {
+      inset: 0 0 0 auto;
+      animation-name: nw-slide-in-from-right;
+    }
+    .nw-shell-main {
+      padding: var(--nw-space-4);
+    }
+  }
+  @media (max-width: 40rem) {
+    .nw-grid-2,
+    .nw-grid-3,
+    .nw-grid-4 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .nw-grid-6 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .nw-span-2,
+    .nw-span-3 {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.nw-shell, .nw-shell-side-end) .nw-shell-side:is([data-state='open'], .nw-shell-side-open) {
+      animation-name: nw-fade-in;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-shell-side:is([data-state='open'], .nw-shell-side-open) {
+      border-inline-end: 1px solid CanvasText;
+      box-shadow: none;
+    }
+  }
 }

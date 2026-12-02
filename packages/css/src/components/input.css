@@ -1,2 +1,374 @@
+/* Text controls. input.css owns the shared well: .nw-input, textarea.nw-input and .nw-select all
+   read the same paint variables, so an intent, a size or a state means the same thing on each.
+   select.css adds only what a select needs (the caret, the open trigger, multiple).
+   --_well is the control's own token: the deepest surface on a dark flavor, the lightest on lumen,
+   so a well reads as a well on both a canvas and a panel.
+   An intent class colors the resting border and the focus ring; aria-invalid / :user-invalid
+   always wins over it. A disabled well is quiet rather than translucent. */
 @layer components {
+  .nw-input,
+  .nw-select {
+    --_intent: var(--nw-primary);
+    --_h: var(--nw-control-md);
+    --_px: var(--nw-space-3);
+    --_fs: var(--nw-text-sm);
+    --_radius: var(--nw-radius-md);
+    --_well: color-mix(
+      in oklab,
+      var(--nw-canvas-sunken) calc(100% * var(--nw-flavor-dark)),
+      var(--nw-canvas)
+    );
+    --_fill: var(--_well);
+    --_line: var(--nw-line-strong);
+    --_line-hover: var(--nw-line-bright);
+    --_ring: var(--nw-ring);
+
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--_h);
+    margin: 0;
+    padding: 0 var(--_px);
+    border: 1px solid var(--_line);
+    border-radius: var(--_radius);
+    font-family: var(--nw-font-sans);
+    font-size: var(--_fs);
+    font-weight: 400;
+    line-height: calc(var(--_h) - 2px);
+    color: var(--nw-fg);
+    background-color: var(--_fill);
+    box-shadow: none;
+    appearance: none;
+    transition:
+      border-color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard),
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-input::placeholder {
+    /* --nw-fg-faint is below 4.5:1 on a well in lumen; the subtle ink is not. */
+    color: var(--nw-fg-subtle);
+    opacity: 1;
+  }
+  .nw-input:hover:not(:disabled, [aria-disabled='true']),
+  .nw-select:hover:not(:disabled, [aria-disabled='true']) {
+    --_line: var(--_line-hover);
+  }
+  .nw-input:focus,
+  .nw-select:focus {
+    --_line: var(--_intent);
+    outline: var(--nw-ring-width) solid var(--_ring);
+    outline-offset: var(--nw-ring-offset);
+    box-shadow: var(--nw-glow-sm);
+  }
+
+  /* Intents: the resting border and the focus ring ------------------------------------------- */
+  .nw-input-primary,
+  .nw-select-primary {
+    --_intent: var(--nw-primary);
+    --_ring: var(--nw-primary);
+    --_line: var(--nw-primary);
+    --_line-hover: var(--nw-primary);
+  }
+  .nw-input-secondary,
+  .nw-select-secondary {
+    --_intent: var(--nw-secondary);
+    --_ring: var(--nw-secondary);
+    --_line: var(--nw-secondary);
+    --_line-hover: var(--nw-secondary);
+  }
+  .nw-input-tertiary,
+  .nw-select-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_ring: var(--nw-tertiary);
+    --_line: var(--nw-tertiary);
+    --_line-hover: var(--nw-tertiary);
+  }
+  .nw-input-neutral,
+  .nw-select-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_ring: var(--nw-fg-muted);
+    --_line: var(--nw-line-strong);
+    --_line-hover: var(--nw-line-bright);
+  }
+  .nw-input-info,
+  .nw-select-info {
+    --_intent: var(--nw-info);
+    --_ring: var(--nw-info);
+    --_line: var(--nw-info);
+    --_line-hover: var(--nw-info);
+  }
+  .nw-input-success,
+  .nw-select-success {
+    --_intent: var(--nw-success);
+    --_ring: var(--nw-success);
+    --_line: var(--nw-success);
+    --_line-hover: var(--nw-success);
+  }
+  .nw-input-warning,
+  .nw-select-warning {
+    --_intent: var(--nw-warning);
+    --_ring: var(--nw-warning);
+    --_line: var(--nw-warning);
+    --_line-hover: var(--nw-warning);
+  }
+  .nw-input-danger,
+  .nw-select-danger {
+    --_intent: var(--nw-danger);
+    --_ring: var(--nw-danger);
+    --_line: var(--nw-danger);
+    --_line-hover: var(--nw-danger);
+  }
+
+  /* Invalid wins over every intent ---------------------------------------------------------- */
+  .nw-input:is([aria-invalid='true'], :user-invalid),
+  .nw-select:is([aria-invalid='true'], :user-invalid) {
+    --_intent: var(--nw-danger);
+    --_ring: var(--nw-danger);
+    --_line: var(--nw-danger);
+    --_line-hover: var(--nw-danger);
+  }
+
+  /* Read-only and disabled ------------------------------------------------------------------ */
+  .nw-input[readonly]:not(:disabled) {
+    --_fill: transparent;
+    border-style: dashed;
+  }
+  .nw-input:disabled,
+  .nw-input[aria-disabled='true'],
+  .nw-select:disabled,
+  .nw-select[aria-disabled='true'] {
+    --_fill: var(--nw-canvas-subtle);
+    --_line: var(--nw-line);
+    color: var(--nw-fg-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .nw-input:disabled::placeholder {
+    color: var(--nw-fg-disabled);
+  }
+
+  /* Variants --------------------------------------------------------------------------------- */
+  .nw-input-ghost {
+    --_fill: transparent;
+    --_line: transparent;
+    --_line-hover: var(--nw-line-strong);
+  }
+
+  /* Sizes ---------------------------------------------------------------------------------- */
+  .nw-input-xs,
+  .nw-select-xs {
+    --_h: var(--nw-control-xs);
+    --_px: var(--nw-space-2-5);
+    --_fs: var(--nw-text-xs);
+    --_radius: var(--nw-radius-sm);
+  }
+  .nw-input-sm,
+  .nw-select-sm {
+    --_h: var(--nw-control-sm);
+    --_px: var(--nw-space-2-5);
+    --_fs: var(--nw-text-sm);
+    --_radius: var(--nw-radius-sm);
+  }
+  .nw-input-md,
+  .nw-select-md {
+    --_h: var(--nw-control-md);
+    --_px: var(--nw-space-3);
+    --_fs: var(--nw-text-sm);
+    --_radius: var(--nw-radius-md);
+  }
+  .nw-input-lg,
+  .nw-select-lg {
+    --_h: var(--nw-control-lg);
+    --_px: var(--nw-space-4);
+    --_fs: var(--nw-text-base);
+    --_radius: var(--nw-radius-md);
+  }
+  /* iOS zooms the page when it focuses a control whose text is under 16px. */
+  @media (pointer: coarse) {
+    .nw-input,
+    .nw-select {
+      font-size: max(var(--_fs), var(--nw-text-base));
+    }
+  }
+
+  /* Textarea: the same well, no fixed height ------------------------------------------------- */
+  textarea.nw-input {
+    block-size: auto;
+    min-block-size: calc(var(--_h) * 2);
+    padding-block: calc((var(--_h) - var(--nw-leading-normal) * 1em) / 2 - 1px);
+    line-height: var(--nw-leading-normal);
+    resize: vertical;
+    scrollbar-color: var(--nw-line-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  /* Type-specific ---------------------------------------------------------------------------- */
+  .nw-input:is(
+    [type='number'],
+    [type='date'],
+    [type='time'],
+    [type='datetime-local'],
+    [type='month'],
+    [type='week']
+  ) {
+    font-variant-numeric: tabular-nums;
+  }
+  .nw-input[type='file'] {
+    padding-block: var(--nw-space-1);
+    line-height: var(--nw-leading-normal);
+    cursor: pointer;
+  }
+  .nw-input[type='file']::file-selector-button {
+    block-size: 100%;
+    margin-inline-end: var(--nw-space-3);
+    padding-inline: var(--nw-space-3);
+    border: 0;
+    border-radius: var(--nw-radius-sm);
+    font: inherit;
+    font-size: var(--nw-text-xs);
+    font-weight: 600;
+    color: var(--nw-on-primary);
+    background-color: var(--nw-primary);
+    cursor: pointer;
+  }
+  .nw-input[type='color'] {
+    padding: var(--nw-space-1);
+    cursor: pointer;
+  }
+  .nw-input[type='color']::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  .nw-input[type='color']::-webkit-color-swatch {
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-xs);
+  }
+  .nw-input[type='color']::-moz-color-swatch {
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-xs);
+  }
+
+  /* Input group: joined controls and addons --------------------------------------------------- */
+  .nw-input-group {
+    --_group-radius: var(--nw-radius-md);
+    display: flex;
+    align-items: stretch;
+    inline-size: 100%;
+    min-inline-size: 0;
+    isolation: isolate;
+  }
+  .nw-input-group > .nw-input,
+  .nw-input-group > .nw-select {
+    flex: 1 1 auto;
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+  .nw-input-group > .nw-btn,
+  .nw-input-group > .nw-input-addon {
+    flex: none;
+  }
+  /* A later component file sets these radii again; the group has to out-specify it. */
+  .nw-input-group > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon) {
+    border-radius: 0;
+  }
+  .nw-input-group > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon):first-child {
+    border-start-start-radius: var(--_group-radius);
+    border-end-start-radius: var(--_group-radius);
+  }
+  .nw-input-group > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon):last-child {
+    border-start-end-radius: var(--_group-radius);
+    border-end-end-radius: var(--_group-radius);
+  }
+  .nw-input-group > :not(:first-child) {
+    margin-inline-start: -1px;
+  }
+  .nw-input-group > :is(.nw-input, .nw-select):focus,
+  .nw-input-group > .nw-btn:focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+  .nw-input-addon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nw-space-1-5);
+    box-sizing: border-box;
+    min-block-size: var(--nw-control-md);
+    padding-inline: var(--nw-space-3);
+    border: 1px solid var(--nw-line-strong);
+    font-family: var(--nw-font-sans);
+    font-size: var(--nw-text-sm);
+    font-weight: 500;
+    line-height: var(--nw-leading-none);
+    color: var(--nw-fg-muted);
+    background-color: var(--nw-panel);
+    white-space: nowrap;
+  }
+  .nw-input-addon > svg {
+    flex: none;
+    inline-size: var(--nw-space-4);
+    block-size: var(--nw-space-4);
+    color: var(--nw-fg-subtle);
+  }
+  /* One knob for the whole group: the children read their own size variables. */
+  .nw-input-group-xs > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon),
+  .nw-input-group-sm > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon),
+  .nw-input-group-md > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon),
+  .nw-input-group-lg > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon) {
+    min-block-size: var(--_h);
+  }
+  .nw-input-group-xs > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon) {
+    --_h: var(--nw-control-xs);
+    --_px: var(--nw-space-2-5);
+    --_fs: var(--nw-text-xs);
+    min-block-size: var(--nw-control-xs);
+    font-size: var(--nw-text-xs);
+  }
+  .nw-input-group-sm > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon) {
+    --_h: var(--nw-control-sm);
+    --_px: var(--nw-space-2-5);
+    --_fs: var(--nw-text-sm);
+    min-block-size: var(--nw-control-sm);
+    font-size: var(--nw-text-sm);
+  }
+  .nw-input-group-md > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon) {
+    --_h: var(--nw-control-md);
+    --_px: var(--nw-space-3);
+    --_fs: var(--nw-text-sm);
+    min-block-size: var(--nw-control-md);
+    font-size: var(--nw-text-sm);
+  }
+  .nw-input-group-lg > :is(.nw-input, .nw-select, .nw-btn, .nw-input-addon) {
+    --_h: var(--nw-control-lg);
+    --_px: var(--nw-space-4);
+    --_fs: var(--nw-text-base);
+    min-block-size: var(--nw-control-lg);
+    font-size: var(--nw-text-base);
+  }
+  .nw-input-group-xs,
+  .nw-input-group-sm {
+    --_group-radius: var(--nw-radius-sm);
+  }
+
+  @media (forced-colors: active) {
+    .nw-input,
+    .nw-select {
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+    .nw-input:is([aria-invalid='true'], :user-invalid),
+    .nw-select:is([aria-invalid='true'], :user-invalid) {
+      border-style: dashed;
+    }
+    .nw-input:disabled,
+    .nw-input[aria-disabled='true'],
+    .nw-select:disabled,
+    .nw-select[aria-disabled='true'] {
+      color: GrayText;
+      border-color: GrayText;
+    }
+    .nw-input-addon {
+      border-color: ButtonText;
+    }
+  }
 }

@@ -1,2 +1,311 @@
+/* Steps: a multi-step flow with numbered markers and a connector that fills as steps complete.
+
+   <ol class="nw-steps">
+     <li class="nw-step" data-state="complete">
+       <span class="nw-step-marker" aria-hidden="true"></span>
+       <div class="nw-step-body">
+         <span class="nw-step-title">Connect</span>
+         <span class="nw-step-description">Link a node to the grid.</span>
+       </div>
+     </li>
+     <li class="nw-step" aria-current="step"> ... </li>
+     <li class="nw-step" data-state="upcoming"> ... </li>
+   </ol>
+
+   Markers number themselves with a CSS counter; a completed marker swaps the number for a check.
+   States: data-state="complete|current|upcoming|error", or aria-current="step" for the current
+   one. A marker rendered as a <button> or <a> is clickable and gets hover and focus styles.
+   Variants: -vertical stacks the flow, -dots shrinks the markers to dots, -cut chamfers them.
+   Sizes sm..lg; intents recolor completed and current steps. */
 @layer components {
+  .nw-steps {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_size: var(--nw-space-8);
+    --_gap: var(--nw-space-4);
+    --_track: var(--nw-line-strong);
+    --nw-glow-color: var(--_intent);
+
+    display: flex;
+    align-items: flex-start;
+    inline-size: 100%;
+    counter-reset: nw-step;
+  }
+  .nw-step {
+    --_fill: var(--nw-canvas);
+    --_edge: var(--_track);
+    --_ink: var(--nw-fg-muted);
+
+    position: relative;
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: var(--_size) minmax(0, 1fr);
+    grid-template-rows: var(--_size) auto;
+    column-gap: var(--nw-space-3);
+    min-inline-size: 0;
+    padding-inline-end: var(--_gap);
+    counter-increment: nw-step;
+  }
+  .nw-step:last-child {
+    flex: 0 1 auto;
+    padding-inline-end: 0;
+  }
+
+  /* Connector, from this marker to the next one. */
+  .nw-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(var(--_size) / 2);
+    inset-inline-start: calc(var(--_size) + var(--nw-space-3));
+    inset-inline-end: var(--_gap);
+    block-size: 1px;
+    background-color: var(--_track);
+  }
+  .nw-step:is([data-state='complete'], .nw-step-complete):not(:last-child)::before {
+    background-color: var(--_intent);
+  }
+
+  .nw-step-marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-column: 1;
+    grid-row: 1;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    padding: 0;
+    border: 1px solid var(--_edge);
+    border-radius: var(--nw-radius-full);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    line-height: var(--nw-leading-none);
+    color: var(--_ink);
+    background-color: var(--_fill);
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      border-color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard),
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-step-marker::before {
+    content: counter(nw-step, decimal-leading-zero);
+  }
+  .nw-step-marker:is(button, a) {
+    cursor: pointer;
+    text-decoration-line: none;
+  }
+  .nw-step-marker:is(button, a):hover {
+    --_edge: var(--_intent);
+    --_ink: var(--_intent);
+  }
+  .nw-step-marker:disabled,
+  .nw-step-marker[aria-disabled='true'] {
+    --_edge: var(--nw-line);
+    --_ink: var(--nw-fg-disabled);
+    --_fill: var(--nw-canvas);
+    cursor: not-allowed;
+  }
+
+  .nw-step-body {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: var(--nw-space-1);
+    padding-block-start: var(--nw-space-3);
+    min-inline-size: 0;
+  }
+  .nw-step-title {
+    font-size: var(--nw-text-sm);
+    font-weight: 600;
+    line-height: var(--nw-leading-snug);
+    color: var(--nw-fg);
+    text-wrap: pretty;
+  }
+  .nw-step-description {
+    font-size: var(--nw-text-xs);
+    line-height: var(--nw-leading-normal);
+    color: var(--nw-fg-muted);
+    text-wrap: pretty;
+  }
+
+  /* States ----------------------------------------------------------------------------------- */
+
+  .nw-step:is([data-state='complete'], .nw-step-complete) .nw-step-marker {
+    --_fill: var(--_intent);
+    --_edge: var(--_intent);
+    --_ink: var(--_on);
+  }
+  .nw-step:is([data-state='complete'], .nw-step-complete) .nw-step-marker::before {
+    content: '';
+    inline-size: calc(var(--_size) / 2);
+    block-size: calc(var(--_size) / 2);
+    background-color: currentColor;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.5 3.5 3.5L13 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+  }
+  .nw-step:is([aria-current='step'], [data-state='current'], .nw-step-current) .nw-step-marker {
+    --_fill: var(--_soft);
+    --_edge: var(--_intent);
+    --_ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-step:is([aria-current='step'], [data-state='current'], .nw-step-current) .nw-step-title {
+    color: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+  }
+  .nw-step[data-state='error'] {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+  .nw-step[data-state='error'] .nw-step-marker {
+    --_edge: var(--nw-danger);
+    --_ink: var(--nw-danger);
+    --_fill: var(--nw-danger-soft);
+  }
+
+  /* Variants --------------------------------------------------------------------------------- */
+
+  .nw-steps-vertical {
+    flex-direction: column;
+    gap: var(--_gap);
+  }
+  .nw-steps-vertical .nw-step {
+    flex: none;
+    inline-size: 100%;
+    padding-inline-end: 0;
+  }
+  .nw-steps-vertical .nw-step:not(:last-child)::before {
+    inset-block: calc(var(--_size) + var(--nw-space-2)) calc(-1 * var(--_gap));
+    inset-inline: calc(var(--_size) / 2) auto;
+    inline-size: 1px;
+    block-size: auto;
+  }
+  .nw-steps-vertical .nw-step-body {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    padding-block-start: 0;
+  }
+  .nw-steps-dots {
+    --_size: var(--nw-space-3);
+  }
+  .nw-steps-dots .nw-step-marker {
+    border: 0;
+    background-color: var(--_track);
+  }
+  .nw-steps-dots .nw-step-marker::before {
+    content: none;
+  }
+  .nw-steps-dots .nw-step:is([data-state='complete'], .nw-step-complete) .nw-step-marker {
+    background-color: var(--_intent);
+  }
+  .nw-steps-dots
+    .nw-step:is([aria-current='step'], [data-state='current'], .nw-step-current)
+    .nw-step-marker {
+    background-color: var(--_intent);
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-steps-dots .nw-step-body {
+    padding-block-start: var(--nw-space-2);
+  }
+  .nw-steps-cut .nw-step-marker {
+    --nw-cut: calc(var(--_size) / 4);
+    border-radius: 0;
+    clip-path: var(--nw-cut-path);
+  }
+
+  /* Sizes ------------------------------------------------------------------------------------ */
+
+  .nw-steps-sm {
+    --_size: var(--nw-space-6);
+  }
+  .nw-steps-sm .nw-step-title {
+    font-size: var(--nw-text-xs);
+  }
+  .nw-steps-md {
+    --_size: var(--nw-space-8);
+  }
+  .nw-steps-lg {
+    --_size: var(--nw-space-10);
+  }
+  .nw-steps-lg .nw-step-title {
+    font-size: var(--nw-text-base);
+  }
+  .nw-steps-lg .nw-step-marker {
+    font-size: var(--nw-text-sm);
+  }
+
+  /* Intents ---------------------------------------------------------------------------------- */
+
+  .nw-steps-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-steps-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-steps-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-steps-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+  }
+  .nw-steps-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-steps-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-steps-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-steps-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  @media (max-width: 40rem) {
+    .nw-step {
+      --_gap: var(--nw-space-3);
+    }
+    .nw-step-description {
+      display: none;
+    }
+    .nw-steps-vertical .nw-step-description {
+      display: block;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-step-marker {
+      border: 1px solid CanvasText;
+      color: CanvasText;
+      background: Canvas;
+      box-shadow: none;
+    }
+    .nw-step:is([data-state='complete'], .nw-step-complete) .nw-step-marker {
+      color: HighlightText;
+      background: Highlight;
+    }
+    .nw-step:not(:last-child)::before {
+      background: CanvasText;
+    }
+  }
 }

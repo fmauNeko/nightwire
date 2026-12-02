@@ -1,2 +1,183 @@
+/* Switch: a boolean setting that applies at once. <input type='checkbox' role='switch'> with the
+   class, so checked, disabled and focus-visible come from the element itself.
+   Off is a well with a neutral thumb; on is the intent with the on-accent thumb. The thumb moves
+   on the compositor (translate) and squashes under the pointer without changing the track's box.
+   Wrap it in a .nw-label for a clickable text; the lh margin aligns it to the first line.
+   For a setting that needs a submit, use a checkbox instead. */
 @layer components {
+  .nw-switch {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_h: var(--nw-space-5);
+    --_w: calc(var(--_h) * 2 - var(--nw-space-1));
+    --_pad: var(--nw-space-0-5);
+    --_fill: var(--nw-line-strong);
+    --_knob: var(--nw-fg-subtle);
+    --_track: color-mix(
+      in oklab,
+      var(--nw-canvas-sunken) calc(100% * var(--nw-flavor-dark)),
+      var(--nw-canvas)
+    );
+
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--_w);
+    block-size: var(--_h);
+    margin: 0;
+    border: 1px solid var(--_fill);
+    border-radius: var(--nw-radius-full);
+    background-color: var(--_track);
+    cursor: pointer;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--nw-duration-base) var(--nw-ease-standard),
+      border-color var(--nw-duration-base) var(--nw-ease-standard),
+      box-shadow var(--nw-duration-base) var(--nw-ease-standard);
+  }
+  .nw-switch::before {
+    content: '';
+    position: absolute;
+    inset-block-start: var(--_pad);
+    inset-inline-start: var(--_pad);
+    inline-size: calc(var(--_h) - 2px - var(--_pad) * 2);
+    block-size: calc(var(--_h) - 2px - var(--_pad) * 2);
+    border-radius: var(--nw-radius-full);
+    background-color: var(--_knob);
+    box-shadow: var(--nw-shadow-sm);
+    transition:
+      translate var(--nw-duration-base) var(--nw-ease-back),
+      scale var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-base) var(--nw-ease-standard);
+  }
+  .nw-switch:checked {
+    --_fill: var(--_intent);
+    --_knob: var(--_on);
+    background-color: var(--_intent);
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-switch:checked::before {
+    translate: calc(var(--_w) - var(--_h)) 0;
+  }
+  .nw-switch:hover:not(:disabled) {
+    --_fill: var(--_intent);
+    --_knob: var(--nw-fg);
+  }
+  .nw-switch:checked:hover:not(:disabled) {
+    --_knob: var(--_on);
+    background-color: color-mix(in oklab, var(--_intent) 86%, var(--nw-fg));
+  }
+  /* Press feedback is a squash of the thumb, anchored to the side it rests on. */
+  .nw-switch:active:not(:disabled)::before {
+    scale: 1.2 1;
+    transform-origin: left center;
+  }
+  .nw-switch:checked:active:not(:disabled)::before {
+    transform-origin: right center;
+  }
+  .nw-switch[dir='rtl']:checked::before,
+  [dir='rtl'] > .nw-switch:checked::before {
+    transform-origin: left center;
+  }
+  .nw-switch:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+  }
+  .nw-switch:disabled {
+    --_fill: var(--nw-line);
+    --_knob: var(--nw-fg-disabled);
+    background-color: var(--nw-canvas-subtle);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .nw-switch:disabled::before {
+    box-shadow: none;
+  }
+  .nw-switch::after {
+    content: '';
+    position: absolute;
+    inset-block: calc(50% - var(--nw-space-3));
+    inset-inline: calc(-1 * var(--nw-space-1));
+  }
+
+  /* Intents -------------------------------------------------------------------------------- */
+  .nw-switch-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+  }
+  .nw-switch-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+  }
+  .nw-switch-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+  }
+  .nw-switch-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+  }
+  .nw-switch-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+  }
+  .nw-switch-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+  }
+  .nw-switch-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+  }
+  .nw-switch-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+  }
+
+  /* Sizes ---------------------------------------------------------------------------------- */
+  .nw-switch-sm {
+    --_h: var(--nw-space-4);
+  }
+  .nw-switch-md {
+    --_h: var(--nw-space-5);
+  }
+  .nw-switch-lg {
+    --_h: var(--nw-space-6);
+  }
+
+  .nw-label > .nw-switch {
+    margin-block: calc((1lh - var(--_h)) / 2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nw-switch::before {
+      transition: background-color var(--nw-duration-fast) var(--nw-ease-standard);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-switch {
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+    .nw-switch::before {
+      background: ButtonText;
+      box-shadow: none;
+    }
+    .nw-switch:checked {
+      background: Highlight;
+      border-color: Highlight;
+    }
+    .nw-switch:checked::before {
+      background: HighlightText;
+    }
+    .nw-switch:disabled {
+      border-color: GrayText;
+    }
+    .nw-switch:disabled::before {
+      background: GrayText;
+    }
+  }
 }

@@ -1,2 +1,263 @@
+/* Stat: one number someone acts on, with its label, trend and context.
+
+   <div class="nw-stat nw-stat-boxed nw-stat-primary">
+     <span class="nw-stat-icon" aria-hidden="true">svg</span>
+     <span class="nw-stat-label">Throughput</span>
+     <span class="nw-stat-value">12.4<small>k/s</small></span>
+     <span class="nw-stat-delta nw-stat-delta-up">+8.2%</span>
+     <span class="nw-stat-description">against the previous hour</span>
+   </div>
+   Groups: <div class="nw-stat-group"> ... </div>, or .nw-stat-group-divided for hairlines.
+
+   The value uses Space Grotesk with tabular numerals; <small> holds the unit. Delta arrows and
+   colors come from -delta-up (success) and -delta-down (danger); the default delta is neutral
+   text. Intents recolor the value and icon, -boxed panels the stat, -cut chamfers that panel,
+   -glow lets the value bloom. Sizes sm..lg scale the value. */
 @layer components {
+  .nw-stat {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_fill: var(--nw-panel);
+    --_fs: var(--nw-text-3xl);
+    --_p: var(--nw-space-5);
+    --nw-glow-color: var(--_intent);
+
+    position: relative;
+    display: grid;
+    gap: var(--nw-space-1);
+    align-content: start;
+    min-inline-size: 0;
+    color: var(--nw-fg);
+  }
+  .nw-stat-label {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--nw-tracking-widest);
+    text-transform: uppercase;
+    color: var(--nw-fg-subtle);
+  }
+  .nw-stat-value {
+    font-family: var(--nw-font-display);
+    font-size: var(--_fs);
+    font-weight: 600;
+    line-height: var(--nw-leading-tight);
+    letter-spacing: var(--nw-tracking-tight);
+    font-variant-numeric: tabular-nums;
+    color: var(--_value-ink, var(--nw-fg));
+    white-space: nowrap;
+  }
+  .nw-stat-value > small {
+    margin-inline-start: var(--nw-space-1);
+    font-size: var(--nw-text-base);
+    font-weight: 400;
+    letter-spacing: var(--nw-tracking-normal);
+    color: var(--nw-fg-subtle);
+  }
+  .nw-stat-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nw-space-1);
+    justify-self: start;
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-fg-muted);
+  }
+  .nw-stat-delta-up,
+  .nw-stat-delta-down {
+    color: var(--_delta-ink);
+  }
+  .nw-stat-delta-up {
+    --_delta-ink: color-mix(in oklab, var(--nw-success) var(--nw-soft-ink), var(--nw-fg));
+  }
+  .nw-stat-delta-down {
+    --_delta-ink: color-mix(in oklab, var(--nw-danger) var(--nw-soft-ink), var(--nw-fg));
+  }
+  .nw-stat-delta-up::before,
+  .nw-stat-delta-down::before {
+    content: '';
+    inline-size: var(--nw-space-3);
+    block-size: var(--nw-space-3);
+    background-color: currentColor;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12V4m0 0L4 8m4-4 4 4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+  }
+  .nw-stat-delta-down::before {
+    transform: rotate(180deg);
+  }
+  .nw-stat-description {
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-subtle);
+    text-wrap: pretty;
+  }
+  .nw-stat-icon {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--nw-space-5);
+    block-size: var(--nw-space-5);
+    color: var(--_icon-ink, var(--nw-fg-faint));
+  }
+  .nw-stat-icon > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .nw-stat:has(.nw-stat-icon) .nw-stat-label {
+    padding-inline-end: var(--nw-space-6);
+  }
+
+  /* Sizes ------------------------------------------------------------------------------------ */
+
+  .nw-stat-sm {
+    --_fs: var(--nw-text-2xl);
+    --_p: var(--nw-space-4);
+  }
+  .nw-stat-md {
+    --_fs: var(--nw-text-3xl);
+    --_p: var(--nw-space-5);
+  }
+  .nw-stat-lg {
+    --_fs: var(--nw-text-4xl);
+    --_p: var(--nw-space-6);
+  }
+
+  /* Intents ---------------------------------------------------------------------------------- */
+
+  .nw-stat-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_value-ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_icon-ink: var(--_intent);
+  }
+  .nw-stat-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+    --_value-ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_icon-ink: var(--_intent);
+  }
+  .nw-stat-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+    --_value-ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_icon-ink: var(--_intent);
+  }
+  .nw-stat-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+    --_value-ink: var(--nw-fg);
+    --_icon-ink: var(--nw-fg-muted);
+  }
+  .nw-stat-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+    --_value-ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_icon-ink: var(--_intent);
+  }
+  .nw-stat-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+    --_value-ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_icon-ink: var(--_intent);
+  }
+  .nw-stat-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+    --_value-ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_icon-ink: var(--_intent);
+  }
+  .nw-stat-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+    --_value-ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_icon-ink: var(--_intent);
+  }
+
+  /* Variants --------------------------------------------------------------------------------- */
+
+  .nw-stat-boxed {
+    padding: var(--_p);
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-md);
+    background-color: var(--_fill);
+  }
+  .nw-stat-boxed .nw-stat-icon {
+    inset-block-start: var(--_p);
+    inset-inline-end: var(--_p);
+  }
+  .nw-stat-wire {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--_fill), var(--_fill)) padding-box,
+      var(--nw-gradient-wire) border-box;
+  }
+  .nw-stat-cut {
+    --nw-fill: var(--_fill);
+    --nw-cut: var(--nw-space-4);
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: var(--nw-cut-surface);
+  }
+  .nw-stat-cut::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--nw-line-strong);
+    clip-path: var(--nw-cut-ring);
+  }
+  .nw-stat-glow .nw-stat-value {
+    text-shadow: var(--nw-glow-text);
+  }
+
+  /* A row of stats; the divided variant separates them with hairlines instead of boxes. */
+  .nw-stat-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--nw-space-6);
+  }
+  .nw-stat-group-divided {
+    gap: var(--nw-space-6) var(--nw-space-8);
+  }
+  .nw-stat-group-divided > .nw-stat:not(:first-child) {
+    padding-inline-start: var(--nw-space-8);
+    border-inline-start: 1px solid var(--nw-line);
+  }
+
+  @media (max-width: 40rem) {
+    .nw-stat-group-divided > .nw-stat:not(:first-child) {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-stat-boxed {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+    .nw-stat-cut::before {
+      display: none;
+    }
+    .nw-stat-glow .nw-stat-value {
+      text-shadow: none;
+    }
+    .nw-stat-group-divided > .nw-stat:not(:first-child) {
+      border-color: CanvasText;
+    }
+  }
 }

@@ -1,2 +1,202 @@
+/* Checkbox and radio, drawn from tokens on the native input: no extra markup, and :checked,
+   :indeterminate, :disabled and :focus-visible keep working.
+   The mark is a clipped pseudo-element whose color is currentColor, so it reads in every intent
+   and survives forced colors. An intent class colors the checked control.
+   Wrap one in a .nw-label to make its text clickable; the label aligns the control to the first
+   text line through the lh margin below.
+   The visible box is small by design; the ::after hit area is at least 24px, and a wrapping label
+   makes the whole row a target. */
 @layer components {
+  .nw-checkbox,
+  .nw-radio {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_size: var(--nw-space-4);
+    --_fill: var(--nw-line-strong);
+    --_mark: var(--nw-fg-subtle);
+    --_glow: none;
+
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    margin: 0;
+    border: 1px solid var(--_fill);
+    background-color: color-mix(
+      in oklab,
+      var(--nw-canvas-sunken) calc(100% * var(--nw-flavor-dark)),
+      var(--nw-canvas)
+    );
+    color: var(--_on);
+    cursor: pointer;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--nw-duration-fast) var(--nw-ease-standard),
+      border-color var(--nw-duration-fast) var(--nw-ease-standard),
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-checkbox {
+    border-radius: var(--nw-radius-sm);
+  }
+  .nw-radio {
+    border-radius: var(--nw-radius-full);
+  }
+  .nw-checkbox::before,
+  .nw-radio::before {
+    content: '';
+    display: block;
+    background-color: currentColor;
+    transform: scale(0);
+    transition: transform var(--nw-duration-fast) var(--nw-ease-back);
+  }
+  .nw-checkbox::before {
+    inline-size: calc(var(--_size) * 0.75);
+    block-size: calc(var(--_size) * 0.75);
+    clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 22%, 84% 7%, 38% 68%);
+  }
+  .nw-radio::before {
+    inline-size: calc(var(--_size) * 0.5);
+    block-size: calc(var(--_size) * 0.5);
+    border-radius: var(--nw-radius-full);
+  }
+  .nw-checkbox:checked::before,
+  .nw-radio:checked::before {
+    transform: scale(1);
+  }
+  .nw-checkbox:indeterminate::before {
+    transform: scale(1);
+    clip-path: polygon(0 38%, 100% 38%, 100% 62%, 0 62%);
+  }
+  .nw-checkbox:checked,
+  .nw-radio:checked,
+  .nw-checkbox:indeterminate {
+    --_fill: var(--_intent);
+    background-color: var(--_intent);
+  }
+  .nw-checkbox:hover:not(:disabled),
+  .nw-radio:hover:not(:disabled) {
+    --_fill: var(--_intent);
+    --_glow: var(--nw-glow-sm);
+    box-shadow: var(--_glow);
+  }
+  .nw-checkbox:active:not(:disabled)::before,
+  .nw-radio:active:not(:disabled)::before {
+    transition-duration: var(--nw-duration-instant);
+  }
+  .nw-checkbox:focus-visible,
+  .nw-radio:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-checkbox:is([aria-invalid='true'], :user-invalid),
+  .nw-radio:is([aria-invalid='true'], :user-invalid) {
+    --_fill: var(--nw-danger);
+  }
+  .nw-checkbox:disabled,
+  .nw-radio:disabled {
+    --_fill: var(--nw-line);
+    background-color: var(--nw-canvas-subtle);
+    color: var(--nw-fg-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .nw-checkbox:disabled:checked,
+  .nw-radio:disabled:checked,
+  .nw-checkbox:disabled:indeterminate {
+    background-color: var(--nw-panel-active);
+  }
+  .nw-checkbox::after,
+  .nw-radio::after {
+    content: '';
+    position: absolute;
+    inset: calc(50% - var(--nw-space-3));
+  }
+
+  /* Intents -------------------------------------------------------------------------------- */
+  .nw-checkbox-primary,
+  .nw-radio-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+  }
+  .nw-checkbox-secondary,
+  .nw-radio-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+  }
+  .nw-checkbox-tertiary,
+  .nw-radio-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+  }
+  .nw-checkbox-neutral,
+  .nw-radio-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+  }
+  .nw-checkbox-info,
+  .nw-radio-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+  }
+  .nw-checkbox-success,
+  .nw-radio-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+  }
+  .nw-checkbox-warning,
+  .nw-radio-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+  }
+  .nw-checkbox-danger,
+  .nw-radio-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+  }
+
+  /* Sizes ---------------------------------------------------------------------------------- */
+  .nw-checkbox-sm,
+  .nw-radio-sm {
+    /* 14px: the grid has no 3.5 step. */
+    --_size: calc(var(--nw-space-4) - var(--nw-space-0-5));
+  }
+  .nw-checkbox-md,
+  .nw-radio-md {
+    --_size: var(--nw-space-4);
+  }
+  .nw-checkbox-lg,
+  .nw-radio-lg {
+    --_size: var(--nw-space-5);
+  }
+
+  /* Alignment inside a wrapping label -------------------------------------------------------- */
+  .nw-label > .nw-checkbox,
+  .nw-label > .nw-radio {
+    margin-block: calc((1lh - var(--_size)) / 2);
+  }
+
+  @media (forced-colors: active) {
+    .nw-checkbox,
+    .nw-radio {
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+    .nw-checkbox:checked,
+    .nw-radio:checked,
+    .nw-checkbox:indeterminate {
+      background: Highlight;
+      border-color: Highlight;
+      color: HighlightText;
+    }
+    .nw-checkbox:disabled,
+    .nw-radio:disabled {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
 }

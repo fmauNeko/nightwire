@@ -1,2 +1,193 @@
+/* Skeleton: a placeholder that reserves the shape of content that has not arrived yet.
+
+   <span class="nw-skeleton nw-skeleton-text"></span>
+   <span class="nw-skeleton nw-skeleton-circle" style="--_size: var(--nw-space-12)"></span>
+   <div class="nw-skeleton nw-skeleton-rect"></div>
+
+   Text lines stack with .nw-skeleton-text; the last line of a group is shorter so the block reads
+   as a paragraph. Sizes xs..lg set the default block height; --_w and --_h override either axis.
+   -inline sits inside a sentence, -static removes the shimmer, -pulse fades the whole block and
+   -neon tints the sheen with the primary accent. Reduced motion leaves a static block. */
 @layer components {
+  .nw-skeleton {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_base: color-mix(in oklab, var(--nw-fg) 8%, transparent);
+    --_sheen: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+    --_radius: var(--nw-radius-sm);
+    --_w: 100%;
+    --_h: var(--nw-space-4);
+    --_size: var(--nw-space-10);
+
+    position: relative;
+    display: block;
+    inline-size: var(--_w);
+    block-size: var(--_h);
+    border-radius: var(--_radius);
+    background-color: var(--_base);
+    overflow: hidden;
+  }
+  .nw-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(100deg, transparent 25%, var(--_sheen) 45%, transparent 65%);
+    background-size: 200% 100%;
+    animation: nw-shimmer 1.6s linear infinite;
+    pointer-events: none;
+  }
+
+  /* Shapes ----------------------------------------------------------------------------------- */
+
+  .nw-skeleton-text {
+    --_h: var(--nw-space-3);
+    --_radius: var(--nw-radius-xs);
+  }
+  .nw-skeleton-text + .nw-skeleton-text {
+    margin-block-start: var(--nw-space-2);
+  }
+  .nw-skeleton-text:last-child:not(:only-child) {
+    --_w: 62%;
+  }
+  .nw-skeleton-circle {
+    --_w: var(--_size);
+    --_h: var(--_size);
+    --_radius: var(--nw-radius-full);
+    flex: none;
+  }
+  .nw-skeleton-rect {
+    --_h: var(--nw-space-24);
+    --_radius: var(--nw-radius-md);
+  }
+  .nw-skeleton-inline {
+    --_w: var(--nw-space-16);
+    --_h: 1em;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  /* A chamfered placeholder for cut-corner cards. */
+  .nw-skeleton-cut {
+    --_radius: 0;
+    clip-path: var(--nw-cut-path);
+  }
+
+  /* Sizes ------------------------------------------------------------------------------------ */
+
+  .nw-skeleton-xs {
+    --_h: var(--nw-space-2);
+  }
+  .nw-skeleton-sm {
+    --_h: var(--nw-space-3);
+  }
+  .nw-skeleton-md {
+    --_h: var(--nw-space-4);
+  }
+  .nw-skeleton-lg {
+    --_h: var(--nw-space-6);
+  }
+  .nw-skeleton-xs.nw-skeleton-circle {
+    --_size: var(--nw-space-6);
+  }
+  .nw-skeleton-sm.nw-skeleton-circle {
+    --_size: var(--nw-space-8);
+  }
+  .nw-skeleton-md.nw-skeleton-circle {
+    --_size: var(--nw-space-10);
+  }
+  .nw-skeleton-lg.nw-skeleton-circle {
+    --_size: var(--nw-space-12);
+  }
+
+  /* Intents: a tinted placeholder, e.g. over an intent-tinted panel. --------------------------- */
+
+  .nw-skeleton-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_base: var(--_soft);
+    --_sheen: color-mix(in oklab, var(--_intent) 22%, transparent);
+  }
+  .nw-skeleton-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+    --_base: var(--_soft);
+    --_sheen: color-mix(in oklab, var(--_intent) 22%, transparent);
+  }
+  .nw-skeleton-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+    --_base: var(--_soft);
+    --_sheen: color-mix(in oklab, var(--_intent) 22%, transparent);
+  }
+  .nw-skeleton-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+    --_base: var(--_soft);
+    --_sheen: color-mix(in oklab, var(--_intent) 22%, transparent);
+  }
+  .nw-skeleton-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+    --_base: var(--_soft);
+    --_sheen: color-mix(in oklab, var(--_intent) 22%, transparent);
+  }
+  .nw-skeleton-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+    --_base: var(--_soft);
+    --_sheen: color-mix(in oklab, var(--_intent) 22%, transparent);
+  }
+  .nw-skeleton-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+    --_base: var(--_soft);
+    --_sheen: color-mix(in oklab, var(--_intent) 22%, transparent);
+  }
+  .nw-skeleton-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+    --_base: var(--_soft);
+    --_sheen: color-mix(in oklab, var(--_intent) 22%, transparent);
+  }
+
+  /* Variants --------------------------------------------------------------------------------- */
+
+  .nw-skeleton-static::after {
+    display: none;
+  }
+  .nw-skeleton-pulse {
+    animation: nw-pulse 1.6s var(--nw-ease-in-out) infinite;
+  }
+  .nw-skeleton-pulse::after {
+    display: none;
+  }
+  .nw-skeleton-neon {
+    --_base: var(--nw-primary-soft);
+    --_sheen: color-mix(in oklab, var(--nw-primary) 22%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nw-skeleton::after,
+    .nw-skeleton-pulse {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-skeleton {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+    .nw-skeleton::after {
+      display: none;
+    }
+  }
 }

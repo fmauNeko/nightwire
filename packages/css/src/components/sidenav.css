@@ -1,2 +1,326 @@
+/* Sidenav: the vertical navigation of an app shell. <nav class="nw-sidenav"> with sections
+   (.nw-sidenav-section, .nw-sidenav-label), lists of .nw-sidenav-link, collapsible groups
+   (a link with aria-expanded over a .nw-sidenav-sub list), a header and a footer. The current
+   page carries aria-current="page". .nw-sidenav-collapsed turns it into an icon rail. */
 @layer components {
+  .nw-sidenav {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_ink: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    --_h: var(--nw-control-md);
+    --_fs: var(--nw-text-sm);
+    --_w: var(--nw-sidenav-size, 16rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--nw-space-5);
+    inline-size: var(--_w);
+    min-inline-size: 0;
+    padding: var(--nw-space-4) var(--nw-space-3);
+    border-inline-end: 1px solid var(--nw-line);
+    font-size: var(--_fs);
+    color: var(--nw-fg);
+    background-color: var(--nw-canvas-subtle);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .nw-sidenav-end {
+    border-inline-end: 0;
+    border-inline-start: 1px solid var(--nw-line);
+  }
+  .nw-sidenav-flush {
+    border: 0;
+    background: none;
+  }
+  .nw-sidenav-sticky {
+    position: sticky;
+    inset-block-start: 0;
+    max-block-size: 100dvh;
+  }
+
+  .nw-sidenav-header,
+  .nw-sidenav-footer {
+    display: flex;
+    gap: var(--nw-space-3);
+    align-items: center;
+    min-inline-size: 0;
+    padding-inline: var(--nw-space-2);
+  }
+  .nw-sidenav-footer {
+    margin-block-start: auto;
+    padding-block-start: var(--nw-space-4);
+    border-block-start: 1px solid var(--nw-line);
+  }
+
+  .nw-sidenav-section {
+    display: grid;
+    gap: var(--nw-space-1);
+    min-inline-size: 0;
+  }
+  .nw-sidenav-label {
+    padding: 0 var(--nw-space-2-5) var(--nw-space-1);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--nw-tracking-wider);
+    text-transform: uppercase;
+    color: var(--nw-fg-subtle);
+  }
+  .nw-sidenav-list {
+    display: grid;
+    gap: var(--nw-space-0-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nw-sidenav-link {
+    position: relative;
+    display: flex;
+    gap: var(--nw-space-2-5);
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: var(--_h);
+    padding: var(--nw-space-1) var(--nw-space-2-5);
+    border: 0;
+    border-radius: var(--nw-radius-sm);
+    font: inherit;
+    font-weight: 500;
+    line-height: var(--nw-leading-snug);
+    text-align: start;
+    color: var(--nw-fg-muted);
+    text-decoration-line: none;
+    background: none;
+    cursor: pointer;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard),
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-sidenav-link:hover:not([aria-disabled='true'], :disabled) {
+    color: var(--nw-fg);
+    background-color: var(--nw-panel);
+  }
+  .nw-sidenav-link:active:not([aria-disabled='true'], :disabled) {
+    background-color: var(--nw-panel-active);
+  }
+  .nw-sidenav-link:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: 0;
+  }
+  .nw-sidenav-link:is([aria-current='page'], [aria-current='true'], .nw-sidenav-link-active) {
+    color: var(--_ink);
+    background-color: var(--_soft);
+  }
+  .nw-sidenav-link:is([aria-disabled='true'], :disabled) {
+    color: var(--nw-fg-disabled);
+    cursor: not-allowed;
+  }
+
+  .nw-sidenav-icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--nw-fg-subtle);
+    transition: color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-sidenav-icon > svg {
+    inline-size: 1.2em;
+    block-size: 1.2em;
+  }
+  .nw-sidenav-link:is(:hover, [aria-current='page'], [aria-current='true'], .nw-sidenav-link-active)
+    .nw-sidenav-icon {
+    color: inherit;
+  }
+  .nw-sidenav-text {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* A count at the end of the row. */
+  .nw-sidenav-badge {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.6em;
+    margin-inline-start: auto;
+    padding: 0 var(--nw-space-1-5);
+    border-radius: var(--nw-radius-full);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+    color: var(--nw-fg-subtle);
+    background-color: var(--nw-panel-active);
+  }
+  .nw-sidenav-link:is([aria-current='page'], [aria-current='true'], .nw-sidenav-link-active)
+    .nw-sidenav-badge {
+    color: var(--_on);
+    background-color: var(--_intent);
+  }
+
+  /* Collapsible group: the trigger ends in a chevron that turns when open; the sub list is
+     indented behind a hairline. */
+  .nw-sidenav-link[aria-expanded]::after {
+    content: '';
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-start: auto;
+    background-color: var(--nw-fg-subtle);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: rotate var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-sidenav-link[aria-expanded] .nw-sidenav-badge {
+    margin-inline-start: auto;
+  }
+  .nw-sidenav-link[aria-expanded]:has(.nw-sidenav-badge)::after {
+    margin-inline-start: 0;
+  }
+  .nw-sidenav-link[aria-expanded='true']::after {
+    rotate: 90deg;
+  }
+  .nw-sidenav-sub {
+    display: grid;
+    gap: var(--nw-space-0-5);
+    margin: var(--nw-space-0-5) 0 var(--nw-space-1) var(--nw-space-4);
+    padding: 0 0 0 var(--nw-space-2);
+    border-inline-start: 1px solid var(--nw-line);
+    list-style: none;
+  }
+  .nw-sidenav-sub .nw-sidenav-link {
+    min-block-size: calc(var(--_h) - var(--nw-space-1));
+    font-weight: 400;
+  }
+  .nw-sidenav-sub:is([hidden], [data-state='closed']) {
+    display: none;
+  }
+
+  /* Solid: the current link is a filled, glowing block. */
+  .nw-sidenav-solid
+    .nw-sidenav-link:is([aria-current='page'], [aria-current='true'], .nw-sidenav-link-active) {
+    --nw-glow-color: var(--_intent);
+    color: var(--_on);
+    background-color: var(--_intent);
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-sidenav-solid
+    .nw-sidenav-link:is([aria-current='page'], [aria-current='true'], .nw-sidenav-link-active)
+    .nw-sidenav-badge {
+    color: var(--_intent);
+    background-color: var(--_on);
+  }
+
+  /* Collapsed rail: icons only. Labels stay in the accessibility tree. */
+  .nw-sidenav-collapsed {
+    inline-size: auto;
+    padding-inline: var(--nw-space-2);
+  }
+  .nw-sidenav-collapsed .nw-sidenav-link {
+    justify-content: center;
+    inline-size: var(--_h);
+    padding-inline: 0;
+  }
+  .nw-sidenav-collapsed .nw-sidenav-text,
+  .nw-sidenav-collapsed .nw-sidenav-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nw-sidenav-collapsed .nw-sidenav-badge,
+  .nw-sidenav-collapsed .nw-sidenav-link[aria-expanded]::after,
+  .nw-sidenav-collapsed .nw-sidenav-sub {
+    display: none;
+  }
+  .nw-sidenav-collapsed .nw-sidenav-icon {
+    margin: 0;
+  }
+
+  /* Intents color the current link. */
+  .nw-sidenav-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-sidenav-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-sidenav-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-sidenav-neutral {
+    --_intent: var(--nw-fg);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 12%, transparent);
+  }
+  .nw-sidenav-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-sidenav-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-sidenav-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-sidenav-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  /* Sizes */
+  .nw-sidenav-xs {
+    --_h: var(--nw-control-xs);
+    --_fs: var(--nw-text-xs);
+  }
+  .nw-sidenav-sm {
+    --_h: var(--nw-control-sm);
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-sidenav-md {
+    --_h: var(--nw-control-md);
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-sidenav-lg {
+    --_h: var(--nw-control-lg);
+    --_fs: var(--nw-text-base);
+  }
+
+  @media (forced-colors: active) {
+    .nw-sidenav,
+    .nw-sidenav-footer,
+    .nw-sidenav-sub {
+      border-color: CanvasText;
+      background: Canvas;
+    }
+    .nw-sidenav-link:is([aria-current='page'], [aria-current='true'], .nw-sidenav-link-active) {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background-color: Highlight;
+      box-shadow: none;
+    }
+    .nw-sidenav-link:is([aria-disabled='true'], :disabled) {
+      color: GrayText;
+    }
+    .nw-sidenav-link[aria-expanded]::after {
+      background-color: CanvasText;
+    }
+  }
 }

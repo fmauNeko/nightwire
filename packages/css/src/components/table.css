@@ -1,2 +1,290 @@
+/* Table: dense data rows with hairline rules, mono column labels and tabular numerals.
+
+   <div class="nw-table-wrap">
+     <table class="nw-table nw-table-hover nw-table-sticky">
+       <caption>Six nodes on the night grid</caption>
+       <thead><tr><th aria-sort="ascending"><button class="nw-table-sort">Node</button></th>
+         <th>Region</th><th class="nw-table-num">Latency</th><th>Status</th></tr></thead>
+       <tbody>
+         <tr aria-selected="true"><th scope="row">hel-01</th><td>Helsinki</td>
+           <td class="nw-table-num">12 ms</td><td class="nw-table-success">Online</td></tr>
+         ...
+       </tbody>
+     </table>
+   </div>
+
+   The wrapper supplies the border, radius and scroll area; the table itself is unboxed so it also
+   works bare. Sizes sm..lg change cell padding and font size; -striped, -hover, -bordered and
+   -sticky are opt-in. Row state: aria-selected / data-selected, data-disabled, tr:focus-visible.
+   Intent classes on a tr, th or td tint that row or cell with the intent's soft wash; pair them
+   with .nw-text-<intent> when the text itself should carry the color. */
 @layer components {
+  .nw-table {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_px: var(--nw-space-4);
+    --_py: var(--nw-space-3);
+    --_fs: var(--nw-text-sm);
+    --_surface: var(--nw-canvas);
+
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--_fs);
+    line-height: var(--nw-leading-normal);
+    color: var(--nw-fg);
+  }
+  .nw-table caption {
+    caption-side: bottom;
+    padding-block: var(--nw-space-3);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    letter-spacing: var(--nw-tracking-wide);
+    text-align: start;
+    color: var(--nw-fg-subtle);
+  }
+  .nw-table-caption-top caption {
+    caption-side: top;
+  }
+  .nw-table :where(th, td) {
+    padding: var(--_py) var(--_px);
+    border-block-end: 1px solid var(--nw-line);
+    text-align: start;
+    vertical-align: middle;
+  }
+  .nw-table thead th {
+    border-block-end-color: var(--nw-line-strong);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--nw-tracking-wider);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--nw-fg-subtle);
+  }
+  .nw-table tbody th {
+    font-weight: 500;
+    color: var(--nw-fg);
+  }
+  .nw-table tfoot :where(th, td) {
+    border-block-end: 0;
+    border-block-start: 1px solid var(--nw-line-strong);
+    font-weight: 600;
+  }
+
+  /* Sorting ---------------------------------------------------------------------------------- */
+
+  .nw-table th[aria-sort] {
+    color: var(--nw-fg);
+  }
+  .nw-table th[aria-sort]::after {
+    content: '';
+    display: inline-block;
+    inline-size: var(--nw-space-3);
+    block-size: var(--nw-space-3);
+    margin-inline-start: var(--nw-space-2);
+    vertical-align: -0.125em;
+    background-color: currentColor;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    opacity: 0.4;
+  }
+  .nw-table th[aria-sort='ascending']::after,
+  .nw-table th[aria-sort='descending']::after {
+    color: var(--_intent);
+    opacity: 1;
+  }
+  .nw-table th[aria-sort='ascending']::after {
+    transform: rotate(180deg);
+  }
+  .nw-table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nw-space-1);
+    padding: 0;
+    border: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+  }
+  .nw-table-sort:hover {
+    color: var(--nw-fg);
+  }
+  .nw-table-sort:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+    border-radius: var(--nw-radius-xs);
+  }
+
+  /* Cell roles ------------------------------------------------------------------------------- */
+
+  .nw-table .nw-table-num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .nw-table .nw-table-center {
+    text-align: center;
+  }
+  .nw-table .nw-table-empty {
+    padding-block: var(--nw-space-10);
+    text-align: center;
+    color: var(--nw-fg-subtle);
+  }
+
+  /* Row state -------------------------------------------------------------------------------- */
+
+  .nw-table tbody tr:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: calc(-1 * var(--nw-ring-width));
+  }
+  .nw-table tbody tr[data-disabled] > * {
+    color: var(--nw-fg-disabled);
+  }
+  .nw-table tbody tr:is([aria-selected='true'], [data-selected]) > * {
+    background-color: var(--_soft);
+  }
+
+  /* Variants --------------------------------------------------------------------------------- */
+
+  .nw-table-striped tbody tr:nth-child(even) > * {
+    background-color: color-mix(in oklab, var(--nw-fg) 3%, transparent);
+  }
+  .nw-table-hover tbody tr > * {
+    transition: background-color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-table-hover tbody tr:hover > * {
+    background-color: color-mix(in oklab, var(--_intent) 7%, transparent);
+  }
+  .nw-table-hover tbody tr:is([aria-selected='true'], [data-selected]):hover > * {
+    background-color: color-mix(in oklab, var(--_intent) 22%, transparent);
+  }
+  .nw-table-bordered :where(th, td) {
+    border-inline-end: 1px solid var(--nw-line);
+  }
+  .nw-table-bordered tr > :last-child {
+    border-inline-end: 0;
+  }
+
+  /* Sizes ------------------------------------------------------------------------------------ */
+
+  .nw-table-sm {
+    --_px: var(--nw-space-3);
+    --_py: var(--nw-space-2);
+    --_fs: var(--nw-text-xs);
+  }
+  .nw-table-md {
+    --_px: var(--nw-space-4);
+    --_py: var(--nw-space-3);
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-table-lg {
+    --_px: var(--nw-space-5);
+    --_py: var(--nw-space-4);
+    --_fs: var(--nw-text-base);
+  }
+
+  /* Intent washes on a row or a single cell --------------------------------------------------- */
+
+  .nw-table :is(tr, th, td).nw-table-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    background-color: var(--nw-primary-soft);
+  }
+  .nw-table :is(tr, th, td).nw-table-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+    background-color: var(--nw-secondary-soft);
+  }
+  .nw-table :is(tr, th, td).nw-table-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+    background-color: var(--nw-tertiary-soft);
+  }
+  .nw-table :is(tr, th, td).nw-table-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+    background-color: color-mix(in oklab, var(--nw-fg) 6%, transparent);
+  }
+  .nw-table :is(tr, th, td).nw-table-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+    background-color: var(--nw-info-soft);
+  }
+  .nw-table :is(tr, th, td).nw-table-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+    background-color: var(--nw-success-soft);
+  }
+  .nw-table :is(tr, th, td).nw-table-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+    background-color: var(--nw-warning-soft);
+  }
+  .nw-table :is(tr, th, td).nw-table-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+    background-color: var(--nw-danger-soft);
+  }
+
+  /* Opt-in: the cell's text carries its intent color too (uses --_intent from the intent class). */
+  .nw-table :is(tr, th, td).nw-table-ink {
+    color: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+  }
+
+  /* Scroll wrapper and sticky header ---------------------------------------------------------- */
+
+  .nw-table-wrap {
+    position: relative;
+    inline-size: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--nw-line-strong);
+    border-radius: var(--nw-radius-md);
+    background-color: var(--nw-panel);
+    scrollbar-width: thin;
+  }
+  .nw-table-wrap > .nw-table {
+    --_surface: var(--nw-panel);
+  }
+  .nw-table-wrap > .nw-table > tbody > tr:last-child > * {
+    border-block-end: 0;
+  }
+  .nw-table-sticky thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background-color: var(--_surface);
+  }
+
+  @media (forced-colors: active) {
+    .nw-table :where(th, td),
+    .nw-table-wrap {
+      border-color: CanvasText;
+    }
+    .nw-table tbody tr:is([aria-selected='true'], [data-selected]) > * {
+      background: Highlight;
+      color: HighlightText;
+    }
+    .nw-table-striped tbody tr:nth-child(even) > *,
+    .nw-table-hover tbody tr:hover > *,
+    .nw-table :is(tr, th, td)[class*='nw-table-'] {
+      background: transparent;
+    }
+    .nw-table-sticky thead th {
+      background: Canvas;
+    }
+  }
 }

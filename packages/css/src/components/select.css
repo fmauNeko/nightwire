@@ -1,2 +1,121 @@
+/* Select. The well, the intents, the sizes and the invalid/disabled states live with the other
+   text controls in input.css; this file adds what makes a select a select.
+   On a native <select> the caret is painted, because the element has no pseudo-elements. The same
+   class works on a custom listbox trigger (a button or a div): aria-expanded, data-state='open'
+   and data-placeholder then describe it.
+   On a native select the popup itself belongs to the browser; the option colors below theme the
+   platforms that honor them. */
 @layer components {
+  .nw-select {
+    --_caret: var(--nw-fg-subtle);
+    padding-inline-end: calc(var(--_px) + var(--nw-space-5));
+    background-image:
+      linear-gradient(
+        135deg,
+        transparent calc(50% - 0.5px),
+        var(--_caret) 50%,
+        transparent calc(50% + 0.5px)
+      ),
+      linear-gradient(
+        225deg,
+        transparent calc(50% - 0.5px),
+        var(--_caret) 50%,
+        transparent calc(50% + 0.5px)
+      );
+    background-position:
+      right calc(var(--_px) + var(--nw-space-1-5)) center,
+      right var(--_px) center;
+    background-size: var(--nw-space-1-5) var(--nw-space-1-5);
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+  /* The caret is a pair of gradients, not text, so it flips without changing the box. */
+  .nw-select:is([aria-expanded='true'], [data-state='open']) {
+    --_line: var(--_intent);
+    background-image:
+      linear-gradient(
+        45deg,
+        transparent calc(50% - 0.5px),
+        var(--_caret) 50%,
+        transparent calc(50% + 0.5px)
+      ),
+      linear-gradient(
+        315deg,
+        transparent calc(50% - 0.5px),
+        var(--_caret) 50%,
+        transparent calc(50% + 0.5px)
+      );
+  }
+  .nw-select:focus-visible {
+    outline: var(--nw-ring-width) solid var(--_ring);
+    outline-offset: var(--nw-ring-offset);
+  }
+  .nw-select[data-placeholder] {
+    color: var(--nw-fg-subtle);
+  }
+  .nw-select:disabled,
+  .nw-select[aria-disabled='true'] {
+    --_caret: var(--nw-fg-disabled);
+  }
+
+  /* A custom trigger lays out its own content. */
+  .nw-select:is(button, [role='combobox'], [role='listbox']) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nw-space-2);
+    inline-size: auto;
+    min-inline-size: var(--nw-space-24);
+    text-align: start;
+    font-weight: 400;
+    user-select: none;
+  }
+  .nw-select > svg {
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    color: var(--_caret);
+  }
+
+  /* Multiple and list boxes ------------------------------------------------------------------ */
+  .nw-select[multiple],
+  .nw-select[size]:not([size='1']) {
+    block-size: auto;
+    min-block-size: var(--_h);
+    padding: var(--nw-space-1);
+    line-height: var(--nw-leading-normal);
+    background-image: none;
+    scrollbar-color: var(--nw-line-strong) transparent;
+    scrollbar-width: thin;
+  }
+  .nw-select option {
+    padding: var(--nw-space-1-5) var(--nw-space-2);
+    border-radius: var(--nw-radius-sm);
+    color: var(--nw-fg);
+    background-color: var(--nw-panel);
+  }
+  .nw-select option:checked {
+    color: var(--nw-fg);
+    background-color: var(--nw-primary-soft);
+  }
+  .nw-select option:disabled {
+    color: var(--nw-fg-disabled);
+  }
+  .nw-select optgroup {
+    font-weight: 600;
+    color: var(--nw-fg-muted);
+    background-color: var(--nw-panel);
+  }
+
+  @media (forced-colors: active) {
+    /* The gradient caret is a background image and disappears; the native arrow comes back. */
+    .nw-select {
+      appearance: auto;
+      background-image: none;
+      padding-inline-end: var(--_px);
+    }
+    .nw-select:is(button, [role='combobox'], [role='listbox']) {
+      appearance: none;
+    }
+  }
 }

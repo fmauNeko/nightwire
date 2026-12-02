@@ -1,2 +1,411 @@
+/* Dialog and drawer, on the native <dialog> element or on a library-driven box.
+
+   <dialog class="nw-dialog nw-dialog-md" aria-labelledby="title">
+     <header class="nw-dialog-header">
+       <h2 class="nw-dialog-title" id="title">Title</h2>
+       <p class="nw-dialog-description">One line on what this decides.</p>
+       <button class="nw-dialog-close" aria-label="Close">svg</button>
+     </header>
+     <div class="nw-dialog-body">...</div>
+     <footer class="nw-dialog-footer">
+       <span class="nw-dialog-footer-start">left-aligned extra</span>
+       <button class="nw-btn nw-btn-ghost">Cancel</button>
+       <button class="nw-btn nw-btn-primary">Confirm</button>
+     </footer>
+   </dialog>
+
+   Open with showModal() (scrim through ::backdrop) or show(). A div with data-state="open|closed"
+   (Reka, Radix) gets the same look, centered through position: fixed, and pairs with a sibling
+   .nw-dialog-backdrop. Sizes xs..xl and full; intents color the edge and the glow; .nw-dialog-cut
+   chamfers the box; .nw-dialog-drawer docks it to an edge (right by default, -left, -top, -bottom). */
 @layer components {
+  .nw-dialog {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_fill: var(--nw-canvas);
+    --_edge: var(--nw-gradient-wire);
+    --_w: 32rem;
+    --_px: var(--nw-space-6);
+    --_py: var(--nw-space-5);
+    --_from: translateY(var(--nw-space-3)) scale(0.98);
+    --_duration: var(--nw-duration-base);
+    --nw-glow-color: var(--_intent);
+
+    display: none;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    inline-size: min(var(--_w), 100% - 2 * var(--nw-space-4));
+    max-inline-size: none;
+    max-block-size: calc(100dvh - 2 * var(--nw-space-8));
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: var(--nw-radius-lg);
+    font-size: var(--nw-text-base);
+    line-height: var(--nw-leading-normal);
+    color: var(--nw-fg);
+    /* The wire: the fill covers the padding box, the edge paint shows through the 1px border. */
+    background:
+      linear-gradient(var(--_fill), var(--_fill)) padding-box,
+      var(--_edge) border-box;
+    box-shadow: var(--nw-shadow-lg);
+    opacity: 0;
+    transform: var(--_from);
+    transition:
+      opacity var(--_duration) var(--nw-ease-out),
+      transform var(--_duration) var(--nw-ease-out),
+      overlay var(--_duration) allow-discrete,
+      display var(--_duration) allow-discrete;
+  }
+  .nw-dialog:is([open], [data-state]) {
+    display: grid;
+  }
+  .nw-dialog:is([open], [data-state='open']) {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .nw-dialog:is([open], [data-state='open']) {
+      opacity: 0;
+      transform: var(--_from);
+    }
+  }
+  /* A box that is not a <dialog> has no UA centering of its own. */
+  .nw-dialog[data-state] {
+    position: fixed;
+    inset: 0;
+    z-index: var(--nw-z-modal);
+    block-size: fit-content;
+  }
+  .nw-dialog[data-state='closed'] {
+    animation: nw-dialog-out var(--_duration) var(--nw-ease-in) both;
+  }
+
+  .nw-dialog::backdrop {
+    background: var(--nw-backdrop);
+    backdrop-filter: blur(var(--nw-blur-sm));
+    opacity: 0;
+    transition:
+      opacity var(--nw-duration-base) var(--nw-ease-out),
+      overlay var(--nw-duration-base) allow-discrete,
+      display var(--nw-duration-base) allow-discrete;
+  }
+  .nw-dialog[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .nw-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  .nw-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--nw-z-overlay);
+    background: var(--nw-backdrop);
+    backdrop-filter: blur(var(--nw-blur-sm));
+    animation: nw-fade-in var(--nw-duration-base) var(--nw-ease-out) both;
+  }
+  .nw-dialog-backdrop[data-state='closed'] {
+    animation-name: nw-fade-out;
+  }
+
+  /* Parts ------------------------------------------------------------------------------------ */
+
+  .nw-dialog-header {
+    position: relative;
+    display: grid;
+    gap: var(--nw-space-1);
+    padding: var(--_py) var(--_px) var(--nw-space-4);
+    padding-inline-end: calc(var(--_px) + var(--nw-control-md));
+    border-block-end: 1px solid var(--nw-line);
+  }
+  .nw-dialog-title {
+    font-family: var(--nw-font-display);
+    font-size: var(--nw-text-xl);
+    font-weight: 600;
+    line-height: var(--nw-leading-tight);
+    letter-spacing: var(--nw-tracking-tight);
+    text-wrap: balance;
+    color: var(--nw-fg);
+  }
+  .nw-dialog-description {
+    font-size: var(--nw-text-sm);
+    color: var(--nw-fg-muted);
+  }
+  .nw-dialog-icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--nw-space-10);
+    block-size: var(--nw-space-10);
+    margin-block-end: var(--nw-space-2);
+    border-radius: var(--nw-radius-md);
+    color: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    background-color: var(--_soft);
+  }
+  .nw-dialog-icon > svg {
+    inline-size: var(--nw-space-5);
+    block-size: var(--nw-space-5);
+  }
+
+  .nw-dialog-close {
+    position: absolute;
+    inset-block-start: calc(var(--_py) - var(--nw-space-2));
+    inset-inline-end: calc(var(--_px) - var(--nw-space-2));
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--nw-control-md);
+    block-size: var(--nw-control-md);
+    padding: 0;
+    border: 0;
+    border-radius: var(--nw-radius-md);
+    color: var(--nw-fg-subtle);
+    background: none;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-dialog-close > svg {
+    inline-size: var(--nw-space-5);
+    block-size: var(--nw-space-5);
+  }
+  .nw-dialog-close:hover {
+    color: var(--nw-fg);
+    background-color: var(--nw-panel-hover);
+  }
+  .nw-dialog-close:active {
+    background-color: var(--nw-panel-active);
+  }
+  .nw-dialog-close:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: 0;
+  }
+  .nw-dialog-close:disabled {
+    color: var(--nw-fg-disabled);
+    background: none;
+  }
+
+  .nw-dialog-body {
+    min-block-size: 0;
+    padding: var(--nw-space-4) var(--_px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .nw-dialog-body > :first-child {
+    margin-block-start: 0;
+  }
+  .nw-dialog-body > :last-child {
+    margin-block-end: 0;
+  }
+  /* Without a header or footer the body carries the outer padding itself. */
+  .nw-dialog-body:first-child {
+    padding-block-start: var(--_py);
+  }
+  .nw-dialog-body:last-child {
+    padding-block-end: var(--_py);
+  }
+
+  .nw-dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--nw-space-2);
+    padding: var(--nw-space-4) var(--_px) var(--_py);
+    border-block-start: 1px solid var(--nw-line);
+    background-color: color-mix(in oklab, var(--nw-canvas-sunken) 50%, transparent);
+  }
+  .nw-dialog-footer-start {
+    margin-inline-end: auto;
+    font-size: var(--nw-text-sm);
+    color: var(--nw-fg-muted);
+  }
+
+  /* Sizes ------------------------------------------------------------------------------------ */
+
+  .nw-dialog-xs {
+    --_w: 20rem;
+    --_px: var(--nw-space-5);
+    --_py: var(--nw-space-4);
+  }
+  .nw-dialog-sm {
+    --_w: 24rem;
+    --_px: var(--nw-space-5);
+    --_py: var(--nw-space-4);
+  }
+  .nw-dialog-md {
+    --_w: 32rem;
+  }
+  .nw-dialog-lg {
+    --_w: 44rem;
+  }
+  .nw-dialog-xl {
+    --_w: 60rem;
+  }
+  .nw-dialog-full {
+    --_w: 100dvw;
+    inline-size: 100dvw;
+    block-size: 100dvh;
+    max-block-size: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Intents: the edge and the glow take the intent color; text stays the foreground. ---------- */
+
+  .nw-dialog-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-dialog-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-dialog-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-dialog-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+    --_edge: var(--nw-line-strong);
+  }
+  .nw-dialog-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-dialog-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-dialog-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-dialog-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+    --_edge: var(--_intent);
+  }
+
+  /* Variants --------------------------------------------------------------------------------- */
+
+  .nw-dialog-glow {
+    box-shadow: var(--nw-shadow-lg), var(--nw-glow-md);
+  }
+
+  /* Cut corners: the same recipe as .nw-cut, fed with the dialog's own fill and edge. The glow
+     moves to a filter because clip-path would clip a box-shadow. */
+  .nw-dialog-cut {
+    --nw-fill: var(--_fill);
+    --nw-cut: 16px;
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: var(--nw-cut-surface);
+    box-shadow: none;
+    filter: var(--nw-glow-drop-sm);
+  }
+  .nw-dialog-cut::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--_edge);
+    clip-path: var(--nw-cut-ring);
+  }
+
+  /* Drawer: full height against a viewport edge, the wire on the inner edge only. */
+  .nw-dialog-drawer {
+    --_w: 28rem;
+    --_from: translateX(100%);
+    position: fixed;
+    inset: 0 0 0 auto;
+    inline-size: min(var(--_w), 100%);
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+    border-width: 0 0 0 1px;
+    border-radius: 0;
+  }
+  .nw-dialog-drawer-left {
+    --_from: translateX(-100%);
+    inset: 0 auto 0 0;
+    border-width: 0 1px 0 0;
+  }
+  .nw-dialog-drawer-top,
+  .nw-dialog-drawer-bottom {
+    --_w: 100dvw;
+    inline-size: 100dvw;
+    block-size: auto;
+    max-block-size: min(85dvh, 48rem);
+  }
+  .nw-dialog-drawer-top {
+    --_from: translateY(-100%);
+    inset: 0 0 auto 0;
+    border-width: 0 0 1px 0;
+  }
+  .nw-dialog-drawer-bottom {
+    --_from: translateY(100%);
+    inset: auto 0 0 0;
+    border-width: 1px 0 0 0;
+    border-radius: var(--nw-radius-xl) var(--nw-radius-xl) 0 0;
+  }
+
+  @keyframes nw-dialog-out {
+    to {
+      opacity: 0;
+      transform: var(--_from);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .nw-dialog {
+      --_px: var(--nw-space-5);
+      max-block-size: calc(100dvh - 2 * var(--nw-space-6));
+    }
+  }
+
+  /* The move becomes a cross-fade; the durations collapse through the motion tokens. */
+  @media (prefers-reduced-motion: reduce) {
+    .nw-dialog {
+      --_from: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-dialog {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      box-shadow: none;
+      filter: none;
+    }
+    .nw-dialog-cut::before {
+      display: none;
+    }
+    .nw-dialog-header,
+    .nw-dialog-footer {
+      border-color: CanvasText;
+    }
+    .nw-dialog-footer {
+      background: Canvas;
+    }
+  }
 }

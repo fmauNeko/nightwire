@@ -1,0 +1,1893 @@
+<!doctype html>
+<html lang="en" data-flavor="nocturne" data-accent="indigo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nightwire - Overlays and data</title>
+    <link rel="stylesheet" href="../dist/nightwire.css" />
+    <link rel="stylesheet" href="./demo.css" />
+    <script src="./demo.js"></script>
+    <style>
+      /* Page-only fixtures, in the components layer so library utilities still win. */
+      @layer components {
+        .demo-stage {
+          position: relative;
+          display: grid;
+          gap: var(--nw-space-4);
+          padding: var(--nw-space-6);
+          border: 1px dashed var(--nw-line);
+          border-radius: var(--nw-radius-md);
+          background-color: color-mix(in oklab, var(--nw-canvas-sunken) 55%, transparent);
+        }
+        .demo-stage > .nw-dialog,
+        .demo-stage > .nw-popover {
+          position: relative;
+          inset: auto;
+          margin: 0;
+        }
+        .demo-panel {
+          position: relative;
+          display: grid;
+          gap: var(--nw-space-3);
+          padding: var(--nw-space-5);
+          border: 1px solid var(--nw-line);
+          border-radius: var(--nw-radius-md);
+          background-color: var(--nw-panel);
+        }
+        .demo-scroll {
+          max-block-size: var(--demo-scroll, 14rem);
+          overflow: auto;
+        }
+        .demo-toast-stack {
+          display: grid;
+          gap: var(--nw-space-3);
+        }
+        .demo-tip-anchor {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          gap: var(--nw-space-3);
+          padding: var(--nw-space-6) var(--nw-space-4);
+        }
+        .demo-tip-anchor > .nw-tooltip {
+          position: relative;
+          inset: auto;
+        }
+        .demo-meter-verticals {
+          display: flex;
+          align-items: end;
+          gap: var(--nw-space-5);
+          min-block-size: 11rem;
+        }
+        .demo-skeleton-card {
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr);
+          gap: var(--nw-space-3) var(--nw-space-4);
+          align-items: center;
+        }
+        .demo-skeleton-card > .nw-skeleton-rect {
+          grid-column: 1 / -1;
+        }
+        .demo-skeleton-lines {
+          display: grid;
+        }
+      }
+    </style>
+  </head>
+  <body class="nw-grid-bg">
+    <header data-demo-header></header>
+
+    <main class="demo-main">
+      <section class="demo-hero" aria-labelledby="top">
+        <div class="demo-hero-copy">
+          <p class="nw-eyebrow">Overlays and data / @nightwire/css</p>
+          <h1 id="top" class="nw-display">
+            <span class="nw-glitch nw-text-glow">Signals</span> in the dark.
+          </h1>
+          <p class="nw-lead">
+            Dialogs, drawers, popovers, tooltips and toasts; progress, meters, spinners and
+            skeletons; tables, accordions, stats, empty states and steps. Switch the flavor and the
+            accent in the header: every surface here re-resolves against the live tokens.
+          </p>
+        </div>
+        <div
+          class="demo-console nw-cut nw-wire nw-wire-glow nw-scanlines"
+          role="group"
+          aria-label="Live token values"
+        >
+          <div class="demo-prompt"><span>&gt; nw overlays --inspect</span><span>live</span></div>
+          <div><span>flavor</span><code data-demo-flavor></code></div>
+          <div><span>accent</span><code data-demo-accent></code></div>
+          <div><span>--nw-primary</span><code data-demo-token="--nw-primary"></code></div>
+          <div><span>--nw-backdrop</span><code data-demo-token="--nw-backdrop"></code></div>
+          <div><span>--nw-ring</span><code data-demo-token="--nw-ring"></code></div>
+          <div><span>--nw-cut</span><code data-demo-token="--nw-cut"></code></div>
+          <div><span>--nw-z-modal</span><code data-demo-token="--nw-z-modal"></code></div>
+        </div>
+      </section>
+
+      <!-- Dialog and drawer ------------------------------------------------------------------ -->
+      <section class="demo-section" aria-labelledby="dialog">
+        <header>
+          <p class="nw-eyebrow">01 / Dialog and drawer</p>
+          <h2 id="dialog">Modal decisions, docked panels</h2>
+          <p class="nw-text-muted">
+            Native <code>&lt;dialog&gt;</code> with <code>showModal()</code>, a wire edge and a
+            scrim through <code>::backdrop</code>. Intents recolor the edge,
+            <code>-cut</code> chamfers the box, <code>-drawer</code> docks it to any viewport edge.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Live</h3>
+          <div class="demo-row">
+            <button class="nw-btn nw-btn-primary" data-open-dialog="dlg-default">
+              Open dialog
+            </button>
+            <button class="nw-btn nw-btn-danger" data-open-dialog="dlg-danger">
+              Danger dialog
+            </button>
+            <button class="nw-btn nw-btn-outline" data-open-dialog="dlg-cut">Cut + glow</button>
+            <button class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer">Drawer right</button>
+            <button class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer-left">
+              Drawer left
+            </button>
+            <button class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer-top">
+              Drawer top
+            </button>
+            <button class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer-bottom">
+              Drawer bottom
+            </button>
+          </div>
+          <p class="nw-text-xs nw-text-subtle">
+            Escape closes a modal dialog; so does a click on the scrim or the close button.
+          </p>
+        </div>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-dialog-md, rendered inline</h3>
+            <div class="demo-stage">
+              <dialog open class="nw-dialog nw-dialog-md" aria-labelledby="inline-title">
+                <header class="nw-dialog-header">
+                  <h4 class="nw-dialog-title" id="inline-title">Rotate access keys</h4>
+                  <p class="nw-dialog-description">
+                    Nodes reconnect with the new key on their next heartbeat.
+                  </p>
+                  <button class="nw-dialog-close" aria-label="Close">
+                    <span data-icon="x"></span>
+                  </button>
+                </header>
+                <div class="nw-dialog-body">
+                  <p class="nw-text-sm nw-text-muted">
+                    The current key stays valid for one more hour. Anything still on the old key
+                    after that is refused at the edge.
+                  </p>
+                </div>
+                <footer class="nw-dialog-footer">
+                  <span class="nw-dialog-footer-start">12 nodes affected</span>
+                  <button class="nw-btn nw-btn-ghost nw-btn-sm">Cancel</button>
+                  <button class="nw-btn nw-btn-primary nw-btn-sm">Rotate keys</button>
+                </footer>
+              </dialog>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-dialog-cut nw-dialog-tertiary</h3>
+            <div class="demo-stage">
+              <dialog
+                open
+                class="nw-dialog nw-dialog-sm nw-dialog-cut nw-dialog-tertiary"
+                aria-labelledby="inline-cut-title"
+              >
+                <header class="nw-dialog-header">
+                  <span class="nw-dialog-icon" aria-hidden="true"
+                    ><span data-icon="radio"></span
+                  ></span>
+                  <h4 class="nw-dialog-title" id="inline-cut-title">Uplink established</h4>
+                  <p class="nw-dialog-description">Latency is inside the operating envelope.</p>
+                  <button class="nw-dialog-close" aria-label="Close">
+                    <span data-icon="x"></span>
+                  </button>
+                </header>
+                <div class="nw-dialog-body">
+                  <p class="nw-text-sm nw-text-muted">
+                    Cut corners keep their glow through a drop-shadow filter.
+                  </p>
+                </div>
+                <footer class="nw-dialog-footer">
+                  <button class="nw-btn nw-btn-primary nw-btn-sm">Acknowledge</button>
+                </footer>
+              </dialog>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popover ---------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="popover">
+        <header>
+          <p class="nw-eyebrow">02 / Popover</p>
+          <h2 id="popover">Floating panels, four sides</h2>
+          <p class="nw-text-muted">
+            Use the Popover API, or a library box with <code>data-state</code> and
+            <code>data-side</code>. Element arrows share the panel fill and edge.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Native popover</h3>
+          <div class="demo-row">
+            <button class="nw-btn nw-btn-outline" popovertarget="pop-native">Toggle popover</button>
+          </div>
+        </div>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">data-side="bottom" + arrow</h3>
+            <div class="demo-stage">
+              <div class="nw-popover nw-popover-sm" data-state="open" data-side="bottom">
+                <span class="nw-popover-arrow" data-side="bottom" aria-hidden="true"></span>
+                <header class="nw-popover-header">
+                  <h4 class="nw-popover-title">Filter nodes</h4>
+                  <p class="nw-popover-description">Narrow the list before you drain it.</p>
+                  <button class="nw-popover-close" aria-label="Close">
+                    <span data-icon="x"></span>
+                  </button>
+                </header>
+                <div class="nw-popover-body">
+                  <p class="nw-text-sm nw-text-muted">Region, role and health combine with AND.</p>
+                </div>
+                <footer class="nw-popover-footer">
+                  <button class="nw-btn nw-btn-ghost nw-btn-sm">Reset</button>
+                  <button class="nw-btn nw-btn-primary nw-btn-sm">Apply</button>
+                </footer>
+              </div>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-popover-wire nw-popover-glow</h3>
+            <div class="demo-stage">
+              <div
+                class="nw-popover nw-popover-sm nw-popover-wire nw-popover-glow"
+                data-state="open"
+                data-side="top"
+              >
+                <span class="nw-popover-arrow" data-side="top" aria-hidden="true"></span>
+                <header class="nw-popover-header">
+                  <h4 class="nw-popover-title">Wire edge</h4>
+                  <p class="nw-popover-description">The gradient runs around the whole panel.</p>
+                </header>
+                <div class="nw-popover-body">
+                  <p class="nw-text-sm nw-text-muted">
+                    The arrow above sits on the opposite side, pointing down.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-popover-cut nw-popover-danger</h3>
+            <div class="demo-stage">
+              <div
+                class="nw-popover nw-popover-xs nw-popover-cut nw-popover-danger nw-popover-glow"
+                data-state="open"
+                data-side="right"
+              >
+                <header class="nw-popover-header">
+                  <h4 class="nw-popover-title">Revoke token</h4>
+                </header>
+                <div class="nw-popover-body">
+                  <p class="nw-text-sm nw-text-muted">Sessions using it end immediately.</p>
+                </div>
+                <footer class="nw-popover-footer">
+                  <button class="nw-btn nw-btn-danger nw-btn-sm">Revoke</button>
+                </footer>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tooltip ---------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="tooltip">
+        <header>
+          <p class="nw-eyebrow">03 / Tooltip</p>
+          <h2 id="tooltip">Labels on hover and focus</h2>
+          <p class="nw-text-muted">
+            <code>data-tooltip</code> needs no extra markup and appears on keyboard focus too. The
+            positioned box adds sides, sizes, intents, arrows and shortcut keys.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">data-tooltip, no markup</h3>
+          <div class="demo-row">
+            <button
+              class="nw-btn nw-btn-outline nw-btn-sm"
+              data-tooltip="Above the trigger (default)"
+            >
+              Top
+            </button>
+            <button
+              class="nw-btn nw-btn-outline nw-btn-sm"
+              data-tooltip="Below the trigger"
+              data-side="bottom"
+            >
+              Bottom
+            </button>
+            <button
+              class="nw-btn nw-btn-outline nw-btn-sm"
+              data-tooltip="To the left"
+              data-side="left"
+            >
+              Left
+            </button>
+            <button
+              class="nw-btn nw-btn-outline nw-btn-sm"
+              data-tooltip="To the right"
+              data-side="right"
+            >
+              Right
+            </button>
+            <button class="nw-btn nw-btn-ghost nw-btn-sm" data-tooltip="">
+              Empty label renders nothing
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Positioned boxes</h3>
+          <div class="demo-row">
+            <span class="demo-tip-anchor">
+              <span
+                class="nw-tooltip nw-tooltip-sm"
+                role="tooltip"
+                data-state="open"
+                data-side="top"
+              >
+                Reconnect node <kbd class="nw-tooltip-kbd">R</kbd>
+                <span class="nw-tooltip-arrow" data-side="top" aria-hidden="true"></span>
+              </span>
+            </span>
+            <span class="demo-tip-anchor">
+              <span
+                class="nw-tooltip nw-tooltip-info"
+                role="tooltip"
+                data-state="open"
+                data-side="bottom"
+              >
+                Info intent
+                <span class="nw-tooltip-arrow" data-side="bottom" aria-hidden="true"></span>
+              </span>
+            </span>
+            <span class="demo-tip-anchor">
+              <span
+                class="nw-tooltip nw-tooltip-success"
+                role="tooltip"
+                data-state="open"
+                data-side="right"
+              >
+                Healthy <span class="nw-tooltip-arrow" data-side="right" aria-hidden="true"></span>
+              </span>
+            </span>
+            <span class="demo-tip-anchor">
+              <span
+                class="nw-tooltip nw-tooltip-danger nw-tooltip-glow"
+                role="tooltip"
+                data-state="open"
+                data-side="left"
+              >
+                Packet loss
+                <span class="nw-tooltip-arrow" data-side="left" aria-hidden="true"></span>
+              </span>
+            </span>
+          </div>
+          <div class="demo-row">
+            <span
+              class="nw-tooltip nw-tooltip-xs"
+              role="tooltip"
+              data-state="open"
+              style="position: relative"
+              >xs size</span
+            >
+            <span
+              class="nw-tooltip nw-tooltip-sm"
+              role="tooltip"
+              data-state="open"
+              style="position: relative"
+              >sm size</span
+            >
+            <span
+              class="nw-tooltip nw-tooltip-md"
+              role="tooltip"
+              data-state="open"
+              style="position: relative"
+              >md size</span
+            >
+            <span
+              class="nw-tooltip nw-tooltip-lg"
+              role="tooltip"
+              data-state="open"
+              style="position: relative"
+              >lg size</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Toast ------------------------------------------------------------------------------ -->
+      <section class="demo-section" aria-labelledby="toast">
+        <header>
+          <p class="nw-eyebrow">04 / Toast</p>
+          <h2 id="toast">Notifications with a lifespan</h2>
+          <p class="nw-text-muted">
+            The region pins a stack to any corner. The timer drains over
+            <code>--nw-toast-duration</code> and pauses while hovered or focused; intents recolor
+            the icon and the timer, <code>-solid</code> inverts the toast.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Live region, bottom right</h3>
+          <div class="demo-row">
+            <button class="nw-btn nw-btn-primary nw-btn-sm" data-toast="success">
+              Success toast
+            </button>
+            <button class="nw-btn nw-btn-danger nw-btn-sm" data-toast="danger">Danger toast</button>
+            <button class="nw-btn nw-btn-outline nw-btn-sm" data-toast="info">Info toast</button>
+          </div>
+        </div>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Intents, soft and solid</h3>
+            <div class="demo-toast-stack">
+              <div class="nw-toast nw-toast-success" role="status" data-state="open">
+                <span class="nw-toast-icon" aria-hidden="true"
+                  ><span data-icon="check"></span
+                ></span>
+                <div class="nw-toast-body">
+                  <p class="nw-toast-title">Deployed</p>
+                  <p class="nw-toast-description">Build 412 is serving traffic.</p>
+                </div>
+                <button class="nw-toast-close" aria-label="Dismiss">
+                  <span data-icon="x"></span>
+                </button>
+                <span
+                  class="nw-toast-timer nw-motion-essential"
+                  style="--nw-toast-duration: 60s"
+                  aria-hidden="true"
+                ></span>
+              </div>
+              <div class="nw-toast nw-toast-info nw-toast-soft" role="status" data-state="open">
+                <span class="nw-toast-icon" aria-hidden="true"><span data-icon="info"></span></span>
+                <div class="nw-toast-body">
+                  <p class="nw-toast-title">Soft info</p>
+                  <p class="nw-toast-description">
+                    A tint of the intent over the panel, no accent stripe.
+                  </p>
+                </div>
+                <button class="nw-toast-close" aria-label="Dismiss">
+                  <span data-icon="x"></span>
+                </button>
+              </div>
+              <div class="nw-toast nw-toast-danger nw-toast-solid" role="alert" data-state="open">
+                <span class="nw-toast-icon" aria-hidden="true"
+                  ><span data-icon="alarm"></span
+                ></span>
+                <div class="nw-toast-body">
+                  <p class="nw-toast-title">Solid danger</p>
+                  <p class="nw-toast-description">Ink flips to --nw-on-danger.</p>
+                  <div class="nw-toast-actions">
+                    <button class="nw-btn nw-btn-sm nw-btn-ghost">Undo</button>
+                  </div>
+                </div>
+                <button class="nw-toast-close" aria-label="Dismiss">
+                  <span data-icon="x"></span>
+                </button>
+              </div>
+              <div
+                class="nw-toast nw-toast-warning"
+                role="status"
+                data-state="open"
+                data-swipe="move"
+                style="--nw-toast-swipe-move-x: 24px"
+              >
+                <span class="nw-toast-icon" aria-hidden="true"
+                  ><span data-icon="warning"></span
+                ></span>
+                <div class="nw-toast-body">
+                  <p class="nw-toast-title">data-swipe="move"</p>
+                  <p class="nw-toast-description">Dragged 24px toward dismissal.</p>
+                </div>
+                <button class="nw-toast-close" aria-label="Dismiss">
+                  <span data-icon="x"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-toast-cut nw-toast-wire</h3>
+            <div class="demo-toast-stack">
+              <div
+                class="nw-toast nw-toast-secondary nw-toast-wire nw-toast-glow"
+                role="status"
+                data-state="open"
+              >
+                <span class="nw-toast-icon" aria-hidden="true"
+                  ><span data-icon="radio"></span
+                ></span>
+                <div class="nw-toast-body">
+                  <p class="nw-toast-title">Wire edge</p>
+                  <p class="nw-toast-description">The gradient runs around the notification.</p>
+                </div>
+                <button class="nw-toast-close" aria-label="Dismiss">
+                  <span data-icon="x"></span>
+                </button>
+              </div>
+              <div
+                class="nw-toast nw-toast-tertiary nw-toast-cut nw-toast-glow"
+                role="status"
+                data-state="open"
+              >
+                <span class="nw-toast-icon" aria-hidden="true"
+                  ><span data-icon="circuit"></span
+                ></span>
+                <div class="nw-toast-body">
+                  <p class="nw-toast-title">Cut corners</p>
+                  <p class="nw-toast-description">Chamfered, with the glow on a filter.</p>
+                </div>
+                <button class="nw-toast-close" aria-label="Dismiss">
+                  <span data-icon="x"></span>
+                </button>
+                <span
+                  class="nw-toast-timer nw-motion-essential"
+                  style="--nw-toast-duration: 90s"
+                  aria-hidden="true"
+                ></span>
+              </div>
+              <div class="nw-toast nw-toast-neutral" role="status" data-state="open">
+                <div class="nw-toast-body">
+                  <p class="nw-toast-title">No icon</p>
+                  <p class="nw-toast-description">
+                    The grid drops the icon column when there is none.
+                  </p>
+                </div>
+                <button class="nw-toast-close" aria-label="Dismiss">
+                  <span data-icon="x"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Sizes</h3>
+          <div class="demo-toast-stack">
+            <div class="nw-toast nw-toast-xs" role="status" data-state="open">
+              <div class="nw-toast-body"><p class="nw-toast-title">nw-toast-xs</p></div>
+              <button class="nw-toast-close" aria-label="Dismiss">
+                <span data-icon="x"></span>
+              </button>
+            </div>
+            <div class="nw-toast nw-toast-sm" role="status" data-state="open">
+              <div class="nw-toast-body"><p class="nw-toast-title">nw-toast-sm</p></div>
+              <button class="nw-toast-close" aria-label="Dismiss">
+                <span data-icon="x"></span>
+              </button>
+            </div>
+            <div class="nw-toast nw-toast-md" role="status" data-state="open">
+              <div class="nw-toast-body"><p class="nw-toast-title">nw-toast-md (default)</p></div>
+              <button class="nw-toast-close" aria-label="Dismiss">
+                <span data-icon="x"></span>
+              </button>
+            </div>
+            <div class="nw-toast nw-toast-lg" role="status" data-state="open">
+              <div class="nw-toast-body"><p class="nw-toast-title">nw-toast-lg</p></div>
+              <button class="nw-toast-close" aria-label="Dismiss">
+                <span data-icon="x"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress --------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="progress">
+        <header>
+          <p class="nw-eyebrow">05 / Progress</p>
+          <h2 id="progress">Completion toward a total</h2>
+          <p class="nw-text-muted">
+            Native <code>&lt;progress&gt;</code> or a div with <code>--nw-progress</code> from 0 to
+            1. Indeterminate bars sweep; add <code>nw-motion-essential</code> to keep that sweep
+            under reduced motion.
+          </p>
+        </header>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Native element, sizes</h3>
+            <div class="demo-stack">
+              <div>
+                <div class="nw-progress-row">
+                  <span>xs</span><span class="nw-progress-value">32%</span>
+                </div>
+                <progress class="nw-progress nw-progress-xs" value="32" max="100"></progress>
+              </div>
+              <div>
+                <div class="nw-progress-row">
+                  <span>sm</span><span class="nw-progress-value">48%</span>
+                </div>
+                <progress class="nw-progress nw-progress-sm" value="48" max="100"></progress>
+              </div>
+              <div>
+                <div class="nw-progress-row">
+                  <span>md</span><span class="nw-progress-value">64%</span>
+                </div>
+                <progress class="nw-progress nw-progress-md" value="64" max="100"></progress>
+              </div>
+              <div>
+                <div class="nw-progress-row">
+                  <span>lg</span><span class="nw-progress-value">82%</span>
+                </div>
+                <progress class="nw-progress nw-progress-lg" value="82" max="100"></progress>
+              </div>
+            </div>
+            <h3 class="nw-eyebrow">Indeterminate</h3>
+            <progress
+              class="nw-progress nw-progress-sm nw-progress-tertiary nw-motion-essential"
+              aria-label="Working"
+            ></progress>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Div version, intents and variants</h3>
+            <div class="demo-stack">
+              <div>
+                <div class="nw-progress-row">
+                  <span>primary</span><span class="nw-progress-value">64%</span>
+                </div>
+                <div
+                  class="nw-progress"
+                  role="progressbar"
+                  aria-valuenow="64"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="--nw-progress: 0.64"
+                >
+                  <div class="nw-progress-fill"></div>
+                </div>
+              </div>
+              <div>
+                <div class="nw-progress-row">
+                  <span>success + glow</span><span class="nw-progress-value">90%</span>
+                </div>
+                <div
+                  class="nw-progress nw-progress-success nw-progress-glow"
+                  role="progressbar"
+                  aria-valuenow="90"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="--nw-progress: 0.9"
+                >
+                  <div class="nw-progress-fill"></div>
+                </div>
+              </div>
+              <div>
+                <div class="nw-progress-row">
+                  <span>warning + striped</span><span class="nw-progress-value">55%</span>
+                </div>
+                <div
+                  class="nw-progress nw-progress-warning nw-progress-striped nw-progress-md"
+                  role="progressbar"
+                  aria-valuenow="55"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="--nw-progress: 0.55"
+                >
+                  <div class="nw-progress-fill"></div>
+                </div>
+              </div>
+              <div>
+                <div class="nw-progress-row">
+                  <span>info + pill</span><span class="nw-progress-value">40%</span>
+                </div>
+                <div
+                  class="nw-progress nw-progress-info nw-progress-pill"
+                  role="progressbar"
+                  aria-valuenow="40"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="--nw-progress: 0.4"
+                >
+                  <div class="nw-progress-fill"></div>
+                </div>
+              </div>
+              <div>
+                <div class="nw-progress-row">
+                  <span>danger + cut</span><span class="nw-progress-value">25%</span>
+                </div>
+                <div
+                  class="nw-progress nw-progress-danger nw-progress-cut nw-progress-lg"
+                  role="progressbar"
+                  aria-valuenow="25"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="--nw-progress: 0.25"
+                >
+                  <div class="nw-progress-fill"></div>
+                </div>
+              </div>
+              <div>
+                <div class="nw-progress-row">
+                  <span>indeterminate div</span><span class="nw-progress-value">busy</span>
+                </div>
+                <div
+                  class="nw-progress nw-progress-secondary nw-progress-indeterminate nw-motion-essential"
+                  role="progressbar"
+                  aria-label="Working"
+                >
+                  <div class="nw-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meter ------------------------------------------------------------------------------ -->
+      <section class="demo-section" aria-labelledby="meter">
+        <header>
+          <p class="nw-eyebrow">06 / Meter</p>
+          <h2 id="meter">A value inside a range</h2>
+          <p class="nw-text-muted">
+            Native meters paint their optimum, suboptimum and even-less-valid levels. The div
+            version takes <code>--nw-meter</code> and your own intent at each threshold.
+          </p>
+        </header>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Native levels (low 30, high 70, optimum 90)</h3>
+            <div class="demo-stack">
+              <div>
+                <div class="nw-meter-row">
+                  <span>value 92, optimum</span><span class="nw-meter-value">92</span>
+                </div>
+                <meter
+                  class="nw-meter"
+                  min="0"
+                  max="100"
+                  low="30"
+                  high="70"
+                  optimum="90"
+                  value="92"
+                ></meter>
+              </div>
+              <div>
+                <div class="nw-meter-row">
+                  <span>value 50, suboptimum</span><span class="nw-meter-value">50</span>
+                </div>
+                <meter
+                  class="nw-meter"
+                  min="0"
+                  max="100"
+                  low="30"
+                  high="70"
+                  optimum="90"
+                  value="50"
+                ></meter>
+              </div>
+              <div>
+                <div class="nw-meter-row">
+                  <span>value 12, even less valid</span><span class="nw-meter-value">12</span>
+                </div>
+                <meter
+                  class="nw-meter"
+                  min="0"
+                  max="100"
+                  low="30"
+                  high="70"
+                  optimum="90"
+                  value="12"
+                ></meter>
+              </div>
+            </div>
+            <h3 class="nw-eyebrow">Vertical + segmented</h3>
+            <div class="demo-meter-verticals">
+              <div
+                class="nw-meter nw-meter-vertical nw-meter-segmented nw-meter-info"
+                role="meter"
+                aria-valuenow="35"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                style="--nw-meter: 0.35"
+              >
+                <div class="nw-meter-fill"></div>
+              </div>
+              <div
+                class="nw-meter nw-meter-vertical nw-meter-segmented nw-meter-primary"
+                role="meter"
+                aria-valuenow="60"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                style="--nw-meter: 0.6"
+              >
+                <div class="nw-meter-fill"></div>
+              </div>
+              <div
+                class="nw-meter nw-meter-vertical nw-meter-segmented nw-meter-warning"
+                role="meter"
+                aria-valuenow="80"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                style="--nw-meter: 0.8"
+              >
+                <div class="nw-meter-fill"></div>
+              </div>
+              <div
+                class="nw-meter nw-meter-vertical nw-meter-danger nw-meter-glow"
+                role="meter"
+                aria-valuenow="95"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                style="--nw-meter: 0.95"
+              >
+                <div class="nw-meter-fill"></div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Div version, sizes and thresholds</h3>
+            <div class="demo-stack">
+              <div>
+                <div class="nw-meter-row">
+                  <span>xs, primary</span><span class="nw-meter-value">30%</span>
+                </div>
+                <div
+                  class="nw-meter nw-meter-xs nw-meter-primary"
+                  role="meter"
+                  aria-valuenow="30"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="--nw-meter: 0.3"
+                >
+                  <div class="nw-meter-fill"></div>
+                </div>
+              </div>
+              <div>
+                <div class="nw-meter-row">
+                  <span>sm, info</span><span class="nw-meter-value">45%</span>
+                </div>
+                <div
+                  class="nw-meter nw-meter-sm nw-meter-info"
+                  role="meter"
+                  aria-valuenow="45"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="--nw-meter: 0.45"
+                >
+                  <div class="nw-meter-fill"></div>
+                </div>
+              </div>
+              <div>
+                <div class="nw-meter-row">
+                  <span>md, warning</span><span class="nw-meter-value">70%</span>
+                </div>
+                <div
+                  class="nw-meter nw-meter-md nw-meter-warning"
+                  role="meter"
+                  aria-valuenow="70"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="--nw-meter: 0.7"
+                >
+                  <div class="nw-meter-fill"></div>
+                </div>
+              </div>
+              <div>
+                <div class="nw-meter-row">
+                  <span>lg, critical (pulses)</span><span class="nw-meter-value">96%</span>
+                </div>
+                <div
+                  class="nw-meter nw-meter-lg nw-meter-critical"
+                  role="meter"
+                  aria-valuenow="96"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="--nw-meter: 0.96"
+                >
+                  <div class="nw-meter-fill"></div>
+                </div>
+              </div>
+              <div>
+                <div class="nw-meter-row">
+                  <span>segmented, success + glow</span><span class="nw-meter-value">65%</span>
+                </div>
+                <div
+                  class="nw-meter nw-meter-segmented nw-meter-success nw-meter-glow"
+                  role="meter"
+                  aria-valuenow="65"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  style="--nw-meter: 0.65"
+                >
+                  <div class="nw-meter-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spinner and skeleton --------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="spinner">
+        <header>
+          <p class="nw-eyebrow">07 / Spinner and skeleton</p>
+          <h2 id="spinner">Waiting, without a total</h2>
+          <p class="nw-text-muted">
+            Spinners report pending work and carry <code>nw-motion-essential</code> so reduced
+            motion does not freeze the signal. Skeletons reserve the shape of incoming content.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Ring sizes and variants</h3>
+          <div class="demo-row">
+            <span
+              class="nw-spinner nw-spinner-xs nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-sm nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-md nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-lg nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-xl nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-dots nw-spinner-md nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+              ><i></i><i></i><i></i
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-bars nw-spinner-lg nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+              ><i></i><i></i><i></i><i></i
+            ></span>
+          </div>
+          <div class="demo-row">
+            <span
+              class="nw-spinner nw-spinner-primary nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-secondary nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-tertiary nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-info nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-success nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-warning nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-danger nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+            <span
+              class="nw-spinner nw-spinner-neutral nw-motion-essential"
+              role="status"
+              aria-label="Loading"
+            ></span>
+          </div>
+        </div>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-spinner-overlay</h3>
+            <div class="demo-panel">
+              <p class="nw-text-sm">Syncing node registry</p>
+              <p class="nw-text-xs nw-text-subtle">
+                The overlay covers the nearest positioned ancestor.
+              </p>
+              <div class="nw-spinner-overlay">
+                <span
+                  class="nw-spinner nw-spinner-lg nw-motion-essential"
+                  role="status"
+                  aria-label="Syncing"
+                ></span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Skeleton composition</h3>
+            <div class="demo-panel demo-skeleton-card" aria-busy="true">
+              <span class="nw-skeleton nw-skeleton-circle"></span>
+              <span class="demo-skeleton-lines">
+                <span class="nw-skeleton nw-skeleton-text"></span>
+                <span class="nw-skeleton nw-skeleton-text"></span>
+              </span>
+              <span class="nw-skeleton nw-skeleton-rect"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Skeleton variants</h3>
+          <div class="demo-grid">
+            <div class="demo-tile">
+              <span class="nw-skeleton nw-skeleton-static"></span>static<small>no shimmer</small>
+            </div>
+            <div class="demo-tile">
+              <span class="nw-skeleton nw-skeleton-pulse"></span>pulse<small>fades the block</small>
+            </div>
+            <div class="demo-tile">
+              <span class="nw-skeleton nw-skeleton-neon"></span>neon<small>primary sheen</small>
+            </div>
+            <div class="demo-tile">
+              <span class="nw-skeleton nw-skeleton-cut" style="--nw-cut: 8px"></span>cut<small
+                >chamfered</small
+              >
+            </div>
+          </div>
+          <div class="demo-row">
+            <span class="nw-skeleton nw-skeleton-xs" style="--_w: 6rem"></span>
+            <span class="nw-skeleton nw-skeleton-sm" style="--_w: 6rem"></span>
+            <span class="nw-skeleton nw-skeleton-md" style="--_w: 6rem"></span>
+            <span class="nw-skeleton nw-skeleton-lg" style="--_w: 6rem"></span>
+            <span class="nw-skeleton nw-skeleton-circle nw-skeleton-sm"></span>
+            <span class="nw-skeleton nw-skeleton-circle nw-skeleton-lg"></span>
+          </div>
+          <p class="nw-text-sm nw-text-muted">
+            Inline placeholders sit inside a sentence
+            <span class="nw-skeleton nw-skeleton-inline"></span> while the value loads.
+          </p>
+        </div>
+      </section>
+
+      <!-- Table ------------------------------------------------------------------------------ -->
+      <section class="demo-section" aria-labelledby="table">
+        <header>
+          <p class="nw-eyebrow">08 / Table</p>
+          <h2 id="table">Rows to compare, numbers to scan</h2>
+          <p class="nw-text-muted">
+            A wrapper adds the panel and the scroll; the header is mono uppercase, numeric columns
+            use tabular figures, sortable headers carry a chevron and selected rows take a soft
+            intent wash.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">nw-table-wrap, striped, hover, sticky header</h3>
+          <div class="nw-table-wrap demo-scroll">
+            <table class="nw-table nw-table-striped nw-table-hover nw-table-sticky">
+              <caption>
+                Node fleet, sorted by latency. Numbers are illustrative.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Node</th>
+                  <th scope="col">Region</th>
+                  <th scope="col" aria-sort="ascending">
+                    <button class="nw-table-sort" type="button">Latency</button>
+                  </th>
+                  <th scope="col" class="nw-table-num">Load</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-selected>
+                  <th scope="row">hel-01</th>
+                  <td>eu-north</td>
+                  <td class="nw-table-num">12 ms</td>
+                  <td class="nw-table-num">41%</td>
+                  <td class="nw-table-success nw-table-ink">Healthy</td>
+                </tr>
+                <tr>
+                  <th scope="row">fra-02</th>
+                  <td>eu-central</td>
+                  <td class="nw-table-num">18 ms</td>
+                  <td class="nw-table-num">57%</td>
+                  <td class="nw-table-success nw-table-ink">Healthy</td>
+                </tr>
+                <tr class="nw-table-warning">
+                  <th scope="row">ams-03</th>
+                  <td>eu-west</td>
+                  <td class="nw-table-num">64 ms</td>
+                  <td class="nw-table-num">83%</td>
+                  <td>Degraded</td>
+                </tr>
+                <tr>
+                  <th scope="row">arn-04</th>
+                  <td>eu-north</td>
+                  <td class="nw-table-num">22 ms</td>
+                  <td class="nw-table-num">38%</td>
+                  <td class="nw-table-success nw-table-ink">Healthy</td>
+                </tr>
+                <tr class="nw-table-danger">
+                  <th scope="row">osl-05</th>
+                  <td>eu-north</td>
+                  <td class="nw-table-num">210 ms</td>
+                  <td class="nw-table-num">97%</td>
+                  <td>Critical</td>
+                </tr>
+                <tr aria-disabled="true">
+                  <th scope="row">stk-06</th>
+                  <td>eu-north</td>
+                  <td class="nw-table-num">--</td>
+                  <td class="nw-table-num">--</td>
+                  <td>Offline</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Fleet</th>
+                  <td>6 nodes</td>
+                  <td class="nw-table-num">65 ms avg</td>
+                  <td class="nw-table-num">63%</td>
+                  <td>1 critical</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-table-sm nw-table-bordered, caption on top</h3>
+            <table class="nw-table nw-table-sm nw-table-bordered nw-table-caption-top">
+              <caption>
+                Two regions, compact and bordered.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Region</th>
+                  <th scope="col" class="nw-table-num">Nodes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">eu-north</th>
+                  <td class="nw-table-num">4</td>
+                </tr>
+                <tr>
+                  <th scope="row">eu-west</th>
+                  <td class="nw-table-num">1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Empty result set</h3>
+            <div class="nw-table-wrap">
+              <table class="nw-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Node</th>
+                    <th scope="col">Region</th>
+                    <th scope="col" class="nw-table-num">Latency</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="nw-table-empty" colspan="3">No nodes match this filter.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accordion -------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="accordion">
+        <header>
+          <p class="nw-eyebrow">09 / Accordion</p>
+          <h2 id="accordion">Disclosure, boxed or bare</h2>
+          <p class="nw-text-muted">
+            Native <code>&lt;details&gt;</code> works without JavaScript; the library pattern uses
+            <code>aria-expanded</code> and <code>data-state</code>. Open rows take the intent ink
+            and the chevron turns.
+          </p>
+        </header>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Native details</h3>
+            <div class="nw-accordion">
+              <details class="nw-accordion-item" open>
+                <summary>
+                  <span class="nw-accordion-icon" aria-hidden="true"
+                    ><span data-icon="radio"></span></span
+                  >What is a node?<span class="nw-accordion-meta">01</span>
+                </summary>
+                <div class="nw-accordion-content">
+                  <p>
+                    A single process that routes packets for one region and reports its own health.
+                  </p>
+                </div>
+              </details>
+              <details class="nw-accordion-item">
+                <summary>
+                  How often does it report?<span class="nw-accordion-meta">02</span>
+                </summary>
+                <div class="nw-accordion-content">
+                  <p>Every five seconds, or immediately when a threshold is crossed.</p>
+                </div>
+              </details>
+              <details class="nw-accordion-item" inert>
+                <summary aria-disabled="true">
+                  Disabled row<span class="nw-accordion-meta">03</span>
+                </summary>
+                <div class="nw-accordion-content"><p>Not reachable.</p></div>
+              </details>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-accordion-boxed nw-accordion-secondary</h3>
+            <div class="nw-accordion nw-accordion-boxed nw-accordion-secondary">
+              <details class="nw-accordion-item" open>
+                <summary>Boxed and open</summary>
+                <div class="nw-accordion-content">
+                  <p>The panel takes the intent edge while open.</p>
+                </div>
+              </details>
+              <details class="nw-accordion-item">
+                <summary>Boxed and closed</summary>
+                <div class="nw-accordion-content"><p>Hidden until expanded.</p></div>
+              </details>
+            </div>
+            <h3 class="nw-eyebrow">Library markup, nw-accordion-ghost nw-accordion-sm</h3>
+            <div class="nw-accordion nw-accordion-ghost nw-accordion-sm nw-accordion-tertiary">
+              <div class="nw-accordion-item" data-state="open">
+                <button
+                  class="nw-accordion-trigger"
+                  aria-expanded="true"
+                  aria-controls="acc-panel"
+                  data-acc-trigger
+                >
+                  Ghost row, click to collapse
+                </button>
+                <div class="nw-accordion-content" id="acc-panel" data-state="open">
+                  <p>No rules and no side padding; the trigger toggles data-state.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stat ------------------------------------------------------------------------------- -->
+      <section class="demo-section" aria-labelledby="stat">
+        <header>
+          <p class="nw-eyebrow">10 / Stat</p>
+          <h2 id="stat">Numbers with a decision attached</h2>
+          <p class="nw-text-muted">
+            Space Grotesk values with tabular figures, mono labels, trend deltas and a unit in
+            <code>&lt;small&gt;</code>. Intents recolor the value; <code>-glow</code> lets it bloom.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">nw-stat-group-divided</h3>
+          <div class="nw-stat-group nw-stat-group-divided">
+            <div class="nw-stat">
+              <span class="nw-stat-label">Throughput</span>
+              <span class="nw-stat-value">12.4<small>k/s</small></span>
+              <span class="nw-stat-delta nw-stat-delta-up">+8.2%</span>
+              <span class="nw-stat-description">against the previous hour</span>
+            </div>
+            <div class="nw-stat">
+              <span class="nw-stat-label">Packet loss</span>
+              <span class="nw-stat-value">0.42<small>%</small></span>
+              <span class="nw-stat-delta nw-stat-delta-down">+0.11%</span>
+              <span class="nw-stat-description">above the 0.30% budget</span>
+            </div>
+            <div class="nw-stat">
+              <span class="nw-stat-label">Active nodes</span>
+              <span class="nw-stat-value">6<small>/ 8</small></span>
+              <span class="nw-stat-delta">unchanged</span>
+              <span class="nw-stat-description">two waiting for a heartbeat</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Boxed intents and icons</h3>
+          <div class="demo-grid">
+            <div class="nw-stat nw-stat-boxed nw-stat-primary">
+              <span class="nw-stat-icon" aria-hidden="true"
+                ><span data-icon="activity"></span
+              ></span>
+              <span class="nw-stat-label">Requests</span>
+              <span class="nw-stat-value">98.2<small>k</small></span>
+              <span class="nw-stat-delta nw-stat-delta-up">+3.1%</span>
+            </div>
+            <div class="nw-stat nw-stat-boxed nw-stat-success">
+              <span class="nw-stat-icon" aria-hidden="true"><span data-icon="check"></span></span>
+              <span class="nw-stat-label">Uptime</span>
+              <span class="nw-stat-value">99.98<small>%</small></span>
+              <span class="nw-stat-delta">30 days</span>
+            </div>
+            <div class="nw-stat nw-stat-boxed nw-stat-warning">
+              <span class="nw-stat-icon" aria-hidden="true"><span data-icon="warning"></span></span>
+              <span class="nw-stat-label">Queue depth</span>
+              <span class="nw-stat-value">712</span>
+              <span class="nw-stat-delta nw-stat-delta-up">+64</span>
+            </div>
+            <div class="nw-stat nw-stat-boxed nw-stat-danger">
+              <span class="nw-stat-icon" aria-hidden="true"><span data-icon="alarm"></span></span>
+              <span class="nw-stat-label">Errors</span>
+              <span class="nw-stat-value">23</span>
+              <span class="nw-stat-delta nw-stat-delta-down">+5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-stat-cut nw-stat-wire nw-stat-glow</h3>
+            <div
+              class="nw-stat nw-stat-boxed nw-stat-cut nw-stat-wire nw-stat-glow nw-stat-tertiary nw-stat-lg"
+            >
+              <span class="nw-stat-label">Grid capacity</span>
+              <span class="nw-stat-value">84.6<small>%</small></span>
+              <span class="nw-stat-description">Chamfered panel, wire edge, glowing value.</span>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">Sizes</h3>
+            <div class="demo-stack">
+              <div class="nw-stat nw-stat-sm">
+                <span class="nw-stat-label">sm</span
+                ><span class="nw-stat-value">24.1<small>ms</small></span>
+              </div>
+              <div class="nw-stat nw-stat-md">
+                <span class="nw-stat-label">md</span
+                ><span class="nw-stat-value">24.1<small>ms</small></span>
+              </div>
+              <div class="nw-stat nw-stat-lg">
+                <span class="nw-stat-label">lg</span
+                ><span class="nw-stat-value">24.1<small>ms</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty ------------------------------------------------------------------------------ -->
+      <section class="demo-section" aria-labelledby="empty">
+        <header>
+          <p class="nw-eyebrow">11 / Empty</p>
+          <h2 id="empty">Nothing here, and what to do next</h2>
+          <p class="nw-text-muted">
+            A title, one line of cause, and the next action. Variants cover panels, drop zones,
+            chamfered blocks and compact inline rows.
+          </p>
+        </header>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-empty-bordered</h3>
+            <div class="nw-empty nw-empty-bordered">
+              <span class="nw-empty-icon" aria-hidden="true"
+                ><span data-icon="database"></span
+              ></span>
+              <h3 class="nw-empty-title">No nodes connected</h3>
+              <p class="nw-empty-description">
+                Add a node to start routing traffic through the grid.
+              </p>
+              <div class="nw-empty-actions">
+                <button class="nw-btn nw-btn-primary nw-btn-sm">Add node</button>
+                <button class="nw-btn nw-btn-ghost nw-btn-sm">Read the docs</button>
+              </div>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-empty-dashed nw-empty-sm</h3>
+            <div class="nw-empty nw-empty-dashed nw-empty-sm nw-empty-neutral">
+              <span class="nw-empty-icon" aria-hidden="true"><span data-icon="search"></span></span>
+              <h3 class="nw-empty-title">No matches</h3>
+              <p class="nw-empty-description">
+                Nothing matches "hel-09". Clear the filter to see all nodes.
+              </p>
+              <div class="nw-empty-actions">
+                <button class="nw-btn nw-btn-outline nw-btn-sm">Clear filter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-empty-cut nw-empty-info</h3>
+            <div class="nw-empty nw-empty-cut nw-empty-info">
+              <span class="nw-empty-icon" aria-hidden="true"><span data-icon="info"></span></span>
+              <h3 class="nw-empty-title">Cut panel</h3>
+              <p class="nw-empty-description">The same chamfer and edge recipe the dialogs use.</p>
+            </div>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-empty-inline</h3>
+            <div class="demo-panel">
+              <div class="nw-empty nw-empty-inline">
+                <span class="nw-empty-icon" aria-hidden="true"
+                  ><span data-icon="warning"></span
+                ></span>
+                <h3 class="nw-empty-title">Offline</h3>
+                <p class="nw-empty-description">
+                  Cached data is shown until the connection returns.
+                </p>
+                <div class="nw-empty-actions">
+                  <button class="nw-btn nw-btn-outline nw-btn-sm">Retry</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Steps ------------------------------------------------------------------------------ -->
+      <section class="demo-section" aria-labelledby="steps">
+        <header>
+          <p class="nw-eyebrow">12 / Steps</p>
+          <h2 id="steps">A flow, numbered by CSS</h2>
+          <p class="nw-text-muted">
+            Markers count themselves; completed steps swap the number for a check and fill the
+            connector. Use <code>aria-current="step"</code> for the current one and
+            <code>data-state="error"</code> for a failed one.
+          </p>
+        </header>
+
+        <div class="demo-block">
+          <h3 class="nw-eyebrow">Horizontal, live state</h3>
+          <ol class="nw-steps" id="demo-flow">
+            <li class="nw-step" data-state="complete">
+              <span class="nw-step-marker" aria-hidden="true"></span>
+              <div class="nw-step-body">
+                <span class="nw-step-title">Connect</span>
+                <span class="nw-step-description">Link a node to the grid.</span>
+              </div>
+            </li>
+            <li class="nw-step" aria-current="step">
+              <span class="nw-step-marker" aria-hidden="true"></span>
+              <div class="nw-step-body">
+                <span class="nw-step-title">Configure</span>
+                <span class="nw-step-description">Set thresholds and routes.</span>
+              </div>
+            </li>
+            <li class="nw-step" data-state="upcoming">
+              <span class="nw-step-marker" aria-hidden="true"></span>
+              <div class="nw-step-body">
+                <span class="nw-step-title">Verify</span>
+                <span class="nw-step-description">Watch the first heartbeats.</span>
+              </div>
+            </li>
+            <li class="nw-step" data-state="upcoming">
+              <span class="nw-step-marker" aria-hidden="true"></span>
+              <div class="nw-step-body">
+                <span class="nw-step-title">Deploy</span>
+                <span class="nw-step-description">Open the route to traffic.</span>
+              </div>
+            </li>
+          </ol>
+          <div class="demo-row">
+            <button class="nw-btn nw-btn-outline nw-btn-sm" id="flow-advance">Advance flow</button>
+          </div>
+        </div>
+
+        <div class="demo-cols">
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-steps-vertical, with an error</h3>
+            <ol class="nw-steps nw-steps-vertical nw-steps-sm">
+              <li class="nw-step" data-state="complete">
+                <span class="nw-step-marker" aria-hidden="true"></span>
+                <div class="nw-step-body">
+                  <span class="nw-step-title">Connect</span
+                  ><span class="nw-step-description">Node linked.</span>
+                </div>
+              </li>
+              <li class="nw-step" data-state="error">
+                <span class="nw-step-marker" aria-hidden="true"></span>
+                <div class="nw-step-body">
+                  <span class="nw-step-title">Configure</span
+                  ><span class="nw-step-description">Route table rejected.</span>
+                </div>
+              </li>
+              <li class="nw-step" data-state="upcoming">
+                <button class="nw-step-marker" aria-label="Go to verify step"></button>
+                <div class="nw-step-body">
+                  <span class="nw-step-title">Verify</span
+                  ><span class="nw-step-description">Button markers are clickable.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="demo-block">
+            <h3 class="nw-eyebrow">nw-steps-dots nw-steps-success</h3>
+            <ol class="nw-steps nw-steps-dots nw-steps-success">
+              <li class="nw-step" data-state="complete">
+                <span class="nw-step-marker" aria-hidden="true"></span>
+                <div class="nw-step-body"><span class="nw-step-title">One</span></div>
+              </li>
+              <li class="nw-step" data-state="complete">
+                <span class="nw-step-marker" aria-hidden="true"></span>
+                <div class="nw-step-body"><span class="nw-step-title">Two</span></div>
+              </li>
+              <li class="nw-step" aria-current="step">
+                <span class="nw-step-marker" aria-hidden="true"></span>
+                <div class="nw-step-body"><span class="nw-step-title">Three</span></div>
+              </li>
+              <li class="nw-step" data-state="upcoming">
+                <span class="nw-step-marker" aria-hidden="true"></span>
+                <div class="nw-step-body"><span class="nw-step-title">Four</span></div>
+              </li>
+            </ol>
+            <h3 class="nw-eyebrow">nw-steps-cut nw-steps-lg nw-steps-secondary</h3>
+            <ol class="nw-steps nw-steps-cut nw-steps-lg nw-steps-secondary">
+              <li class="nw-step" data-state="complete">
+                <span class="nw-step-marker" aria-hidden="true"></span>
+                <div class="nw-step-body"><span class="nw-step-title">Cut</span></div>
+              </li>
+              <li class="nw-step" aria-current="step">
+                <span class="nw-step-marker" aria-hidden="true"></span>
+                <div class="nw-step-body"><span class="nw-step-title">Markers</span></div>
+              </li>
+              <li class="nw-step" data-state="upcoming">
+                <button class="nw-step-marker" aria-label="Go to last step"></button>
+                <div class="nw-step-body"><span class="nw-step-title">Large</span></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Live dialogs ------------------------------------------------------------------------- -->
+    <dialog class="nw-dialog nw-dialog-md" id="dlg-default" aria-labelledby="dlg-default-title">
+      <header class="nw-dialog-header">
+        <h2 class="nw-dialog-title" id="dlg-default-title">Rotate access keys</h2>
+        <p class="nw-dialog-description">
+          Nodes reconnect with the new key on their next heartbeat.
+        </p>
+        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+          <span data-icon="x"></span>
+        </button>
+      </header>
+      <div class="nw-dialog-body">
+        <p class="nw-text-sm nw-text-muted">
+          The current key stays valid for one more hour. Anything still on the old key after that is
+          refused at the edge. This is the default size with the gradient wire edge.
+        </p>
+      </div>
+      <footer class="nw-dialog-footer">
+        <span class="nw-dialog-footer-start">12 nodes affected</span>
+        <button class="nw-btn nw-btn-ghost" data-close-dialog>Cancel</button>
+        <button class="nw-btn nw-btn-primary" data-close-dialog>Rotate keys</button>
+      </footer>
+    </dialog>
+
+    <dialog
+      class="nw-dialog nw-dialog-sm nw-dialog-danger"
+      id="dlg-danger"
+      aria-labelledby="dlg-danger-title"
+    >
+      <header class="nw-dialog-header">
+        <span class="nw-dialog-icon" aria-hidden="true"><span data-icon="alarm"></span></span>
+        <h2 class="nw-dialog-title" id="dlg-danger-title">Drain osl-05?</h2>
+        <p class="nw-dialog-description">Traffic moves to the nearest healthy node.</p>
+        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+          <span data-icon="x"></span>
+        </button>
+      </header>
+      <div class="nw-dialog-body">
+        <p class="nw-text-sm nw-text-muted">
+          In-flight requests finish first; new ones are refused.
+        </p>
+      </div>
+      <footer class="nw-dialog-footer">
+        <button class="nw-btn nw-btn-ghost" data-close-dialog>Cancel</button>
+        <button class="nw-btn nw-btn-danger" data-close-dialog>Drain node</button>
+      </footer>
+    </dialog>
+
+    <dialog
+      class="nw-dialog nw-dialog-lg nw-dialog-cut nw-dialog-glow nw-dialog-tertiary"
+      id="dlg-cut"
+      aria-labelledby="dlg-cut-title"
+    >
+      <header class="nw-dialog-header">
+        <h2 class="nw-dialog-title" id="dlg-cut-title">Cut corners, large</h2>
+        <p class="nw-dialog-description">The chamfer is sized by --nw-cut on this variant.</p>
+        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+          <span data-icon="x"></span>
+        </button>
+      </header>
+      <div class="nw-dialog-body">
+        <p class="nw-text-sm nw-text-muted">
+          A clipped box-shadow would vanish, so the glow moves to a drop-shadow filter and the edge
+          is drawn as a 1px ring in the chamfered outline.
+        </p>
+      </div>
+      <footer class="nw-dialog-footer">
+        <button class="nw-btn nw-btn-primary" data-close-dialog>Done</button>
+      </footer>
+    </dialog>
+
+    <dialog class="nw-dialog nw-dialog-drawer" id="dlg-drawer" aria-labelledby="dlg-drawer-title">
+      <header class="nw-dialog-header">
+        <h2 class="nw-dialog-title" id="dlg-drawer-title">Node detail</h2>
+        <p class="nw-dialog-description">Docked right, full height.</p>
+        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+          <span data-icon="x"></span>
+        </button>
+      </header>
+      <div class="nw-dialog-body">
+        <p class="nw-text-sm nw-text-muted">Drawers slide from their edge instead of rising.</p>
+      </div>
+      <footer class="nw-dialog-footer">
+        <button class="nw-btn nw-btn-primary" data-close-dialog>Close</button>
+      </footer>
+    </dialog>
+    <dialog
+      class="nw-dialog nw-dialog-drawer nw-dialog-drawer-left"
+      id="dlg-drawer-left"
+      aria-labelledby="dlg-drawer-left-title"
+    >
+      <header class="nw-dialog-header">
+        <h2 class="nw-dialog-title" id="dlg-drawer-left-title">Docked left</h2>
+        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+          <span data-icon="x"></span>
+        </button>
+      </header>
+      <div class="nw-dialog-body">
+        <p class="nw-text-sm nw-text-muted">The wire sits on the inner edge.</p>
+      </div>
+    </dialog>
+    <dialog
+      class="nw-dialog nw-dialog-drawer nw-dialog-drawer-top"
+      id="dlg-drawer-top"
+      aria-labelledby="dlg-drawer-top-title"
+    >
+      <header class="nw-dialog-header">
+        <h2 class="nw-dialog-title" id="dlg-drawer-top-title">Docked top</h2>
+        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+          <span data-icon="x"></span>
+        </button>
+      </header>
+      <div class="nw-dialog-body">
+        <p class="nw-text-sm nw-text-muted">Full width, capped at 85dvh.</p>
+      </div>
+    </dialog>
+    <dialog
+      class="nw-dialog nw-dialog-drawer nw-dialog-drawer-bottom"
+      id="dlg-drawer-bottom"
+      aria-labelledby="dlg-drawer-bottom-title"
+    >
+      <header class="nw-dialog-header">
+        <h2 class="nw-dialog-title" id="dlg-drawer-bottom-title">Docked bottom</h2>
+        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+          <span data-icon="x"></span>
+        </button>
+      </header>
+      <div class="nw-dialog-body">
+        <p class="nw-text-sm nw-text-muted">Rounded top corners, like a sheet.</p>
+      </div>
+    </dialog>
+
+    <!-- Native popover ----------------------------------------------------------------------- -->
+    <div class="nw-popover nw-popover-sm" id="pop-native" popover>
+      <header class="nw-popover-header">
+        <h3 class="nw-popover-title">Native popover</h3>
+        <p class="nw-popover-description">Light-dismiss works out of the box.</p>
+        <button
+          class="nw-popover-close"
+          aria-label="Close"
+          popovertarget="pop-native"
+          popovertargetaction="hide"
+        >
+          <span data-icon="x"></span>
+        </button>
+      </header>
+      <div class="nw-popover-body">
+        <p class="nw-text-sm nw-text-muted">
+          The UA centers an unpositioned popover in the viewport.
+        </p>
+      </div>
+      <footer class="nw-popover-footer">
+        <button
+          class="nw-btn nw-btn-primary nw-btn-sm"
+          popovertarget="pop-native"
+          popovertargetaction="hide"
+        >
+          Done
+        </button>
+      </footer>
+    </div>
+
+    <!-- Toast region ------------------------------------------------------------------------- -->
+    <div
+      class="nw-toast-region nw-toast-region-bottom-right"
+      id="live-toasts"
+      role="region"
+      aria-label="Notifications"
+    ></div>
+
+    <script>
+      // Page-only behavior: icons, live dialogs, toast stack, library accordion, flow state.
+      // Classic script, so the page also works from file://.
+      ;(() => {
+        'use strict'
+
+        const ICONS = {
+          x: '<path d="M18 6 6 18M6 6l12 12"/>',
+          check: '<path d="M20 6 9 17l-5-5"/>',
+          info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/>',
+          warning:
+            '<path d="m10.3 3.9-8.5 14.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+          alarm: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3"/>',
+          radio:
+            '<circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/>',
+          circuit:
+            '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/>',
+          activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+          database:
+            '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+          search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+        }
+        const svg = (name) =>
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`
+        const paintIcons = (root) => {
+          for (const el of root.querySelectorAll('[data-icon]')) {
+            el.innerHTML = svg(el.dataset.icon)
+            el.removeAttribute('data-icon')
+          }
+        }
+        paintIcons(document)
+
+        // Dialogs
+        for (const trigger of document.querySelectorAll('[data-open-dialog]')) {
+          trigger.addEventListener('click', () => {
+            const dialog = document.getElementById(trigger.dataset.openDialog)
+            if (dialog) dialog.showModal()
+          })
+        }
+        for (const dialog of document.querySelectorAll('dialog')) {
+          dialog.addEventListener('click', (event) => {
+            if (event.target.closest('[data-close-dialog]')) {
+              dialog.close()
+              return
+            }
+            if (event.target !== dialog || !dialog.open) return
+            const box = dialog.getBoundingClientRect()
+            const outside =
+              event.clientX < box.left ||
+              event.clientX > box.right ||
+              event.clientY < box.top ||
+              event.clientY > box.bottom
+            if (outside) dialog.close()
+          })
+        }
+
+        // Toast stack
+        const region = document.getElementById('live-toasts')
+        const TOASTS = {
+          success: ['check', 'Deployed', 'Build 412 is serving traffic.'],
+          danger: ['alarm', 'Drain failed', 'osl-05 still has 14 in-flight requests.'],
+          info: ['info', 'Scheduled', 'The next key rotation runs at 02:00 UTC.'],
+        }
+        const dismiss = (toast) => {
+          if (!toast || toast.dataset.state === 'closed') return
+          toast.dataset.state = 'closed'
+          toast.addEventListener('animationend', () => toast.remove(), { once: true })
+        }
+        for (const trigger of document.querySelectorAll('[data-toast]')) {
+          trigger.addEventListener('click', () => {
+            const [icon, title, description] = TOASTS[trigger.dataset.toast]
+            const intent = trigger.dataset.toast
+            const toast = document.createElement('div')
+            toast.className = `nw-toast nw-toast-${intent}${intent === 'info' ? ' nw-toast-soft' : ''}`
+            toast.setAttribute('role', intent === 'danger' ? 'alert' : 'status')
+            toast.dataset.state = 'open'
+            toast.innerHTML = `
+              <span class="nw-toast-icon" aria-hidden="true">${svg(icon)}</span>
+              <div class="nw-toast-body">
+                <p class="nw-toast-title">${title}</p>
+                <p class="nw-toast-description">${description}</p>
+              </div>
+              <button class="nw-toast-close" aria-label="Dismiss">${svg('x')}</button>
+              <span class="nw-toast-timer nw-motion-essential" aria-hidden="true"></span>`
+            region.append(toast)
+            while (region.children.length > 3) region.firstElementChild.remove()
+          })
+        }
+        document.addEventListener('click', (event) => {
+          const close = event.target.closest('.nw-toast-close')
+          if (close) dismiss(close.closest('.nw-toast'))
+        })
+
+        // Library accordion
+        for (const trigger of document.querySelectorAll('[data-acc-trigger]')) {
+          trigger.addEventListener('click', () => {
+            const panel = document.getElementById(trigger.getAttribute('aria-controls'))
+            const item = trigger.closest('.nw-accordion-item')
+            const open = trigger.getAttribute('aria-expanded') === 'true'
+            trigger.setAttribute('aria-expanded', String(!open))
+            item.dataset.state = open ? 'closed' : 'open'
+            panel.dataset.state = open ? 'closed' : 'open'
+            if (open) {
+              setTimeout(() => {
+                if (panel.dataset.state === 'closed') panel.hidden = true
+              }, 160)
+            } else {
+              panel.hidden = false
+            }
+          })
+        }
+
+        // Steps: advance the current marker, then loop.
+        const flow = document.getElementById('demo-flow')
+        document.getElementById('flow-advance').addEventListener('click', () => {
+          const steps = [...flow.querySelectorAll('.nw-step')]
+          let at = steps.findIndex((step) => step.hasAttribute('aria-current'))
+          if (at >= 0) {
+            steps[at].removeAttribute('aria-current')
+            steps[at].dataset.state = 'complete'
+          }
+          at = (at + 1) % steps.length
+          steps.forEach((step, index) => {
+            if (index < at) step.dataset.state = 'complete'
+            else if (index === at) {
+              step.dataset.state = 'current'
+              step.setAttribute('aria-current', 'step')
+            } else step.dataset.state = 'upcoming'
+          })
+        })
+
+        // Sortable headers cycle their aria-sort (visual only in this static demo).
+        for (const button of document.querySelectorAll('.nw-table-sort')) {
+          button.addEventListener('click', () => {
+            const th = button.closest('th')
+            th.setAttribute(
+              'aria-sort',
+              th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending',
+            )
+          })
+        }
+      })()
+    </script>
+  </body>
+</html>

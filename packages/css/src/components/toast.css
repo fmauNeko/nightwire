@@ -1,2 +1,413 @@
+/* Toast stack and toast. The region is a fixed stack in one of six corners; toasts are grid rows
+   with an icon, a body and a close button, and carry the region's swipe direction.
+
+   <div class="nw-toast-region nw-toast-region-bottom-right" role="region" aria-label="Notifications">
+     <div class="nw-toast nw-toast-success" role="status" data-state="open">
+       <span class="nw-toast-icon" aria-hidden="true">svg</span>
+       <div class="nw-toast-body">
+         <p class="nw-toast-title">Deployed</p>
+         <p class="nw-toast-description">Build 412 is live.</p>
+         <div class="nw-toast-actions"><button class="nw-btn nw-btn-sm nw-btn-ghost">Undo</button></div>
+       </div>
+       <button class="nw-toast-close" aria-label="Dismiss">svg</button>
+       <span class="nw-toast-timer" aria-hidden="true"></span>
+     </div>
+   </div>
+
+   The timer drains over --nw-toast-duration (default 5s) and pauses while the toast is hovered or
+   holds focus; it is an indicator of remaining time, not a decoration. Add data-state="closed" to
+   play the exit before removing the node. data-swipe="move|cancel|end" follows the pointer on the
+   region's swipe axis; the end position comes from --nw-toast-swipe-end-x. Intents color the icon
+   and the timer; -solid inverts the whole toast; -glow and -cut are opt-in. */
 @layer components {
+  .nw-toast-region {
+    --_swipe: -1;
+
+    position: fixed;
+    inset-block-end: var(--nw-space-4);
+    inset-inline-end: var(--nw-space-4);
+    z-index: var(--nw-z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--nw-space-3);
+    inline-size: min(24rem, calc(100dvw - 2 * var(--nw-space-4)));
+    max-block-size: calc(100dvh - 2 * var(--nw-space-4));
+    pointer-events: none;
+  }
+  .nw-toast-region > * {
+    pointer-events: auto;
+  }
+  .nw-toast-region-top-right {
+    inset-block: var(--nw-space-4) auto;
+    inset-inline: auto var(--nw-space-4);
+  }
+  .nw-toast-region-top-left {
+    --_swipe: 1;
+    inset-block: var(--nw-space-4) auto;
+    inset-inline: var(--nw-space-4) auto;
+  }
+  .nw-toast-region-bottom-left {
+    --_swipe: 1;
+    inset-inline: var(--nw-space-4) auto;
+    inset-inline-end: auto;
+  }
+  .nw-toast-region-top-center,
+  .nw-toast-region-bottom-center {
+    --_swipe: 0;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+  .nw-toast-region-top-center {
+    inset-block: var(--nw-space-4) auto;
+  }
+  /* Newest toast sits nearest its edge. */
+  .nw-toast-region-top-right,
+  .nw-toast-region-top-left,
+  .nw-toast-region-top-center {
+    flex-direction: column-reverse;
+  }
+
+  .nw-toast {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_fill: var(--nw-panel);
+    --_edge: var(--nw-line-strong);
+    --_ink: var(--nw-fg);
+    --_muted: var(--nw-fg-muted);
+    --_from: translateX(calc(var(--_swipe, -1) * (100% + var(--nw-space-4))));
+    --_p: var(--nw-space-4);
+    --_fs: var(--nw-text-sm);
+    --nw-toast-duration: 5s;
+    --nw-glow-color: var(--_intent);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--nw-space-2) var(--nw-space-3);
+    align-items: start;
+    padding: var(--_p);
+    overflow: hidden;
+    border: 1px solid var(--_edge);
+    border-radius: var(--nw-radius-md);
+    font-size: var(--_fs);
+    line-height: var(--nw-leading-normal);
+    color: var(--_ink);
+    background-color: var(--_fill);
+    box-shadow: var(--nw-shadow-lg);
+    animation: nw-toast-in var(--nw-duration-slow) var(--nw-ease-out) both;
+  }
+  .nw-toast[data-state='closed'] {
+    animation: nw-toast-out var(--nw-duration-base) var(--nw-ease-in) both;
+  }
+  .nw-toast[data-swipe='move'] {
+    transform: translateX(var(--nw-toast-swipe-move-x, 0px));
+    transition: none;
+  }
+  .nw-toast[data-swipe='cancel'] {
+    transform: none;
+    transition: transform var(--nw-duration-base) var(--nw-ease-out);
+  }
+  .nw-toast[data-swipe='end'] {
+    animation: nw-toast-swipe-out var(--nw-duration-fast) var(--nw-ease-in) both;
+  }
+
+  /* Parts ------------------------------------------------------------------------------------ */
+
+  .nw-toast-icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--nw-space-6);
+    block-size: var(--nw-space-6);
+    margin-block-start: var(--nw-space-0-5);
+    color: var(--_intent);
+  }
+  .nw-toast-icon > svg {
+    inline-size: var(--nw-space-5);
+    block-size: var(--nw-space-5);
+    filter: drop-shadow(0 0 var(--nw-space-1) color-mix(in oklab, var(--_intent) 45%, transparent));
+  }
+  .nw-toast:not(:has(.nw-toast-icon)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .nw-toast-body {
+    display: grid;
+    gap: var(--nw-space-1);
+    min-inline-size: 0;
+  }
+  .nw-toast-title {
+    font-weight: 600;
+    color: var(--_ink);
+    text-wrap: pretty;
+  }
+  .nw-toast-description {
+    font-size: var(--nw-text-xs);
+    color: var(--_muted);
+    text-wrap: pretty;
+  }
+  .nw-toast-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nw-space-2);
+    margin-block-start: var(--nw-space-2);
+  }
+  .nw-toast-close {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--nw-control-sm);
+    block-size: var(--nw-control-sm);
+    margin: calc(-1 * var(--nw-space-1)) calc(-1 * var(--nw-space-1)) 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--nw-radius-sm);
+    color: var(--_muted);
+    background: none;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-toast-close > svg {
+    inline-size: var(--nw-space-4);
+    block-size: var(--nw-space-4);
+  }
+  .nw-toast-close:hover {
+    color: var(--_ink);
+    background-color: color-mix(in oklab, var(--_ink) 8%, transparent);
+  }
+  .nw-toast-close:active {
+    background-color: color-mix(in oklab, var(--_ink) 16%, transparent);
+  }
+  .nw-toast-close:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: 0;
+  }
+  .nw-toast:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+  }
+
+  /* Remaining time, read from the same duration the dismiss timer uses. */
+  .nw-toast-timer {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: 2px;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--_intent) 18%, transparent);
+  }
+  .nw-toast-timer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--_intent);
+    transform-origin: left center;
+    animation: nw-toast-timer var(--nw-toast-duration) linear both;
+  }
+  .nw-toast:is(:hover, :focus-within) .nw-toast-timer::after {
+    animation-play-state: paused;
+  }
+
+  /* Intents ---------------------------------------------------------------------------------- */
+
+  .nw-toast-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-toast-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-toast-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-toast-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+  }
+  .nw-toast-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-toast-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-toast-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-toast-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  /* Sizes ------------------------------------------------------------------------------------ */
+
+  .nw-toast-xs {
+    --_p: var(--nw-space-2-5);
+    --_fs: var(--nw-text-xs);
+  }
+  .nw-toast-sm {
+    --_p: var(--nw-space-3);
+    --_fs: var(--nw-text-xs);
+  }
+  .nw-toast-md {
+    --_p: var(--nw-space-4);
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-toast-lg {
+    --_p: var(--nw-space-5);
+    --_fs: var(--nw-text-base);
+  }
+
+  /* Variants --------------------------------------------------------------------------------- */
+
+  /* Soft tint over the panel: the toast reads as its intent without an accent stripe. */
+  .nw-toast-soft {
+    --_fill: color-mix(in oklab, var(--_intent) 8%, var(--nw-panel));
+    --_edge: color-mix(in oklab, var(--_intent) 45%, var(--nw-line-strong));
+  }
+  .nw-toast-solid {
+    --_fill: var(--_intent);
+    --_edge: var(--_intent);
+    --_ink: var(--_on);
+    --_muted: color-mix(in oklab, var(--_on) 85%, transparent);
+  }
+  .nw-toast-solid .nw-toast-icon {
+    color: var(--_on);
+  }
+  .nw-toast-solid .nw-toast-timer {
+    background: color-mix(in oklab, var(--_on) 25%, transparent);
+  }
+  .nw-toast-solid .nw-toast-timer::after {
+    background: var(--_on);
+  }
+  .nw-toast-wire {
+    --_edge: var(--nw-gradient-wire);
+    border-color: transparent;
+    background:
+      linear-gradient(var(--_fill), var(--_fill)) padding-box,
+      var(--_edge) border-box;
+  }
+  .nw-toast-glow {
+    box-shadow: var(--nw-shadow-lg), var(--nw-glow-md);
+  }
+  .nw-toast-cut {
+    --nw-fill: var(--_fill);
+    --nw-cut: var(--nw-space-3);
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: var(--nw-cut-surface);
+    overflow: visible;
+  }
+  .nw-toast-cut::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--_edge);
+    clip-path: var(--nw-cut-ring);
+  }
+  .nw-toast-cut .nw-toast-timer {
+    inset-inline-start: var(--nw-cut);
+    clip-path: var(--nw-cut-path);
+  }
+  .nw-toast-cut.nw-toast-glow {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-md);
+  }
+
+  @keyframes nw-toast-in {
+    from {
+      opacity: 0;
+      transform: var(--_from);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes nw-toast-out {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes nw-toast-swipe-out {
+    from {
+      transform: translateX(var(--nw-toast-swipe-end-x, 0px));
+    }
+    to {
+      opacity: 0;
+      transform: translateX(
+        calc(var(--_swipe, -1) * (100% + var(--nw-space-8)) + var(--nw-toast-swipe-end-x, 0px))
+      );
+    }
+  }
+  @keyframes nw-toast-timer {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .nw-toast-region {
+      inset-inline: var(--nw-space-3);
+      inset-block-end: var(--nw-space-3);
+      inline-size: auto;
+      translate: none;
+    }
+    .nw-toast-region-top-right,
+    .nw-toast-region-top-left,
+    .nw-toast-region-top-center {
+      inset-block: var(--nw-space-3) auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nw-toast {
+      --_from: none;
+    }
+    .nw-toast[data-swipe='move'] {
+      transform: none;
+    }
+    /* The base layer collapses decorative animation to an instant. A toast that really
+       auto-dismisses should mark its timer .nw-motion-essential so the countdown keeps its real
+       duration; otherwise the track is hidden rather than frozen at a misleading width. */
+    .nw-toast-timer:not(.nw-motion-essential) {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-toast {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      box-shadow: none;
+    }
+    .nw-toast-cut::before {
+      display: none;
+    }
+    .nw-toast-icon,
+    .nw-toast-close {
+      color: CanvasText;
+    }
+    .nw-toast-timer {
+      background: CanvasText;
+    }
+  }
 }

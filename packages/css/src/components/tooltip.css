@@ -1,2 +1,280 @@
+/* Tooltip, two ways.
+
+   1. Pure CSS, no markup: put data-tooltip="..." on any focusable element (or .nw-tooltip-trigger
+      on an element with an accessible name). The label renders in ::after on hover and
+      focus-visible, above the trigger by default; data-side="top|right|bottom|left" moves it.
+      data-tooltip="" renders nothing. The CSS path cannot reposition at a viewport edge, so use
+      the positioned box below for long labels or edge-of-screen triggers.
+
+   2. Positioned box (Reka, Radix, or your own floating logic):
+      <div class="nw-tooltip nw-tooltip-sm" role="tooltip" data-state="open" data-side="bottom">
+        Label <kbd class="nw-tooltip-kbd">K</kbd>
+        <span class="nw-tooltip-arrow" data-side="bottom" aria-hidden="true"></span>
+      </div>
+      An element arrow (not an svg) is a rotated square in the tooltip's own fill.
+
+   The chip is a sunken dark label in every flavor: in lumen it inverts against the light page.
+   Sizes xs..lg; intents color the border and the kbd; -glow is opt-in. */
 @layer components {
+  .nw-tooltip {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_fill: var(--nw-canvas-sunken);
+    --_ink: var(--nw-fg);
+    --_edge: color-mix(
+      in oklab,
+      var(--nw-line-strong) calc(100% * var(--nw-flavor-dark)),
+      transparent
+    );
+    --_fs: var(--nw-text-xs);
+    --_px: var(--nw-space-2-5);
+    --_py: var(--nw-space-1-5);
+    --_arrow: var(--nw-space-2);
+    --_offset: var(--nw-space-2);
+    --_from: translateY(calc(-1 * var(--nw-slide-distance, 0.25rem)));
+    --_in: nw-slide-in-from-top;
+    --_out: nw-slide-out-to-top;
+
+    position: fixed;
+    inset: auto;
+    z-index: var(--nw-z-tooltip);
+    inline-size: max-content;
+    max-inline-size: min(22rem, calc(100dvw - 2 * var(--nw-space-4)));
+    padding: var(--_py) var(--_px);
+    border: 1px solid var(--_edge);
+    border-radius: var(--nw-radius-sm);
+    font-size: var(--_fs);
+    font-weight: 500;
+    line-height: var(--nw-leading-snug);
+    text-align: start;
+    text-wrap: pretty;
+    color: var(--_ink);
+    background-color: var(--_fill);
+    box-shadow: var(--nw-shadow-md);
+    pointer-events: none;
+  }
+  .nw-tooltip[data-state='open'] {
+    animation: var(--_in) var(--nw-duration-fast) var(--nw-ease-out) both;
+  }
+  .nw-tooltip[data-state='closed'] {
+    animation: var(--_out) var(--nw-duration-fast) var(--nw-ease-in) both;
+  }
+  .nw-tooltip[data-side='bottom'] {
+    --_from: translateY(var(--nw-slide-distance, 0.25rem));
+    --_in: nw-slide-in-from-bottom;
+    --_out: nw-slide-out-to-bottom;
+  }
+  .nw-tooltip[data-side='left'] {
+    --_from: translateX(var(--nw-slide-distance, 0.25rem));
+    --_in: nw-slide-in-from-right;
+    --_out: nw-slide-out-to-right;
+  }
+  .nw-tooltip[data-side='right'] {
+    --_from: translateX(calc(-1 * var(--nw-slide-distance, 0.25rem)));
+    --_in: nw-slide-in-from-left;
+    --_out: nw-slide-out-to-left;
+  }
+
+  .nw-tooltip-kbd {
+    margin-inline-start: var(--nw-space-2);
+    padding-inline: var(--nw-space-1);
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-xs);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    color: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--_ink));
+    white-space: nowrap;
+  }
+
+  .nw-tooltip-arrow:not(svg) {
+    position: absolute;
+    inline-size: var(--_arrow);
+    block-size: var(--_arrow);
+    border: 1px solid var(--_edge);
+    border-width: 1px 0 0 1px;
+    background-color: var(--_fill);
+    transform: rotate(45deg);
+  }
+  .nw-tooltip-arrow:not(svg)[data-side='bottom'] {
+    inset-block-start: calc(var(--_arrow) / -2);
+    inset-inline-start: var(--_arrow-left, calc(50% - var(--_arrow) / 2));
+  }
+  .nw-tooltip-arrow:not(svg)[data-side='top'] {
+    inset-block-end: calc(var(--_arrow) / -2);
+    inset-inline-start: var(--_arrow-left, calc(50% - var(--_arrow) / 2));
+    border-width: 0 1px 1px 0;
+  }
+  .nw-tooltip-arrow:not(svg)[data-side='left'] {
+    inset-inline-end: calc(var(--_arrow) / -2);
+    inset-block-start: var(--_arrow-top, calc(50% - var(--_arrow) / 2));
+    border-width: 1px 1px 0 0;
+  }
+  .nw-tooltip-arrow:not(svg)[data-side='right'] {
+    inset-inline-start: calc(var(--_arrow) / -2);
+    inset-block-start: var(--_arrow-top, calc(50% - var(--_arrow) / 2));
+    border-width: 0 0 1px 1px;
+  }
+
+  /* Pure-CSS path ---------------------------------------------------------------------------- */
+
+  [data-tooltip]:not([data-tooltip='']) {
+    position: relative;
+  }
+  [data-tooltip]:not([data-tooltip=''])::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    z-index: var(--nw-z-tooltip);
+    inset-block-end: calc(100% + var(--_offset, var(--nw-space-2)));
+    inset-inline-start: 50%;
+    inline-size: max-content;
+    max-inline-size: min(20rem, 80dvw);
+    padding: var(--nw-space-1-5) var(--nw-space-2-5);
+    border: 1px solid var(--_edge, var(--nw-line-strong));
+    border-radius: var(--nw-radius-sm);
+    font-size: var(--nw-text-xs);
+    font-weight: 500;
+    line-height: var(--nw-leading-snug);
+    text-align: center;
+    text-wrap: pretty;
+    color: var(--_ink, var(--nw-fg));
+    background-color: var(--_fill, var(--nw-canvas-sunken));
+    box-shadow: var(--nw-shadow-md);
+    opacity: 0;
+    transform: translate(-50%, var(--nw-space-1));
+    transition:
+      opacity var(--nw-duration-fast) var(--nw-ease-out),
+      transform var(--nw-duration-fast) var(--nw-ease-out);
+    pointer-events: none;
+  }
+  [data-tooltip]:not([data-tooltip='']):is(:hover, :focus-visible)::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition-delay: var(--nw-tooltip-delay, 0ms);
+  }
+  [data-tooltip][data-side='bottom']::after {
+    inset-block: calc(100% + var(--_offset, var(--nw-space-2))) auto;
+    transform: translate(-50%, calc(-1 * var(--nw-space-1)));
+  }
+  [data-tooltip][data-side='bottom']:is(:hover, :focus-visible)::after {
+    transform: translate(-50%, 0);
+  }
+  [data-tooltip][data-side='right']::after {
+    inset-block: auto auto;
+    inset-block-start: 50%;
+    inset-inline: calc(100% + var(--_offset, var(--nw-space-2))) auto;
+    transform: translate(calc(-1 * var(--nw-space-1)), -50%);
+  }
+  [data-tooltip][data-side='right']:is(:hover, :focus-visible)::after {
+    transform: translate(0, -50%);
+  }
+  [data-tooltip][data-side='left']::after {
+    inset-block: auto auto;
+    inset-block-start: 50%;
+    inset-inline: auto calc(100% + var(--_offset, var(--nw-space-2)));
+    transform: translate(var(--nw-space-1), -50%);
+  }
+  [data-tooltip][data-side='left']:is(:hover, :focus-visible)::after {
+    transform: translate(0, -50%);
+  }
+
+  /* Sizes ------------------------------------------------------------------------------------ */
+
+  .nw-tooltip-xs {
+    --_fs: var(--nw-text-2xs);
+    --_px: var(--nw-space-2);
+    --_py: var(--nw-space-1);
+  }
+  .nw-tooltip-sm {
+    --_fs: var(--nw-text-xs);
+    --_px: var(--nw-space-2-5);
+    --_py: var(--nw-space-1-5);
+  }
+  .nw-tooltip-md {
+    --_fs: var(--nw-text-sm);
+    --_px: var(--nw-space-3);
+    --_py: var(--nw-space-2);
+  }
+  .nw-tooltip-lg {
+    --_fs: var(--nw-text-base);
+    --_px: var(--nw-space-4);
+    --_py: var(--nw-space-2);
+  }
+
+  /* Intents ---------------------------------------------------------------------------------- */
+
+  .nw-tooltip-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-tooltip-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-tooltip-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-tooltip-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+    --_edge: var(--nw-line-strong);
+  }
+  .nw-tooltip-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-tooltip-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-tooltip-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+    --_edge: var(--_intent);
+  }
+  .nw-tooltip-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+    --_edge: var(--_intent);
+  }
+
+  .nw-tooltip-glow {
+    --nw-glow-color: var(--_intent);
+    box-shadow: var(--nw-shadow-md), var(--nw-glow-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-tooltip]:not([data-tooltip=''])::after {
+      transform: translate(-50%, 0);
+    }
+    [data-tooltip][data-side='right']::after,
+    [data-tooltip][data-side='left']::after {
+      transform: translate(0, -50%);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-tooltip,
+    [data-tooltip]:not([data-tooltip=''])::after,
+    .nw-tooltip-arrow:not(svg) {
+      border: 1px solid CanvasText;
+      color: CanvasText;
+      background: Canvas;
+      box-shadow: none;
+    }
+  }
 }

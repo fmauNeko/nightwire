@@ -12,10 +12,10 @@ export type Rule = {
   readonly context: readonly string[]
 }
 
-const WRAPPER = /^@(layer|media|supports|container|keyframes)\b/
+const WRAPPER = /^@(layer|media|supports|container|keyframes|starting-style)\b/
 
 /** Every rule of a stylesheet as a flat list. At-rules with declarations, such as `@font-face`
-    and `@property --x`, are rules too; a keyframe step is a rule inside `@keyframes name`. */
+	and `@property --x`, are rules too; a keyframe step is a rule inside `@keyframes name`. */
 export function rules(css: string): Rule[] {
   const list: Rule[] = []
   const context: string[] = []
@@ -57,9 +57,16 @@ export function rules(css: string): Rule[] {
 }
 
 /** The rule with exactly this selector list. Write pseudo-elements either way: `::before` and
-    `:before` both match. */
-export const find = (list: readonly Rule[], selector: string) =>
-  list.find((rule) => rule.selector === selector.replaceAll('::', ':'))
+	`:before` both match. lightningcss splits a list holding vendor pseudo-elements into one rule
+	per selector, so rules sharing the selector and at-rule context are merged, later ones winning. */
+export function find(list: readonly Rule[], selector: string): Rule | undefined {
+  const key = (value: string) => value.replaceAll('::', ':')
+  const matches = list.filter((rule) => key(rule.selector) === key(selector))
+  const first = matches[0]
+  if (!first) return undefined
+  const same = matches.filter((rule) => rule.context.join() === first.context.join())
+  return { ...first, declarations: Object.assign({}, ...same.map((rule) => rule.declarations)) }
+}
 
 /** Every `nw-*` class name that appears in a selector. */
 export const classNames = (list: readonly Rule[]) => [
@@ -69,8 +76,8 @@ export const classNames = (list: readonly Rule[]) => [
 ]
 
 /** Custom properties the theme layer puts on an element with these data attributes. The matching
-    selectors all have the same specificity, so the last one in source order wins, as it does in a
-    browser. */
+	selectors all have the same specificity, so the last one in source order wins, as it does in a
+	browser. */
 export function cascade(list: readonly Rule[], scope: { flavor?: string; accent?: string } = {}) {
   const matching = new Set([':root'])
   if (scope.flavor) matching.add('[data-flavor]').add(`[data-flavor="${scope.flavor}"]`)

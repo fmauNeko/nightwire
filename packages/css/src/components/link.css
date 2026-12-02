@@ -1,2 +1,178 @@
+/* Link: inline text link on <a> or <button>. Intents recolor it; variants change how much it
+   announces itself; sizes set the font size for a link that stands alone. */
 @layer components {
+  .nw-link {
+    --_intent: var(--nw-link);
+    display: inline;
+    gap: var(--nw-space-1);
+    align-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--nw-radius-xs);
+    font: inherit;
+    font-weight: 500;
+    color: var(--_intent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    text-underline-offset: 0.2em;
+    background: none;
+    cursor: pointer;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      text-decoration-color var(--nw-duration-fast) var(--nw-ease-standard),
+      text-shadow var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-link:hover {
+    text-decoration-color: currentColor;
+  }
+  .nw-link:active {
+    color: color-mix(in oklab, var(--_intent) 80%, var(--nw-fg));
+  }
+  .nw-link:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+    text-decoration-line: none;
+  }
+  .nw-link:is([aria-disabled='true'], :disabled, .nw-link-disabled) {
+    color: var(--nw-fg-disabled);
+    text-decoration-line: none;
+    text-shadow: none;
+    pointer-events: none;
+  }
+
+  /* Intents */
+  .nw-link-primary {
+    --_intent: var(--nw-primary);
+  }
+  .nw-link-secondary {
+    --_intent: var(--nw-secondary);
+  }
+  .nw-link-tertiary {
+    --_intent: var(--nw-tertiary);
+  }
+  .nw-link-neutral {
+    --_intent: var(--nw-fg);
+  }
+  .nw-link-info {
+    --_intent: var(--nw-info);
+  }
+  .nw-link-success {
+    --_intent: var(--nw-success);
+  }
+  .nw-link-warning {
+    --_intent: var(--nw-warning);
+  }
+  .nw-link-danger {
+    --_intent: var(--nw-danger);
+  }
+
+  /* Variants. subtle: muted until hovered. quiet: colored, underlined on hover only.
+     inherit: the surrounding ink, for links inside headings and labels. */
+  .nw-link-subtle {
+    --_intent: var(--nw-fg-muted);
+    text-decoration-color: transparent;
+  }
+  .nw-link-subtle:hover {
+    color: var(--nw-fg);
+    text-decoration-color: currentColor;
+  }
+  .nw-link-quiet {
+    text-decoration-color: transparent;
+  }
+  .nw-link-quiet:hover {
+    text-decoration-color: currentColor;
+  }
+  .nw-link-inherit {
+    --_intent: currentColor;
+    color: inherit;
+  }
+
+  /* Navigation link: a block in a bar or list, no underline, current page in the intent ink. */
+  .nw-link-nav {
+    display: inline-flex;
+    padding: var(--nw-space-1-5) var(--nw-space-2-5);
+    border-radius: var(--nw-radius-sm);
+    color: var(--nw-fg-muted);
+    text-decoration-line: none;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-link-nav:hover {
+    color: var(--nw-fg);
+    background-color: var(--nw-panel);
+  }
+  .nw-link-nav:is([aria-current='page'], [aria-current='true'], .nw-link-active) {
+    color: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+    background-color: color-mix(in oklab, var(--_intent) 16%, transparent);
+  }
+  .nw-link-nav.nw-link {
+    --_intent: var(--nw-primary);
+  }
+
+  /* Glow: the text blooms in its own ink on hover and focus. */
+  .nw-link-glow:is(:hover, :focus-visible) {
+    --nw-glow-color: var(--_intent);
+    text-shadow: var(--nw-glow-text);
+  }
+
+  /* An icon beside the label, sized to the text. */
+  .nw-link-icon {
+    display: inline-flex;
+    gap: var(--nw-space-1);
+    align-items: center;
+  }
+  .nw-link-icon > svg {
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  /* External link: an arrow that sits in the text flow after the label. */
+  .nw-link-external::after {
+    content: '';
+    display: inline-block;
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    margin-inline-start: 0.15em;
+    vertical-align: -0.05em;
+    background-color: currentColor;
+    opacity: 0.7;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: opacity var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-link-external:hover::after {
+    opacity: 1;
+  }
+
+  /* Sizes, for a link standing alone; an inline link inherits its paragraph. */
+  .nw-link-xs {
+    font-size: var(--nw-text-xs);
+  }
+  .nw-link-sm {
+    font-size: var(--nw-text-sm);
+  }
+  .nw-link-md {
+    font-size: var(--nw-text-base);
+  }
+  .nw-link-lg {
+    font-size: var(--nw-text-lg);
+  }
+
+  @media (forced-colors: active) {
+    .nw-link {
+      color: LinkText;
+      text-decoration-line: underline;
+    }
+    .nw-link:is([aria-disabled='true'], :disabled, .nw-link-disabled) {
+      color: GrayText;
+    }
+    .nw-link-nav:is([aria-current='page'], [aria-current='true'], .nw-link-active) {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background-color: Highlight;
+    }
+  }
 }

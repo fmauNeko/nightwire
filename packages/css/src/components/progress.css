@@ -1,2 +1,241 @@
+/* Progress: task completion toward a known total, or an indeterminate busy bar.
+
+   Native:  <progress class="nw-progress nw-progress-sm nw-progress-success" value="64" max="100">
+   Div:     <div class="nw-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0"
+                 aria-valuemax="100" style="--nw-progress: .64">
+              <div class="nw-progress-fill"></div>
+            </div>
+   Labels:  <div class="nw-progress-row"><span>Upload</span><span class="nw-progress-value">64%</span></div>
+
+   --nw-progress is a 0..1 fraction; without it the div fill is empty. Indeterminate: omit value on
+   the native element, or add .nw-progress-indeterminate / data-state="indeterminate" to the div.
+   Sizes xs..lg set the track height; intents recolor the fill; -striped, -pill, -cut and -glow are
+   opt-in. Add .nw-motion-essential to an indeterminate bar to keep its sweep under reduced motion. */
 @layer components {
+  .nw-progress {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_h: var(--nw-space-2);
+    --_radius: var(--nw-radius-xs);
+    --_track: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+    --_fill: var(--_intent);
+    --_speed: 1.4s;
+    --nw-glow-color: var(--_intent);
+
+    display: block;
+    inline-size: 100%;
+    block-size: var(--_h);
+    border: 0;
+    border-radius: var(--_radius);
+    background-color: var(--_track);
+    color: var(--_fill);
+    overflow: hidden;
+  }
+  /* Native <progress>. */
+  progress.nw-progress {
+    appearance: none;
+  }
+  progress.nw-progress::-webkit-progress-bar {
+    background-color: var(--_track);
+    border-radius: var(--_radius);
+  }
+  progress.nw-progress::-webkit-progress-value {
+    background-color: var(--_fill);
+    border-radius: var(--_radius);
+    transition: inline-size var(--nw-duration-base) var(--nw-ease-standard);
+  }
+  progress.nw-progress::-moz-progress-bar {
+    background-color: var(--_fill);
+    border-radius: var(--_radius);
+    transition: inline-size var(--nw-duration-base) var(--nw-ease-standard);
+  }
+
+  /* Div version. */
+  .nw-progress-fill {
+    inline-size: calc(var(--nw-progress, 0) * 100%);
+    block-size: 100%;
+    border-radius: var(--_radius);
+    background-color: var(--_fill);
+    transition: inline-size var(--nw-duration-base) var(--nw-ease-standard);
+  }
+
+  /* Indeterminate: a 40% fill sweeping the track. */
+  progress.nw-progress:indeterminate::-webkit-progress-value {
+    inline-size: 40%;
+    animation: nw-progress-sweep var(--_speed) var(--nw-ease-in-out) infinite;
+  }
+  progress.nw-progress:indeterminate::-moz-progress-bar {
+    inline-size: 40%;
+    animation: nw-progress-sweep var(--_speed) var(--nw-ease-in-out) infinite;
+  }
+  .nw-progress:is(.nw-progress-indeterminate, [data-state='indeterminate']) .nw-progress-fill {
+    inline-size: 40%;
+    animation: nw-progress-sweep var(--_speed) var(--nw-ease-in-out) infinite;
+  }
+  @keyframes nw-progress-sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(260%);
+    }
+  }
+
+  /* A label/value line above the track. */
+  .nw-progress-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--nw-space-1) var(--nw-space-3);
+    margin-block-end: var(--nw-space-2);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    letter-spacing: var(--nw-tracking-wide);
+    color: var(--nw-fg-muted);
+  }
+  .nw-progress-value {
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-fg);
+  }
+
+  /* Sizes ------------------------------------------------------------------------------------ */
+
+  .nw-progress-xs {
+    --_h: var(--nw-space-1);
+  }
+  .nw-progress-sm {
+    --_h: var(--nw-space-1-5);
+  }
+  .nw-progress-md {
+    --_h: var(--nw-space-2);
+  }
+  .nw-progress-lg {
+    --_h: var(--nw-space-3);
+  }
+
+  /* Intents ---------------------------------------------------------------------------------- */
+
+  .nw-progress-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-progress-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-progress-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-progress-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+  }
+  .nw-progress-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-progress-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-progress-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-progress-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  /* Variants --------------------------------------------------------------------------------- */
+
+  .nw-progress-striped::-webkit-progress-value,
+  .nw-progress-striped .nw-progress-fill,
+  .nw-progress-striped::-moz-progress-bar {
+    background-image: repeating-linear-gradient(
+      45deg,
+      color-mix(in oklab, var(--_on) 22%, transparent) 0 var(--nw-space-1),
+      transparent var(--nw-space-1) var(--nw-space-2)
+    );
+  }
+  .nw-progress-pill {
+    --_radius: var(--nw-radius-full);
+  }
+  /* Chamfered ends, sized by the track height so the cut stays proportional. */
+  .nw-progress-cut {
+    --_radius: 0;
+    clip-path: polygon(0 0, calc(100% - var(--_h)) 0, 100% 100%, var(--_h) 100%);
+  }
+  .nw-progress-cut .nw-progress-fill,
+  .nw-progress-cut::-webkit-progress-value,
+  .nw-progress-cut::-moz-progress-bar {
+    border-radius: 0;
+  }
+  .nw-progress-glow::-webkit-progress-value {
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-progress-glow::-moz-progress-bar {
+    box-shadow: var(--nw-glow-sm);
+  }
+  .nw-progress-glow .nw-progress-fill {
+    box-shadow: var(--nw-glow-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Without motion the sweep would freeze off-track; show a static busy bar instead. Add
+       .nw-motion-essential to keep the sweep itself. */
+    .nw-progress:not(.nw-motion-essential):is(
+        :indeterminate,
+        .nw-progress-indeterminate,
+        [data-state='indeterminate']
+      ),
+    .nw-progress:not(.nw-motion-essential):is(
+        :indeterminate,
+        .nw-progress-indeterminate,
+        [data-state='indeterminate']
+      )
+      .nw-progress-fill {
+      animation: none;
+    }
+    .nw-progress:not(.nw-motion-essential):is(
+        .nw-progress-indeterminate,
+        [data-state='indeterminate']
+      )
+      .nw-progress-fill {
+      inline-size: 100%;
+      opacity: 0.6;
+    }
+    progress.nw-progress:not(.nw-motion-essential):indeterminate::-webkit-progress-value {
+      inline-size: 100%;
+      opacity: 0.6;
+    }
+    progress.nw-progress:not(.nw-motion-essential):indeterminate::-moz-progress-bar {
+      inline-size: 100%;
+      opacity: 0.6;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-progress {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+    .nw-progress::-webkit-progress-value,
+    .nw-progress::-moz-progress-bar,
+    .nw-progress-fill {
+      background: Highlight;
+      box-shadow: none;
+    }
+  }
 }

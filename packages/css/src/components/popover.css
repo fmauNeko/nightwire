@@ -1,2 +1,352 @@
+/* Popover: a non-modal floating panel. Works as a native [popover] element (position it with
+   anchor positioning or JS) and as a library box with data-state="open|closed" and
+   data-side="top|right|bottom|left" (Reka, Radix).
+
+   <div class="nw-popover nw-popover-sm" data-state="open" data-side="bottom">
+     <span class="nw-popover-arrow" data-side="bottom" aria-hidden="true"></span>
+     <header class="nw-popover-header">
+       <h3 class="nw-popover-title">Title</h3>
+       <p class="nw-popover-description">...</p>
+       <button class="nw-popover-close" aria-label="Close">svg</button>
+     </header>
+     <div class="nw-popover-body">...</div>
+     <footer class="nw-popover-footer">...</footer>
+   </div>
+
+   An .nw-popover-arrow that is an element (not an svg) is drawn as a rotated square that shares
+   the panel's fill and edge; give it the popover's data-side and set its inline inset from the
+   library's arrow coordinates. Sizes xs..lg, intents color the edge, -glow and -cut are opt-in. */
 @layer components {
+  .nw-popover {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_fill: var(--nw-panel);
+    --_edge: var(--nw-line-strong);
+    --_w: 22rem;
+    --_p: var(--nw-space-5);
+    --_arrow: var(--nw-space-2);
+    --_from: translateY(var(--nw-slide-distance, 0.5rem));
+    --_in: nw-slide-in-from-bottom;
+    --_out: nw-slide-out-to-bottom;
+    --nw-glow-color: var(--_intent);
+
+    position: fixed;
+    inset: auto;
+    z-index: var(--nw-z-popover);
+    display: none;
+    flex-direction: column;
+    inline-size: min(var(--_w), calc(100dvw - 2 * var(--nw-space-4)));
+    max-block-size: var(--nw-popover-available-height, calc(100dvh - 2 * var(--nw-space-8)));
+    margin: 0;
+    padding: 0;
+    /* Visible so the arrow can sit half outside the panel; the body scrolls instead. */
+    overflow: visible;
+    border: 1px solid var(--_edge);
+    border-radius: var(--nw-radius-md);
+    font-size: var(--nw-text-sm);
+    line-height: var(--nw-leading-normal);
+    color: var(--nw-fg);
+    background-color: var(--_fill);
+    box-shadow: var(--nw-shadow-lg);
+  }
+  /* Native popover: keep the UA's placement, animate on entry. */
+  .nw-popover[popover] {
+    inset: 0;
+    margin: auto;
+    block-size: fit-content;
+    opacity: 0;
+    transform: var(--_from);
+    transition:
+      opacity var(--nw-duration-base) var(--nw-ease-out),
+      transform var(--nw-duration-base) var(--nw-ease-out),
+      overlay var(--nw-duration-base) allow-discrete,
+      display var(--nw-duration-base) allow-discrete;
+  }
+  /* Display only while open: setting it on [popover] itself would beat the UA's closed-state
+     display:none and leave the panel on screen. */
+  .nw-popover[popover]:popover-open {
+    display: flex;
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .nw-popover[popover]:popover-open {
+      opacity: 0;
+      transform: var(--_from);
+    }
+  }
+  .nw-popover[popover]::backdrop {
+    background: transparent;
+  }
+
+  /* Library-driven: mounted while open, animated out by the presence wrapper. */
+  .nw-popover[data-state] {
+    display: flex;
+  }
+  .nw-popover[data-state='open'] {
+    animation: var(--_in) var(--nw-duration-base) var(--nw-ease-out) both;
+  }
+  .nw-popover[data-state='closed'] {
+    animation: var(--_out) var(--nw-duration-fast) var(--nw-ease-in) both;
+  }
+  .nw-popover[data-side='top'] {
+    --_in: nw-slide-in-from-top;
+    --_out: nw-slide-out-to-top;
+  }
+  .nw-popover[data-side='left'] {
+    --_in: nw-slide-in-from-left;
+    --_out: nw-slide-out-to-left;
+  }
+  .nw-popover[data-side='right'] {
+    --_in: nw-slide-in-from-right;
+    --_out: nw-slide-out-to-right;
+  }
+
+  /* Parts ------------------------------------------------------------------------------------ */
+
+  .nw-popover-header {
+    position: relative;
+    display: grid;
+    gap: var(--nw-space-1);
+    padding: var(--_p) var(--_p) var(--nw-space-3);
+    padding-inline-end: calc(var(--_p) + var(--nw-control-sm));
+    border-block-end: 1px solid var(--nw-line);
+  }
+  .nw-popover-title {
+    font-family: var(--nw-font-display);
+    font-size: var(--nw-text-base);
+    font-weight: 600;
+    line-height: var(--nw-leading-snug);
+    letter-spacing: var(--nw-tracking-tight);
+    text-wrap: balance;
+    color: var(--nw-fg);
+  }
+  .nw-popover-description {
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-muted);
+  }
+  .nw-popover-body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    padding: var(--_p);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .nw-popover-body > :first-child {
+    margin-block-start: 0;
+  }
+  .nw-popover-body > :last-child {
+    margin-block-end: 0;
+  }
+  .nw-popover-header + .nw-popover-body {
+    padding-block-start: var(--nw-space-3);
+  }
+  .nw-popover-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--nw-space-2);
+    padding: var(--nw-space-3) var(--_p) var(--_p);
+    border-block-start: 1px solid var(--nw-line);
+  }
+  .nw-popover-close {
+    position: absolute;
+    inset-block-start: var(--nw-space-2);
+    inset-inline-end: var(--nw-space-2);
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--nw-control-sm);
+    block-size: var(--nw-control-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--nw-radius-sm);
+    color: var(--nw-fg-subtle);
+    background: none;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-popover-close > svg {
+    inline-size: var(--nw-space-4);
+    block-size: var(--nw-space-4);
+  }
+  .nw-popover-close:hover {
+    color: var(--nw-fg);
+    background-color: var(--nw-panel-hover);
+  }
+  .nw-popover-close:active {
+    background-color: var(--nw-panel-active);
+  }
+  .nw-popover-close:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: 0;
+  }
+
+  /* A div or span arrow; an svg arrow is left to the library. */
+  .nw-popover-arrow:not(svg) {
+    position: absolute;
+    z-index: -1;
+    inline-size: var(--_arrow);
+    block-size: var(--_arrow);
+    border: 1px solid var(--_edge);
+    border-width: 1px 0 0 1px;
+    background-color: var(--_fill);
+    transform: rotate(45deg);
+  }
+  .nw-popover-arrow:not(svg)[data-side='bottom'] {
+    inset-block-start: calc(var(--_arrow) / -2);
+    inset-inline-start: var(--_arrow-left, calc(50% - var(--_arrow) / 2));
+  }
+  .nw-popover-arrow:not(svg)[data-side='top'] {
+    inset-block-end: calc(var(--_arrow) / -2);
+    inset-inline-start: var(--_arrow-left, calc(50% - var(--_arrow) / 2));
+    border-width: 0 1px 1px 0;
+  }
+  .nw-popover-arrow:not(svg)[data-side='left'] {
+    inset-inline-end: calc(var(--_arrow) / -2);
+    inset-block-start: var(--_arrow-top, calc(50% - var(--_arrow) / 2));
+    border-width: 1px 1px 0 0;
+  }
+  .nw-popover-arrow:not(svg)[data-side='right'] {
+    inset-inline-start: calc(var(--_arrow) / -2);
+    inset-block-start: var(--_arrow-top, calc(50% - var(--_arrow) / 2));
+    border-width: 0 0 1px 1px;
+  }
+
+  /* Sizes ------------------------------------------------------------------------------------ */
+
+  .nw-popover-xs {
+    --_w: 16rem;
+    --_p: var(--nw-space-3);
+  }
+  .nw-popover-sm {
+    --_w: 20rem;
+    --_p: var(--nw-space-4);
+  }
+  .nw-popover-md {
+    --_w: 22rem;
+    --_p: var(--nw-space-5);
+  }
+  .nw-popover-lg {
+    --_w: 30rem;
+    --_p: var(--nw-space-6);
+  }
+
+  /* Intents ---------------------------------------------------------------------------------- */
+
+  .nw-popover-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_edge: color-mix(in oklab, var(--_intent) 55%, var(--nw-line-strong));
+  }
+  .nw-popover-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+    --_edge: color-mix(in oklab, var(--_intent) 55%, var(--nw-line-strong));
+  }
+  .nw-popover-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+    --_edge: color-mix(in oklab, var(--_intent) 55%, var(--nw-line-strong));
+  }
+  .nw-popover-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+    --_edge: var(--nw-line-strong);
+  }
+  .nw-popover-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+    --_edge: color-mix(in oklab, var(--_intent) 55%, var(--nw-line-strong));
+  }
+  .nw-popover-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+    --_edge: color-mix(in oklab, var(--_intent) 55%, var(--nw-line-strong));
+  }
+  .nw-popover-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+    --_edge: color-mix(in oklab, var(--_intent) 55%, var(--nw-line-strong));
+  }
+  .nw-popover-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+    --_edge: color-mix(in oklab, var(--_intent) 55%, var(--nw-line-strong));
+  }
+
+  /* Variants --------------------------------------------------------------------------------- */
+
+  .nw-popover-wire {
+    --_edge: var(--nw-gradient-wire);
+    border-color: transparent;
+    background:
+      linear-gradient(var(--_fill), var(--_fill)) padding-box,
+      var(--_edge) border-box;
+  }
+  .nw-popover-glow {
+    box-shadow: var(--nw-shadow-lg), var(--nw-glow-md);
+  }
+  .nw-popover-cut {
+    --nw-fill: var(--_fill);
+    --nw-cut: var(--nw-space-3);
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    background: var(--nw-cut-surface);
+  }
+  .nw-popover-cut::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--_edge);
+    clip-path: var(--nw-cut-ring);
+  }
+  .nw-popover-cut.nw-popover-glow {
+    box-shadow: none;
+    filter: var(--nw-glow-drop-md);
+  }
+
+  @media (max-width: 40rem) {
+    .nw-popover {
+      --_w: 24rem;
+      --_p: var(--nw-space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nw-popover {
+      --_from: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-popover,
+    .nw-popover-arrow:not(svg) {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      box-shadow: none;
+    }
+    .nw-popover-cut::before {
+      display: none;
+    }
+    .nw-popover-header,
+    .nw-popover-footer {
+      border-color: CanvasText;
+    }
+  }
 }

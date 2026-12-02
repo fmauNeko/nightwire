@@ -1,2 +1,280 @@
+/* Accordion: disclosure rows, on native <details> or on library markup with aria-expanded and
+   data-state.
+
+   Native:
+   <div class="nw-accordion">
+     <details class="nw-accordion-item" open>
+       <summary>Title <span class="nw-accordion-meta">optional meta</span></summary>
+       <div class="nw-accordion-content">...</div>
+     </details>
+   </div>
+   Library:
+   <div class="nw-accordion">
+     <div class="nw-accordion-item" data-state="open">
+       <button class="nw-accordion-trigger" aria-expanded="true" aria-controls="panel">
+         <span class="nw-accordion-icon" aria-hidden="true">svg</span> Title
+       </button>
+       <div class="nw-accordion-content" id="panel" data-state="open">...</div>
+     </div>
+   </div>
+
+   The chevron is drawn in the trigger's ::after and turns when the row opens; the open title and
+   icon take the intent ink. Variants: -boxed puts every item in its own panel, -ghost removes the
+   rules and side padding. Sizes sm..lg. Disable a row with the trigger's disabled attribute,
+   aria-disabled="true", or inert on a details element. */
 @layer components {
+  .nw-accordion {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+    --_px: var(--nw-space-4);
+    --_py: var(--nw-space-4);
+    --_fs: var(--nw-text-base);
+
+    display: grid;
+    inline-size: 100%;
+    color: var(--nw-fg);
+  }
+  .nw-accordion-item {
+    border-block-end: 1px solid var(--nw-line);
+    min-inline-size: 0;
+  }
+  .nw-accordion-trigger,
+  .nw-accordion summary {
+    display: flex;
+    align-items: center;
+    gap: var(--nw-space-3);
+    inline-size: 100%;
+    padding: var(--_py) var(--_px);
+    border: 0;
+    font-family: var(--nw-font-display);
+    font-size: var(--_fs);
+    font-weight: 600;
+    line-height: var(--nw-leading-snug);
+    letter-spacing: var(--nw-tracking-tight);
+    text-align: start;
+    color: var(--nw-fg);
+    background: none;
+    cursor: pointer;
+    list-style: none;
+    transition:
+      color var(--nw-duration-fast) var(--nw-ease-standard),
+      background-color var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+  .nw-accordion summary::marker {
+    content: '';
+  }
+  .nw-accordion-trigger::after,
+  .nw-accordion summary::after {
+    content: '';
+    flex: none;
+    inline-size: var(--nw-space-4);
+    block-size: var(--nw-space-4);
+    margin-inline-start: auto;
+    background-color: currentColor;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    transition: transform var(--nw-duration-fast) var(--nw-ease-standard);
+  }
+  .nw-accordion-trigger:has(.nw-accordion-meta)::after,
+  .nw-accordion summary:has(.nw-accordion-meta)::after {
+    margin-inline-start: var(--nw-space-2);
+  }
+  .nw-accordion-trigger:hover,
+  .nw-accordion summary:hover {
+    background-color: color-mix(in oklab, var(--nw-fg) 4%, transparent);
+  }
+  .nw-accordion-trigger:focus-visible,
+  .nw-accordion summary:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: calc(-1 * var(--nw-ring-width));
+  }
+
+  /* Open rows */
+  .nw-accordion details[open] > summary,
+  .nw-accordion-trigger[aria-expanded='true'],
+  .nw-accordion-item[data-state='open'] > .nw-accordion-trigger {
+    color: color-mix(in oklab, var(--_intent) var(--nw-soft-ink), var(--nw-fg));
+  }
+  .nw-accordion details[open] > summary::after,
+  .nw-accordion-trigger[aria-expanded='true']::after,
+  .nw-accordion-item[data-state='open'] > .nw-accordion-trigger::after {
+    transform: rotate(180deg);
+  }
+  .nw-accordion-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--nw-space-5);
+    block-size: var(--nw-space-5);
+    color: var(--nw-fg-subtle);
+  }
+  .nw-accordion-icon > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .nw-accordion details[open] > summary .nw-accordion-icon,
+  .nw-accordion-trigger[aria-expanded='true'] .nw-accordion-icon {
+    color: var(--_intent);
+  }
+  .nw-accordion-meta {
+    margin-inline-start: auto;
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    font-weight: 400;
+    letter-spacing: var(--nw-tracking-wide);
+    color: var(--nw-fg-subtle);
+    white-space: nowrap;
+  }
+
+  .nw-accordion-content {
+    padding: 0 var(--_px) var(--_py);
+    font-size: var(--nw-text-sm);
+    line-height: var(--nw-leading-relaxed);
+    color: var(--nw-fg-muted);
+  }
+  .nw-accordion-content > :first-child {
+    margin-block-start: 0;
+  }
+  .nw-accordion-content > :last-child {
+    margin-block-end: 0;
+  }
+  .nw-accordion-content[data-state='open'] {
+    animation: nw-accordion-in var(--nw-duration-base) var(--nw-ease-out) both;
+  }
+  .nw-accordion-content[data-state='closed'] {
+    animation: nw-accordion-out var(--nw-duration-fast) var(--nw-ease-in) both;
+  }
+
+  /* Disabled rows */
+  .nw-accordion-trigger:disabled,
+  .nw-accordion-trigger[aria-disabled='true'],
+  .nw-accordion summary[aria-disabled='true'],
+  .nw-accordion details[inert] > summary {
+    color: var(--nw-fg-disabled);
+    background: none;
+    cursor: not-allowed;
+  }
+
+  /* Variants --------------------------------------------------------------------------------- */
+
+  .nw-accordion-boxed {
+    gap: var(--nw-space-2);
+  }
+  .nw-accordion-boxed .nw-accordion-item {
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-md);
+    background-color: var(--nw-panel);
+    overflow: clip;
+  }
+  .nw-accordion-boxed .nw-accordion-item:is([open], [data-state='open']) {
+    border-color: color-mix(in oklab, var(--_intent) 45%, var(--nw-line));
+  }
+  .nw-accordion-ghost .nw-accordion-item {
+    border-block-end: 0;
+  }
+  .nw-accordion-ghost .nw-accordion-trigger,
+  .nw-accordion-ghost summary {
+    padding-inline: 0;
+  }
+  .nw-accordion-ghost .nw-accordion-content {
+    padding-inline: 0;
+  }
+  .nw-accordion .nw-accordion {
+    margin-block-start: var(--nw-space-2);
+  }
+
+  /* Sizes ------------------------------------------------------------------------------------ */
+
+  .nw-accordion-sm {
+    --_px: var(--nw-space-3);
+    --_py: var(--nw-space-3);
+    --_fs: var(--nw-text-sm);
+  }
+  .nw-accordion-md {
+    --_px: var(--nw-space-4);
+    --_py: var(--nw-space-4);
+    --_fs: var(--nw-text-base);
+  }
+  .nw-accordion-lg {
+    --_px: var(--nw-space-5);
+    --_py: var(--nw-space-5);
+    --_fs: var(--nw-text-lg);
+  }
+
+  /* Intents ---------------------------------------------------------------------------------- */
+
+  .nw-accordion-primary {
+    --_intent: var(--nw-primary);
+    --_on: var(--nw-on-primary);
+    --_soft: var(--nw-primary-soft);
+  }
+  .nw-accordion-secondary {
+    --_intent: var(--nw-secondary);
+    --_on: var(--nw-on-secondary);
+    --_soft: var(--nw-secondary-soft);
+  }
+  .nw-accordion-tertiary {
+    --_intent: var(--nw-tertiary);
+    --_on: var(--nw-on-tertiary);
+    --_soft: var(--nw-tertiary-soft);
+  }
+  .nw-accordion-neutral {
+    --_intent: var(--nw-fg-muted);
+    --_on: var(--nw-canvas);
+    --_soft: color-mix(in oklab, var(--nw-fg) 10%, transparent);
+  }
+  .nw-accordion-info {
+    --_intent: var(--nw-info);
+    --_on: var(--nw-on-info);
+    --_soft: var(--nw-info-soft);
+  }
+  .nw-accordion-success {
+    --_intent: var(--nw-success);
+    --_on: var(--nw-on-success);
+    --_soft: var(--nw-success-soft);
+  }
+  .nw-accordion-warning {
+    --_intent: var(--nw-warning);
+    --_on: var(--nw-on-warning);
+    --_soft: var(--nw-warning-soft);
+  }
+  .nw-accordion-danger {
+    --_intent: var(--nw-danger);
+    --_on: var(--nw-on-danger);
+    --_soft: var(--nw-danger-soft);
+  }
+
+  @keyframes nw-accordion-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--nw-space-1)));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes nw-accordion-out {
+    to {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--nw-space-1)));
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nw-accordion-item,
+    .nw-accordion-boxed .nw-accordion-item {
+      border-color: CanvasText;
+      background: Canvas;
+    }
+    .nw-accordion details[open] > summary,
+    .nw-accordion-trigger[aria-expanded='true'] {
+      color: CanvasText;
+    }
+  }
 }

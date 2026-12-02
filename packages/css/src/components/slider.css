@@ -1,2 +1,201 @@
+/* Slider: a native <input type='range'>, so keyboard, touch and assistive technology keep working.
+   The track fills up to the thumb in the intent color. WebKit and Blink have no progress
+   pseudo-element, so the fill position is an input: --_slider-value, a percentage, updated on
+   input. Firefox also paints its native ::-moz-range-progress under it.
+     <input class="nw-slider" type="range" min="0" max="100" value="40"
+            style="--_slider-value: 40%"
+            oninput="this.style.setProperty('--_slider-value', this.value + '%')" />
+   Without the variable the track still works and the thumb still shows the value; only the fill
+   is missing. The component owns no JavaScript.
+   The focus ring is on the whole control: an outline survives forced colors, a thumb shadow would
+   not. The hit area is the control's height, at least 24px even at the smallest size. */
 @layer components {
+  .nw-slider {
+    --_intent: var(--nw-primary);
+    --_track: var(--nw-space-1);
+    --_thumb: var(--nw-space-4);
+    --_h: max(var(--nw-space-6), var(--_thumb));
+    --_fill: var(--nw-panel-active);
+    --_value: var(--_slider-value, 0%);
+
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--_h);
+    margin: 0;
+    padding: 0;
+    border-radius: var(--nw-radius-full);
+    background: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nw-slider::-webkit-slider-runnable-track {
+    box-sizing: border-box;
+    block-size: var(--_track);
+    border: 0;
+    border-radius: var(--nw-radius-full);
+    /* Two hard stops at the thumb, so the fill needs no second element. */
+    background-image: linear-gradient(
+      to right,
+      var(--_intent) var(--_value),
+      var(--_fill) var(--_value)
+    );
+  }
+  .nw-slider::-moz-range-track {
+    box-sizing: border-box;
+    block-size: var(--_track);
+    border: 0;
+    border-radius: var(--nw-radius-full);
+    background-color: var(--_fill);
+  }
+  .nw-slider::-moz-range-progress {
+    block-size: var(--_track);
+    border-radius: var(--nw-radius-full);
+    background-color: var(--_intent);
+  }
+  .nw-slider::-webkit-slider-thumb {
+    box-sizing: border-box;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    margin-block-start: calc((var(--_track) - var(--_thumb)) / 2);
+    border: 2px solid var(--nw-canvas);
+    border-radius: var(--nw-radius-full);
+    background-color: var(--_intent);
+    box-shadow: var(--nw-glow-sm);
+    appearance: none;
+    transition:
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard),
+      scale var(--nw-duration-fast) var(--nw-ease-out);
+  }
+  .nw-slider::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    border: 2px solid var(--nw-canvas);
+    border-radius: var(--nw-radius-full);
+    background-color: var(--_intent);
+    box-shadow: var(--nw-glow-sm);
+    transition:
+      box-shadow var(--nw-duration-fast) var(--nw-ease-standard),
+      scale var(--nw-duration-fast) var(--nw-ease-out);
+  }
+  .nw-slider:hover::-webkit-slider-thumb {
+    box-shadow: var(--nw-glow-md);
+  }
+  .nw-slider:hover::-moz-range-thumb {
+    box-shadow: var(--nw-glow-md);
+  }
+  .nw-slider:active::-webkit-slider-thumb {
+    scale: 1.15;
+  }
+  .nw-slider:active::-moz-range-thumb {
+    scale: 1.15;
+  }
+  .nw-slider:focus-visible {
+    outline: var(--nw-ring-width) solid var(--nw-ring);
+    outline-offset: var(--nw-ring-offset);
+  }
+  .nw-slider:disabled {
+    cursor: not-allowed;
+  }
+  .nw-slider:disabled::-webkit-slider-runnable-track {
+    background-image: none;
+    background-color: var(--nw-panel-hover);
+  }
+  .nw-slider:disabled::-moz-range-track {
+    background-color: var(--nw-panel-hover);
+  }
+  .nw-slider:disabled::-moz-range-progress {
+    background-color: var(--nw-fg-disabled);
+  }
+  .nw-slider:disabled::-webkit-slider-thumb {
+    background-color: var(--nw-fg-disabled);
+    border-color: var(--nw-canvas);
+    box-shadow: none;
+    scale: 1;
+  }
+  .nw-slider:disabled::-moz-range-thumb {
+    background-color: var(--nw-fg-disabled);
+    border-color: var(--nw-canvas);
+    box-shadow: none;
+    scale: 1;
+  }
+
+  /* Intents -------------------------------------------------------------------------------- */
+  .nw-slider-primary {
+    --_intent: var(--nw-primary);
+  }
+  .nw-slider-secondary {
+    --_intent: var(--nw-secondary);
+  }
+  .nw-slider-tertiary {
+    --_intent: var(--nw-tertiary);
+  }
+  .nw-slider-neutral {
+    --_intent: var(--nw-fg-muted);
+  }
+  .nw-slider-info {
+    --_intent: var(--nw-info);
+  }
+  .nw-slider-success {
+    --_intent: var(--nw-success);
+  }
+  .nw-slider-warning {
+    --_intent: var(--nw-warning);
+  }
+  .nw-slider-danger {
+    --_intent: var(--nw-danger);
+  }
+
+  /* Sizes ---------------------------------------------------------------------------------- */
+  .nw-slider-sm {
+    --_track: var(--nw-space-1);
+    --_thumb: calc(var(--nw-space-4) - var(--nw-space-0-5));
+  }
+  .nw-slider-md {
+    --_track: var(--nw-space-1-5);
+    --_thumb: var(--nw-space-4);
+  }
+  .nw-slider-lg {
+    --_track: var(--nw-space-2);
+    --_thumb: var(--nw-space-5);
+  }
+  /* A vertical control is still the same input; the author supplies the height. */
+  .nw-slider-vertical {
+    inline-size: var(--_h);
+    block-size: 100%;
+    min-block-size: var(--nw-space-24);
+    writing-mode: vertical-lr;
+    direction: rtl;
+  }
+
+  @media (forced-colors: active) {
+    .nw-slider::-webkit-slider-runnable-track {
+      background: ButtonFace;
+      border: 1px solid ButtonText;
+    }
+    .nw-slider::-moz-range-track {
+      background: ButtonFace;
+      border: 1px solid ButtonText;
+    }
+    .nw-slider::-moz-range-progress {
+      background: Highlight;
+    }
+    .nw-slider::-webkit-slider-thumb {
+      background: ButtonText;
+      border-color: Canvas;
+      box-shadow: none;
+    }
+    .nw-slider::-moz-range-thumb {
+      background: ButtonText;
+      border-color: Canvas;
+      box-shadow: none;
+    }
+    .nw-slider:disabled::-webkit-slider-thumb,
+    .nw-slider:disabled::-moz-range-thumb {
+      background: GrayText;
+    }
+  }
 }
