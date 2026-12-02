@@ -2,7 +2,14 @@ import { extendTailwindMerge, fromTheme } from 'tailwind-merge'
 import type { ConfigExtension, DefaultClassGroupIds, DefaultThemeGroupIds } from 'tailwind-merge'
 
 export type NightwireClassGroupIds =
-  'nw-cut' | 'nw-wire' | 'nw-grid' | 'nw-glow-color' | 'nw-scanlines' | 'nw-glitch'
+  | 'nw-cut'
+  | 'nw-wire'
+  | 'nw-grid'
+  | 'nw-glow-color'
+  | 'nw-scanlines'
+  | 'nw-glitch'
+  | 'nw-glass'
+  | 'nw-text-wire'
 export type ClassDictionary = { readonly [className: string]: unknown }
 export type ClassValue =
   string | number | bigint | boolean | null | undefined | ClassDictionary | readonly ClassValue[]
@@ -84,17 +91,22 @@ export const twMergeConfig: TwMergeConfig = {
     classGroups: {
       shadow: ['glow-sm', 'glow-md', 'glow-lg', 'wire-glow'],
       'text-shadow': ['text-glow'],
-      'nw-glow-color': [{ glow: [fromTheme('color')] }],
+      'nw-glow-color': [{ glow: [fromTheme('color')], 'text-glow': [fromTheme('color')] }],
+      'bg-image': ['bg-wire'],
       'nw-cut': ['cut'],
       'nw-wire': ['wire'],
       'nw-grid': ['grid-bg'],
       'nw-scanlines': ['scanlines'],
       'nw-glitch': ['glitch'],
+      'nw-glass': ['glass'],
+      'nw-text-wire': ['text-wire'],
     },
     conflictingClassGroups: {
       'nw-cut': [...roundedGroups, ...borderWidthGroups, 'bg-color', 'nw-grid'],
       'nw-wire': [...borderColorGroups, 'nw-grid'],
       'nw-grid': ['nw-cut', 'nw-wire'],
+      'nw-glass': ['bg-color', 'backdrop-blur'],
+      'nw-text-wire': ['bg-image', 'text-color', 'bg-clip', 'nw-grid'],
       'bg-image': ['nw-grid'],
       'bg-size': ['nw-grid'],
     },

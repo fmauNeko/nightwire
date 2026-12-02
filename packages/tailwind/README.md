@@ -97,17 +97,24 @@ These are attribute variants: set `data-flavor` explicitly. Like Tailwind's ance
 
 ## Motif utilities
 
-| Utility                         | Effect                                                                               |
-| ------------------------------- | ------------------------------------------------------------------------------------ |
-| `cut`                           | Chamfered top-right and bottom-left corners, with a 1px edge drawn by `::before`     |
-| `wire`                          | 1px primary-to-secondary gradient edge                                               |
-| `wire-glow`                     | Wire-colored bloom; becomes a drop-shadow on `cut`                                   |
-| `glow-sm`, `glow-md`, `glow-lg` | Neon box shadow; becomes a drop-shadow on `cut`                                      |
-| `glow-<color>`                  | Sets `--nw-glow-color` from any theme color, such as `glow-danger` or `glow-nw-flux` |
-| `text-glow`                     | Text shadow from `--nw-glow-text`                                                    |
-| `scanlines`                     | Pointer-transparent scanline overlay using `::after`                                 |
-| `grid-bg`                       | Circuit grid and nodes from `--nw-grid-size` and `--nw-grid-line`                    |
-| `glitch`                        | One glitch burst on hover/focus, disabled for reduced motion                         |
+| Utility                             | Effect                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| `cut`                               | Chamfered top-right and bottom-left corners, with a 1px edge drawn by `::before` |
+| `wire`                              | 1px primary-to-secondary gradient edge                                           |
+| `wire-glow`                         | Wire-colored bloom; becomes a drop-shadow on `cut`                               |
+| `bg-wire`                           | Primary-to-secondary gradient from `--nw-gradient-wire`                          |
+| `text-wire`                         | Same gradient clipped to the text; solid system text in forced colors            |
+| `glass`                             | Translucent `--nw-glass` surface with `--nw-blur-md` backdrop blur               |
+| `glow-sm`, `glow-md`, `glow-lg`     | Neon box shadow; becomes a drop-shadow on `cut`                                  |
+| `glow-<color>`, `text-glow-<color>` | Set the shared `--nw-glow-color` from a theme color                              |
+| `text-glow`                         | Text shadow from `--nw-glow-text`                                                |
+| `scanlines`                         | Pointer-transparent scanline overlay using `::after`                             |
+| `grid-bg`                           | Circuit grid and nodes from `--nw-grid-size` and `--nw-grid-line`                |
+| `glitch`                            | One glitch burst on hover/focus, disabled for reduced motion                     |
+
+Color utilities select the glow color rather than drawing a shadow by themselves. Pair `glow-sm` with `glow-danger` for a box glow, or `text-glow` with `text-glow-nw-flux` for a text glow. Both color prefixes accept all semantic keys, prefixed palette keys and Tailwind's retained defaults. Short raw aliases also work (`glow-flux`, `text-glow-flux`) without defining ordinary color utilities like `bg-flux`. Box and text glows on the same element share a color; use nested elements for separate colors.
+
+Use `bg-wire` for a fill rather than an edge. `bg-wire`, `text-wire`, `grid-bg`, `cut` and `wire` paint the background; use separate elements to layer them. `glass` tints and blurs an existing backdrop, so its appearance depends on what's behind it. Check contrast against the rendered surface, particularly when using `text-wire` with a custom accent.
 
 Paint cut and wire surfaces through their inputs rather than ordinary background and border utilities:
 
@@ -121,7 +128,14 @@ Paint cut and wire surfaces through their inputs rather than ordinary background
 
 ## Animations
 
-`animate-spin`, `animate-pulse`, `animate-glow-pulse`, `animate-shimmer` and `animate-glitch` use the Nightwire keyframes. Entrances and exits are available as `animate-fade-in`, `animate-fade-out`, `animate-zoom-in`, `animate-zoom-out`, `animate-slide-in-from-{top,bottom,left,right}` and `animate-slide-out-to-{top,bottom,left,right}`. Their timing uses the Nightwire duration and easing tokens. The imported base collapses decorative motion under `prefers-reduced-motion: reduce`.
+Every shared Nightwire keyframe is available through `animate-*`:
+
+- `animate-spin`, `animate-pulse`, `animate-glow-pulse` and `animate-shimmer` loop. Shimmer expects a background sized to `200%` width, for example `bg-wire bg-size-[200%_100%]`.
+- `animate-glitch` runs a single stepped burst.
+- `animate-fade-in`, `animate-fade-out`, `animate-zoom-in` and `animate-zoom-out` use Nightwire entrance/exit timing.
+- `animate-slide-in-from-{top,bottom,left,right}` and `animate-slide-out-to-{top,bottom,left,right}` also take `--nw-slide-distance` (default `0.5rem`).
+
+The imported base collapses decorative animations, including variant forms, to one near-instant iteration under `prefers-reduced-motion: reduce`. Use `nw-motion-essential` only if motion is needed to convey the state.
 
 ## Class merging
 
@@ -129,12 +143,14 @@ Paint cut and wire surfaces through their inputs rather than ordinary background
 import { cn, twMergeConfig } from '@nightwire/tailwind/merge'
 
 cn('glow-sm glow-primary', 'glow-lg') // 'glow-primary glow-lg'
+cn('glow-sm glow-primary text-glow', 'text-glow-nw-flux') // 'glow-sm text-glow text-glow-nw-flux'
+cn('bg-none bg-wire glass') // 'bg-wire glass'
 cn('text-sm text-fg') // 'text-sm text-fg'
 cn('bg-canvas', { 'bg-panel': true }, [false, 'p-4']) // 'bg-panel p-4'
 cn('rounded-lg border bg-panel cut') // 'cut'
 ```
 
-`cn()` accepts strings, numbers/bigints, booleans, null/undefined, nested readonly arrays and objects with truthy values. It uses no clsx dependency. Glow sizes share the box-shadow group, glow colors have their own group, and text glow belongs to text-shadow. Nightwire text sizes, colors and radii merge with Tailwind's standard groups; custom easings and animations extend their theme scales. Cut, wire and grid deduplicate and remove classes whose paint they replace.
+`cn()` accepts strings, numbers/bigints, booleans, null/undefined, nested readonly arrays and objects with truthy values. It uses no clsx dependency. Glow sizes share the box-shadow group and `text-glow` belongs to text-shadow; the two glow color prefixes share a separate group, so the last color wins. `bg-wire` belongs to background-image, and it can coexist with a background color. `glass` replaces preceding background colors and backdrop blurs. `text-wire` replaces preceding text colors, background images, and background clips. A later override of one constituent keeps the remaining parts of either composite intact. Nightwire text sizes, colors and radii merge with Tailwind's standard groups; custom easings and animations extend their theme scales. Cut, wire and grid deduplicate and remove classes whose paint they replace.
 
 Reuse the configuration with another merger:
 
@@ -160,7 +176,7 @@ export const tv = createTV({ twMergeConfig })
 pnpm --filter @nightwire/tailwind demo
 ```
 
-This runs `tailwindcss -i demo/input.css -o demo/output.css`, copies the local fonts and leaves a static relay dashboard in `demo/index.html`. Open that file directly; no server is required. The flavor radiogroup supports arrow keys, and flavor/accent choices persist in local storage under the same keys as the CSS demo.
+This runs `tailwindcss -i demo/input.css -o demo/output.css`, copies the local fonts and leaves a static relay dashboard in `demo/index.html`. Open that file directly; no server is required. The heading shows wire text; the capacity meter shows wire fill and an entrance animation; the load panel shows glass, and the wordmark shows palette-colored text glow. The flavor radiogroup supports arrow keys, and flavor/accent choices persist in local storage under the same keys as the CSS demo.
 
 ## Verification
 

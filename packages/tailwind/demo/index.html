@@ -24,7 +24,7 @@
       >
         <a
           href="./index.html"
-          class="glitch text-glow font-display text-lg font-bold tracking-wider text-fg no-underline"
+          class="glitch text-glow text-glow-nw-synth font-display text-lg font-bold tracking-wider text-fg no-underline"
           aria-label="Nightwire Tailwind demo"
           >NIGHT<span class="text-secondary">/</span>WIRE</a
         >
@@ -102,7 +102,10 @@
 
     <main id="main" class="mx-auto grid w-full max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:px-8">
       <section aria-labelledby="page-title">
-        <h1 id="page-title" class="font-display text-3xl font-bold tracking-tighter sm:text-4xl">
+        <h1
+          id="page-title"
+          class="text-wire w-fit font-display text-3xl font-bold tracking-tighter sm:text-4xl"
+        >
           Relay operations
         </h1>
         <p class="mt-2 max-w-prose text-fg-muted">
@@ -231,7 +234,7 @@
 
         <section
           aria-labelledby="capacity-title"
-          class="rounded-lg border border-line bg-panel p-5 shadow-md"
+          class="glass rounded-lg border border-line p-5 shadow-md"
         >
           <h2 id="capacity-title" class="font-display text-xl font-semibold">Circuit load</h2>
           <p class="mt-5 font-display text-3xl font-bold tabular-nums">
@@ -245,7 +248,9 @@
             aria-valuenow="69"
             class="mt-4 h-2 overflow-hidden rounded-full bg-canvas-sunken"
           >
-            <div class="glow-sm h-full w-[69%] rounded-full bg-primary"></div>
+            <div
+              class="glow-sm glow-secondary bg-wire h-full w-[69%] animate-fade-in rounded-full"
+            ></div>
           </div>
           <p class="mt-3 text-sm text-fg-muted">69% of 18 Tb/s provisioned</p>
           <dl class="mt-6 grid gap-3 border-t border-line pt-5 text-sm">

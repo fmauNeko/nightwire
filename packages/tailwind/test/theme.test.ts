@@ -8,22 +8,37 @@ function declarations(css: string) {
   return new Set(css.match(/--nw-[\w-]+(?=\s*:)/g) ?? [])
 }
 
+const semanticColors = [...declarations(cssSourceFile('semantic.css'))]
+  .filter((token) => token !== '--nw-soft-ink')
+  .map((token) => token.slice(5))
+const paletteColors = [
+  ...new Set([...tokens.matchAll(/--nw-([a-z0-9]+)-rgb:/g)].map(([, color]) => color)),
+]
+const glowColors = [
+  ...semanticColors.map((color) => [color, color] as const),
+  ...paletteColors.flatMap(
+    (color) =>
+      [
+        [`nw-${color}`, color],
+        [color, color],
+      ] as const,
+  ),
+]
+const sharedKeyframes = [...cssSourceFile('motion.css').matchAll(/@keyframes (nw-[\w-]+)/g)].map(
+  ([, name]) => name!,
+)
+
 describe('token coverage', () => {
   test('every semantic color has a same-named theme color', () => {
-    const semantic = declarations(cssSourceFile('semantic.css'))
-    semantic.delete('--nw-soft-ink')
-    expect(semantic.size).toBe(41)
-    for (const token of semantic) {
-      expect(theme, token).toContain(`--color-${token.slice(5)}: var(${token});`)
+    expect(semanticColors).toHaveLength(41)
+    for (const color of semanticColors) {
+      expect(theme, color).toContain(`--color-${color}: var(--nw-${color});`)
     }
   })
 
   test('all 24 palette colors use collision-safe nw-prefixed keys', () => {
-    const colors = [
-      ...new Set([...tokens.matchAll(/--nw-([a-z0-9]+)-rgb:/g)].map((match) => match[1])),
-    ]
-    expect(colors).toHaveLength(24)
-    for (const color of colors) {
+    expect(paletteColors).toHaveLength(24)
+    for (const color of paletteColors) {
       expect(theme).toContain(`--color-nw-${color}: var(--nw-${color});`)
     }
   })
@@ -38,11 +53,9 @@ describe('token coverage', () => {
     }
   })
 
-  test('every theme animation has a keyframe in the imported base', () => {
-    const base = cssFile('base.css')
-    for (const [, name] of theme.matchAll(/--animate-[\w-]+: (nw-[\w-]+)/g)) {
-      expect(base).toContain(`@keyframes ${name}`)
-    }
+  test('theme animations map exactly to the shared keyframes', () => {
+    const mapped = [...theme.matchAll(/--animate-[\w-]+: (nw-[\w-]+)/g)].map(([, name]) => name)
+    expect(mapped.sort()).toEqual([...sharedKeyframes].sort())
   })
 })
 
@@ -69,8 +82,8 @@ describe('compiled utilities', () => {
       'blur-md',
       'ease-back',
       'transition-colors',
-      'animate-fade-in',
-      'animate-spin',
+      ...sharedKeyframes.map((name) => `animate-${name.slice(3)}`),
+      'hover:animate-glow-pulse',
       'lumen:bg-canvas',
       'light:bg-canvas',
       'dark:bg-canvas',
@@ -80,10 +93,13 @@ describe('compiled utilities', () => {
       'cut',
       'wire',
       'wire-glow',
+      'bg-wire',
+      'text-wire',
+      'glass',
       'glow-sm',
       'glow-md',
       'glow-lg',
-      'glow-nw-flux',
+      ...glowColors.flatMap(([key]) => [`glow-${key}`, `text-glow-${key}`]),
       'text-glow',
       'scanlines',
       'grid-bg',
@@ -108,9 +124,32 @@ describe('compiled utilities', () => {
     ['text-shadow-glow', 'text-shadow: var(--nw-glow-text)'],
     ['blur-md', 'blur(var(--nw-blur-md))'],
     ['ease-back', 'transition-timing-function: var(--nw-ease-back)'],
-    ['glow-nw-flux', '--nw-glow-color: var(--nw-flux)'],
   ])('%s resolves its runtime token', (_candidate, declaration) => {
     expect(css).toContain(declaration)
+  })
+
+  test.each(glowColors)('both %s glow aliases resolve --nw-%s', (key, color) => {
+    for (const prefix of ['glow', 'text-glow']) {
+      expect(css).toContain(`.${prefix}-${key} {\n    --nw-glow-color: var(--nw-${color});`)
+    }
+  })
+
+  test('wire background, wire text and glass emit their own token-backed properties', () => {
+    expect(css).toContain('.bg-wire {\n    background-image: var(--nw-gradient-wire);')
+    expect(css).toMatch(
+      /\.text-wire\s*\{[^}]*background-image: var\(--nw-gradient-wire\);[^}]*background-clip: text;[^}]*color: transparent;/,
+    )
+    expect(css).toMatch(
+      /\.glass\s*\{[^}]*background-color: var\(--nw-glass\);[^}]*backdrop-filter: blur\(var\(--nw-blur-md\)\);/,
+    )
+    expect(css).toMatch(
+      /\.text-wire\s*\{[^}]*@media \(forced-colors: active\)\s*\{[^}]*color: CanvasText;/i,
+    )
+  })
+
+  test.each(sharedKeyframes)('%s compiles a utility using the imported keyframe', (name) => {
+    expect(css).toContain(`.animate-${name.slice(3)} {\n    animation: ${name} `)
+    expect(css).toMatch(new RegExp(`@keyframes ${name}\\s*\\{`))
   })
 
   test('opacity modifiers retain var() references', () => {
@@ -165,12 +204,12 @@ describe('compiled utilities', () => {
 
   test('motion, forced-colors and keyframe fallbacks survive compilation', () => {
     expect(css).toContain('@media (prefers-reduced-motion: no-preference)')
-    expect(css).toContain('@media (prefers-reduced-motion: reduce)')
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation-duration: \.?(?:0\.)?01ms !important;[\s\S]*?animation-iteration-count: 1 !important;/,
+    )
     expect(css).toContain('@media (forced-colors: active)')
-    expect(css).toContain('@keyframes nw-fade-in')
-    expect(css).toContain('@keyframes nw-spin')
     expect(css).toContain('animation: nw-fade-in var(--nw-duration-base)')
-    expect(css).toContain('animation: nw-spin 1s linear infinite')
+    expect(css).toMatch(/\.hover\\:animate-glow-pulse:hover\s*\{\s*animation: nw-glow-pulse /)
   })
 
   test('preflight resolves Nightwire font families', () => {

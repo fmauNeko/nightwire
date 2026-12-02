@@ -222,6 +222,27 @@
   }
 }
 
+@utility bg-wire {
+  background-image: var(--nw-gradient-wire);
+}
+
+@utility text-wire {
+  background-image: var(--nw-gradient-wire);
+  background-clip: text;
+  color: transparent;
+
+  @media (forced-colors: active) {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
+@utility glass {
+  background-color: var(--nw-glass);
+  -webkit-backdrop-filter: blur(var(--nw-blur-md));
+  backdrop-filter: blur(var(--nw-blur-md));
+}
+
 @utility glow-sm {
   box-shadow: var(--nw-glow-sm);
 
@@ -250,11 +271,15 @@
 }
 
 @utility glow-* {
-  --nw-glow-color: --value(--color-*);
+  --nw-glow-color: --value(--color-nw-*, --color-*);
 }
 
 @utility text-glow {
   text-shadow: var(--nw-glow-text);
+}
+
+@utility text-glow-* {
+  --nw-glow-color: --value(--color-nw-*, --color-*);
 }
 
 @utility scanlines {
