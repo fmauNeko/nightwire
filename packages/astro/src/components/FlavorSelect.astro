@@ -1,0 +1,150 @@
+---
+import { flavorMeta, flavorNames } from '@nightwire/palette'
+
+interface Props {
+	/** Accessible name of the group. */
+	label?: string
+	class?: string
+}
+
+const { label = 'Color flavor', class: className } = Astro.props
+---
+
+<nw-flavor-select class={className}>
+	<div class="nw-flavor-select" role="group" aria-label={label}>
+		{
+			flavorNames.map((id, index) => (
+				<button
+					type="button"
+					class="nw-flavor-option"
+					data-nw-flavor-option={id}
+					aria-pressed="false"
+					tabindex={index === 0 ? 0 : -1}
+					title={flavorMeta[id].mood}
+				>
+					{flavorMeta[id].label}
+				</button>
+			))
+		}
+	</div>
+</nw-flavor-select>
+
+<script>
+	import type { FlavorName } from '@nightwire/palette'
+	import type {} from '../../dist/index.js'
+
+	class NwFlavorSelect extends HTMLElement {
+		private get buttons(): HTMLButtonElement[] {
+			return [...this.querySelectorAll<HTMLButtonElement>('button[data-nw-flavor-option]')]
+		}
+
+		private readonly sync = (): void => {
+			const current = window.nightwire?.getFlavor() ?? document.documentElement.dataset.flavor
+			const buttons = this.buttons
+			const active = buttons.find((button) => button.dataset.nwFlavorOption === current) ?? buttons[0]
+			for (const button of buttons) {
+				button.setAttribute('aria-pressed', String(button.dataset.nwFlavorOption === current))
+				button.tabIndex = button === active ? 0 : -1
+			}
+		}
+
+		private select(button: HTMLButtonElement): void {
+			const flavor = button.dataset.nwFlavorOption as FlavorName
+			if (window.nightwire) window.nightwire.setFlavor(flavor)
+			else document.documentElement.dataset.flavor = flavor
+			this.sync()
+		}
+
+		private readonly click = (event: MouseEvent): void => {
+			const button = (event.target as Element).closest<HTMLButtonElement>('button[data-nw-flavor-option]')
+			if (button) this.select(button)
+		}
+
+		private readonly keydown = (event: KeyboardEvent): void => {
+			const buttons = this.buttons
+			const index = buttons.indexOf(event.target as HTMLButtonElement)
+			if (index === -1) return
+			const last = buttons.length - 1
+			const next = {
+				ArrowRight: index === last ? 0 : index + 1,
+				ArrowDown: index === last ? 0 : index + 1,
+				ArrowLeft: index === 0 ? last : index - 1,
+				ArrowUp: index === 0 ? last : index - 1,
+				Home: 0,
+				End: last,
+			}[event.key]
+			const target = next === undefined ? undefined : buttons[next]
+			if (!target) return
+			event.preventDefault()
+			this.select(target)
+			target.focus()
+		}
+
+		connectedCallback(): void {
+			this.addEventListener('click', this.click)
+			this.addEventListener('keydown', this.keydown)
+			document.addEventListener('nightwire:flavor', this.sync)
+			this.sync()
+		}
+
+		disconnectedCallback(): void {
+			this.removeEventListener('click', this.click)
+			this.removeEventListener('keydown', this.keydown)
+			document.removeEventListener('nightwire:flavor', this.sync)
+		}
+	}
+
+	if (!customElements.get('nw-flavor-select')) customElements.define('nw-flavor-select', NwFlavorSelect)
+</script>
+
+<style>
+	nw-flavor-select {
+		display: inline-block;
+		max-inline-size: 100%;
+	}
+	.nw-flavor-select {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--nw-space-1);
+		padding: var(--nw-space-1);
+		border: 1px solid var(--nw-line-strong);
+		border-radius: var(--nw-radius-md);
+		background: var(--nw-canvas-sunken);
+	}
+	.nw-flavor-option {
+		min-block-size: var(--nw-control-sm);
+		padding-inline: var(--nw-space-3);
+		border: 0;
+		border-radius: var(--nw-radius-sm);
+		background: transparent;
+		color: var(--nw-fg-muted);
+		font: inherit;
+		font-size: var(--nw-text-sm);
+		cursor: pointer;
+		transition:
+			background-color var(--nw-duration-fast) var(--nw-ease-standard),
+			color var(--nw-duration-fast) var(--nw-ease-standard);
+	}
+	.nw-flavor-option:hover {
+		background: var(--nw-panel-hover);
+		color: var(--nw-fg);
+	}
+	.nw-flavor-option:focus-visible {
+		outline: var(--nw-ring-width) solid var(--nw-ring);
+		outline-offset: var(--nw-ring-offset);
+	}
+	/* The html attribute is set before paint, so the active option is correct before this component hydrates. */
+	.nw-flavor-option[aria-pressed='true'],
+	:global(:root[data-flavor='abyss']) .nw-flavor-option[data-nw-flavor-option='abyss'],
+	:global(:root[data-flavor='nocturne']) .nw-flavor-option[data-nw-flavor-option='nocturne'],
+	:global(:root[data-flavor='twilight']) .nw-flavor-option[data-nw-flavor-option='twilight'],
+	:global(:root[data-flavor='lumen']) .nw-flavor-option[data-nw-flavor-option='lumen'] {
+		background: var(--nw-primary);
+		color: var(--nw-on-primary);
+	}
+	@media (forced-colors: active) {
+		.nw-flavor-option[aria-pressed='true'] {
+			outline: 2px solid ButtonText;
+		}
+	}
+</style>

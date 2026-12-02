@@ -1,0 +1,10 @@
+---
+// Use this only without the integration (which already injects the same script into every page).
+import { buildFlavorScript } from '../../dist/index.js'
+import type { NightwireOptions } from '../../dist/index.js'
+
+type Props = Omit<NightwireOptions, 'css'>
+const script = buildFlavorScript(Astro.props)
+---
+
+<script is:inline set:html={script} />

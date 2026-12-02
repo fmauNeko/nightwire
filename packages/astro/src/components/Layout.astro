@@ -1,0 +1,39 @@
+---
+import { defaultFlavor, palette } from '@nightwire/palette'
+import type { AccentName, FlavorName } from '@nightwire/palette'
+
+interface Props {
+	title?: string
+	description?: string
+	lang?: string
+	/** Server-rendered flavor, used until the flavor script resolves the visitor's choice (and without JS). */
+	flavor?: FlavorName
+	accent?: AccentName
+	class?: string
+}
+
+const {
+	title = 'Nightwire',
+	description,
+	lang = 'en',
+	flavor = defaultFlavor,
+	accent,
+	class: className,
+} = Astro.props
+---
+
+<!doctype html>
+<html lang={lang} data-flavor={flavor} data-accent={accent}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="dark light" />
+		<meta name="theme-color" content={palette[flavor].base} />
+		<title>{title}</title>
+		{description && <meta name="description" content={description} />}
+		<slot name="head" />
+	</head>
+	<body class={className}>
+		<slot />
+	</body>
+</html>
