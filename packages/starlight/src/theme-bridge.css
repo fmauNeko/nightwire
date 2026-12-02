@@ -1,0 +1,130 @@
+/* Unlayered so both of Starlight's color modes receive the same semantic roles.
+   Repeat on scopes that change Nightwire tokens: custom properties resolve where declared. */
+:where(:root[data-theme], [data-flavor], [data-accent]) {
+  --sl-color-white: var(--nw-fg);
+  --sl-color-gray-1: var(--nw-fg);
+  --sl-color-gray-2: var(--nw-fg-muted);
+  --sl-color-gray-3: var(--nw-fg-subtle);
+  --sl-color-gray-4: var(--nw-line-strong);
+  --sl-color-gray-5: var(--nw-line);
+  --sl-color-gray-6: var(--nw-panel);
+  --sl-color-gray-7: var(--nw-canvas-subtle);
+  --sl-color-black: var(--nw-canvas);
+
+  --sl-color-orange-low: var(--nw-warning-soft);
+  --sl-color-orange: var(--nw-warning);
+  --sl-color-orange-high: color-mix(in oklab, var(--nw-warning) var(--nw-soft-ink), var(--nw-fg));
+  --sl-color-green-low: var(--nw-success-soft);
+  --sl-color-green: var(--nw-success);
+  --sl-color-green-high: color-mix(in oklab, var(--nw-success) var(--nw-soft-ink), var(--nw-fg));
+  --sl-color-blue-low: var(--nw-info-soft);
+  --sl-color-blue: var(--nw-info);
+  --sl-color-blue-high: color-mix(in oklab, var(--nw-info) var(--nw-soft-ink), var(--nw-fg));
+  --sl-color-purple-low: var(--nw-secondary-soft);
+  --sl-color-purple: var(--nw-secondary);
+  --sl-color-purple-high: color-mix(in oklab, var(--nw-secondary) var(--nw-soft-ink), var(--nw-fg));
+  --sl-color-red-low: var(--nw-danger-soft);
+  --sl-color-red: var(--nw-danger);
+  --sl-color-red-high: color-mix(in oklab, var(--nw-danger) var(--nw-soft-ink), var(--nw-fg));
+
+  --sl-color-accent-low: var(--nw-primary-soft);
+  --sl-color-accent: var(--nw-primary);
+  --sl-color-accent-high: color-mix(in oklab, var(--nw-primary) var(--nw-soft-ink), var(--nw-fg));
+  --sl-color-text: var(--nw-fg);
+  --sl-color-text-accent: var(--nw-link);
+  --sl-color-text-invert: var(--nw-on-primary);
+  --sl-color-bg: var(--nw-canvas);
+  --sl-color-bg-nav: var(--nw-canvas-sunken);
+  --sl-color-bg-sidebar: var(--nw-canvas-subtle);
+  --sl-color-bg-inline-code: var(--nw-panel);
+  --sl-color-bg-accent: var(--nw-primary);
+  --sl-color-hairline-light: var(--nw-line-strong);
+  --sl-color-hairline: var(--nw-line);
+  --sl-color-hairline-shade: var(--nw-line);
+  --sl-color-backdrop-overlay: var(--nw-backdrop);
+
+  --sl-color-banner-bg: var(--nw-primary);
+  --sl-color-banner-text: var(--nw-on-primary);
+
+  --sl-shadow-sm: var(--nw-shadow-sm);
+  --sl-shadow-md: var(--nw-shadow-md);
+  --sl-shadow-lg: var(--nw-shadow-lg);
+}
+
+:where(:root[data-theme]) {
+  --sl-font: var(--nw-font-sans);
+  --sl-font-mono: var(--nw-font-mono);
+  --sl-text-2xs: var(--nw-text-2xs);
+  --sl-text-xs: var(--nw-text-xs);
+  --sl-text-sm: var(--nw-text-sm);
+  --sl-text-base: var(--nw-text-base);
+  --sl-text-lg: var(--nw-text-lg);
+  --sl-text-xl: var(--nw-text-xl);
+  --sl-text-2xl: var(--nw-text-2xl);
+  --sl-text-3xl: var(--nw-text-3xl);
+  --sl-text-4xl: var(--nw-text-4xl);
+  --sl-text-5xl: var(--nw-text-5xl);
+  --sl-text-6xl: var(--nw-text-6xl);
+  --sl-line-height: var(--nw-leading-normal);
+  --sl-line-height-headings: var(--nw-leading-tight);
+}
+
+.starlight-aside {
+  --sl-color-asides-border: var(--nw-info);
+  --sl-color-asides-text-accent: var(--sl-color-blue-high);
+  --nw-aside-fill: var(--nw-info-soft);
+}
+
+.starlight-aside--tip {
+  --sl-color-asides-border: var(--nw-secondary);
+  --sl-color-asides-text-accent: var(--sl-color-purple-high);
+  --nw-aside-fill: var(--nw-secondary-soft);
+}
+
+.starlight-aside--caution {
+  --sl-color-asides-border: var(--nw-warning);
+  --sl-color-asides-text-accent: var(--sl-color-orange-high);
+  --nw-aside-fill: var(--nw-warning-soft);
+}
+
+.starlight-aside--danger {
+  --sl-color-asides-border: var(--nw-danger);
+  --sl-color-asides-text-accent: var(--sl-color-red-high);
+  --nw-aside-fill: var(--nw-danger-soft);
+}
+
+.sl-badge {
+  --sl-color-bg-badge: var(--nw-primary-soft);
+  --sl-color-border-badge: var(--nw-primary);
+  --sl-color-text-badge: var(--sl-color-accent-high);
+}
+
+.sl-badge.note {
+  --sl-color-bg-badge: var(--nw-info-soft);
+  --sl-color-border-badge: var(--nw-info);
+  --sl-color-text-badge: var(--sl-color-blue-high);
+}
+
+.sl-badge.tip {
+  --sl-color-bg-badge: var(--nw-secondary-soft);
+  --sl-color-border-badge: var(--nw-secondary);
+  --sl-color-text-badge: var(--sl-color-purple-high);
+}
+
+.sl-badge.caution {
+  --sl-color-bg-badge: var(--nw-warning-soft);
+  --sl-color-border-badge: var(--nw-warning);
+  --sl-color-text-badge: var(--sl-color-orange-high);
+}
+
+.sl-badge.danger {
+  --sl-color-bg-badge: var(--nw-danger-soft);
+  --sl-color-border-badge: var(--nw-danger);
+  --sl-color-text-badge: var(--sl-color-red-high);
+}
+
+.sl-badge.success {
+  --sl-color-bg-badge: var(--nw-success-soft);
+  --sl-color-border-badge: var(--nw-success);
+  --sl-color-text-badge: var(--sl-color-green-high);
+}

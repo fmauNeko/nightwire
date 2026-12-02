@@ -1,0 +1,42 @@
+{
+  "name": "@nightwire/starlight",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "styles.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components/*": "./src/components/*",
+    "./styles.css": "./styles.css"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@astrojs/starlight": ">=0.42",
+    "astro": "^7"
+  },
+  "dependencies": {
+    "@nightwire/palette": "workspace:*",
+    "@nightwire/css": "workspace:*",
+    "@nightwire/astro": "workspace:*",
+    "@expressive-code/core": "catalog:"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "catalog:",
+    "astro": "catalog:",
+    "astro-expressive-code": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

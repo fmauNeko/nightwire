@@ -1,0 +1,59 @@
+---
+title: Guide
+description: A sample of Starlight documentation surfaces.
+---
+
+import {
+  Badge,
+  Card,
+  CardGrid,
+  LinkButton,
+  LinkCard,
+  TabItem,
+  Tabs,
+} from '@astrojs/starlight/components'
+
+This page shows the documentation components that inherit the Nightwire palette.
+
+## Navigation
+
+<CardGrid>
+  <Card title="Overview" icon="open-book">
+    A standard documentation card.
+  </Card>
+  <LinkCard title="Index" href="/" description="Return to the fixture index." />
+</CardGrid>
+
+<LinkButton href="/" variant="secondary">
+  Return to index
+</LinkButton>
+
+## Notices and tabs
+
+:::note[Local preferences]
+The theme selection is saved in this browser.
+:::
+
+:::caution
+Clearing local storage resets the selection.
+:::
+
+<Badge text="Draft" variant="caution" />
+
+<Tabs>
+  <TabItem label="Install">Install the package from the workspace.</TabItem>
+  <TabItem label="Configure">Add the plugin to Starlight.</TabItem>
+</Tabs>
+
+## Code and data
+
+```js title="sample.js" {2}
+// User interface flavor
+const flavor = 'nocturne'
+console.log(flavor)
+```
+
+| Name     | Mode  |
+| -------- | ----- |
+| Nocturne | Dark  |
+| Lumen    | Light |

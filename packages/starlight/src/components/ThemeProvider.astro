@@ -1,0 +1,12 @@
+{/* The shared Nightwire runtime runs in Starlight's Head, before this adapter. */}
+<script is:inline>
+  (() => {
+    const root = document.documentElement
+    const sync = () => {
+      root.dataset.theme = root.dataset.flavor === 'lumen' ? 'light' : 'dark'
+    }
+
+    sync()
+    document.addEventListener('nightwire:flavor', sync)
+  })()
+</script>

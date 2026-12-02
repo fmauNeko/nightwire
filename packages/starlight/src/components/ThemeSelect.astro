@@ -1,0 +1,82 @@
+---
+import { defaultFlavor, flavorMeta, flavorNames } from '@nightwire/palette'
+---
+
+<nw-starlight-flavor-select>
+  <select aria-label={Astro.locals.t('themeSelect.accessibleLabel')} disabled>
+    {
+      flavorNames.map((flavor) => (
+        <option value={flavor} selected={flavor === defaultFlavor}>
+          {flavorMeta[flavor].label}
+        </option>
+      ))
+    }
+  </select>
+</nw-starlight-flavor-select>
+
+<script>
+  import type {} from '@nightwire/astro'
+  import type { FlavorName } from '@nightwire/palette'
+
+  class NightwireStarlightFlavorSelect extends HTMLElement {
+    readonly #select = this.querySelector('select')
+
+    readonly #sync = () => {
+      const runtime = window.nightwire
+      if (!runtime || !this.#select) return
+      this.#select.value = runtime.getFlavor()
+      this.#select.disabled = false
+    }
+
+    readonly #change = () => {
+      if (this.#select) window.nightwire?.setFlavor(this.#select.value as FlavorName)
+    }
+
+    connectedCallback() {
+      this.#sync()
+      this.#select?.addEventListener('change', this.#change)
+      document.addEventListener('nightwire:flavor', this.#sync)
+    }
+
+    disconnectedCallback() {
+      this.#select?.removeEventListener('change', this.#change)
+      document.removeEventListener('nightwire:flavor', this.#sync)
+    }
+  }
+
+  if (!customElements.get('nw-starlight-flavor-select')) {
+    customElements.define('nw-starlight-flavor-select', NightwireStarlightFlavorSelect)
+  }
+</script>
+
+<style>
+  nw-starlight-flavor-select {
+    flex-shrink: 0;
+  }
+
+  select {
+    min-block-size: calc(var(--nw-control-md) + var(--nw-space-1));
+    padding-inline: var(--nw-space-2);
+    border: var(--nw-space-px) solid var(--nw-line-strong);
+    border-radius: var(--nw-radius-sm);
+    background: var(--nw-canvas);
+    color: var(--nw-fg);
+    font-size: var(--nw-text-sm);
+  }
+
+  select:enabled {
+    cursor: pointer;
+  }
+
+  select:enabled:hover {
+    background: var(--nw-panel);
+  }
+
+  select:enabled:active {
+    background: var(--nw-panel-hover);
+  }
+
+  select:disabled {
+    color: var(--nw-fg-subtle);
+  }
+</style>
