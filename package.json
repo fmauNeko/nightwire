@@ -8,15 +8,21 @@
   },
   "scripts": {
     "build": "pnpm -r --filter \"./packages/**\" build",
-    "build:css": "pnpm --filter \"@nightwire/css...\" build",
-    "build:tailwind": "pnpm --filter \"@nightwire/tailwind...\" build",
-    "dev:css": "pnpm --filter @nightwire/css dev",
+    "build:css": "node scripts/with-lock.mjs css-build -- pnpm --filter @nightwire/css... build",
+    "build:tailwind": "node scripts/with-lock.mjs tailwind-build -- pnpm --filter @nightwire/tailwind... build",
+    "build:vue": "node scripts/with-lock.mjs vue-build -- pnpm --filter @nightwire/vue... build",
+    "build:astro": "node scripts/with-lock.mjs astro-build -- pnpm --filter @nightwire/astro... build",
+    "build:starlight": "node scripts/with-lock.mjs starlight-build -- pnpm --filter @nightwire/starlight... build",
+    "build:docs": "node scripts/with-lock.mjs docs-build -- pnpm --filter docs build",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
     "check:contrast": "pnpm --filter @nightwire/palette check",
     "preview": "pnpm --filter @nightwire/palette preview",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "dev:css": "pnpm --filter @nightwire/css dev",
+    "dev:docs": "pnpm --filter docs dev",
+    "dev:vue": "pnpm --filter @nightwire/vue dev"
   },
   "devDependencies": {
     "prettier": "catalog:",

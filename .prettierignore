@@ -1,3 +1,9 @@
+.astro
+.locks
+.omo
+.showcase-dist
+.vitest
 dist
-pnpm-lock.yaml
+node_modules
 packages/palette/preview/index.html
+pnpm-lock.yaml
