@@ -1,6 +1,6 @@
 {
   "name": "@nyxwire/css",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Nyxwire's CSS: tokens, fonts, typography and nw-* components for any HTML page, in four flavors.",
   "keywords": [
     "nyxwire",
