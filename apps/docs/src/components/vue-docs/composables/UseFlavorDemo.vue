@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NwButton, NwProvider, useFlavor } from '@nightwire/vue'
+import { NwButton, NwProvider, useFlavor } from '@nyxwire/vue'
 
 const { flavor, resolvedFlavor, isDark, flavors, setFlavor } = useFlavor()
 </script>

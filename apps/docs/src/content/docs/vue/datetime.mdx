@@ -382,7 +382,7 @@ The other `DateRangePickerRootProps` and emits pass through. The popup calendar 
 | `isMonthDisabled`, `isMonthUnavailable` | `(date: DateValue) => boolean`     | unset   | Month restrictions                            |
 | `disabled`, `readonly`, `initialFocus`  | `boolean`                          | `false` | Interaction lock / read-only / focus on mount |
 
-The other `MonthPickerRootProps` and emits pass through. Selecting a month emits a date value in that month. Its day comes from the placeholder (today's day by default), so read only `year` and `month`, as the demo does. The cells show short month names ("Jan"). Nightwire names each cell with the short month and the year ("Jan 2026"), so the accessible name contains the visible word, as WCAG's label-in-name rule requires. Reka would name it with the long month.
+The other `MonthPickerRootProps` and emits pass through. Selecting a month emits a date value in that month. Its day comes from the placeholder (today's day by default), so read only `year` and `month`, as the demo does. The cells show short month names ("Jan"). Nyxwire names each cell with the short month and the year ("Jan 2026"), so the accessible name contains the visible word, as WCAG's label-in-name rule requires. Reka would name it with the long month.
 
 **Keyboard and accessibility.** Arrow keys move between months, and Enter or Space selects. The previous and next buttons are named "Previous year" and "Next year". The grid is always on screen, so there is no Escape behavior. Name it with `calendar-label`.
 

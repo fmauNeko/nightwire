@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { AccentName } from '@nightwire/palette'
+import type { AccentName } from '@nyxwire/palette'
 import type { PrimitiveProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import type { NwAppearance } from '../../../types.js'

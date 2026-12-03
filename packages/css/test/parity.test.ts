@@ -3,7 +3,7 @@ import { classNames, find, read, rules } from './helpers.ts'
 
 const components = rules(read('components.css'))
 const base = rules(read('base.css'))
-const bundle = rules(read('nightwire.css'))
+const bundle = rules(read('nyxwire.css'))
 const props = (stylesheet: typeof components, selector: string, context?: string) => {
   const rule = find(
     context ? stylesheet.filter((entry) => entry.context.includes(context)) : stylesheet,

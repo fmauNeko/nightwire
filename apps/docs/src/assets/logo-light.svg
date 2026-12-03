@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <!-- Nightwire mark for Lumen: the lumen indigo -> synth values, which keep contrast on light
+  <!-- Nyxwire mark for Lumen: the lumen indigo -> synth values, which keep contrast on light
        backgrounds. -->
   <defs>
     <linearGradient id="nw-wire-light" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">

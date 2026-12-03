@@ -10,7 +10,7 @@ import {
   NwCardHeader,
   NwCardTitle,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const plans = [
   { id: 'edge', name: 'Edge relay', price: '$12 / mo', detail: 'One region, 10k requests a day.' },

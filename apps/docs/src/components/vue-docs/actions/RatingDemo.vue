@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwProvider, NwRating } from '@nightwire/vue'
+import { NwProvider, NwRating } from '@nyxwire/vue'
 const score = ref(3)
 </script>
 

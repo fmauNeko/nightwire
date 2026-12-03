@@ -140,22 +140,22 @@ importers:
       '@lucide/vue':
         specifier: 'catalog:'
         version: 1.70.0(vue@3.5.45(typescript@6.0.3))
-      '@nightwire/astro':
+      '@nyxwire/astro':
         specifier: workspace:*
         version: link:../../packages/astro
-      '@nightwire/css':
+      '@nyxwire/css':
         specifier: workspace:*
         version: link:../../packages/css
-      '@nightwire/palette':
+      '@nyxwire/palette':
         specifier: workspace:*
         version: link:../../packages/palette
-      '@nightwire/starlight':
+      '@nyxwire/starlight':
         specifier: workspace:*
         version: link:../../packages/starlight
-      '@nightwire/tailwind':
+      '@nyxwire/tailwind':
         specifier: workspace:*
         version: link:../../packages/tailwind
-      '@nightwire/vue':
+      '@nyxwire/vue':
         specifier: workspace:*
         version: link:../../packages/vue
       '@tailwindcss/vite':
@@ -180,10 +180,10 @@ importers:
 
   packages/astro:
     dependencies:
-      '@nightwire/css':
+      '@nyxwire/css':
         specifier: workspace:*
         version: link:../css
-      '@nightwire/palette':
+      '@nyxwire/palette':
         specifier: workspace:*
         version: link:../palette
     devDependencies:
@@ -211,7 +211,7 @@ importers:
       '@fontsource-variable/space-grotesk':
         specifier: 'catalog:'
         version: 5.3.0
-      '@nightwire/palette':
+      '@nyxwire/palette':
         specifier: workspace:*
         version: link:../palette
     devDependencies:
@@ -255,13 +255,13 @@ importers:
       '@expressive-code/core':
         specifier: 'catalog:'
         version: 0.44.3
-      '@nightwire/astro':
+      '@nyxwire/astro':
         specifier: workspace:*
         version: link:../astro
-      '@nightwire/css':
+      '@nyxwire/css':
         specifier: workspace:*
         version: link:../css
-      '@nightwire/palette':
+      '@nyxwire/palette':
         specifier: workspace:*
         version: link:../palette
     devDependencies:
@@ -286,7 +286,7 @@ importers:
 
   packages/tailwind:
     dependencies:
-      '@nightwire/css':
+      '@nyxwire/css':
         specifier: workspace:*
         version: link:../css
       tailwind-merge:
@@ -317,10 +317,10 @@ importers:
       '@lucide/vue':
         specifier: 'catalog:'
         version: 1.70.0(vue@3.5.45(typescript@6.0.3))
-      '@nightwire/palette':
+      '@nyxwire/palette':
         specifier: workspace:*
         version: link:../palette
-      '@nightwire/tailwind':
+      '@nyxwire/tailwind':
         specifier: workspace:*
         version: link:../tailwind
       '@vueuse/core':

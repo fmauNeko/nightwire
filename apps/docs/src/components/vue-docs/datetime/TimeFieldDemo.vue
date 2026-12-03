@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { NwTimeField, NwProvider, type NwTimeFieldProps } from '@nightwire/vue'
+import { NwTimeField, NwProvider, type NwTimeFieldProps } from '@nyxwire/vue'
 
 const value = shallowRef<NwTimeFieldProps['modelValue']>()
 </script>

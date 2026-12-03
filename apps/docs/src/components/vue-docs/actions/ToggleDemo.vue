@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { BellOff } from '@lucide/vue'
 import { ref } from 'vue'
-import { NwProvider, NwToggle, NwToggleGroup, NwToggleGroupItem } from '@nightwire/vue'
+import { NwProvider, NwToggle, NwToggleGroup, NwToggleGroupItem } from '@nyxwire/vue'
 const muted = ref(false)
 const view = ref('graph')
 </script>

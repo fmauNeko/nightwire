@@ -1,6 +1,6 @@
 ---
 title: Class merging
-description: cn() and the tailwind-merge configuration that knows the Nightwire utilities, and tailwind-variants recipes built with createTV.
+description: cn() and the tailwind-merge configuration that knows the Nyxwire utilities, and tailwind-variants recipes built with createTV.
 sidebar:
   order: 4
 ---
@@ -9,12 +9,12 @@ import { Aside } from '@astrojs/starlight/components'
 import MergeExamples from '../../../components/guides/MergeExamples.astro'
 import TvExample from '../../../components/guides/TvExample.astro'
 
-Components that accept a `class` prop need to merge it with their own classes so the caller wins: `p-4` passed in should replace the component's `p-2`, not sit next to it. [tailwind-merge](https://github.com/dcastil/tailwind-merge) does that for Tailwind's built-in utilities. `@nightwire/tailwind/merge` extends it with the Nightwire utilities.
+Components that accept a `class` prop need to merge it with their own classes so the caller wins: `p-4` passed in should replace the component's `p-2`, not sit next to it. [tailwind-merge](https://github.com/dcastil/tailwind-merge) does that for Tailwind's built-in utilities. `@nyxwire/tailwind/merge` extends it with the Nyxwire utilities.
 
 ## cn()
 
 ```ts
-import { cn } from '@nightwire/tailwind/merge'
+import { cn } from '@nyxwire/tailwind/merge'
 
 cn('rounded-md bg-panel p-2', props.class)
 cn('glow-md glow-flux', isAlarm && 'glow-danger')
@@ -47,20 +47,20 @@ To use the configuration with your own tailwind-merge instance, pass it to `exte
 
 ```ts
 import { extendTailwindMerge } from 'tailwind-merge'
-import { twMergeConfig } from '@nightwire/tailwind/merge'
+import { twMergeConfig } from '@nyxwire/tailwind/merge'
 
 export const merge = extendTailwindMerge(twMergeConfig)
 ```
 
-`twMergeConfig` is typed as `TwMergeConfig`. The module also exports the `ClassValue`, `ClassDictionary` and `NightwireClassGroupIds` types.
+`twMergeConfig` is typed as `TwMergeConfig`. The module also exports the `ClassValue`, `ClassDictionary` and `NyxwireClassGroupIds` types.
 
 ## Recipes with tailwind-variants
 
-[tailwind-variants](https://www.tailwind-variants.org/) builds class lists from variants. Create its `tv` with `createTV` from the `tailwind-variants/config` entry point, so every recipe merges with the Nightwire configuration:
+[tailwind-variants](https://www.tailwind-variants.org/) builds class lists from variants. Create its `tv` with `createTV` from the `tailwind-variants/config` entry point, so every recipe merges with the Nyxwire configuration:
 
 ```ts title="src/lib/tv.ts"
 import { createTV } from 'tailwind-variants/config'
-import { twMergeConfig } from '@nightwire/tailwind/merge'
+import { twMergeConfig } from '@nyxwire/tailwind/merge'
 
 export const tv = createTV({ twMergeConfig })
 ```
@@ -93,8 +93,8 @@ The same recipe, rendered when this page was built. In the last row the caller's
 
 ## In Vue
 
-`@nightwire/vue` exports the same two helpers, already configured: `cn` is the function above and `tv` is created with `createTV({ twMergeConfig })`. Its components merge their `class` prop with them, so overrides behave the same everywhere.
+`@nyxwire/vue` exports the same two helpers, already configured: `cn` is the function above and `tv` is created with `createTV({ twMergeConfig })`. Its components merge their `class` prop with them, so overrides behave the same everywhere.
 
 ```ts
-import { cn, tv } from '@nightwire/vue'
+import { cn, tv } from '@nyxwire/vue'
 ```

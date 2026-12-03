@@ -1,9 +1,9 @@
 import { expect, test, vi } from 'vitest'
-import nightwire, { buildFlavorScript } from '../src/index.ts'
-import type { NightwireOptions } from '../src/index.ts'
+import nyxwire, { buildFlavorScript } from '../src/index.ts'
+import type { NyxwireOptions } from '../src/index.ts'
 
-async function setup(options: NightwireOptions) {
-  const integration = nightwire(options)
+async function setup(options: NyxwireOptions) {
+  const integration = nyxwire(options)
   const hook = integration.hooks['astro:config:setup']
   if (!hook) throw new Error('Missing astro:config:setup hook')
   const injectScript = vi.fn()
@@ -22,10 +22,10 @@ async function setup(options: NightwireOptions) {
 
 test('injects the head-inline flavor script and the CSS import', async () => {
   const { integration, calls } = await setup({ accent: 'iris' })
-  expect(integration.name).toBe('@nightwire/astro')
+  expect(integration.name).toBe('@nyxwire/astro')
   expect(calls).toEqual([
     ['head-inline', buildFlavorScript({ accent: 'iris' })],
-    ['page-ssr', 'import "@nightwire/css";'],
+    ['page-ssr', 'import "@nyxwire/css";'],
   ])
 })
 
@@ -35,13 +35,13 @@ test('skips the CSS import when css is false', async () => {
 })
 
 test('validates options when the integration is created', () => {
-  expect(() => nightwire({ defaultFlavor: 'dawn' as never })).toThrow(/defaultFlavor/)
+  expect(() => nyxwire({ defaultFlavor: 'dawn' as never })).toThrow(/defaultFlavor/)
 })
 
 test('injects both token and font imports without the full stylesheet in tokens mode', async () => {
   const { calls } = await setup({ styles: 'tokens', css: false })
   expect(calls.filter(([stage]) => stage === 'page-ssr')).toEqual([
-    ['page-ssr', 'import "@nightwire/css/tokens.css";\nimport "@nightwire/css/fonts.css";'],
+    ['page-ssr', 'import "@nyxwire/css/tokens.css";\nimport "@nyxwire/css/fonts.css";'],
   ])
 })
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwAvatar, NwAvatarGroup, NwButton, NwProvider } from '@nightwire/vue'
+import { NwAvatar, NwAvatarGroup, NwButton, NwProvider } from '@nyxwire/vue'
 const crew = [
   { name: 'Ada Reyes', status: 'online' },
   { name: 'Kenji Mori', status: 'away' },

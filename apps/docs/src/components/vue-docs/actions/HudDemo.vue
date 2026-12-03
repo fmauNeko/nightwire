@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Shield } from '@lucide/vue'
 import { computed, ref } from 'vue'
-import { NwButton, NwHudPanel, NwNeonText, NwProvider, NwStatBar } from '@nightwire/vue'
+import { NwButton, NwHudPanel, NwNeonText, NwProvider, NwStatBar } from '@nyxwire/vue'
 const shield = ref(80)
 const critical = computed(() => shield.value <= 20)
 </script>
@@ -46,7 +46,7 @@ const critical = computed(() => shield.value <= 20)
           @click="shield = Math.max(0, shield - 30)"
           >Take a hit</NwButton
         >
-        <NwNeonText wire glow="halo" class="ms-auto font-mono text-xs">NIGHTWIRE</NwNeonText>
+        <NwNeonText wire glow="halo" class="ms-auto font-mono text-xs">NYXWIRE</NwNeonText>
       </template>
     </NwHudPanel>
   </NwProvider>

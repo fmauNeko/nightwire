@@ -3,8 +3,8 @@
 # The docs (apps/docs), served by unprivileged nginx on port 8080. deploy/kubernetes is a Kustomize
 # base for this image.
 #
-#   docker build --build-arg SITE_URL=https://nightwire.example.com -t nightwire .
-#   docker run --rm -p 8080:8080 nightwire
+#   docker build --build-arg SITE_URL=https://nyxwire.example.com -t nyxwire .
+#   docker run --rm -p 8080:8080 nyxwire
 
 # The build output is static files, so this stage always runs on the build machine's platform: a
 # multi-platform build compiles once, and only the nginx stage differs per target platform.
@@ -35,13 +35,13 @@ ARG SITE_URL
 RUN if [ -z "$SITE_URL" ]; then unset SITE_URL; fi && pnpm --filter docs build
 
 FROM nginxinc/nginx-unprivileged:1.30-alpine
-LABEL org.opencontainers.image.title="Nightwire docs" \
-      org.opencontainers.image.description="The Nightwire design system documentation site" \
-      org.opencontainers.image.url="https://github.com/fmauNeko/nightwire" \
-      org.opencontainers.image.source="https://github.com/fmauNeko/nightwire" \
+LABEL org.opencontainers.image.title="Nyxwire docs" \
+      org.opencontainers.image.description="The Nyxwire design system documentation site" \
+      org.opencontainers.image.url="https://github.com/fmauNeko/nyxwire" \
+      org.opencontainers.image.source="https://github.com/fmauNeko/nyxwire" \
       org.opencontainers.image.licenses="MIT"
 # The entrypoint's config helpers have nothing to do here and cannot write a read-only root
 # filesystem anyway; keep their notices out of the logs.
 ENV NGINX_ENTRYPOINT_QUIET_LOGS=1
 COPY --chmod=644 deploy/nginx.conf /etc/nginx/nginx.conf
-COPY --from=build /repo/apps/docs/dist /usr/share/nginx/nightwire
+COPY --from=build /repo/apps/docs/dist /usr/share/nginx/nyxwire

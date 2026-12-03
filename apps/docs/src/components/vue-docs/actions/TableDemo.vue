@@ -10,7 +10,7 @@ import {
   NwTableHead,
   NwTableHeader,
   NwTableRow,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const relays = [
   { name: 'north-1', latency: 12, healthy: true },

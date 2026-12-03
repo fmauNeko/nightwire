@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwKbd, NwProvider } from '@nightwire/vue'
+import { NwKbd, NwProvider } from '@nyxwire/vue'
 const last = ref('')
 function record(event: KeyboardEvent) {
   if (event.key === 'Tab') return

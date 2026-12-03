@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [
     vue(),
     {
-      name: 'nightwire-tailwind-entry',
+      name: 'nyxwire-tailwind-entry',
       generateBundle() {
         this.emitFile({
           type: 'asset',

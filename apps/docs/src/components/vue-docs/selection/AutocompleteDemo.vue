@@ -12,7 +12,7 @@ import {
   NwAutocompleteLabel,
   NwAutocompleteTrigger,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const districts = ['Arc district', 'Circuit district', 'Flux district'] as const
 const destination = ref('')

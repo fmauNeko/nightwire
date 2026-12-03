@@ -9,7 +9,7 @@ import {
   NwNavigationMenuTrigger,
   NwNavigationMenuViewport,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 </script>
 
 <template>

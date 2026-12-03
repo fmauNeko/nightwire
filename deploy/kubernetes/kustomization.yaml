@@ -7,7 +7,7 @@ resources:
   - deployment.yaml
   - service.yaml
 images:
-  - name: nightwire
-    newName: ghcr.io/fmauneko/nightwire
+  - name: nyxwire
+    newName: ghcr.io/fmauneko/nyxwire
     newTag: sha-3d06257
     digest: sha256:989d266eae31871bac93a795b3364e9cb80dd3b1e4413b4dc464e529e04c29c1

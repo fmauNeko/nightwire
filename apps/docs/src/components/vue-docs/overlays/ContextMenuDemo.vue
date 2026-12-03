@@ -13,7 +13,7 @@ import {
   NwContextMenuSubTrigger,
   NwContextMenuTrigger,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const last = ref('none')
 const muted = ref(false)

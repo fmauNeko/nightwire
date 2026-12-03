@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwButton, NwCode, NwProvider } from '@nightwire/vue'
+import { NwButton, NwCode, NwProvider } from '@nyxwire/vue'
 const format = ref<'env' | 'json'>('env')
 const samples = {
   env: 'RELAY_REGION=eu-west\nRELAY_TIMEOUT=5000\nRELAY_TLS=strict',
@@ -12,7 +12,7 @@ const samples = {
   <NwProvider>
     <div class="flex w-full flex-col gap-3">
       <p class="m-0 text-sm text-fg-muted">
-        Set <NwCode>RELAY_REGION</NwCode> before running <NwCode>nightwire deploy</NwCode>.
+        Set <NwCode>RELAY_REGION</NwCode> before running <NwCode>nyxwire deploy</NwCode>.
       </p>
       <NwCode block data-demo-result>{{ samples[format] }}</NwCode>
       <NwButton

@@ -12,8 +12,8 @@ import {
 import type { FlavorMeta } from './flavors.js'
 
 /** Storage and event names shared with the Astro/Starlight flavor runtime. */
-export const FLAVOR_STORAGE_KEY = 'nightwire-flavor'
-export const FLAVOR_CHANGE_EVENT = 'nightwire:flavor'
+export const FLAVOR_STORAGE_KEY = 'nyxwire-flavor'
+export const FLAVOR_CHANGE_EVENT = 'nyxwire:flavor'
 
 export interface MediaQueryLike {
   readonly matches: boolean
@@ -67,7 +67,7 @@ function withStorage<T>(operation: () => T): T | undefined {
 }
 
 function readWindowRuntime(): FlavorRuntimeLike | null {
-  const candidate: unknown = Reflect.get(window, 'nightwire')
+  const candidate: unknown = Reflect.get(window, 'nyxwire')
   if (typeof candidate !== 'object' || candidate === null) return null
   const getFlavor: unknown = Reflect.get(candidate, 'getFlavor')
   const setFlavor: unknown = Reflect.get(candidate, 'setFlavor')

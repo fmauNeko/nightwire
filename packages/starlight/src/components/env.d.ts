@@ -1,5 +1,5 @@
-/** Provided by the `@nightwire/starlight` plugin (see `createRuntimeIntegration`). */
-declare module 'virtual:nightwire/starlight-runtime' {
+/** Provided by the `@nyxwire/starlight` plugin (see `createRuntimeIntegration`). */
+declare module 'virtual:nyxwire/starlight-runtime' {
   const runtime: { readonly script: string; readonly themeColor: string }
   export default runtime
 }

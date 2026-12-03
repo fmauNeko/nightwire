@@ -14,7 +14,7 @@ import {
   NwComboboxTrigger,
   NwProvider,
   type NwComboboxProps,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const endpoints = ['Arc relay', 'Circuit hub', 'Matrix node'] as const
 const endpoint = ref<NwComboboxProps['modelValue']>(null)

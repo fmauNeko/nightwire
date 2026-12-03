@@ -2,8 +2,8 @@
 import { themeScopeAttrs } from '../theme/provider.js'
 import { ConfigProvider, ToastProvider, TooltipProvider } from 'reka-ui'
 import { computed, provide, useId } from 'vue'
-import type { AccentName, FlavorName } from '@nightwire/palette'
-import { themeKey, useNightwireTheme } from './context.js'
+import type { AccentName, FlavorName } from '@nyxwire/palette'
+import { themeKey, useNyxwireTheme } from './context.js'
 import { provideToasts } from '../components/overlays/toast/useToast.js'
 
 export interface NwProviderProps {
@@ -22,7 +22,7 @@ const props = withDefaults(defineProps<NwProviderProps>(), {
 })
 const flavor = defineModel<FlavorName>('flavor')
 const accent = defineModel<AccentName>('accent')
-const parent = useNightwireTheme()
+const parent = useNyxwireTheme()
 const scope = computed(() => ({
   flavor: flavor.value ?? parent.value.flavor,
   accent: accent.value ?? parent.value.accent,

@@ -1,4 +1,4 @@
-import { accentNames, flavorMeta, flavorNames, palette, semanticRoles } from '@nightwire/palette'
+import { accentNames, flavorMeta, flavorNames, palette, semanticRoles } from '@nyxwire/palette'
 import { describe, expect, it } from 'vitest'
 import { cascade, find, read, resolve, rules } from './helpers.ts'
 

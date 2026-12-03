@@ -1,5 +1,5 @@
 ---
-import { flavorMeta, flavorNames } from '@nightwire/palette'
+import { flavorMeta, flavorNames } from '@nyxwire/palette'
 
 interface Props {
 	/** Accessible name of the group. */
@@ -39,7 +39,7 @@ const { label = 'Color flavor', class: className } = Astro.props
 		}
 
 		private readonly sync = (): void => {
-			const runtime = window.nightwire
+			const runtime = window.nyxwire
 			if (!runtime) return
 			const current = runtime.getFlavor()
 			const buttons = this.buttons
@@ -53,7 +53,7 @@ const { label = 'Color flavor', class: className } = Astro.props
 
 		private select(button: HTMLButtonElement): void {
 			const flavor = button.dataset.nwFlavorOption
-			if (isFlavorPreference(flavor)) window.nightwire?.setFlavor(flavor)
+			if (isFlavorPreference(flavor)) window.nyxwire?.setFlavor(flavor)
 		}
 
 		private readonly click = (event: MouseEvent): void => {

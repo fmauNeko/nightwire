@@ -1,15 +1,15 @@
 ---
 /*
   Landing page for Patchbay, a fictional relay-network product, outside Starlight: the
-  @nightwire/astro Layout in standalone mode. This app does not use the nightwire() integration
+  @nyxwire/astro Layout in standalone mode. This app does not use the nyxwire() integration
   (the Starlight plugin's ThemeProvider runs the flavor runtime on docs pages only), so this page
   adds FlavorScript to the head and imports its styles itself. Each section is a component in
   src/components/showcase/.
 */
-import '@nightwire/css'
+import '@nyxwire/css'
 import '../styles/showcase.css'
-import Layout from '@nightwire/astro/components/Layout.astro'
-import FlavorScript from '@nightwire/astro/components/FlavorScript.astro'
+import Layout from '@nyxwire/astro/components/Layout.astro'
+import FlavorScript from '@nyxwire/astro/components/FlavorScript.astro'
 import Capabilities from '../components/showcase/Capabilities.astro'
 import Console from '../components/showcase/Console.astro'
 import Hero from '../components/showcase/Hero.astro'
@@ -20,8 +20,8 @@ import ShowcaseHeader from '../components/showcase/ShowcaseHeader.astro'
 ---
 
 <Layout
-  title="Patchbay · Nightwire showcase"
-  description="A landing page for Patchbay, a fictional control plane for relay networks, built with the Nightwire Astro layout, CSS components, Tailwind utilities and Vue islands."
+  title="Patchbay · Nyxwire showcase"
+  description="A landing page for Patchbay, a fictional control plane for relay networks, built with the Nyxwire Astro layout, CSS components, Tailwind utilities and Vue islands."
 >
   <FlavorScript slot="head" />
   <link slot="head" rel="icon" href="/favicon.svg" type="image/svg+xml" />

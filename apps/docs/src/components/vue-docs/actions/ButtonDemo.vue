@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwButton, NwButtonGroup, NwProvider } from '@nightwire/vue'
+import { NwButton, NwButtonGroup, NwProvider } from '@nyxwire/vue'
 const deployed = ref(false)
 </script>
 

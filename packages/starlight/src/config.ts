@@ -1,8 +1,8 @@
 import type { StarlightUserConfig } from '@astrojs/starlight/types'
 import { createExpressiveCodeOptions } from './expressive-code.js'
-import type { NightwireStarlightConfig } from './options.js'
+import type { NyxwireStarlightConfig } from './options.js'
 
-export const PACKAGE_NAME = '@nightwire/starlight'
+export const PACKAGE_NAME = '@nyxwire/starlight'
 export const STYLES_ENTRY = `${PACKAGE_NAME}/styles.css`
 export const THEME_PROVIDER_COMPONENT = `${PACKAGE_NAME}/components/ThemeProvider.astro`
 export const THEME_SELECT_COMPONENT = `${PACKAGE_NAME}/components/ThemeSelect.astro`
@@ -26,8 +26,8 @@ function override(
   const ours = OVERRIDES[name]
   if (current === undefined || current === ours) return ours
   warn(
-    `Keeping your ${name} override (${current}). Nightwire's ${name} (${ours}) is skipped, so ` +
-      'custom theme components must retain the Nightwire ThemeProvider runtime if they replace it.',
+    `Keeping your ${name} override (${current}). Nyxwire's ${name} (${ours}) is skipped, so ` +
+      'custom theme components must retain the Nyxwire ThemeProvider runtime if they replace it.',
   )
   return current
 }
@@ -35,7 +35,7 @@ function override(
 /** The Starlight config update applied by the plugin's `config:setup` hook. */
 export function createConfigUpdate(
   user: StarlightUserConfig,
-  config: NightwireStarlightConfig,
+  config: NyxwireStarlightConfig,
   warn: (message: string) => void,
 ): StarlightConfigUpdate {
   const components: ComponentOverrides = {

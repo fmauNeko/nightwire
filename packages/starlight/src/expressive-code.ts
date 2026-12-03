@@ -4,10 +4,10 @@ import type {
 } from '@astrojs/starlight/expressive-code'
 import type { StarlightUserConfig } from '@astrojs/starlight/types'
 import { createCodeThemes, flavorThemeSelector } from './ec-themes.js'
-import type { NightwireStarlightConfig } from './options.js'
+import type { NyxwireStarlightConfig } from './options.js'
 
 /**
- * Expressive Code style settings that point every code-block surface at Nightwire CSS
+ * Expressive Code style settings that point every code-block surface at Nyxwire CSS
  * variables, so frames, backgrounds and markers follow the active flavor and accent at runtime.
  * Applied as global style overrides (not inside the theme objects) so user overrides still win.
  */
@@ -94,7 +94,7 @@ export const MIN_SYNTAX_CONTRAST = 4.5
  */
 export function createExpressiveCodeOptions(
   user: StarlightUserConfig['expressiveCode'],
-  config: NightwireStarlightConfig,
+  config: NyxwireStarlightConfig,
 ): StarlightExpressiveCodeOptions | undefined {
   if (!config.expressiveCode || user === false) return undefined
   const options: StarlightExpressiveCodeOptions = typeof user === 'object' ? user : {}

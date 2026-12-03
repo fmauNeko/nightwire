@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { accentNames } from '@nightwire/palette'
+import { accentNames } from '@nyxwire/palette'
 import { ref, watch } from 'vue'
 import {
   NwFlavorSelect,
@@ -45,7 +45,7 @@ function chooseAccent(value: AcceptableValue) {
       <NwNavbar label="Showcase sections">
         <template #brand
           ><a href="#main" class="inline-flex min-h-8 items-center font-display font-bold"
-            >Nightwire</a
+            >Nyxwire</a
           ></template
         >
         <NwLink href="#foundations">Foundations</NwLink>

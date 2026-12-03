@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NwHoverCard, NwHoverCardContent, NwHoverCardTrigger, NwProvider } from '@nightwire/vue'
+import { NwHoverCard, NwHoverCardContent, NwHoverCardTrigger, NwProvider } from '@nyxwire/vue'
 </script>
 
 <template>

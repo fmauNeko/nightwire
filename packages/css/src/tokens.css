@@ -1,4 +1,4 @@
-@import '@nightwire/palette/css';
+@import '@nyxwire/palette/css';
 @import './semantic.css';
 
 /* Inputs of the cut and wire motifs. Registered as non-inheriting so a surface nested in another

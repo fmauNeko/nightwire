@@ -36,7 +36,7 @@
   // not remember the choice.
   function stored(key, allowed, fallback) {
     try {
-      const value = localStorage.getItem(`nightwire:${key}`)
+      const value = localStorage.getItem(`nyxwire:${key}`)
       return allowed.includes(value) ? value : fallback
     } catch {
       return fallback
@@ -44,7 +44,7 @@
   }
   function persist(key, value) {
     try {
-      localStorage.setItem(`nightwire:${key}`, value)
+      localStorage.setItem(`nyxwire:${key}`, value)
     } catch {
       // Not remembered; the choice still applies to this page view.
     }
@@ -82,7 +82,7 @@
     const current = location.pathname.split('/').pop() || 'index.html'
     header.classList.add('demo-header')
     header.innerHTML = `
-      <a class="demo-wordmark" href="./index.html" aria-label="Nightwire demo home">NIGHT<span>/</span>WIRE</a>
+      <a class="demo-wordmark" href="./index.html" aria-label="Nyxwire demo home">NIGHT<span>/</span>WIRE</a>
       <nav class="demo-nav" aria-label="Demo pages">
         ${PAGES.map(([href, label]) => `<a href="./${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
       </nav>

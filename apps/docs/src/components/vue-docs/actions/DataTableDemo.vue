@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwBadge, NwDataTable, NwProvider } from '@nightwire/vue'
-import type { NwColumn, NwSort } from '@nightwire/vue'
+import { NwBadge, NwDataTable, NwProvider } from '@nyxwire/vue'
+import type { NwColumn, NwSort } from '@nyxwire/vue'
 
 interface Deployment {
   readonly id: number

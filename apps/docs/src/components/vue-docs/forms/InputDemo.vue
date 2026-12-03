@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
-import { NwInput, NwLabel, NwProvider } from '@nightwire/vue'
+import { NwInput, NwLabel, NwProvider } from '@nyxwire/vue'
 const id = useId()
 const handle = ref<string | number>('nightowl')
 </script>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Minus, Plus, Power } from '@lucide/vue'
 import { ref } from 'vue'
-import { NwIconButton, NwProvider } from '@nightwire/vue'
+import { NwIconButton, NwProvider } from '@nyxwire/vue'
 const nodes = ref(3)
 </script>
 

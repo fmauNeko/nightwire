@@ -9,7 +9,7 @@ import {
   NwListboxItem,
   NwProvider,
   type NwListboxProps,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const protocols = ['TCP', 'TLS', 'QUIC', 'WebSocket'] as const
 const allowed = ref<NwListboxProps['modelValue']>(['TLS'])

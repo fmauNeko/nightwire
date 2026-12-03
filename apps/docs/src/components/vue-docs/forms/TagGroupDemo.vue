@@ -6,7 +6,7 @@ import {
   NwTagGroupItem,
   NwTagGroupItemDelete,
   NwTagGroupItemText,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 const nodes = ref(['hel-01', 'fra-02', 'ams-03'])
 const selected = ref<string[]>(['hel-01'])
 function remove(values: unknown[]) {

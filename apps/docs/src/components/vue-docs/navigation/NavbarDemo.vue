@@ -7,7 +7,7 @@ import {
   NwNavbarBrand,
   NwNavbarLink,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const sections = ['Relays', 'Routes', 'Audit log']
 const current = ref('Relays')

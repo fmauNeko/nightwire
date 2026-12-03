@@ -76,7 +76,7 @@ const selected = ref(false)
     <div class="flex flex-wrap items-baseline gap-6">
       <NwNeonText as="p" class="text-3xl font-bold">ONLINE</NwNeonText>
       <NwNeonText as="p" intent="danger" glow="halo" class="text-3xl font-bold">ALERT</NwNeonText>
-      <NwNeonText as="p" wire glitch class="text-3xl font-bold">NIGHTWIRE</NwNeonText>
+      <NwNeonText as="p" wire glitch class="text-3xl font-bold">NYXWIRE</NwNeonText>
     </div>
     <NwSeparator label="Media" wire />
     <NwAspectRatio :ratio="16 / 9" cut class="max-w-md grid-bg">

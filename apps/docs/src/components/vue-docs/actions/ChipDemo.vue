@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwButton, NwChip, NwProvider } from '@nightwire/vue'
+import { NwButton, NwChip, NwProvider } from '@nyxwire/vue'
 const initial = ['eu-west', 'us-east', 'ap-south']
 const regions = ref([...initial])
 </script>

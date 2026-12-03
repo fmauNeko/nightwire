@@ -1,4 +1,4 @@
-import type { AccentName } from '@nightwire/palette'
+import type { AccentName } from '@nyxwire/palette'
 import { intents } from './shared.js'
 
 /** Intent variables for indicators and status surfaces, where neutral reads as the muted foreground. */

@@ -1,4 +1,4 @@
-import { accentNames, flavorNames } from '@nightwire/palette'
+import { accentNames, flavorNames } from '@nyxwire/palette'
 import { expect, test } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { defineComponent, h } from 'vue'

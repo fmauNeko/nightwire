@@ -11,7 +11,7 @@ import {
   NwDrawerTitle,
   NwDrawerTrigger,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 </script>
 
 <template>

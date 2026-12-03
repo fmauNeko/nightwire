@@ -1,16 +1,16 @@
-# Phase 4 brief: apps/docs (Starlight site themed by @nightwire/starlight)
+# Phase 4 brief: apps/docs (Starlight site themed by @nyxwire/starlight)
 
-Starts only after @nightwire/vue and @nightwire/starlight are verified and committed.
+Starts only after @nyxwire/vue and @nyxwire/starlight are verified and committed.
 
 ## Pre-scaffold (orchestrator, before the run)
 - apps/docs/package.json: deps astro, @astrojs/starlight, @astrojs/vue, @astrojs/mdx, vue, tailwindcss, @tailwindcss/vite,
-  @nightwire/{palette,css,tailwind,vue,astro,starlight} workspace:*; devDeps @astrojs/check, typescript.
+  @nyxwire/{palette,css,tailwind,vue,astro,starlight} workspace:*; devDeps @astrojs/check, typescript.
 - One `pnpm install` from a background shell (the eval write hook re-tabs files changed during a cell).
 
 ## Node `docs` (category deep-low, load_skills frontend)
 Write only apps/docs/** (no dependency edits). Deliver:
-- astro.config.mjs: starlight({ title: 'Nightwire', plugins: [nightwireStarlight()] }), vue() integration, tailwind vite plugin.
-- Pages: Getting started (installation per package), Foundations (palette with live swatches from @nightwire/palette,
+- astro.config.mjs: starlight({ title: 'Nyxwire', plugins: [nyxwireStarlight()] }), vue() integration, tailwind vite plugin.
+- Pages: Getting started (installation per package), Foundations (palette with live swatches from @nyxwire/palette,
   flavors, color roles, typography, spacing/radii, motion, motifs: cut, wire, glow, scanlines, grid, glitch),
   CSS components (one page per group with live nw-* examples), Tailwind (theme tokens, variants, motif utilities, cn()),
   Vue (installation, provider, Nw* components rendered as Vue islands client:visible), Astro (integration, Layout,

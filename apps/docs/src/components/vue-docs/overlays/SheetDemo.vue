@@ -11,7 +11,7 @@ import {
   NwSheetHeader,
   NwSheetTitle,
   NwSheetTrigger,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const sides = ['left', 'right'] as const
 </script>

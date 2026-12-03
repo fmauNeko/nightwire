@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RefreshCw } from '@lucide/vue'
-import { NwButton, NwProvider, NwTooltip, NwTooltipContent, NwTooltipTrigger } from '@nightwire/vue'
+import { NwButton, NwProvider, NwTooltip, NwTooltipContent, NwTooltipTrigger } from '@nyxwire/vue'
 </script>
 
 <template>

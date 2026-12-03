@@ -1,5 +1,5 @@
-import type {} from '@nightwire/astro'
-import type { DarkFlavorName } from '@nightwire/palette'
+import type {} from '@nyxwire/astro'
+import type { DarkFlavorName } from '@nyxwire/palette'
 
 declare global {
   interface Window {
@@ -16,7 +16,7 @@ export type StarlightThemeBridgeConfig = {
 }
 
 /**
- * Connects Starlight's theme API to the Nightwire flavor runtime. Runs inline in `<head>` right
+ * Connects Starlight's theme API to the Nyxwire flavor runtime. Runs inline in `<head>` right
  * after the flavor runtime and is stringified: it must not reference anything outside its body.
  *
  * - `window.StarlightThemeProvider.updatePickers(theme?)` keeps Starlight's contract: it syncs every
@@ -27,7 +27,7 @@ export type StarlightThemeBridgeConfig = {
  *   Starlight preference is adopted once when no flavor has been stored yet.
  */
 export function starlightThemeBridge(config: StarlightThemeBridgeConfig): void {
-  const controller = window.nightwire
+  const controller = window.nyxwire
   if (!controller) return
   const read = (key: string): string | null => {
     try {

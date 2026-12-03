@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwAspectRatio, NwProvider, NwToggleGroup, NwToggleGroupItem } from '@nightwire/vue'
+import { NwAspectRatio, NwProvider, NwToggleGroup, NwToggleGroupItem } from '@nyxwire/vue'
 const ratio = ref('16/9')
 const ratios: Record<string, number> = { '16/9': 16 / 9, '4/3': 4 / 3, '1/1': 1 }
 </script>

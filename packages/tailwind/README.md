@@ -1,14 +1,14 @@
-# @nightwire/tailwind
+# @nyxwire/tailwind
 
-CSS-first Nightwire theme for Tailwind CSS 4.3, plus a typed `cn()` merger using tailwind-merge 3.7. The package entry imports the Nightwire tokens, locally bundled fonts and base styles; it does not import the `@nightwire/css` component classes.
+CSS-first Nyxwire theme for Tailwind CSS 4.3, plus a typed `cn()` merger using tailwind-merge 3.7. The package entry imports the Nyxwire tokens, locally bundled fonts and base styles; it does not import the `@nyxwire/css` component classes.
 
 ## Setup
 
-Install `@nightwire/css`, `@nightwire/tailwind` and `tailwindcss`, then use the Tailwind Vite plugin or CLI. Put Tailwind first in the consumer stylesheet:
+Install `@nyxwire/css`, `@nyxwire/tailwind` and `tailwindcss`, then use the Tailwind Vite plugin or CLI. Put Tailwind first in the consumer stylesheet:
 
 ```css
 @import 'tailwindcss';
-@import '@nightwire/tailwind';
+@import '@nyxwire/tailwind';
 ```
 
 Set the flavor and accent on the document, or on any nested scope:
@@ -25,18 +25,18 @@ Set the flavor and accent on the document, or on any nested scope:
 
 All mappings use `@theme inline`, so utilities reference `var(--nw-*)` directly. Flavor and accent changes, including nested scopes, need no recompilation. Opacity modifiers work too: `bg-primary/20` emits `color-mix(in oklab, var(--nw-primary) 20%, transparent)` with a fallback.
 
-If the application already imports `@nightwire/css` (including its base and fonts), import only the mappings:
+If the application already imports `@nyxwire/css` (including its base and fonts), import only the mappings:
 
 ```css
 @import 'tailwindcss';
-@import '@nightwire/tailwind/theme.css';
+@import '@nyxwire/tailwind/theme.css';
 ```
 
-The animation utilities use the `nw-*` keyframes in `@nightwire/css/base.css`; the theme-only form therefore expects that base to be present. In custom CSS, use `var(--nw-primary)` rather than `var(--color-primary)` when a value must follow nested flavor scopes.
+The animation utilities use the `nw-*` keyframes in `@nyxwire/css/base.css`; the theme-only form therefore expects that base to be present. In custom CSS, use `var(--nw-primary)` rather than `var(--color-primary)` when a value must follow nested flavor scopes.
 
 ### Font files with the Tailwind CLI
 
-Vite and other bundlers rewrite the relative font URLs in `@nightwire/css/fonts.css`. The standalone CLI leaves `url("./fonts/...")` unchanged, so copy the font directory beside the emitted stylesheet. This package's `demo/copy-fonts.ts` resolves the files through the `@nightwire/css/fonts.css` export and copies them to `demo/fonts/`.
+Vite and other bundlers rewrite the relative font URLs in `@nyxwire/css/fonts.css`. The standalone CLI leaves `url("./fonts/...")` unchanged, so copy the font directory beside the emitted stylesheet. This package's `demo/copy-fonts.ts` resolves the files through the `@nyxwire/css/fonts.css` export and copies them to `demo/fonts/`.
 
 ## Colors
 
@@ -60,7 +60,7 @@ For example, `bg-nw-surface0` emits `background-color: var(--nw-surface0)`. The 
 
 ## Other theme values
 
-| Utilities                                                                            | Nightwire source                                        |
+| Utilities                                                                            | Nyxwire source                                          |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------- |
 | `font-display`, `font-sans`, `font-mono`                                             | `--nw-font-display`, `--nw-font-sans`, `--nw-font-mono` |
 | `text-2xs` through `text-7xl`                                                        | `--nw-text-2xs` through `--nw-text-7xl`                 |
@@ -73,11 +73,11 @@ For example, `bg-nw-surface0` emits `background-color: var(--nw-surface0)`. The 
 | `blur-sm`, `blur-md`, `blur-lg` and backdrop forms                                   | corresponding `--nw-blur-*`                             |
 | `ease-standard`, `ease-out`, `ease-in`, `ease-in-out`, `ease-back`                   | corresponding `--nw-ease-*`                             |
 
-The Tailwind spacing multiplier is `var(--nw-space-1)`, so `p-4`, `gap-1.5` and the rest of the spacing utilities follow the Nightwire 0.25rem grid. Default transition duration and easing use `--nw-duration-fast` and `--nw-ease-standard`. Text sizes from `xl` upward also bring the Nightwire snug/tight leading; smaller sizes inherit their context's leading.
+The Tailwind spacing multiplier is `var(--nw-space-1)`, so `p-4`, `gap-1.5` and the rest of the spacing utilities follow the Nyxwire 0.25rem grid. Default transition duration and easing use `--nw-duration-fast` and `--nw-ease-standard`. Text sizes from `xl` upward also bring the Nyxwire snug/tight leading; smaller sizes inherit their context's leading.
 
 Control heights, cut geometry, ring geometry, z-index and other tokens without a same-named Tailwind scale remain available with arbitrary values, for example `h-(--nw-control-md)`, `z-(--nw-z-modal)` and `[--nw-cut:1rem]`.
 
-Tailwind's default colors and the parts of its scales that Nightwire does not override remain available. To remove default colors, put this reset after `@import 'tailwindcss'` and before the Nightwire import:
+Tailwind's default colors and the parts of its scales that Nyxwire does not override remain available. To remove default colors, put this reset after `@import 'tailwindcss'` and before the Nyxwire import:
 
 ```css
 @theme {
@@ -128,11 +128,11 @@ Paint cut and wire surfaces through their inputs rather than ordinary background
 
 ## Animations
 
-Every shared Nightwire keyframe is available through `animate-*`:
+Every shared Nyxwire keyframe is available through `animate-*`:
 
 - `animate-spin`, `animate-pulse`, `animate-glow-pulse` and `animate-shimmer` loop. Shimmer expects a background sized to `200%` width, for example `bg-wire bg-size-[200%_100%]`.
 - `animate-glitch` runs a single stepped burst.
-- `animate-fade-in`, `animate-fade-out`, `animate-zoom-in` and `animate-zoom-out` use Nightwire entrance/exit timing.
+- `animate-fade-in`, `animate-fade-out`, `animate-zoom-in` and `animate-zoom-out` use Nyxwire entrance/exit timing.
 - `animate-slide-in-from-{top,bottom,left,right}` and `animate-slide-out-to-{top,bottom,left,right}` also take `--nw-slide-distance` (default `0.5rem`).
 
 The imported base collapses decorative animations, including variant forms, to one near-instant iteration under `prefers-reduced-motion: reduce`. Use `nw-motion-essential` only if motion is needed to convey the state.
@@ -140,7 +140,7 @@ The imported base collapses decorative animations, including variant forms, to o
 ## Class merging
 
 ```ts
-import { cn, twMergeConfig } from '@nightwire/tailwind/merge'
+import { cn, twMergeConfig } from '@nyxwire/tailwind/merge'
 
 cn('glow-sm glow-primary', 'glow-lg') // 'glow-primary glow-lg'
 cn('glow-sm glow-primary text-glow', 'text-glow-nw-flux') // 'glow-sm text-glow text-glow-nw-flux'
@@ -150,13 +150,13 @@ cn('bg-canvas', { 'bg-panel': true }, [false, 'p-4']) // 'bg-panel p-4'
 cn('rounded-lg border bg-panel cut') // 'cut'
 ```
 
-`cn()` accepts strings, numbers/bigints, booleans, null/undefined, nested readonly arrays and objects with truthy values. It uses no clsx dependency. Glow sizes share the box-shadow group and `text-glow` belongs to text-shadow; the two glow color prefixes share a separate group, so the last color wins. `bg-wire` belongs to background-image, and it can coexist with a background color. `glass` replaces preceding background colors and backdrop blurs. `text-wire` replaces preceding text colors, background images, and background clips. A later override of one constituent keeps the remaining parts of either composite intact. Nightwire text sizes, colors and radii merge with Tailwind's standard groups; custom easings and animations extend their theme scales. Cut, wire and grid deduplicate and remove classes whose paint they replace.
+`cn()` accepts strings, numbers/bigints, booleans, null/undefined, nested readonly arrays and objects with truthy values. It uses no clsx dependency. Glow sizes share the box-shadow group and `text-glow` belongs to text-shadow; the two glow color prefixes share a separate group, so the last color wins. `bg-wire` belongs to background-image, and it can coexist with a background color. `glass` replaces preceding background colors and backdrop blurs. `text-wire` replaces preceding text colors, background images, and background clips. A later override of one constituent keeps the remaining parts of either composite intact. Nyxwire text sizes, colors and radii merge with Tailwind's standard groups; custom easings and animations extend their theme scales. Cut, wire and grid deduplicate and remove classes whose paint they replace.
 
 Reuse the configuration with another merger:
 
 ```ts
 import { extendTailwindMerge } from 'tailwind-merge'
-import { twMergeConfig } from '@nightwire/tailwind/merge'
+import { twMergeConfig } from '@nyxwire/tailwind/merge'
 
 const merge = extendTailwindMerge(twMergeConfig)
 ```
@@ -165,7 +165,7 @@ For Tailwind Variants 4, use its configuration entry point:
 
 ```ts
 import { createTV } from 'tailwind-variants/config'
-import { twMergeConfig } from '@nightwire/tailwind/merge'
+import { twMergeConfig } from '@nyxwire/tailwind/merge'
 
 export const tv = createTV({ twMergeConfig })
 ```
@@ -173,7 +173,7 @@ export const tv = createTV({ twMergeConfig })
 ## Demo
 
 ```sh
-pnpm --filter @nightwire/tailwind demo
+pnpm --filter @nyxwire/tailwind demo
 ```
 
 This runs `tailwindcss -i demo/input.css -o demo/output.css`, copies the local fonts and leaves a static relay dashboard in `demo/index.html`. Open that file directly; no server is required. The heading shows wire text; the capacity meter shows wire fill and an entrance animation; the load panel shows glass, and the wordmark shows palette-colored text glow. The flavor radiogroup supports arrow keys, and flavor/accent choices persist in local storage under the same keys as the CSS demo.
@@ -181,10 +181,10 @@ This runs `tailwindcss -i demo/input.css -o demo/output.css`, copies the local f
 ## Verification
 
 ```sh
-pnpm --filter @nightwire/tailwind build
-pnpm --filter @nightwire/tailwind test
-pnpm --filter @nightwire/tailwind typecheck
-pnpm --filter @nightwire/tailwind demo
+pnpm --filter @nyxwire/tailwind build
+pnpm --filter @nyxwire/tailwind test
+pnpm --filter @nyxwire/tailwind typecheck
+pnpm --filter @nyxwire/tailwind demo
 ```
 
 Build emits `dist/merge.js` and `dist/merge.d.ts`. Vitest checks token coverage against the CSS foundation, compiles the real package entry through `@tailwindcss/node`, and tests source and built class merging. The compiler is resolved from the installed CLI's dependency context rather than through pnpm hoisting.

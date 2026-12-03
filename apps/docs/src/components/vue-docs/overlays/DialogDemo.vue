@@ -12,7 +12,7 @@ import {
   NwDialogTitle,
   NwDialogTrigger,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const open = ref(false)
 const answer = ref('No decision yet')

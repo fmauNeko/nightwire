@@ -10,7 +10,7 @@ import { Aside } from '@astrojs/starlight/components'
 import Demo from '../../../components/Demo.astro'
 import FlavorSelectDemo from '../../../components/demos/FlavorSelectDemo.vue'
 
-A flavor is a complete palette: twelve neutrals from the deepest background to body text, plus twelve accents. Nightwire has four, one wire from the deepest dark to daylight.
+A flavor is a complete palette: twelve neutrals from the deepest background to body text, plus twelve accents. Nyxwire has four, one wire from the deepest dark to daylight.
 
 | Flavor     | Theme | Character                           | Use for                    |
 | ---------- | ----- | ----------------------------------- | -------------------------- |
@@ -27,7 +27,7 @@ The three dark flavors share the exact same accent values; only their neutrals c
   <FlavorSelectDemo client:load />
 </Demo>
 
-This is the Vue `NwFlavorSelect` from `@nightwire/vue`, driven by `useFlavor`. It shares one runtime with the flavor select in the header: change either and the other follows, and the choice survives a reload.
+This is the Vue `NwFlavorSelect` from `@nyxwire/vue`, driven by `useFlavor`. It shares one runtime with the flavor select in the header: change either and the other follows, and the choice survives a reload.
 
 ## Three attributes
 
@@ -119,34 +119,34 @@ An inner `data-accent` beats an outer one. The generated selectors cover an acce
 
 ## Persisting the choice
 
-The visitor's flavor is stored in `localStorage` under `nightwire-flavor` as `auto`, `abyss`, `nocturne`, `twilight` or `lumen`, and the accent under `nightwire-accent`. `auto` follows `prefers-color-scheme`: a light system gets the configured light flavor (Lumen), anything else the configured dark flavor. Every package reads and writes the same keys, so a choice made on the docs carries over to an Astro site or a Vue app on the same origin.
+The visitor's flavor is stored in `localStorage` under `nyxwire-flavor` as `auto`, `abyss`, `nocturne`, `twilight` or `lumen`, and the accent under `nyxwire-accent`. `auto` follows `prefers-color-scheme`: a light system gets the configured light flavor (Lumen), anything else the configured dark flavor. Every package reads and writes the same keys, so a choice made on the docs carries over to an Astro site or a Vue app on the same origin.
 
 ### The page runtime
 
-The Astro integration, the Astro `FlavorScript` component and the Starlight plugin all install the same runtime as `window.nightwire`. It sets `data-flavor`, `data-theme`, `data-accent`, `data-nw-flavor-preference` and `color-scheme` on `<html>`, and updates `<meta name="theme-color">`:
+The Astro integration, the Astro `FlavorScript` component and the Starlight plugin all install the same runtime as `window.nyxwire`. It sets `data-flavor`, `data-theme`, `data-accent`, `data-nw-flavor-preference` and `color-scheme` on `<html>`, and updates `<meta name="theme-color">`:
 
 ```js
-window.nightwire.getFlavor() // stored preference, including 'auto'
-window.nightwire.resolve() // concrete flavor in use, e.g. 'nocturne'
-window.nightwire.setFlavor('twilight') // persists, applies, dispatches the event
+window.nyxwire.getFlavor() // stored preference, including 'auto'
+window.nyxwire.resolve() // concrete flavor in use, e.g. 'nocturne'
+window.nyxwire.setFlavor('twilight') // persists, applies, dispatches the event
 
-window.nightwire.getAccent() // stored accent, or null for the palette default
-window.nightwire.setAccent('matrix') // persists, applies
-window.nightwire.setAccent(null) // removes data-accent, back to indigo
+window.nyxwire.getAccent() // stored accent, or null for the palette default
+window.nyxwire.setAccent('matrix') // persists, applies
+window.nyxwire.setAccent(null) // removes data-accent, back to indigo
 
-document.addEventListener('nightwire:flavor', ({ detail }) => {
+document.addEventListener('nyxwire:flavor', ({ detail }) => {
   console.log(detail.flavor, detail.resolved, detail.theme, detail.accent)
   // 'twilight' 'twilight' 'dark' 'matrix'
 })
 ```
 
-`nightwire:flavor` fires on initialization, on every `setFlavor` and `setAccent` call and, while the preference is `auto`, when the system color scheme changes. `setFlavor` and `setAccent` throw a `TypeError` for unknown values. When storage is blocked, the choice still applies for the current page.
+`nyxwire:flavor` fires on initialization, on every `setFlavor` and `setAccent` call and, while the preference is `auto`, when the system color scheme changes. `setFlavor` and `setAccent` throw a `TypeError` for unknown values. When storage is blocked, the choice still applies for the current page.
 
 ### Vue: `useFlavor`
 
 ```vue
 <script setup lang="ts">
-import { useFlavor } from '@nightwire/vue'
+import { useFlavor } from '@nyxwire/vue'
 
 const { flavor, resolvedFlavor, isDark, flavors, setFlavor } = useFlavor()
 </script>
@@ -158,17 +158,17 @@ const { flavor, resolvedFlavor, isDark, flavors, setFlavor } = useFlavor()
 </template>
 ```
 
-Every call inside one Vue app shares a single state; the first call supplies the app's options. On a page with `window.nightwire`, `useFlavor` delegates to the runtime and mirrors its events, which is how the island above stays in sync with the header. Without a runtime, it runs standalone: it persists under the same key, follows the system preference while `auto`, and sets `data-flavor`, `data-theme` and `color-scheme` on `<html>` or on a `target` element. The first call can pass options:
+Every call inside one Vue app shares a single state; the first call supplies the app's options. On a page with `window.nyxwire`, `useFlavor` delegates to the runtime and mirrors its events, which is how the island above stays in sync with the header. Without a runtime, it runs standalone: it persists under the same key, follows the system preference while `auto`, and sets `data-flavor`, `data-theme` and `color-scheme` on `<html>` or on a `target` element. The first call can pass options:
 
 ```ts
 useFlavor({
   defaults: { dark: 'abyss', light: 'lumen' }, // flavors used by 'auto'
   defaultFlavor: 'auto', // when nothing is stored
-  storageKey: 'nightwire-flavor',
+  storageKey: 'nyxwire-flavor',
   target: () => document.querySelector<HTMLElement>('#hud'), // null applies nothing
   storage: window.localStorage, // or null to keep the choice in memory
   matchMedia: (query) => window.matchMedia(query),
-  runtime: window.nightwire, // or null to force standalone mode
+  runtime: window.nyxwire, // or null to force standalone mode
 })
 ```
 

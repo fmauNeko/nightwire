@@ -1,6 +1,6 @@
 ---
 title: Composables & utilities
-description: The full API of useFlavor, useToast, useNightwireTheme, useNwFieldControl, cn, tv and NightwirePlugin from @nightwire/vue.
+description: The full API of useFlavor, useToast, useNyxwireTheme, useNwFieldControl, cn, tv and NyxwirePlugin from @nyxwire/vue.
 sidebar:
   label: Composables & utilities
   order: 8
@@ -16,18 +16,18 @@ import toastQueueSource from '../../../components/vue-docs/composables/ToastQueu
 import TvDemo from '../../../components/vue-docs/composables/TvDemo.vue'
 import tvSource from '../../../components/vue-docs/composables/TvDemo.vue?raw'
 
-Besides components, `@nightwire/vue` exports four composables, two class helpers and a plugin. Everything on this page is a named export of the package root.
+Besides components, `@nyxwire/vue` exports four composables, two class helpers and a plugin. Everything on this page is a named export of the package root.
 
 ```ts
 import {
-  NightwirePlugin,
+  NyxwirePlugin,
   cn,
   tv,
   useFlavor,
-  useNightwireTheme,
+  useNyxwireTheme,
   useNwFieldControl,
   useToast,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 ```
 
 ## useFlavor
@@ -60,26 +60,26 @@ Options are read by the first `useFlavor` call in a Vue app, which creates the a
 | --------------- | ---------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------ |
 | `defaults`      | `{ dark?: DarkFlavorName; light?: LightFlavorName }` | `{ dark: 'nocturne', light: 'lumen' }` | Flavors that `'auto'` resolves to                            |
 | `defaultFlavor` | `FlavorPreference`                                   | `'auto'`                               | Preference used when nothing is stored                       |
-| `storageKey`    | `string`                                             | `'nightwire-flavor'`                   | `localStorage` key of the preference                         |
+| `storageKey`    | `string`                                             | `'nyxwire-flavor'`                     | `localStorage` key of the preference                         |
 | `storage`       | `{ getItem; setItem } \| null`                       | `window.localStorage`                  | Where the preference persists; `null` disables persistence   |
 | `target`        | `HTMLElement \| (() => HTMLElement \| null) \| null` | `document.documentElement`             | Element that receives the attributes; `null` applies nothing |
 | `matchMedia`    | `(query: string) => MediaQueryLike \| null`          | `window.matchMedia`                    | Source of `prefers-color-scheme`, replaceable in tests       |
-| `runtime`       | `FlavorRuntimeLike \| null`                          | `window.nightwire`                     | Page runtime to delegate to; `null` forces standalone mode   |
+| `runtime`       | `FlavorRuntimeLike \| null`                          | `window.nyxwire`                       | Page runtime to delegate to; `null` forces standalone mode   |
 
 Storage errors such as a blocked `localStorage` are ignored: the flavor still applies, it just does not persist.
 
 ### Two modes
 
-**With a page runtime.** When `window.nightwire` exists (installed by the [Astro integration](/astro/integration/) or the [Starlight plugin](/starlight/setup/)), the runtime owns `<html>`, storage and the media query. `useFlavor` reads its current preference on mount, `setFlavor` calls `nightwire.setFlavor()`, and the change comes back through the runtime's event. Storage, target and media options are not used in this mode. A runtime without `resolve()` only accepts concrete flavors; then `useFlavor` follows the system preference itself while the preference is `'auto'` and hands the runtime the resolved flavor.
+**With a page runtime.** When `window.nyxwire` exists (installed by the [Astro integration](/astro/integration/) or the [Starlight plugin](/starlight/setup/)), the runtime owns `<html>`, storage and the media query. `useFlavor` reads its current preference on mount, `setFlavor` calls `nyxwire.setFlavor()`, and the change comes back through the runtime's event. Storage, target and media options are not used in this mode. A runtime without `resolve()` only accepts concrete flavors; then `useFlavor` follows the system preference itself while the preference is `'auto'` and hands the runtime the resolved flavor.
 
 **Standalone.** A Vite app has no runtime. Then `useFlavor` loads the stored preference, follows `prefers-color-scheme` while the preference is `'auto'`, writes each change to storage, and sets `data-flavor`, `data-theme` and `color-scheme` on the target.
 
 ### Synchronization
 
-Every instance listens on `document` for the `nightwire:flavor` event, a `CustomEvent` whose `detail` holds `{ flavor, resolved, theme, accent }`. The runtime dispatches it whenever the flavor changes, so all islands on a page, the header select and `NwFlavorSelect` stay in agreement. Code outside Vue can listen to it too:
+Every instance listens on `document` for the `nyxwire:flavor` event, a `CustomEvent` whose `detail` holds `{ flavor, resolved, theme, accent }`. The runtime dispatches it whenever the flavor changes, so all islands on a page, the header select and `NwFlavorSelect` stay in agreement. Code outside Vue can listen to it too:
 
 ```ts
-import { FLAVOR_CHANGE_EVENT } from '@nightwire/vue'
+import { FLAVOR_CHANGE_EVENT } from '@nyxwire/vue'
 
 document.addEventListener(FLAVOR_CHANGE_EVENT, (event) => {
   if (event instanceof CustomEvent) console.log(event.detail.flavor, event.detail.resolved)
@@ -98,8 +98,8 @@ In standalone mode `useFlavor` does not dispatch the event itself; it only mirro
 
 | Export                                               | Value or signature                               |
 | ---------------------------------------------------- | ------------------------------------------------ |
-| `FLAVOR_STORAGE_KEY`                                 | `'nightwire-flavor'`                             |
-| `FLAVOR_CHANGE_EVENT`                                | `'nightwire:flavor'`                             |
+| `FLAVOR_STORAGE_KEY`                                 | `'nyxwire-flavor'`                               |
+| `FLAVOR_CHANGE_EVENT`                                | `'nyxwire:flavor'`                               |
 | `flavors`                                            | Flavor metadata, `{ id, label, dark }[]`         |
 | `flavorNames`                                        | The four flavor names, in palette order          |
 | `flavorPreferences`                                  | `'auto'` followed by the flavor names            |
@@ -150,7 +150,7 @@ An `NwToastItem` is the options plus a readonly `id` and `open`. The types are e
 - A closed toast leaves the queue 600 ms after it closes, once its exit animation is over.
 - When the last `NwToaster` of a provider unmounts, the queue is cleared, so toasts never outlive their viewport.
 
-## useNightwireTheme
+## useNyxwireTheme
 
 Returns the theme scope of the nearest `NwProvider`, as a `ComputedRef<ThemeScope>` of `{ flavor?, accent?, provided? }`. `flavor` and `accent` are set when a provider (or one of its ancestors) scopes them with `v-model:flavor` or `v-model:accent`, and `provided` is `true` inside any provider. Outside a provider it returns an empty scope.
 
@@ -158,9 +158,9 @@ Portalled overlays use it to carry the scope onto content that leaves the provid
 
 ```vue
 <script setup lang="ts">
-import { useNightwireTheme } from '@nightwire/vue'
+import { useNyxwireTheme } from '@nyxwire/vue'
 
-const theme = useNightwireTheme()
+const theme = useNyxwireTheme()
 </script>
 
 <template>
@@ -176,7 +176,7 @@ Returns the attributes that join a control to the surrounding `NwField`, as a `C
 
 ## cn
 
-`cn(...classes)` joins class values (strings, arrays, objects) and resolves Tailwind conflicts with the Nightwire tailwind-merge configuration, so a later utility replaces an earlier one, theme utilities such as `glow-sm`, `cut` or `text-fg-muted` included. It is the same function as `@nightwire/tailwind/merge`'s `cn`, documented in [Class merging](/tailwind/merging/#cn). Every component merges its `class` prop with it.
+`cn(...classes)` joins class values (strings, arrays, objects) and resolves Tailwind conflicts with the Nyxwire tailwind-merge configuration, so a later utility replaces an earlier one, theme utilities such as `glow-sm`, `cut` or `text-fg-muted` included. It is the same function as `@nyxwire/tailwind/merge`'s `cn`, documented in [Class merging](/tailwind/merging/#cn). Every component merges its `class` prop with it.
 
 ```ts
 cn('rounded-md glow-sm px-3 text-fg-muted', isActive && 'text-primary glow-md', 'rounded-full')
@@ -185,7 +185,7 @@ cn('rounded-md glow-sm px-3 text-fg-muted', isActive && 'text-primary glow-md', 
 
 ## tv
 
-`tv` is tailwind-variants' `tv`, created with `createTV({ twMergeConfig })` from `@nightwire/tailwind/merge`. Recipes you build with it merge classes exactly like the components' own recipes, so variant classes and the `class` you pass at call time override the base without duplicates. [Recipes with tailwind-variants](/tailwind/merging/#recipes-with-tailwind-variants) covers the API.
+`tv` is tailwind-variants' `tv`, created with `createTV({ twMergeConfig })` from `@nyxwire/tailwind/merge`. Recipes you build with it merge classes exactly like the components' own recipes, so variant classes and the `class` you pass at call time override the base without duplicates. [Recipes with tailwind-variants](/tailwind/merging/#recipes-with-tailwind-variants) covers the API.
 
 <Demo label="tv and cn demo">
   <TvDemo client:visible />
@@ -195,16 +195,16 @@ cn('rounded-md glow-sm px-3 text-fg-muted', isActive && 'text-primary glow-md', 
 
 The merged class list is printed under the chip. Turn on Cut corners and `rounded-md` and `border` leave it: `cut` draws its own chamfered edge from `--nw-edge` and `--nw-fill`, which the recipe sets per status. Use `tv` to style your own components in the same idiom as the library. The package also re-exports the `VariantProps` and `ClassValue` types.
 
-## NightwirePlugin
+## NyxwirePlugin
 
 A Vue plugin that registers every `Nw*` component globally, from every family: foundations, actions, forms, selection, date and time, color, overlays and navigation. Composables and helpers are not registered; import them.
 
 ```ts title="src/main.ts"
 import { createApp } from 'vue'
-import { NightwirePlugin } from '@nightwire/vue'
+import { NyxwirePlugin } from '@nyxwire/vue'
 import App from './App.vue'
 
-createApp(App).use(NightwirePlugin).mount('#app')
+createApp(App).use(NyxwirePlugin).mount('#app')
 ```
 
 It takes no options. Registering everything pulls every component into the bundle, so prefer named imports outside prototypes. You still need `NwProvider` at the root of the app.

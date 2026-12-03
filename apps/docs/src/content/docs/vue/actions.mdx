@@ -1,6 +1,6 @@
 ---
 title: Actions & HUD
-description: Buttons, toggles, display components, feedback, data and HUD surfaces of @nightwire/vue, with live examples and source-backed API references.
+description: Buttons, toggles, display components, feedback, data and HUD surfaces of @nyxwire/vue, with live examples and source-backed API references.
 sidebar:
   label: Actions & HUD
   order: 1
@@ -63,9 +63,9 @@ import emptySource from '../../../components/vue-docs/actions/EmptyDemo.vue?raw'
 import LayoutDemo from '../../../components/vue-docs/actions/LayoutDemo.vue'
 import layoutSource from '../../../components/vue-docs/actions/LayoutDemo.vue?raw'
 
-Import these components from `@nightwire/vue`. Each example is a separate `client:visible` island with its own `NwProvider`; [Vue overview](/vue/) covers the shared stylesheet and provider.
+Import these components from `@nyxwire/vue`. Each example is a separate `client:visible` island with its own `NwProvider`; [Vue overview](/vue/) covers the shared stylesheet and provider.
 
-The tables list Nightwire's additions and overrides. Every component documented with a `class` prop merges it with the theme through `cn()`; components without one pass `class` through as a plain attribute. Components wrapping Reka forward the remaining props and declared emits of the named primitive; components built from native elements do not acquire a Reka model or keyboard behavior.
+The tables list Nyxwire's additions and overrides. Every component documented with a `class` prop merges it with the theme through `cn()`; components without one pass `class` through as a plain attribute. Components wrapping Reka forward the remaining props and declared emits of the named primitive; components built from native elements do not acquire a Reka model or keyboard behavior.
 
 Here, **Intent** means `'primary' | 'secondary' | 'tertiary' | 'neutral' | 'info' | 'success' | 'warning' | 'danger'`. **Appearance** means the shared props `intent` (Intent), `variant` (`'solid' | 'soft' | 'outline' | 'ghost' | 'link'`), `size` (`'xs' | 'sm' | 'md' | 'lg'`), `cut` (chamfered top-right and bottom-left corners), `wire` (gradient edge) and `glow` (`'sm' | 'md' | 'lg'`). Boolean flags default to `false` unless stated otherwise; optional labels default to unset. Defaults below include theme defaults.
 

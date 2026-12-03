@@ -9,7 +9,7 @@ import {
   NwToolbarSeparator,
   NwToolbarToggleGroup,
   NwToolbarToggleItem,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 const channel = ref('stable')
 const saved = ref(0)
 </script>

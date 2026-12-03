@@ -10,7 +10,7 @@ import {
   NwPaginationNext,
   NwPaginationPrev,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const events = Array.from(
   { length: 48 },

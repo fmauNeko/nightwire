@@ -11,7 +11,7 @@ import {
   NwTabsContent,
   NwTabsList,
   NwTabsTrigger,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 interface Gauge {
   readonly key: 'relays' | 'latency' | 'loss'

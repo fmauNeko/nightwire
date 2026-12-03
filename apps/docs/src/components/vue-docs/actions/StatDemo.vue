@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NwButton, NwProvider, NwStat } from '@nightwire/vue'
+import { NwButton, NwProvider, NwStat } from '@nyxwire/vue'
 const windows = [
   { label: '24 h', requests: '1.2M', errors: '0.04%', p95: '38 ms' },
   { label: '7 d', requests: '8.9M', errors: '0.11%', p95: '41 ms' },

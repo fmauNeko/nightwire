@@ -7,7 +7,7 @@ import {
   NwSidenavItem,
   NwSidenavLink,
   NwSidenavList,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const groups = [
   { label: 'Traffic', links: ['Routes', 'Rate limits', 'Peering'] },

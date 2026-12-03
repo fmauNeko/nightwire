@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwNumberField, NwProvider } from '@nightwire/vue'
+import { NwNumberField, NwProvider } from '@nyxwire/vue'
 const replicas = ref(3)
 </script>
 

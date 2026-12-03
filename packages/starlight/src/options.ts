@@ -1,8 +1,8 @@
-import { NightwireOptionsError, normalizeOptions } from '@nightwire/astro'
-import type { FlavorConfig, FlavorPreference } from '@nightwire/astro'
-import type { AccentName, DarkFlavorName } from '@nightwire/palette'
+import { NyxwireOptionsError, normalizeOptions } from '@nyxwire/astro'
+import type { FlavorConfig, FlavorPreference } from '@nyxwire/astro'
+import type { AccentName, DarkFlavorName } from '@nyxwire/palette'
 
-export type NightwireStarlightOptions = {
+export type NyxwireStarlightOptions = {
   readonly flavors?: { readonly dark?: DarkFlavorName; readonly light?: 'lumen' }
   readonly accent?: AccentName
   readonly defaultFlavor?: FlavorPreference
@@ -10,7 +10,7 @@ export type NightwireStarlightOptions = {
   readonly expressiveCode?: boolean
 }
 
-export type NightwireStarlightConfig = {
+export type NyxwireStarlightConfig = {
   readonly flavors: { readonly dark: DarkFlavorName; readonly light: 'lumen' }
   readonly defaultFlavor: FlavorPreference
   readonly accent: FlavorConfig['accent']
@@ -26,13 +26,13 @@ const OPTION_NAMES = [
   'expressiveCode',
 ] as const
 
-export class NightwireStarlightOptionsError extends TypeError {
+export class NyxwireStarlightOptionsError extends TypeError {
   readonly option: string
   readonly expected: string
 
   constructor(option: string, expected: string) {
-    super(`@nightwire/starlight: ${option} must be ${expected}.`)
-    this.name = 'NightwireStarlightOptionsError'
+    super(`@nyxwire/starlight: ${option} must be ${expected}.`)
+    this.name = 'NyxwireStarlightOptionsError'
     this.option = option
     this.expected = expected
   }
@@ -40,23 +40,23 @@ export class NightwireStarlightOptionsError extends TypeError {
 
 function record(value: unknown, name: string): Readonly<Record<string, unknown>> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    throw new NightwireStarlightOptionsError(name, 'an object')
+    throw new NyxwireStarlightOptionsError(name, 'an object')
   }
   return Object.fromEntries(Object.entries(value))
 }
 
 function enabled(value: unknown, name: string): boolean {
   if (value === undefined) return true
-  if (typeof value !== 'boolean') throw new NightwireStarlightOptionsError(name, 'true or false')
+  if (typeof value !== 'boolean') throw new NyxwireStarlightOptionsError(name, 'true or false')
   return value
 }
 
-/** Validates plugin options; flavor and accent rules are shared with `@nightwire/astro`. */
-export function normalizeStarlightOptions(options: unknown = {}): NightwireStarlightConfig {
+/** Validates plugin options; flavor and accent rules are shared with `@nyxwire/astro`. */
+export function normalizeStarlightOptions(options: unknown = {}): NyxwireStarlightConfig {
   const input = record(options, 'options')
   for (const key of Object.keys(input)) {
     if (!OPTION_NAMES.some((name) => name === key)) {
-      throw new NightwireStarlightOptionsError(
+      throw new NyxwireStarlightOptionsError(
         key,
         `a recognized option (${OPTION_NAMES.join(', ')})`,
       )
@@ -72,8 +72,8 @@ export function normalizeStarlightOptions(options: unknown = {}): NightwireStarl
     })
     return { flavors, defaultFlavor, accent, flavorSelect, expressiveCode }
   } catch (error) {
-    if (error instanceof NightwireOptionsError) {
-      throw new NightwireStarlightOptionsError(error.option, error.expected)
+    if (error instanceof NyxwireOptionsError) {
+      throw new NyxwireStarlightOptionsError(error.option, error.expected)
     }
     throw error
   }

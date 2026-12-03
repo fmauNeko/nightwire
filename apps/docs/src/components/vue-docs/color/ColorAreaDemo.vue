@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwColorArea, NwColorSwatch, NwProvider, type NwColorAreaProps } from '@nightwire/vue'
+import { NwColorArea, NwColorSwatch, NwProvider, type NwColorAreaProps } from '@nyxwire/vue'
 
 const beacon = ref<NwColorAreaProps['modelValue']>('#d071ff')
 </script>

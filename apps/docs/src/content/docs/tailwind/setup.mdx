@@ -1,6 +1,6 @@
 ---
 title: Tailwind setup
-description: Add the Nightwire theme to Tailwind CSS 4, with or without fonts and base styles, in a Vite app or a Starlight site.
+description: Add the Nyxwire theme to Tailwind CSS 4, with or without fonts and base styles, in a Vite app or a Starlight site.
 sidebar:
   label: Setup
   order: 1
@@ -8,7 +8,7 @@ sidebar:
 
 import { Aside, Steps } from '@astrojs/starlight/components'
 
-`@nightwire/tailwind` is a CSS-first theme for Tailwind CSS 4.3: an `@theme inline` block, custom variants and custom utilities. There is no JavaScript config. A typed merge helper ships alongside ([Class merging](/tailwind/merging/)).
+`@nyxwire/tailwind` is a CSS-first theme for Tailwind CSS 4.3: an `@theme inline` block, custom variants and custom utilities. There is no JavaScript config. A typed merge helper ships alongside ([Class merging](/tailwind/merging/)).
 
 <Steps>
 
@@ -16,7 +16,7 @@ import { Aside, Steps } from '@astrojs/starlight/components'
 
    ```sh
    pnpm add -D tailwindcss @tailwindcss/vite
-   pnpm add @nightwire/tailwind @nightwire/css
+   pnpm add @nyxwire/tailwind @nyxwire/css
    ```
 
 2. Register the Vite plugin.
@@ -32,8 +32,8 @@ import { Aside, Steps } from '@astrojs/starlight/components'
 
    ```css title="src/style.css"
    @import 'tailwindcss';
-   @import '@nightwire/tailwind';
-   @import '@nightwire/vue/tailwind.css'; /* only with @nightwire/vue */
+   @import '@nyxwire/tailwind';
+   @import '@nyxwire/vue/tailwind.css'; /* only with @nyxwire/vue */
    ```
 
 4. Set the flavor on the document (or let a flavor runtime do it) and use the utilities.
@@ -50,13 +50,13 @@ import { Aside, Steps } from '@astrojs/starlight/components'
 
 ## What each line does
 
-| Import                          | Brings                                                                                                              |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `@nightwire/tailwind`           | `@nightwire/css` tokens, the locally bundled fonts, the base styles (with the `nw-*` keyframes), then the theme     |
-| `@nightwire/tailwind/theme.css` | The theme only: colors, fonts, type scale, spacing, radius, shadows, easings, animations, motif utilities, variants |
-| `@nightwire/vue/tailwind.css`   | An `@source` for the Vue package's `dist`, so Tailwind generates the classes its components use                     |
+| Import                        | Brings                                                                                                              |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `@nyxwire/tailwind`           | `@nyxwire/css` tokens, the locally bundled fonts, the base styles (with the `nw-*` keyframes), then the theme       |
+| `@nyxwire/tailwind/theme.css` | The theme only: colors, fonts, type scale, spacing, radius, shadows, easings, animations, motif utilities, variants |
+| `@nyxwire/vue/tailwind.css`   | An `@source` for the Vue package's `dist`, so Tailwind generates the classes its components use                     |
 
-The entry does not import the `nw-*` component classes. Use `theme.css` when another stylesheet already loads `@nightwire/css` (or at least its tokens, fonts and base): the `animate-*` utilities run the `nw-*` keyframes defined in `@nightwire/css/base.css`, so the theme-only form expects that base to be present.
+The entry does not import the `nw-*` component classes. Use `theme.css` when another stylesheet already loads `@nyxwire/css` (or at least its tokens, fonts and base): the `animate-*` utilities run the `nw-*` keyframes defined in `@nyxwire/css/base.css`, so the theme-only form expects that base to be present.
 
 ## Runtime theming
 
@@ -72,12 +72,12 @@ In your own CSS, write `var(--nw-primary)` rather than `var(--color-primary)` wh
 
 ## Opt out of Tailwind's default colors
 
-Tailwind's own palette stays available next to Nightwire's. To remove it, reset the color namespace before the theme, so the Nightwire mappings are declared after the reset:
+Tailwind's own palette stays available next to Nyxwire's. To remove it, reset the color namespace before the theme, so the Nyxwire mappings are declared after the reset:
 
 ```css title="src/style.css"
 @import 'tailwindcss';
 @import './palette-reset.css';
-@import '@nightwire/tailwind';
+@import '@nyxwire/tailwind';
 ```
 
 ```css title="src/palette-reset.css"
@@ -88,7 +88,7 @@ Tailwind's own palette stays available next to Nightwire's. To remove it, reset 
 
 ## Font files with the Tailwind CLI
 
-Vite and other bundlers rewrite the relative font URLs in `@nightwire/css/fonts.css`. The standalone Tailwind CLI leaves `url('./fonts/…')` as written, so copy the font directory next to the stylesheet it emits. The package's own demo does this with `demo/copy-fonts.ts`, which resolves the files through the `@nightwire/css/fonts.css` export.
+Vite and other bundlers rewrite the relative font URLs in `@nyxwire/css/fonts.css`. The standalone Tailwind CLI leaves `url('./fonts/…')` as written, so copy the font directory next to the stylesheet it emits. The package's own demo does this with `demo/copy-fonts.ts`, which resolves the files through the `@nyxwire/css/fonts.css` export.
 
 ## Starlight and other layered setups
 

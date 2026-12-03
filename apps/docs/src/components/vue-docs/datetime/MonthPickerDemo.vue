@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { NwMonthPicker, NwProvider, type NwMonthPickerProps } from '@nightwire/vue'
+import { NwMonthPicker, NwProvider, type NwMonthPickerProps } from '@nyxwire/vue'
 
 const value = shallowRef<NwMonthPickerProps['modelValue']>()
 </script>

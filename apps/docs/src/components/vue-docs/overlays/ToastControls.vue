@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwButton, useToast } from '@nightwire/vue'
+import { NwButton, useToast } from '@nyxwire/vue'
 
 const { toast, dismiss } = useToast()
 const pushes = ref(0)

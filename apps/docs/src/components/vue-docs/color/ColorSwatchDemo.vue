@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NwColorSwatch, NwProvider } from '@nightwire/vue'
+import { NwColorSwatch, NwProvider } from '@nyxwire/vue'
 
 const sizes = ['sm', 'md', 'lg'] as const
 </script>

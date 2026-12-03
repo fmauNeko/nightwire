@@ -95,7 +95,7 @@ function createToastStore() {
   }
 }
 
-const toastKey: InjectionKey<ReturnType<typeof createToastStore>> = Symbol('Nightwire toasts')
+const toastKey: InjectionKey<ReturnType<typeof createToastStore>> = Symbol('Nyxwire toasts')
 
 /** Gives every NwProvider its own toast queue. */
 export function provideToasts(): void {

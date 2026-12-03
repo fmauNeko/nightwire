@@ -1,5 +1,5 @@
-import { accentNames, flavorMeta, palette } from '@nightwire/palette'
-import type { AccentName, FlavorName } from '@nightwire/palette'
+import { accentNames, flavorMeta, palette } from '@nyxwire/palette'
+import type { AccentName, FlavorName } from '@nyxwire/palette'
 import {
   ACCENT_STORAGE_KEY,
   FLAVOR_CHANGE_EVENT,
@@ -7,7 +7,7 @@ import {
   isFlavorPreference,
   normalizeOptions,
 } from './options.ts'
-import type { FlavorConfig, FlavorPreference, NightwireOptions } from './options.ts'
+import type { FlavorConfig, FlavorPreference, NyxwireOptions } from './options.ts'
 
 export interface FlavorChangeDetail {
   readonly flavor: FlavorPreference
@@ -22,7 +22,7 @@ export interface FlavorController {
   resolve(): FlavorName
 }
 
-export interface NightwireRuntime extends FlavorController {
+export interface NyxwireRuntime extends FlavorController {
   getAccent(): AccentName | null
   /** `null` removes `data-accent`, restoring the palette default. */
   setAccent(accent: AccentName | null): void
@@ -30,10 +30,10 @@ export interface NightwireRuntime extends FlavorController {
 
 declare global {
   interface Window {
-    nightwire?: NightwireRuntime
+    nyxwire?: NyxwireRuntime
   }
   interface DocumentEventMap {
-    'nightwire:flavor': CustomEvent<FlavorChangeDetail>
+    'nyxwire:flavor': CustomEvent<FlavorChangeDetail>
   }
 }
 
@@ -52,7 +52,7 @@ export interface FlavorRuntimeConfig {
 export function resolveFlavor(
   stored: unknown,
   prefersLight: boolean,
-  options: NightwireOptions = {},
+  options: NyxwireOptions = {},
 ): FlavorName {
   const { defaultFlavor, flavors } = normalizeOptions(options)
   const preference = isFlavorPreference(stored) ? stored : defaultFlavor
@@ -103,7 +103,7 @@ export function flavorRuntime(c: FlavorRuntimeConfig): void {
     root.setAttribute('data-nw-flavor-preference', preference)
     root.setAttribute('data-theme', theme)
     root.style.colorScheme = theme
-    for (const meta of document.querySelectorAll('meta[data-nightwire-theme-color]')) {
+    for (const meta of document.querySelectorAll('meta[data-nyxwire-theme-color]')) {
       meta.setAttribute('content', base)
       meta.removeAttribute('media')
     }
@@ -113,13 +113,13 @@ export function flavorRuntime(c: FlavorRuntimeConfig): void {
   }
 
   if (accent !== null) root.setAttribute('data-accent', accent)
-  window.nightwire = {
+  window.nyxwire = {
     getFlavor: () => preference,
     resolve,
     setFlavor(next) {
       if (!isPreference(next)) {
         throw new TypeError(
-          `Nightwire: unknown flavor "${String(next)}" (expected auto or ${Object.keys(c.palette).join(', ')}).`,
+          `Nyxwire: unknown flavor "${String(next)}" (expected auto or ${Object.keys(c.palette).join(', ')}).`,
         )
       }
       preference = next
@@ -130,7 +130,7 @@ export function flavorRuntime(c: FlavorRuntimeConfig): void {
     setAccent(next) {
       if (next !== null && !isAccent(next)) {
         throw new TypeError(
-          `Nightwire: unknown accent "${String(next)}" (expected ${c.accents.join(', ')}).`,
+          `Nyxwire: unknown accent "${String(next)}" (expected ${c.accents.join(', ')}).`,
         )
       }
       accent = next
@@ -147,7 +147,7 @@ export function flavorRuntime(c: FlavorRuntimeConfig): void {
   apply()
 }
 
-export function buildFlavorScript(options: NightwireOptions = {}): string {
+export function buildFlavorScript(options: NyxwireOptions = {}): string {
   const { defaultFlavor, flavors, accent, persist } = normalizeOptions(options)
   const config: FlavorRuntimeConfig = {
     defaultFlavor,

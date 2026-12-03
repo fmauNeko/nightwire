@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwColorSlider, NwColorSwatch, NwProvider, type NwColorSliderProps } from '@nightwire/vue'
+import { NwColorSlider, NwColorSwatch, NwProvider, type NwColorSliderProps } from '@nyxwire/vue'
 
 const trace = ref<NwColorSliderProps['modelValue']>('#5eddfecc')
 const channels = [

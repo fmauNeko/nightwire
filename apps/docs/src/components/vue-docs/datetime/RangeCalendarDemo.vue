@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { NwRangeCalendar, NwProvider, type NwRangeCalendarProps } from '@nightwire/vue'
+import { NwRangeCalendar, NwProvider, type NwRangeCalendarProps } from '@nyxwire/vue'
 
 const value = shallowRef<NwRangeCalendarProps['modelValue']>()
 </script>

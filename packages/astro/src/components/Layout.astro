@@ -1,6 +1,6 @@
 ---
-import { defaultFlavor, flavorMeta, palette } from '@nightwire/palette'
-import type { AccentName, FlavorName } from '@nightwire/palette'
+import { defaultFlavor, flavorMeta, palette } from '@nyxwire/palette'
+import type { AccentName, FlavorName } from '@nyxwire/palette'
 
 interface Props {
 	title?: string
@@ -13,7 +13,7 @@ interface Props {
 }
 
 const {
-	title = 'Nightwire',
+	title = 'Nyxwire',
 	description,
 	lang = 'en',
 	flavor,
@@ -29,11 +29,11 @@ const {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="color-scheme" content="dark light" />
 		{flavor ? (
-			<meta name="theme-color" content={palette[flavor].base} data-nightwire-theme-color />
+			<meta name="theme-color" content={palette[flavor].base} data-nyxwire-theme-color />
 		) : (
 			<>
-				<meta name="theme-color" content={palette[defaultFlavor].base} media="(prefers-color-scheme: dark)" data-nightwire-theme-color />
-				<meta name="theme-color" content={palette.lumen.base} media="(prefers-color-scheme: light)" data-nightwire-theme-color />
+				<meta name="theme-color" content={palette[defaultFlavor].base} media="(prefers-color-scheme: dark)" data-nyxwire-theme-color />
+				<meta name="theme-color" content={palette.lumen.base} media="(prefers-color-scheme: light)" data-nyxwire-theme-color />
 			</>
 		)}
 		<title>{title}</title>

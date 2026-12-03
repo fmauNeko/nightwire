@@ -14,11 +14,11 @@ import {
 
 const sizes = ['xs', 'sm', 'md', 'lg'] as const
 const types = [
-  { type: 'email', label: 'Email', placeholder: 'ops@nightwire.dev' },
+  { type: 'email', label: 'Email', placeholder: 'ops@nyxwire.dev' },
   { type: 'password', label: 'Password', placeholder: 'Access key' },
   { type: 'number', label: 'Number', placeholder: '443' },
   { type: 'tel', label: 'Telephone', placeholder: '555-0100' },
-  { type: 'url', label: 'URL', placeholder: 'https://nightwire.dev' },
+  { type: 'url', label: 'URL', placeholder: 'https://nyxwire.dev' },
 ] as const
 </script>
 <template>

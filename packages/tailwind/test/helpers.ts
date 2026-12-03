@@ -16,7 +16,7 @@ type Compiler = {
 export const packageFile = (path: string) =>
   readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 export const cssFile = (path: string) =>
-  readFileSync(require.resolve(`@nightwire/css/${path}`), 'utf8')
+  readFileSync(require.resolve(`@nyxwire/css/${path}`), 'utf8')
 export const cssSourceFile = (path: string) =>
   readFileSync(new URL(`../../css/src/${path}`, import.meta.url), 'utf8')
 

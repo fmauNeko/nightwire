@@ -1,7 +1,7 @@
 import { tv } from '../utils/tv.js'
 import { tones } from './actions-shared.js'
 
-/** Mirrors @nightwire/css nw-hud: framed panel with a header label, status marker and cut corners. */
+/** Mirrors @nyxwire/css nw-hud: framed panel with a header label, status marker and cut corners. */
 export const hudPanel = tv({
   slots: {
     base: 'relative isolate flex min-w-0 flex-col text-fg wrap-anywhere [--_pad:var(--nw-space-4)] [--_status:color-mix(in_oklab,var(--_ink)_45%,var(--nw-fg))] [--nw-edge:var(--nw-line-strong)] [--nw-fill:var(--nw-panel)] [--nw-glow-color:var(--_ink)]',

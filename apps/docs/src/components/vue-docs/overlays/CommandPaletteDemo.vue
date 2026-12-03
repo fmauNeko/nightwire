@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwCommandPalette, NwProvider, type NwCommand } from '@nightwire/vue'
+import { NwCommandPalette, NwProvider, type NwCommand } from '@nyxwire/vue'
 
 const commands: NwCommand[] = [
   { value: 'restart', label: 'Restart relay', keywords: ['reboot', 'reload'] },

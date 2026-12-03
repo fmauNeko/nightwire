@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
-import { NwInput, NwInputGroup, NwInputGroupAddon, NwLabel, NwProvider } from '@nightwire/vue'
+import { NwInput, NwInputGroup, NwInputGroupAddon, NwLabel, NwProvider } from '@nyxwire/vue'
 const endpointId = useId()
 const quotaId = useId()
 </script>
@@ -12,7 +12,7 @@ const quotaId = useId()
         <NwLabel :for="endpointId">Relay endpoint</NwLabel>
         <NwInputGroup>
           <NwInputGroupAddon>https://</NwInputGroupAddon>
-          <NwInput :id="endpointId" default-value="relay.nightwire.dev" autocomplete="off" />
+          <NwInput :id="endpointId" default-value="relay.nyxwire.dev" autocomplete="off" />
           <NwInputGroupAddon>:443</NwInputGroupAddon>
         </NwInputGroup>
       </div>

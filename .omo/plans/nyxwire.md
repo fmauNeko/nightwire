@@ -1,13 +1,13 @@
-# Nightwire implementation plan (binding for every worker)
+# Nyxwire implementation plan (binding for every worker)
 
 Repo: `D:\Code\design-system` (pnpm 10 workspace, Node 26, `type: module`, TS run natively with `node file.ts`).
 Reference architecture (read freely, NEVER copy its visual identity or names): static-bloom at
 `D:\code\open77-project\design-system` (packages/palette, css, tailwind, vue, astro, starlight, apps/docs).
 The accepted palette lives in `packages/palette` (DO NOT change any hex value in `src/palette.ts`).
 
-## Identity (what makes Nightwire not Static Bloom)
+## Identity (what makes Nyxwire not Static Bloom)
 
-- Name `Nightwire`, npm scope `@nightwire/*`, CSS custom properties `--nw-*`, classes `nw-*`, Vue components `Nw*`.
+- Name `Nyxwire`, npm scope `@nyxwire/*`, CSS custom properties `--nw-*`, classes `nw-*`, Vue components `Nw*`.
 - Flavors: `abyss`, `nocturne` (default), `twilight`, `lumen` (light). Select with `data-flavor` on any element
   (nested scopes re-resolve). Swap the primary accent with `data-accent="<accent name>"`.
 - 12 neutrals: crust, mantle, base, surface0, surface1, surface2, overlay0, overlay1, overlay2, subtext0, subtext1, text.
@@ -34,12 +34,12 @@ The accepted palette lives in `packages/palette` (DO NOT change any hex value in
 - Accessibility: every interactive class has a visible `:focus-visible` ring (`--nw-ring`, 2px, offset 2px),
   disabled states, `prefers-reduced-motion` respected, forced-colors fallbacks where borders vanish.
 
-## Package `@nightwire/palette` (exists)
+## Package `@nyxwire/palette` (exists)
 Its CSS output (`dist/css/palette.css`) must expose per flavor: `--nw-<color>` hex, `--nw-<color>-rgb` channels,
 `--nw-flavor-dark: 1|0`, `--nw-on-accent`, and `[data-accent="<accent>"]` scopes that set `--nw-accent` to that color
-(default `--nw-accent: var(--nw-indigo)`). Semantic roles move OUT of the palette CSS into `@nightwire/css` semantic.css.
+(default `--nw-accent: var(--nw-indigo)`). Semantic roles move OUT of the palette CSS into `@nyxwire/css` semantic.css.
 
-## Package `@nightwire/css` (phase 1)
+## Package `@nyxwire/css` (phase 1)
 `packages/css`: `src/index.css` (`@layer theme, base, components, utilities;` then imports), `src/tokens.css`
 (imports palette css + semantic.css; fonts, type scale, leading, tracking, space 0.25rem grid, radii, blur, motion
 durations/easings, z-index, ring geometry, glow, gradients, cut size), `src/semantic.css` (roles re-declared on
@@ -47,9 +47,9 @@ durations/easings, z-index, ring geometry, glow, gradients, cut size), `src/sema
 (modern reset, body, selection, scrollbars, focus), `src/typography.css` (`.nw-display`, `.nw-h1`-`.nw-h6`, `.nw-lead`,
 `.nw-text-*`, `.nw-eyebrow`, `.nw-mono`, `.nw-prose`), `src/motion.css`, `src/utilities.css` (motifs above + sr-only),
 `src/components/index.css` importing every component file listed below, `scripts/build.ts` (lightningcss bundle,
-copy font files to `dist/fonts`, outputs `dist/nightwire.css`, `tokens.css`, `fonts.css`, `base.css`,
-`components.css`, `utilities.css`), `nightwire.d.ts`, `test/*.test.ts` (vitest, assert built CSS), and `demo/*.html`
-static pages importing `../dist/nightwire.css` with a flavor switcher.
+copy font files to `dist/fonts`, outputs `dist/nyxwire.css`, `tokens.css`, `fonts.css`, `base.css`,
+`components.css`, `utilities.css`), `nyxwire.d.ts`, `test/*.test.ts` (vitest, assert built CSS), and `demo/*.html`
+static pages importing `../dist/nyxwire.css` with a flavor switcher.
 Component class model (mirror later in Vue `tailwind-variants`): base class `nw-<c>`; intent `nw-<c>-<intent>`
 (primary, secondary, tertiary, neutral, info, success, warning, danger) sets private vars `--_intent/--_on/--_soft`;
 variant `nw-<c>-<variant>` (solid default, soft, outline, ghost, link where meaningful); size `nw-<c>-<xs|sm|md|lg>`.
@@ -62,18 +62,18 @@ Component files (one file each in `src/components/`):
 - Group C, overlays, feedback, data: dialog.css (incl. drawer), popover.css, tooltip.css, toast.css, progress.css,
   meter.css, spinner.css, skeleton.css, table.css, accordion.css, stat.css, empty.css, steps.css.
 
-## Package `@nightwire/tailwind` (phase 2)
+## Package `@nyxwire/tailwind` (phase 2)
 CSS-first Tailwind v4 theme (`@theme` mapping `--color-*`, `--font-*`, `--radius-*`, shadows, animations to `--nw-*`),
 `@custom-variant` per flavor (`abyss:`, `nocturne:`, `twilight:`, `lumen:`, `dark:` = any dark flavor), motif
 utilities (`@utility cut`, `wire`, `glow-*`, `text-glow`, `scanlines`, `grid-bg`, `glitch`), `cn()` = tailwind-merge
 configured for the custom utilities, README, tests, demo built with the Tailwind CLI.
 
-## Package `@nightwire/vue` (phase 3)
+## Package `@nyxwire/vue` (phase 3)
 Vue 3.5 + Reka UI + tailwind-variants, styled only with the Tailwind theme, `Nw*` components covering every css
 component plus composites (Combobox, DatePicker, ColorPicker, CommandPalette, DataTable, Toaster, FlavorSelect,
 Provider), dev showcase, vitest browser tests, vue-tsc typecheck, library build with Vite.
 
-## Packages `@nightwire/astro` + `@nightwire/starlight`, app `apps/docs` (phase 4)
+## Packages `@nyxwire/astro` + `@nyxwire/starlight`, app `apps/docs` (phase 4)
 Astro integration (flash-free flavor script, Layout, FlavorSelect), Starlight plugin theming every surface (sidebar,
 header, search, asides, cards, tabs, code via Expressive Code themes generated from the palette syntax roles),
 four-flavor select; docs site documenting foundations, CSS components, Tailwind, Vue (as islands) and Astro.

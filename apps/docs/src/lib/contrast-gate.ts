@@ -1,10 +1,10 @@
-import { accentNames } from '@nightwire/palette'
-import type { ColorName, Flavor } from '@nightwire/palette'
+import { accentNames } from '@nyxwire/palette'
+import type { ColorName, Flavor } from '@nyxwire/palette'
 import { contrastRatio } from './palette'
 
 type Pair = readonly [foreground: ColorName, background: ColorName]
 
-/** One WCAG rule of the palette gate (`pnpm --filter @nightwire/palette check`, scripts/gate.ts). */
+/** One WCAG rule of the palette gate (`pnpm --filter @nyxwire/palette check`, scripts/gate.ts). */
 export type GateRule = {
   readonly foreground: string
   readonly background: string

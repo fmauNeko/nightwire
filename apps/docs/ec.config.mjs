@@ -1,4 +1,4 @@
-import { createExpressiveCodeOptions, normalizeStarlightOptions } from '@nightwire/starlight'
+import { createExpressiveCodeOptions, normalizeStarlightOptions } from '@nyxwire/starlight'
 
 // The Expressive Code options live here rather than in astro.config.mjs: the per-flavor code themes
 // switch through a selector function, and Starlight's <Code> component needs the Expressive Code

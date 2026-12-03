@@ -1,13 +1,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { wcagContrast } from 'culori'
 import {
-	accentNames,
-	colorNames,
-	defaultFlavor,
-	flavorMeta,
-	flavorNames,
-	neutralNames,
-	palette,
+  accentNames,
+  colorNames,
+  defaultFlavor,
+  flavorMeta,
+  flavorNames,
+  neutralNames,
+  palette,
 } from '../src/palette.ts'
 import { semanticRoles, syntaxRoles } from '../src/roles.ts'
 import { evaluatePalette, onAccentFor } from './gate.ts'
@@ -15,61 +15,62 @@ import { evaluatePalette, onAccentFor } from './gate.ts'
 const { failures, advisories, rows } = evaluatePalette(palette)
 
 const data = Object.fromEntries(
-	flavorNames.map((flavor) => [
-		flavor,
-		Object.fromEntries(
-			colorNames.map((name) => {
-				const row = rows.find((r) => r.flavor === flavor && r.name === name)
-				const colors = palette[flavor]
-				return [
-					name,
-					{
-						hex: colors[name],
-						base: row?.ratio ?? 0,
-						lc: row?.lc ?? 0,
-						surface: wcagContrast(colors[name], colors.surface0),
-						on: wcagContrast(colors[onAccentFor(flavor)], colors[name]),
-					},
-				]
-			}),
-		),
-	]),
+  flavorNames.map((flavor) => [
+    flavor,
+    Object.fromEntries(
+      colorNames.map((name) => {
+        const row = rows.find((r) => r.flavor === flavor && r.name === name)
+        const colors = palette[flavor]
+        return [
+          name,
+          {
+            hex: colors[name],
+            base: row?.ratio ?? 0,
+            lc: row?.lc ?? 0,
+            surface: wcagContrast(colors[name], colors.surface0),
+            on: wcagContrast(colors[onAccentFor(flavor)], colors[name]),
+          },
+        ]
+      }),
+    ),
+  ]),
 )
 
 const vars = flavorNames
-	.map(
-		(flavor) =>
-			`[data-flavor="${flavor}"] {\n${colorNames
-				.map((name) => `  --nw-${name}: ${palette[flavor][name]};`)
-				.join('\n')}\n${Object.entries(semanticRoles)
-					.map(([role, name]) => `  --nw-${role}: var(--nw-${name});`)
-					.join('\n')}\n  --nw-on-accent: var(--nw-${onAccentFor(flavor)});\n  color-scheme: ${flavorMeta[flavor].dark ? 'dark' : 'light'
-			};\n}`,
-	)
-	.join('\n')
+  .map(
+    (flavor) =>
+      `[data-flavor="${flavor}"] {\n${colorNames
+        .map((name) => `  --nw-${name}: ${palette[flavor][name]};`)
+        .join('\n')}\n${Object.entries(semanticRoles)
+        .map(([role, name]) => `  --nw-${role}: var(--nw-${name});`)
+        .join('\n')}\n  --nw-on-accent: var(--nw-${onAccentFor(flavor)});\n  color-scheme: ${
+        flavorMeta[flavor].dark ? 'dark' : 'light'
+      };\n}`,
+  )
+  .join('\n')
 
 const syntax = (role: keyof typeof syntaxRoles, text: string) => {
-	const r: { color: string; fontStyle?: string } = syntaxRoles[role]
-	return `<span style="color:var(--nw-${r.color})${r.fontStyle ? ';font-style:italic' : ''}">${text}</span>`
+  const r: { color: string; fontStyle?: string } = syntaxRoles[role]
+  return `<span style="color:var(--nw-${r.color})${r.fontStyle ? ';font-style:italic' : ''}">${text}</span>`
 }
 const code = [
-	`${syntax('comment', '// route an alert through the night grid')}`,
-	`${syntax('keyword', 'import')} ${syntax('punctuation', '{')} ${syntax('variable', 'signal')} ${syntax('punctuation', '}')} ${syntax('keyword', 'from')} ${syntax('string', "'@nightwire/core'")}`,
-	``,
-	`${syntax('decorator', '@traced')}`,
-	`${syntax('storage', 'export')} ${syntax('storage', 'class')} ${syntax('class', 'Uplink')} ${syntax('keyword', 'implements')} ${syntax('interface', 'Channel')} ${syntax('punctuation', '{')}`,
-	`  ${syntax('modifier', 'private')} ${syntax('property', 'retries')} ${syntax('operator', '=')} ${syntax('number', '3')}`,
-	`  ${syntax('method', 'async')} ${syntax('function', 'send')}${syntax('punctuation', '(')}${syntax('parameter', 'packet')}${syntax('punctuation', ':')} ${syntax('type', 'Packet')}${syntax('punctuation', ')')} ${syntax('punctuation', '{')}`,
-	`    ${syntax('keyword', 'if')} ${syntax('punctuation', '(')}${syntax('parameter', 'packet')}.${syntax('property', 'ttl')} ${syntax('operator', '<=')} ${syntax('number', '0')}${syntax('punctuation', ')')} ${syntax('keyword', 'return')} ${syntax('null', 'null')}`,
-	`    ${syntax('keyword', 'const')} ${syntax('variable', 'ok')} ${syntax('operator', '=')} ${syntax('regex', '/^0x[0-9a-f]+$/i')}.${syntax('method', 'test')}${syntax('punctuation', '(')}${syntax('parameter', 'packet')}.${syntax('property', 'id')}${syntax('punctuation', ')')}`,
-	`    ${syntax('keyword', 'return')} ${syntax('function', 'signal')}${syntax('punctuation', '(')}${syntax('string', '`uplink ')}${syntax('escape', '\\n')}${syntax('string', '`')}${syntax('punctuation', ',')} ${syntax('boolean', 'true')}${syntax('punctuation', ')')}`,
-	`  ${syntax('punctuation', '}')}`,
-	`${syntax('punctuation', '}')}`,
+  `${syntax('comment', '// route an alert through the night grid')}`,
+  `${syntax('keyword', 'import')} ${syntax('punctuation', '{')} ${syntax('variable', 'signal')} ${syntax('punctuation', '}')} ${syntax('keyword', 'from')} ${syntax('string', "'@nyxwire/core'")}`,
+  ``,
+  `${syntax('decorator', '@traced')}`,
+  `${syntax('storage', 'export')} ${syntax('storage', 'class')} ${syntax('class', 'Uplink')} ${syntax('keyword', 'implements')} ${syntax('interface', 'Channel')} ${syntax('punctuation', '{')}`,
+  `  ${syntax('modifier', 'private')} ${syntax('property', 'retries')} ${syntax('operator', '=')} ${syntax('number', '3')}`,
+  `  ${syntax('method', 'async')} ${syntax('function', 'send')}${syntax('punctuation', '(')}${syntax('parameter', 'packet')}${syntax('punctuation', ':')} ${syntax('type', 'Packet')}${syntax('punctuation', ')')} ${syntax('punctuation', '{')}`,
+  `    ${syntax('keyword', 'if')} ${syntax('punctuation', '(')}${syntax('parameter', 'packet')}.${syntax('property', 'ttl')} ${syntax('operator', '<=')} ${syntax('number', '0')}${syntax('punctuation', ')')} ${syntax('keyword', 'return')} ${syntax('null', 'null')}`,
+  `    ${syntax('keyword', 'const')} ${syntax('variable', 'ok')} ${syntax('operator', '=')} ${syntax('regex', '/^0x[0-9a-f]+$/i')}.${syntax('method', 'test')}${syntax('punctuation', '(')}${syntax('parameter', 'packet')}.${syntax('property', 'id')}${syntax('punctuation', ')')}`,
+  `    ${syntax('keyword', 'return')} ${syntax('function', 'signal')}${syntax('punctuation', '(')}${syntax('string', '`uplink ')}${syntax('escape', '\\n')}${syntax('string', '`')}${syntax('punctuation', ',')} ${syntax('boolean', 'true')}${syntax('punctuation', ')')}`,
+  `  ${syntax('punctuation', '}')}`,
+  `${syntax('punctuation', '}')}`,
 ].join('\n')
 
 const glance = flavorNames
-	.map(
-		(flavor) => `
+  .map(
+    (flavor) => `
       <article class="glance" data-flavor="${flavor}">
         <header>
           <h3>${flavorMeta[flavor].label}${flavor === defaultFlavor ? ' <span class="tag">default</span>' : ''}</h3>
@@ -84,31 +85,31 @@ const glance = flavorNames
         </div>
         <code class="glance-hex">base ${palette[flavor].base} · text ${palette[flavor].text}</code>
       </article>`,
-	)
-	.join('')
+  )
+  .join('')
 
 const roleChips = Object.entries(semanticRoles)
-	.map(
-		([role, name]) =>
-			`<li><i style="background:var(--nw-${role})"></i><span class="role">${role}</span><span class="arrow">→</span><code>${name}</code></li>`,
-	)
-	.join('')
+  .map(
+    ([role, name]) =>
+      `<li><i style="background:var(--nw-${role})"></i><span class="role">${role}</span><span class="arrow">→</span><code>${name}</code></li>`,
+  )
+  .join('')
 
 const gateRows = advisories.length
-	? advisories
-		.map(
-			(a) =>
-				`<tr><td>${a.flavor}</td><td>${a.rule}</td><td>${a.pair}</td><td>${a.actual.toFixed(3)}</td><td>advisory &lt; ${a.minimum}</td></tr>`,
-		)
-		.join('')
-	: '<tr><td colspan="5">No advisories</td></tr>'
+  ? advisories
+      .map(
+        (a) =>
+          `<tr><td>${a.flavor}</td><td>${a.rule}</td><td>${a.pair}</td><td>${a.actual.toFixed(3)}</td><td>advisory &lt; ${a.minimum}</td></tr>`,
+      )
+      .join('')
+  : '<tr><td colspan="5">No advisories</td></tr>'
 
 const html = `<!doctype html>
 <html lang="en" data-flavor="${defaultFlavor}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nightwire · palette validation</title>
+<title>Nyxwire · palette validation</title>
 <style>
 ${vars}
 *, *::before, *::after { box-sizing: border-box; }
@@ -197,19 +198,19 @@ h2 + p { margin: 0 0 20px; color: var(--nw-fg-subtle); max-width: 70ch; }
 .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 650; padding: 2px 10px; border-radius: 999px; }
 .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
 ${['primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger']
-		.map(
-			(k) =>
-				`.badge-${k} { color: var(--nw-${k}); background: color-mix(in oklab, var(--nw-${k}) 14%, transparent); border: 1px solid color-mix(in oklab, var(--nw-${k}) 40%, transparent); }`,
-		)
-		.join('\n')}
+  .map(
+    (k) =>
+      `.badge-${k} { color: var(--nw-${k}); background: color-mix(in oklab, var(--nw-${k}) 14%, transparent); border: 1px solid color-mix(in oklab, var(--nw-${k}) 40%, transparent); }`,
+  )
+  .join('\n')}
 .alert { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; font-size: 14px; border: 1px solid; }
 .alert b { grid-row: span 2; font-size: 16px; line-height: 1.3; } .alert strong { color: var(--nw-fg); } .alert span { color: var(--nw-fg-muted); }
 ${['info', 'success', 'warning', 'danger']
-		.map(
-			(k) =>
-				`.alert-${k} { border-color: color-mix(in oklab, var(--nw-${k}) 45%, transparent); background: color-mix(in oklab, var(--nw-${k}) 9%, var(--nw-panel)); } .alert-${k} b { color: var(--nw-${k}); }`,
-		)
-		.join('\n')}
+  .map(
+    (k) =>
+      `.alert-${k} { border-color: color-mix(in oklab, var(--nw-${k}) 45%, transparent); background: color-mix(in oklab, var(--nw-${k}) 9%, var(--nw-panel)); } .alert-${k} b { color: var(--nw-${k}); }`,
+  )
+  .join('\n')}
 label { display: block; font-size: 13px; font-weight: 600; color: var(--nw-fg-muted); margin-bottom: 6px; }
 .input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--nw-line-strong); background: var(--nw-canvas-sunken); color: var(--nw-fg); font: inherit; }
 .input::placeholder { color: var(--nw-fg-faint); }
@@ -363,7 +364,7 @@ footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--nw-lin
     </div>
   </section>
 
-  <footer>Nightwire palette v0.1 · generated by <code>pnpm preview</code> from <code>packages/palette/src/palette.ts</code>.</footer>
+  <footer>Nyxwire palette v0.1 · generated by <code>pnpm preview</code> from <code>packages/palette/src/palette.ts</code>.</footer>
 </div>
 <script>
 const data = ${JSON.stringify(data)};
@@ -404,5 +405,5 @@ const out = new URL('../preview/', import.meta.url)
 mkdirSync(out, { recursive: true })
 writeFileSync(new URL('index.html', out), html)
 console.log(
-	`wrote preview/index.html (${failures.length} failures, ${advisories.length} advisories)`,
+  `wrote preview/index.html (${failures.length} failures, ${advisories.length} advisories)`,
 )

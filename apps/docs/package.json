@@ -16,12 +16,12 @@
     "vue": "catalog:",
     "tailwindcss": "catalog:",
     "@tailwindcss/vite": "catalog:",
-    "@nightwire/palette": "workspace:*",
-    "@nightwire/css": "workspace:*",
-    "@nightwire/tailwind": "workspace:*",
-    "@nightwire/vue": "workspace:*",
-    "@nightwire/astro": "workspace:*",
-    "@nightwire/starlight": "workspace:*",
+    "@nyxwire/palette": "workspace:*",
+    "@nyxwire/css": "workspace:*",
+    "@nyxwire/tailwind": "workspace:*",
+    "@nyxwire/vue": "workspace:*",
+    "@nyxwire/astro": "workspace:*",
+    "@nyxwire/starlight": "workspace:*",
     "@lucide/vue": "catalog:"
   },
   "devDependencies": {

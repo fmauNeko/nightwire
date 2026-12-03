@@ -8,7 +8,7 @@ import {
   NwEditablePreview,
   NwEditableSubmitTrigger,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 </script>
 
 <template>

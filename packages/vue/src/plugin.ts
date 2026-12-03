@@ -13,7 +13,7 @@ function isComponent(value: unknown): value is Component {
   return typeof value === 'object' && value !== null && ('setup' in value || 'render' in value)
 }
 
-export const NightwirePlugin: Plugin = {
+export const NyxwirePlugin: Plugin = {
   install(app) {
     for (const family of [
       foundations,

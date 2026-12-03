@@ -3,5 +3,5 @@
   "compilerOptions": {
     "noEmit": true
   },
-  "include": ["scripts", "test", "nightwire.d.ts"]
+  "include": ["scripts", "test", "nyxwire.d.ts"]
 }

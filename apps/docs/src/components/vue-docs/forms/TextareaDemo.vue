@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
-import { NwLabel, NwProvider, NwTextarea } from '@nightwire/vue'
+import { NwLabel, NwProvider, NwTextarea } from '@nyxwire/vue'
 const id = useId()
 </script>
 

@@ -5,7 +5,7 @@ import {
   NwAccordionItem,
   NwAccordionTrigger,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 </script>
 
 <template>

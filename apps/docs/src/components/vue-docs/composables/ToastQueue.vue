@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NwButton, useToast } from '@nightwire/vue'
+import { NwButton, useToast } from '@nyxwire/vue'
 
 // useToast reads the queue of the nearest NwProvider, so it runs in a child of the provider.
 const { toast, dismiss, toasts } = useToast()

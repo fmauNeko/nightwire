@@ -9,12 +9,12 @@ const COMPONENTS = {
   c: 'dialog popover tooltip toast progress meter spinner skeleton table accordion stat empty steps',
 }
 const source = (file: string) => new URL(`../src/${file}`, import.meta.url)
-const bundle = read('nightwire.css')
+const bundle = read('nyxwire.css')
 const all = rules(bundle)
 const inLayer = (layer: string) => all.filter((rule) => rule.context[0] === `@layer ${layer}`)
 
 describe('dist', () => {
-  it('nightwire.css starts with the layer order statement and has no other', () => {
+  it('nyxwire.css starts with the layer order statement and has no other', () => {
     expect(bundle.startsWith(`${LAYER_ORDER}\n`)).toBe(true)
     expect(bundle.match(/^@layer [^{]+;/gm)).toEqual([LAYER_ORDER])
   })
@@ -28,7 +28,7 @@ describe('dist', () => {
       file.endsWith('.css'),
     )
     expect(sheets.sort()).toEqual(
-      ['base', 'components', 'fonts', 'nightwire', 'tokens', 'utilities'].map((n) => `${n}.css`),
+      ['base', 'components', 'fonts', 'nyxwire', 'tokens', 'utilities'].map((n) => `${n}.css`),
     )
     for (const sheet of sheets) expect(read(sheet), sheet).not.toMatch(/^\s*@import\b/m)
   })

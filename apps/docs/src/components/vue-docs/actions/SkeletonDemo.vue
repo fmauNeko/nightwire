@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwAvatar, NwButton, NwProvider, NwSkeleton } from '@nightwire/vue'
+import { NwAvatar, NwButton, NwProvider, NwSkeleton } from '@nyxwire/vue'
 const loading = ref(true)
 </script>
 

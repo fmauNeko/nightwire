@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwButton, NwEmpty, NwList, NwProvider } from '@nightwire/vue'
+import { NwButton, NwEmpty, NwList, NwProvider } from '@nyxwire/vue'
 const keys = ref<string[]>([])
 </script>
 

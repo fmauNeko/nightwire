@@ -1,5 +1,5 @@
 {
-  "name": "@nightwire/astro",
+  "name": "@nyxwire/astro",
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
@@ -20,8 +20,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@nightwire/css": "workspace:*",
-    "@nightwire/palette": "workspace:*"
+    "@nyxwire/css": "workspace:*",
+    "@nyxwire/palette": "workspace:*"
   },
   "peerDependencies": {
     "astro": "^7"

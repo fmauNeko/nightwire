@@ -1,20 +1,20 @@
 {
-  "name": "@nightwire/css",
+  "name": "@nyxwire/css",
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
   "files": [
     "dist",
     "src",
-    "nightwire.d.ts"
+    "nyxwire.d.ts"
   ],
   "sideEffects": [
     "**/*.css"
   ],
   "exports": {
     ".": {
-      "types": "./nightwire.d.ts",
-      "default": "./dist/nightwire.css"
+      "types": "./nyxwire.d.ts",
+      "default": "./dist/nyxwire.css"
     },
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./dist/fonts.css",
@@ -34,7 +34,7 @@
     "@fontsource-variable/inter": "catalog:",
     "@fontsource-variable/martian-mono": "catalog:",
     "@fontsource-variable/space-grotesk": "catalog:",
-    "@nightwire/palette": "workspace:*"
+    "@nyxwire/palette": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

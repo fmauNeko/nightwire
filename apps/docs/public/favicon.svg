@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <!-- Nightwire mark on a Nocturne crust tile, so it reads on any tab strip. Lumen values when the
+  <!-- Nyxwire mark on a Nocturne crust tile, so it reads on any tab strip. Lumen values when the
        browser UI is light. -->
   <defs>
     <linearGradient id="nw-wire" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">

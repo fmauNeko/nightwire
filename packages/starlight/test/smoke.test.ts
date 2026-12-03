@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest'
-import nightwireStarlight from '../dist/index.js'
+import nyxwireStarlight from '../dist/index.js'
 
 test('built plugin exposes the Starlight configuration hook', () => {
-  const plugin = nightwireStarlight()
-  expect(plugin.name).toBe('@nightwire/starlight')
+  const plugin = nyxwireStarlight()
+  expect(plugin.name).toBe('@nyxwire/starlight')
   expect(typeof plugin.hooks['config:setup']).toBe('function')
 })

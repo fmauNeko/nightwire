@@ -17,7 +17,7 @@ import {
   NwDropdownMenuSubTrigger,
   NwDropdownMenuTrigger,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const last = ref('none')
 const monitored = ref(true)

@@ -1,22 +1,22 @@
 ---
 title: Astro components
-description: Layout, FlavorSelect and FlavorScript from @nightwire/astro, their props, keyboard behavior, and when to use each.
+description: Layout, FlavorSelect and FlavorScript from @nyxwire/astro, their props, keyboard behavior, and when to use each.
 sidebar:
   label: Components
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components'
-import FlavorSelect from '@nightwire/astro/components/FlavorSelect.astro'
+import FlavorSelect from '@nyxwire/astro/components/FlavorSelect.astro'
 import Demo from '../../../components/Demo.astro'
 
-`@nightwire/astro` ships three framework-free components. Import them by path:
+`@nyxwire/astro` ships three framework-free components. Import them by path:
 
 ```astro
 ---
-import Layout from '@nightwire/astro/components/Layout.astro'
-import FlavorSelect from '@nightwire/astro/components/FlavorSelect.astro'
-import FlavorScript from '@nightwire/astro/components/FlavorScript.astro'
+import Layout from '@nyxwire/astro/components/Layout.astro'
+import FlavorSelect from '@nyxwire/astro/components/FlavorSelect.astro'
+import FlavorScript from '@nyxwire/astro/components/FlavorScript.astro'
 ---
 ```
 
@@ -31,14 +31,14 @@ A complete HTML document for pages outside Starlight. The body gets the canvas b
 </Layout>
 ```
 
-| Prop          | Default       | Effect                                                    |
-| ------------- | ------------- | --------------------------------------------------------- |
-| `title`       | `'Nightwire'` | The `<title>`                                             |
-| `description` | none          | A `<meta name="description">`                             |
-| `lang`        | `'en'`        | `lang` on `<html>`                                        |
-| `flavor`      | none          | Initial `data-flavor` and `data-theme` in the server HTML |
-| `accent`      | none          | Initial `data-accent` in the server HTML                  |
-| `class`       | none          | Classes on `<body>`                                       |
+| Prop          | Default     | Effect                                                    |
+| ------------- | ----------- | --------------------------------------------------------- |
+| `title`       | `'Nyxwire'` | The `<title>`                                             |
+| `description` | none        | A `<meta name="description">`                             |
+| `lang`        | `'en'`      | `lang` on `<html>`                                        |
+| `flavor`      | none        | Initial `data-flavor` and `data-theme` in the server HTML |
+| `accent`      | none        | Initial `data-accent` in the server HTML                  |
+| `class`       | none        | Classes on `<body>`                                       |
 
 The default slot is the page; the `head` slot adds elements to `<head>`. The document also declares `color-scheme: dark light` and a responsive viewport.
 
@@ -48,7 +48,7 @@ Layout renders no flavor script and imports no CSS. The [integration](/astro/int
 
 ## FlavorSelect
 
-A segmented control of native buttons (Auto, Abyss, Nocturne, Twilight and Lumen) inside a labelled `role="group"`, wrapped in an `<nw-flavor-select>` custom element. It reads and sets the page runtime, and every instance on the page stays in sync through `nightwire:flavor`. This one controls the site, like the selector in the header:
+A segmented control of native buttons (Auto, Abyss, Nocturne, Twilight and Lumen) inside a labelled `role="group"`, wrapped in an `<nw-flavor-select>` custom element. It reads and sets the page runtime, and every instance on the page stays in sync through `nyxwire:flavor`. This one controls the site, like the selector in the header:
 
 <Demo label="FlavorSelect">
   <FlavorSelect label="Docs flavor" />
@@ -77,7 +77,7 @@ A segmented control of native buttons (Auto, Abyss, Nocturne, Twilight and Lumen
 - Each button's `title` carries the flavor's mood from the palette.
 - The active option is highlighted from the `data-nw-flavor-preference` attribute on `<html>`, which the runtime sets before the first paint, so it is correct before the element upgrades.
 - The buttons stay disabled until a runtime is available, including when JavaScript is off.
-- Focus rings, hover states, `prefers-reduced-motion` and forced-colors mode are handled with Nightwire tokens. The control styles itself from tokens alone, so it needs no component stylesheet.
+- Focus rings, hover states, `prefers-reduced-motion` and forced-colors mode are handled with Nyxwire tokens. The control styles itself from tokens alone, so it needs no component stylesheet.
 - Listeners are removed when the element disconnects.
 
 ## FlavorScript
@@ -86,9 +86,9 @@ The flavor runtime as an inline `<script>`, for pages that do not use the integr
 
 ```astro title="src/pages/standalone.astro"
 ---
-import '@nightwire/css'
-import Layout from '@nightwire/astro/components/Layout.astro'
-import FlavorScript from '@nightwire/astro/components/FlavorScript.astro'
+import '@nyxwire/css'
+import Layout from '@nyxwire/astro/components/Layout.astro'
+import FlavorScript from '@nyxwire/astro/components/FlavorScript.astro'
 ---
 <Layout title="Standalone page">
   <FlavorScript slot="head" flavors={{ dark: 'twilight' }} accent="ice" />
@@ -100,6 +100,6 @@ Put it once per page, in the head, so it runs before the first paint. Its `style
 
 <Aside type="caution">
   Do not combine `FlavorScript` with the integration, which already injects the same script into
-  every page. On a Starlight site, the [`@nightwire/starlight`](/starlight/setup/) plugin installs
-  it too; use `FlavorScript` only on pages outside Starlight.
+  every page. On a Starlight site, the [`@nyxwire/starlight`](/starlight/setup/) plugin installs it
+  too; use `FlavorScript` only on pages outside Starlight.
 </Aside>

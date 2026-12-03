@@ -1,7 +1,7 @@
-import { accentNames, flavorNames } from '@nightwire/palette'
+import { accentNames, flavorNames } from '@nyxwire/palette'
 import { expect, test } from 'vitest'
-import nightwireStarlight, {
-  NightwireStarlightOptionsError,
+import nyxwireStarlight, {
+  NyxwireStarlightOptionsError,
   normalizeStarlightOptions,
 } from '../src/index.ts'
 
@@ -42,7 +42,7 @@ test.each([
   [{ expressiveCode: 1 }, /expressiveCode must be true or false/],
   [{ css: false }, /css must be a recognized option/],
 ])('rejects %j when the plugin is created', (options, message) => {
-  const create = () => Reflect.apply(nightwireStarlight, null, [options])
-  expect(create).toThrow(NightwireStarlightOptionsError)
+  const create = () => Reflect.apply(nyxwireStarlight, null, [options])
+  expect(create).toThrow(NyxwireStarlightOptionsError)
   expect(create).toThrow(message)
 })

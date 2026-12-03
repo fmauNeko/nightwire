@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwButton, NwProvider, NwSpinner } from '@nightwire/vue'
+import { NwButton, NwProvider, NwSpinner } from '@nyxwire/vue'
 const syncing = ref(false)
 </script>
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NwButton, NwProvider, NwSwitch, cn, tv } from '@nightwire/vue'
+import { NwButton, NwProvider, NwSwitch, cn, tv } from '@nyxwire/vue'
 
 // A recipe for a project-level component, built with the package's configured `tv`.
 const nodeStatus = tv({

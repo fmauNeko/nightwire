@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwButton, NwProgress, NwProvider } from '@nightwire/vue'
+import { NwButton, NwProgress, NwProvider } from '@nyxwire/vue'
 const value = ref(40)
 </script>
 

@@ -1,4 +1,4 @@
-import type { AccentName } from '@nightwire/palette'
+import type { AccentName } from '@nyxwire/palette'
 import type { NwAppearance } from '../types.js'
 import { cn } from '../utils/cn.js'
 import { accents } from './actions-shared.js'

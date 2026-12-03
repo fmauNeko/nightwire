@@ -1,11 +1,11 @@
 ---
 title: Starlight kitchen sink
-description: Every Starlight UI element and Markdown element rendered with the Nightwire theme, for visual checks across all four flavors.
+description: Every Starlight UI element and Markdown element rendered with the Nyxwire theme, for visual checks across all four flavors.
 tableOfContents:
   minHeadingLevel: 2
   maxHeadingLevel: 6
 banner:
-  content: Nightwire theme preview. Switch the flavor in the header to check <a href="#code-blocks">code blocks</a> and every component below.
+  content: Nyxwire theme preview. Switch the flavor in the header to check <a href="#code-blocks">code blocks</a> and every component below.
 sidebar:
   label: Kitchen sink
   order: 2
@@ -34,7 +34,7 @@ import {
   Tabs,
 } from '@astrojs/starlight/components'
 
-This page renders every Starlight building block with the Nightwire plugin: **strong text**, _emphasis_, ~~struck text~~, `inline code`, a [link to the code blocks](#code-blocks), <mark>highlighted text</mark>, H<sub>2</sub>O and 10<sup>3</sup>, an <abbr title="Head-up display">HUD</abbr>, and the shortcut <kbd>Ctrl</kbd> + <kbd>K</kbd> that opens search.
+This page renders every Starlight building block with the Nyxwire plugin: **strong text**, _emphasis_, ~~struck text~~, `inline code`, a [link to the code blocks](#code-blocks), <mark>highlighted text</mark>, H<sub>2</sub>O and 10<sup>3</sup>, an <abbr title="Head-up display">HUD</abbr>, and the shortcut <kbd>Ctrl</kbd> + <kbd>K</kbd> that opens search.
 
 ## Asides
 
@@ -128,21 +128,21 @@ A caution from a directive, with no custom title.
   <TabItem label="pnpm" icon="pnpm">
 
 ```sh
-pnpm add @nightwire/starlight
+pnpm add @nyxwire/starlight
 ```
 
   </TabItem>
   <TabItem label="npm" icon="npm">
 
 ```sh
-npm install @nightwire/starlight
+npm install @nyxwire/starlight
 ```
 
   </TabItem>
   <TabItem label="Bun" icon="bun">
 
 ```sh
-bun add @nightwire/starlight
+bun add @nyxwire/starlight
 ```
 
   </TabItem>
@@ -155,10 +155,10 @@ bun add @nightwire/starlight
 1. Install the plugin next to Starlight.
 
    ```sh
-   pnpm add @nightwire/starlight
+   pnpm add @nyxwire/starlight
    ```
 
-2. Register `nightwireStarlight()` in the Starlight `plugins` array.
+2. Register `nyxwireStarlight()` in the Starlight `plugins` array.
 
 3. Pick a flavor in the header. The choice persists in `localStorage`.
 
@@ -196,22 +196,22 @@ bun add @nightwire/starlight
 ## Code blocks
 
 ```ts title="flavor.ts" {3-4} ins={9} del={8} "setFlavor"
-import type { FlavorName } from '@nightwire/palette'
+import type { FlavorName } from '@nyxwire/palette'
 
 // Comments use overlay2 in italics.
-const storageKey = 'nightwire-flavor'
+const storageKey = 'nyxwire-flavor'
 
 export function choose(flavor: FlavorName, retries = 3): boolean {
   if (retries <= 0) return false
-  window.nightwire?.setFlavor('auto')
-  window.nightwire?.setFlavor(flavor)
+  window.nyxwire?.setFlavor('auto')
+  window.nyxwire?.setFlavor(flavor)
   return /^(abyss|nocturne|twilight|lumen)$/.test(flavor) && storageKey.length > 0
 }
 ```
 
 ```sh frame="terminal" title="Build the docs"
 pnpm build:docs
-pnpm --filter @nightwire/starlight test
+pnpm --filter @nyxwire/starlight test
 ```
 
 ```css
@@ -232,7 +232,7 @@ pnpm --filter @nightwire/starlight test
   "type": "module",
   "dependencies": {
     "@astrojs/starlight": "^0.42.10",
-    "@nightwire/starlight": "^0.1.0"
+    "@nyxwire/starlight": "^0.1.0"
   }
 }
 ```
@@ -274,7 +274,7 @@ defineProps<{ flavor: string }>()
 
 > The grid never sleeps; it just changes flavor.
 >
-> Nightwire has a neon for every hour, from abyss to lumen.
+> Nyxwire has a neon for every hour, from abyss to lumen.
 
 ## Keyboard
 

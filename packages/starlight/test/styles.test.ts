@@ -52,15 +52,13 @@ const mapping = new Map(
     .flatMap((source) => [...unlayeredDeclarations(source.css)]),
 )
 
-test('declares the cascade order and keeps component restyles in starlight.nightwire', () => {
-  expect(entry).toContain('@layer base, starlight, theme, nightwire-print, components, utilities;')
-  expect(entry).toMatch(/@layer starlight\.base,[^;]*starlight\.utils, starlight\.nightwire;/)
-  expect(entry).toContain(
-    "@import '@nightwire/palette/css/lumen.css' layer(nightwire-print) print;",
-  )
+test('declares the cascade order and keeps component restyles in starlight.nyxwire', () => {
+  expect(entry).toContain('@layer base, starlight, theme, nyxwire-print, components, utilities;')
+  expect(entry).toMatch(/@layer starlight\.base,[^;]*starlight\.utils, starlight\.nyxwire;/)
+  expect(entry).toContain("@import '@nyxwire/palette/css/lumen.css' layer(nyxwire-print) print;")
   expect(localImports.length).toBeGreaterThan(1)
   for (const source of localImports.filter(({ layered }) => layered)) {
-    expect(entry).toContain(`@import '${source.path}' layer(starlight.nightwire) screen;`)
+    expect(entry).toContain(`@import '${source.path}' layer(starlight.nyxwire) screen;`)
   }
 })
 
@@ -76,7 +74,7 @@ test('maps every Starlight color and shadow variable, plus fonts, outside any ca
   expect(required.filter((name) => !mapping.get(name)?.includes('var(--nw-'))).toEqual([])
 })
 
-test('maps every color variable Starlight reads anywhere to Nightwire tokens', async () => {
+test('maps every color variable Starlight reads anywhere to Nyxwire tokens', async () => {
   const files = (await readdir(starlightRoot, { recursive: true })).filter((name) =>
     /\.(css|astro|js)$/.test(name),
   )

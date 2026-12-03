@@ -27,7 +27,7 @@ test('NwCode block is a focusable scroll region and inline code stays inline', a
   const Harness = defineComponent({
     setup: () => () =>
       h(NwLayout, { layout: 'stack' }, () => [
-        h(NwCode, { block: true }, () => 'pnpm --filter @nightwire/vue dev'),
+        h(NwCode, { block: true }, () => 'pnpm --filter @nyxwire/vue dev'),
         h('p', ['Run ', h(NwCode, null, () => 'routeList()'), ' first.']),
       ]),
   })

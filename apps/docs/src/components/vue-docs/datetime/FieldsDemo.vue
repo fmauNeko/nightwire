@@ -9,7 +9,7 @@ import {
   NwTimeRangeField,
   type NwDateFieldProps,
   type NwTimeFieldProps,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const rotation = shallowRef<NwDateFieldProps['modelValue']>()
 const cutover = shallowRef<NwTimeFieldProps['modelValue']>()

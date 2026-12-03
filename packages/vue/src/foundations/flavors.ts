@@ -1,4 +1,4 @@
-import { accentNames, defaultFlavor, flavorMeta, flavorNames } from '@nightwire/palette'
+import { accentNames, defaultFlavor, flavorMeta, flavorNames } from '@nyxwire/palette'
 import type { AccentName, FlavorName, FlavorPreference, ThemeName } from '../types.js'
 
 export { accentNames, defaultFlavor, flavorNames }

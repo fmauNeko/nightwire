@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NwCheckbox, NwCheckboxGroup, NwProvider } from '@nightwire/vue'
+import { NwCheckbox, NwCheckboxGroup, NwProvider } from '@nyxwire/vue'
 
 const alerts = ['latency', 'loss', 'faults'] as const
 const enabled = ref<string[]>(['latency'])

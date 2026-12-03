@@ -8,7 +8,7 @@ import {
   NwTagsInputItem,
   NwTagsInputItemDelete,
   NwTagsInputItemText,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 const regions = ref(['eu-north', 'us-east'])
 </script>
 

@@ -94,7 +94,7 @@ it.each(flavorEntries)('$id neutral ramps keep their lightness direction', ({ da
   }
 })
 
-it('maps semantic roles to their Nightwire palette colors', () => {
+it('maps semantic roles to their Nyxwire palette colors', () => {
   expect(source.semanticRoles).toEqual({
     canvas: 'base',
     'canvas-subtle': 'mantle',
@@ -225,7 +225,7 @@ describe('dist/css/palette.css', () => {
     expect(rule?.declarations).toEqual({ '--nw-accent': `var(--nw-${accent})` })
   })
 
-  it('leaves the semantic roles to @nightwire/css', () => {
+  it('leaves the semantic roles to @nyxwire/css', () => {
     for (const role of Object.keys(source.semanticRoles)) expect(css).not.toContain(`--nw-${role}:`)
   })
 })

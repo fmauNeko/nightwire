@@ -20,7 +20,7 @@ import {
   NwSlider,
   NwSwitch,
   useToast,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 import { relays } from './relays'
 import type { Relay } from './relays'
 

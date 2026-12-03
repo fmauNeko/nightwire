@@ -1,4 +1,4 @@
 @import 'tailwindcss' source(none);
-@import '@nightwire/tailwind';
+@import '@nyxwire/tailwind';
 @source './';
 @source '../src';

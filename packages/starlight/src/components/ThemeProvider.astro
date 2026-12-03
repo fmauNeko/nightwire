@@ -1,13 +1,13 @@
 ---
 import { Icon } from '@astrojs/starlight/components'
-import runtime from 'virtual:nightwire/starlight-runtime'
+import runtime from 'virtual:nyxwire/starlight-runtime'
 ---
 
-<meta name="theme-color" content={runtime.themeColor} data-nightwire-theme-color />
+<meta name="theme-color" content={runtime.themeColor} data-nyxwire-theme-color />
 {/* Intentionally inline to avoid a flash of the wrong flavor. */}
 <script is:inline set:html={runtime.script}></script>
 
-{/* Label icons for theme pickers (Starlight's ThemeSelect and the Nightwire flavor select). */}
+{/* Label icons for theme pickers (Starlight's ThemeSelect and the Nyxwire flavor select). */}
 <template id="theme-icons">
   <Icon name="sun" class="light" />
   <Icon name="moon" class="dark" />

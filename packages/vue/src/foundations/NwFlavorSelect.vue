@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { flavorSelectSlots } from '../theme/flavor-select.js'
-import { defaultFlavor, flavorNames, flavorMeta } from '@nightwire/palette'
-import type { FlavorName } from '@nightwire/palette'
+import { defaultFlavor, flavorNames, flavorMeta } from '@nyxwire/palette'
+import type { FlavorName } from '@nyxwire/palette'
 import { useId } from 'vue'
-import { useNightwireTheme } from './context.js'
+import { useNyxwireTheme } from './context.js'
 import { entry } from '../theme/shared.js'
 
 export interface NwFlavorSelectProps {
@@ -13,7 +13,7 @@ export interface NwFlavorSelectProps {
 
 withDefaults(defineProps<NwFlavorSelectProps>(), { label: 'Flavor' })
 const model = defineModel<FlavorName>()
-const theme = useNightwireTheme()
+const theme = useNyxwireTheme()
 const id = useId()
 function choose(event: Event) {
   const { target } = event

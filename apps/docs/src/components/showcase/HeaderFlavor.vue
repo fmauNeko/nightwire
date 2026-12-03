@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * Island: the page flavor as a compact NwSelect. useFlavor() delegates to window.nightwire (the
+ * Island: the page flavor as a compact NwSelect. useFlavor() delegates to window.nyxwire (the
  * inline runtime from FlavorScript), so this select, the footer's Astro FlavorSelect and the
  * command palette's flavor commands always agree.
  */
@@ -14,7 +14,7 @@ import {
   NwSelectValue,
   isFlavorName,
   useFlavor,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const { flavors, resolvedFlavor, setFlavor } = useFlavor()
 const label = computed(() => flavors.find((flavor) => flavor.id === resolvedFlavor.value)?.label)

@@ -1,11 +1,11 @@
-# @nightwire/vue
+# @nyxwire/vue
 
-Nightwire components for Vue 3.5: more than 400 exported `Nw*` components and parts built on [Reka UI](https://reka-ui.com) (accessible, headless primitives) and styled with the Nightwire theme for Tailwind CSS v4. Every popup (select, combobox, date and color pickers, menus, dialogs, tooltips, toasts) renders in the page DOM through portals, so the components work wherever native popups do not.
+Nyxwire components for Vue 3.5: more than 400 exported `Nw*` components and parts built on [Reka UI](https://reka-ui.com) (accessible, headless primitives) and styled with the Nyxwire theme for Tailwind CSS v4. Every popup (select, combobox, date and color pickers, menus, dialogs, tooltips, toasts) renders in the page DOM through portals, so the components work wherever native popups do not.
 
 ## Install
 
 ```sh
-pnpm add @nightwire/vue @nightwire/tailwind vue
+pnpm add @nyxwire/vue @nyxwire/tailwind vue
 pnpm add -D vite @vitejs/plugin-vue tailwindcss @tailwindcss/vite
 ```
 
@@ -17,11 +17,11 @@ The components are styled with Tailwind utilities, so your Tailwind build has to
 
 ```css
 @import 'tailwindcss';
-@import '@nightwire/tailwind';
-@import '@nightwire/vue/tailwind.css';
+@import '@nyxwire/tailwind';
+@import '@nyxwire/vue/tailwind.css';
 ```
 
-The first line is Tailwind, the second the Nightwire theme (tokens, the four flavors and the bundled fonts), and the third registers this package's built files as a Tailwind source. Add the Vite plugin:
+The first line is Tailwind, the second the Nyxwire theme (tokens, the four flavors and the bundled fonts), and the third registers this package's built files as a Tailwind source. Add the Vite plugin:
 
 ```ts
 // vite.config.ts
@@ -49,7 +49,7 @@ import {
   NwSelectLabel,
   NwSelectTrigger,
   NwSelectValue,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const zone = ref('north')
 </script>
@@ -71,7 +71,7 @@ const zone = ref('north')
 </template>
 ```
 
-`app.use(NightwirePlugin)` registers every `Nw*` component globally instead; that is convenient for prototypes but defeats tree-shaking.
+`app.use(NyxwirePlugin)` registers every `Nw*` component globally instead; that is convenient for prototypes but defeats tree-shaking.
 
 `NwProvider` sets up Reka's configuration (SSR-safe ids, direction, locale), the tooltip provider and the toast provider:
 
@@ -84,13 +84,13 @@ const zone = ref('north')
 | `tooltipDelay`   | `300`     | Tooltip open delay in ms                     |
 | `toastDuration`  | `5000`    | Toast visible duration in ms                 |
 
-A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree. Every component takes a `class` prop merged with tailwind-merge, so your utilities override the defaults cleanly. `cn()` and `tv()` (tailwind-variants preconfigured with the Nightwire merge rules) are exported for your own components.
+A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree. Every component takes a `class` prop merged with tailwind-merge, so your utilities override the defaults cleanly. `cn()` and `tv()` (tailwind-variants preconfigured with the Nyxwire merge rules) are exported for your own components.
 
 ## Components
 
 | Family             | Components                                                                                                                                                                                                                                                                                                                                                                                          |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Foundations        | `NwProvider`, `NwFlavorSelect`, `useFlavor`, `NightwirePlugin`, `cn`, `tv`                                                                                                                                                                                                                                                                                                                          |
+| Foundations        | `NwProvider`, `NwFlavorSelect`, `useFlavor`, `NyxwirePlugin`, `cn`, `tv`                                                                                                                                                                                                                                                                                                                            |
 | Actions and HUD    | `NwButton`, `NwButtonGroup`, `NwToggle`, `NwToggleGroup`, `NwToolbar`, `NwIconButton`, `NwBadge`, `NwChip`, `NwKbd`, `NwKeyHint`, `NwLink`, `NwCard`, `NwSeparator`, `NwAvatar`, `NwAspectRatio`, `NwSkeleton`, `NwSpinner`, `NwAlert`, `NwProgress`, `NwRating`, `NwStat`, `NwStatBar`, `NwMeter`, `NwTable`, `NwHudPanel`, `NwNeonText`, `NwCode`, `NwEmpty`, `NwList`, `NwLayout`, `NwDataTable` |
 | Forms              | `NwLabel`, `NwInput`, `NwInputGroup`, `NwTextarea`, `NwField`, `NwForm`, `NwCheckbox`, `NwCheckboxGroup`, `NwRadioGroup`, `NwSwitch`, `NwSlider`, `NwNumberField`, `NwPinInput`, `NwTagsInput`, `NwTagGroup`, `NwEditable`                                                                                                                                                                          |
 | Selection          | `NwSelect`, `NwCombobox`, `NwAutocomplete`, `NwListbox`                                                                                                                                                                                                                                                                                                                                             |
@@ -103,7 +103,7 @@ Compound components export their parts under the same prefix and follow Reka's a
 
 ## Flavors and accents
 
-`NwFlavorSelect` is a labeled select listing the four flavors. `useFlavor()` gives you the same state: `flavor` (the preference, `auto` included), `resolvedFlavor`, `isDark`, `flavors` and `setFlavor()`. It sets `data-flavor`, `data-theme` and `color-scheme` on `<html>`, follows the system preference while on `auto`, and persists the choice under the `nightwire-flavor` storage key, broadcasting every change as a `nightwire:flavor` event. On a page that runs the Astro or Starlight flavor runtime (`window.nightwire`), it delegates to that runtime and stays in sync with the page's own flavor select.
+`NwFlavorSelect` is a labeled select listing the four flavors. `useFlavor()` gives you the same state: `flavor` (the preference, `auto` included), `resolvedFlavor`, `isDark`, `flavors` and `setFlavor()`. It sets `data-flavor`, `data-theme` and `color-scheme` on `<html>`, follows the system preference while on `auto`, and persists the choice under the `nyxwire-flavor` storage key, broadcasting every change as a `nyxwire:flavor` event. On a page that runs the Astro or Starlight flavor runtime (`window.nyxwire`), it delegates to that runtime and stays in sync with the page's own flavor select.
 
 The flavors are `abyss` (darkest), `nocturne` (the default), `twilight` and `lumen` (light). `NwProvider` scopes a flavor (and an accent) to a subtree with `v-model:flavor` and `v-model:accent`, and any element can also scope one inline with `data-flavor="twilight"` or `data-accent="volt"`; nested scopes re-resolve, so a panel can preview a flavor without touching the rest of the page. The twelve accents are `indigo`, `iris`, `flux`, `synth`, `alarm`, `flare`, `volt`, `matrix`, `circuit`, `ice`, `arc` and `steel`.
 
@@ -112,7 +112,7 @@ The flavors are `abyss` (darkest), `nocturne` (the default), `twilight` and `lum
 Mount `NwToaster` once inside `NwProvider`, then call `useToast()` anywhere:
 
 ```ts
-import { useToast } from '@nightwire/vue'
+import { useToast } from '@nyxwire/vue'
 
 const { toast, dismiss, toasts } = useToast()
 const id = toast({
@@ -135,11 +135,11 @@ Every interactive part has a visible `:focus-visible` ring, disabled states and 
 ## Development
 
 ```sh
-pnpm --filter @nightwire/vue build      # Vite library build + vue-tsc declarations
-pnpm --filter @nightwire/vue test       # Vitest: a browser project (Chromium) and an SSR project (Node)
-pnpm --filter @nightwire/vue typecheck
+pnpm --filter @nyxwire/vue build      # Vite library build + vue-tsc declarations
+pnpm --filter @nyxwire/vue test       # Vitest: a browser project (Chromium) and an SSR project (Node)
+pnpm --filter @nyxwire/vue typecheck
 pnpm dev:vue                            # the component showcase in packages/vue/dev
-pnpm --filter @nightwire/vue build:showcase
+pnpm --filter @nyxwire/vue build:showcase
 ```
 
-Browser tests need Playwright's Chromium once: `pnpm --filter @nightwire/vue exec playwright install chromium`.
+Browser tests need Playwright's Chromium once: `pnpm --filter @nyxwire/vue exec playwright install chromium`.

@@ -1,21 +1,21 @@
 import { ExpressiveCode, ExpressiveCodeTheme } from '@astrojs/starlight/expressive-code'
 import { toHtml } from '@astrojs/starlight/expressive-code/hast'
 import { getColorContrast } from '@expressive-code/core'
-import { flavorMeta, flavorNames, palette, syntaxRoles } from '@nightwire/palette'
+import { flavorMeta, flavorNames, palette, syntaxRoles } from '@nyxwire/palette'
 import { describe, expect, test } from 'vitest'
 import {
   TOKEN_SCOPES,
   createCodeThemes,
   createExpressiveCodeOptions,
   flavorThemeSelector,
-  nightwireDark,
-  nightwireLight,
+  nyxwireDark,
+  nyxwireLight,
   normalizeStarlightOptions,
 } from '../src/index.ts'
 
 const rawThemes = [
-  ['dark', nightwireDark, 'nocturne'],
-  ['light', nightwireLight, 'lumen'],
+  ['dark', nyxwireDark, 'nocturne'],
+  ['light', nyxwireLight, 'lumen'],
 ] as const
 
 describe.each(rawThemes)('raw %s theme', (type, theme, flavor) => {
@@ -46,13 +46,13 @@ test('renders one theme per flavor, linked to its data-flavor scope', () => {
   const themes = createCodeThemes()
   expect(themes.map((theme) => theme.name)).toEqual(
     ['nocturne', ...flavorNames.filter((flavor) => flavor !== 'nocturne')].map(
-      (flavor) => `nightwire-${flavor}`,
+      (flavor) => `nyxwire-${flavor}`,
     ),
   )
   expect(flavorThemeSelector({ name: 'github-dark' })).toBe(false)
 
   for (const flavor of flavorNames) {
-    const config = themes.find((theme) => theme.name === `nightwire-${flavor}`)
+    const config = themes.find((theme) => theme.name === `nyxwire-${flavor}`)
     if (!config) throw new Error(`Missing ${flavor} theme`)
     const theme = new ExpressiveCodeTheme(config)
     const colors = palette[flavor]

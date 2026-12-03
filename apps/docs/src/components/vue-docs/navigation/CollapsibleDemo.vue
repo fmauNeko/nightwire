@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import {
-  NwCollapsible,
-  NwCollapsibleContent,
-  NwCollapsibleTrigger,
-  NwProvider,
-} from '@nightwire/vue'
+import { NwCollapsible, NwCollapsibleContent, NwCollapsibleTrigger, NwProvider } from '@nyxwire/vue'
 
 const open = ref(false)
 </script>

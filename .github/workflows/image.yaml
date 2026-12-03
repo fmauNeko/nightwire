@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  IMAGE: ghcr.io/fmauneko/nightwire
+  IMAGE: ghcr.io/fmauneko/nyxwire
 
 jobs:
   image:
@@ -143,13 +143,13 @@ jobs:
             fi
             gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=$head" --jq .content | base64 -d > before.yaml
             cp before.yaml after.yaml
-            if [ "$(yq '[.images[] | select(.name == "nightwire")] | length' after.yaml)" != 1 ]; then
-              echo "::error::$path has no single nightwire image entry"
+            if [ "$(yq '[.images[] | select(.name == "nyxwire")] | length' after.yaml)" != 1 ]; then
+              echo "::error::$path has no single nyxwire image entry"
               exit 1
             fi
             # Builds run in parallel and can finish out of order: keep a newer pin that main still
             # contains. A pin main no longer contains gets replaced.
-            pinned=$(yq '.images[] | select(.name == "nightwire") | .newTag' after.yaml)
+            pinned=$(yq '.images[] | select(.name == "nyxwire") | .newTag' after.yaml)
             if [[ "$pinned" =~ ^sha-[0-9a-f]{7}$ ]]; then
               pinned_on_main=$(compare "${pinned#sha-}" "$head")
               if [[ "$pinned_on_main" =~ ^(ahead|identical)$ ]]; then
@@ -160,7 +160,7 @@ jobs:
                 fi
               fi
             fi
-            yq -i '(.images[] | select(.name == "nightwire")) |= (.newTag = strenv(TAG) | .digest = strenv(DIGEST))' after.yaml
+            yq -i '(.images[] | select(.name == "nyxwire")) |= (.newTag = strenv(TAG) | .digest = strenv(DIGEST))' after.yaml
             if cmp -s before.yaml after.yaml; then
               echo "$path already pins $TAG@$DIGEST"
               exit 0

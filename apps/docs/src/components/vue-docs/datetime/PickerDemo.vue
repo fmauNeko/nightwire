@@ -6,7 +6,7 @@ import {
   NwLabel,
   NwProvider,
   type NwDatePickerProps,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const cutoff = shallowRef<NwDatePickerProps['modelValue']>()
 const weekendsOff = (date: { toDate(timeZone: string): Date }) =>

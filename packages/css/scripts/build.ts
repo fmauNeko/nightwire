@@ -19,7 +19,7 @@ const LAYER_ORDER = '@layer theme, base, components, utilities;'
 const LAYER_STATEMENT = /^@layer\s+[\w.-]+(?:\s*,\s*[\w.-]+)*\s*;\s*$/gm
 const FONT_PACKAGES = ['space-grotesk', 'inter', 'martian-mono']
 const ENTRIES = {
-  nightwire: 'index',
+  nyxwire: 'index',
   tokens: 'tokens',
   fonts: 'fonts',
   base: 'base',

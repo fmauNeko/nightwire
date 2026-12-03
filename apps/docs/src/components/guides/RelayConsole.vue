@@ -9,7 +9,7 @@ import {
   NwSlider,
   NwSwitch,
   useFlavor,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const broadcasting = ref(true)
 const gain = ref([60])

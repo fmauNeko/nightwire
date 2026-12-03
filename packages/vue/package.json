@@ -1,5 +1,5 @@
 {
-  "name": "@nightwire/vue",
+  "name": "@nyxwire/vue",
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
@@ -28,8 +28,8 @@
     "tailwindcss": "^4"
   },
   "dependencies": {
-    "@nightwire/tailwind": "workspace:*",
-    "@nightwire/palette": "workspace:*",
+    "@nyxwire/tailwind": "workspace:*",
+    "@nyxwire/palette": "workspace:*",
     "reka-ui": "catalog:",
     "@vueuse/core": "catalog:",
     "tailwind-variants": "catalog:",

@@ -1,7 +1,7 @@
 import type { StarlightPlugin } from '@astrojs/starlight/types'
 import { PACKAGE_NAME, createConfigUpdate } from './config.js'
 import { normalizeStarlightOptions } from './options.js'
-import type { NightwireStarlightOptions } from './options.js'
+import type { NyxwireStarlightOptions } from './options.js'
 import { createRuntimeIntegration } from './runtime.js'
 
 export * from './config.js'
@@ -10,13 +10,13 @@ export * from './expressive-code.js'
 export * from './options.js'
 export * from './runtime.js'
 export type { StarlightThemeBridgeConfig } from './theme-bridge.js'
-export type { AccentName, DarkFlavorName, FlavorName } from '@nightwire/palette'
+export type { AccentName, DarkFlavorName, FlavorName } from '@nyxwire/palette'
 
 /**
- * Starlight plugin: Nightwire theme (CSS), flavor runtime + selector (component overrides)
+ * Starlight plugin: Nyxwire theme (CSS), flavor runtime + selector (component overrides)
  * and palette-generated Expressive Code themes. Options are validated eagerly.
  */
-export function nightwireStarlight(options: NightwireStarlightOptions = {}): StarlightPlugin {
+export function nyxwireStarlight(options: NyxwireStarlightOptions = {}): StarlightPlugin {
   const config = normalizeStarlightOptions(options)
   return {
     name: PACKAGE_NAME,
@@ -29,4 +29,4 @@ export function nightwireStarlight(options: NightwireStarlightOptions = {}): Sta
   }
 }
 
-export default nightwireStarlight
+export default nyxwireStarlight

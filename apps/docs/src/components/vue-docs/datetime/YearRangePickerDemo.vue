@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { NwYearRangePicker, NwProvider, type NwYearRangePickerProps } from '@nightwire/vue'
+import { NwYearRangePicker, NwProvider, type NwYearRangePickerProps } from '@nyxwire/vue'
 
 const value = shallowRef<NwYearRangePickerProps['modelValue']>()
 </script>

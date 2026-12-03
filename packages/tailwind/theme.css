@@ -1,5 +1,5 @@
-/* Tailwind's mappings only. The entrypoint imports the Nightwire tokens, fonts and base styles;
-   consumers that already load @nightwire/css can import this file directly. */
+/* Tailwind's mappings only. The entrypoint imports the Nyxwire tokens, fonts and base styles;
+   consumers that already load @nyxwire/css can import this file directly. */
 @custom-variant abyss (&:where([data-flavor='abyss'], [data-flavor='abyss'] *));
 @custom-variant nocturne (&:where([data-flavor='nocturne'], [data-flavor='nocturne'] *));
 @custom-variant twilight (&:where([data-flavor='twilight'], [data-flavor='twilight'] *));
@@ -173,7 +173,7 @@
   --animate-slide-out-to-right: nw-slide-out-to-right var(--nw-duration-fast) var(--nw-ease-in) both;
 }
 
-/* The motif recipes mirror @nightwire/css. Paint cut and wire fills through --nw-fill and their
+/* The motif recipes mirror @nyxwire/css. Paint cut and wire fills through --nw-fill and their
    edges through --nw-edge, not background-color or border-color. */
 @utility cut {
   --_cut-edge: var(--nw-edge, var(--nw-line));

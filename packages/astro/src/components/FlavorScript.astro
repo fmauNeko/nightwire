@@ -1,9 +1,9 @@
 ---
 // Use this only without the integration (which already injects the same script into every page).
 import { buildFlavorScript } from '../../dist/index.js'
-import type { NightwireOptions } from '../../dist/index.js'
+import type { NyxwireOptions } from '../../dist/index.js'
 
-type Props = NightwireOptions & { slot?: string }
+type Props = NyxwireOptions & { slot?: string }
 const { slot: _slot, ...options } = Astro.props
 const script = buildFlavorScript(options)
 ---

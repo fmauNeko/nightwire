@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { NwDateField, NwProvider, type NwDateFieldProps } from '@nightwire/vue'
+import { NwDateField, NwProvider, type NwDateFieldProps } from '@nyxwire/vue'
 
 const value = shallowRef<NwDateFieldProps['modelValue']>()
 </script>

@@ -1,5 +1,5 @@
 /* Unlayered so both of Starlight's color modes receive the same semantic roles.
-   Repeat on scopes that change Nightwire tokens: custom properties resolve where declared. */
+   Repeat on scopes that change Nyxwire tokens: custom properties resolve where declared. */
 :where(:root, [data-flavor], [data-accent]) {
   --sl-color-white: var(--nw-fg);
   --sl-color-gray-1: var(--nw-fg);

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwLayout, NwProvider, NwToggleGroup, NwToggleGroupItem } from '@nightwire/vue'
+import { NwLayout, NwProvider, NwToggleGroup, NwToggleGroupItem } from '@nyxwire/vue'
 const layout = ref<'stack' | 'cluster' | 'grid'>('cluster')
 function choose(value: unknown) {
   if (value === 'stack' || value === 'cluster' || value === 'grid') layout.value = value

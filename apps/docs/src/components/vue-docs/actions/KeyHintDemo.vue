@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwButton, NwKeyHint, NwProvider } from '@nightwire/vue'
+import { NwButton, NwKeyHint, NwProvider } from '@nyxwire/vue'
 const locked = ref(false)
 </script>
 

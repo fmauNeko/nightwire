@@ -68,26 +68,26 @@ export const cards = `<article class="nw-card">
   <p class="nw-card-description">The whole card is the link. Hover raises the fill; the chamfer and the gradient edge are opt-in.</p>
 </a>`
 
-`@nightwire/css` styles plain HTML with `nw-*` classes: no JavaScript, no build step, any framework. The Vue components in `@nightwire/vue` follow the same visual spec, so a page can mix both.
+`@nyxwire/css` styles plain HTML with `nw-*` classes: no JavaScript, no build step, any framework. The Vue components in `@nyxwire/vue` follow the same visual spec, so a page can mix both.
 
 ## Import
 
 ```css
 /* Everything: tokens, fonts, base styles, components, utilities */
-@import '@nightwire/css';
+@import '@nyxwire/css';
 ```
 
 ```css
 /* Or pick entry points, after declaring the layer order */
 @layer theme, base, components, utilities;
-@import '@nightwire/css/tokens.css';
-@import '@nightwire/css/fonts.css';
-@import '@nightwire/css/base.css';
-@import '@nightwire/css/components.css';
-@import '@nightwire/css/utilities.css';
+@import '@nyxwire/css/tokens.css';
+@import '@nyxwire/css/fonts.css';
+@import '@nyxwire/css/base.css';
+@import '@nyxwire/css/components.css';
+@import '@nyxwire/css/utilities.css';
 ```
 
-Components live in `@layer components` and the motif helpers in `@layer utilities`, the layer names Tailwind uses, so a Tailwind utility overrides a component style without `!important`. The type roles and `nw-prose` sit in `@layer base`, below every component. The unbundled sources ship under `@nightwire/css/src/*`, and the bundled fonts under `@nightwire/css/fonts/*`.
+Components live in `@layer components` and the motif helpers in `@layer utilities`, the layer names Tailwind uses, so a Tailwind utility overrides a component style without `!important`. The type roles and `nw-prose` sit in `@layer base`, below every component. The unbundled sources ship under `@nyxwire/css/src/*`, and the bundled fonts under `@nyxwire/css/fonts/*`.
 
 ## Class model
 
@@ -100,7 +100,7 @@ A component has one base class plus modifiers that each set one axis:
 - **Intent** (`-primary`, `-secondary`, `-tertiary`, `-neutral`, `-info`, `-success`, `-warning`, `-danger`) picks the color. Primary is the active accent (indigo unless `data-accent` swaps it), secondary is synth, tertiary is ice.
 - **Variant** (`-solid`, `-soft`, `-outline`, `-ghost`, and `-link` on buttons) picks how the color is applied. Not every component has every variant; each page lists them.
 - **Size** (`-xs`, `-sm`, `-md`, `-lg`, plus `-xl` where a component needs it) sets height, padding and type.
-- **Motif** (`-cut`, `-wire`, `-glow`, `-scanlines` where offered) adds a Nightwire signature: chamfered corners, the indigo-to-synth wire edge, a neon bloom or the scanline overlay. Every motif is opt-in.
+- **Motif** (`-cut`, `-wire`, `-glow`, `-scanlines` where offered) adds a Nyxwire signature: chamfered corners, the indigo-to-synth wire edge, a neon bloom or the scanline overlay. Every motif is opt-in.
 
 A bare base class is complete: `class="nw-btn"` is a solid, primary, medium button. State comes from attributes and pseudo-classes, never from state classes: `:disabled`, `[aria-disabled="true"]`, `[aria-busy="true"]` for loading, `[aria-invalid="true"]` and `:user-invalid` for errors, `[aria-pressed]`, `[aria-selected]`, `[aria-current]`, `[aria-expanded]`, and the `data-state` values that Reka UI and Radix render. Private custom properties start with `--_` and may change between releases; the public knobs, such as `--nw-progress`, `--nw-meter`, `--nw-cut` and `--nw-glow-color`, are documented on each page.
 

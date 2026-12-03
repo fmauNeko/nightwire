@@ -1,6 +1,6 @@
-# @nightwire/palette
+# @nyxwire/palette
 
-Nightwire's four flavors, each with 12 neutrals and 12 accents. The hex values
+Nyxwire's four flavors, each with 12 neutrals and 12 accents. The hex values
 are canonical. The build derives RGB (channels from 0 to 255), HSL (hue in
 degrees, saturation and lightness from 0 to 1), and OKLCH (lightness from 0 to 1,
 chroma, and hue in degrees). The shipped JavaScript uses precomputed data, so
@@ -9,12 +9,12 @@ importing it performs no color conversion.
 ## JavaScript and JSON
 
 ```sh
-pnpm add @nightwire/palette
+pnpm add @nyxwire/palette
 ```
 
 ```ts
-import { flavors, flavorEntries, semanticRoles, syntaxRoles } from '@nightwire/palette'
-import type { FlavorName, ColorName, Flavor, ColorFormat } from '@nightwire/palette'
+import { flavors, flavorEntries, semanticRoles, syntaxRoles } from '@nyxwire/palette'
+import type { FlavorName, ColorName, Flavor, ColorFormat } from '@nyxwire/palette'
 
 const primary = flavors.nocturne.colors[semanticRoles.primary].hex
 const comment = syntaxRoles.comment // { color: 'overlay2', fontStyle: 'italic' }
@@ -31,7 +31,7 @@ Other exported types include `DarkFlavorName`, `NeutralName`, `AccentName`,
 `SemanticRole`, and `SyntaxRoleName`.
 
 ```js
-import data from '@nightwire/palette/palette.json' with { type: 'json' }
+import data from '@nyxwire/palette/palette.json' with { type: 'json' }
 
 console.log(data.flavors.lumen.colors.base.hex)
 console.log(data.palette.lumen.base) // hex-only data
@@ -43,13 +43,13 @@ and editor roles to `{ color, fontStyle?, opacity? }`: comments are italic, the
 selection color is indigo at 30%, code backgrounds use crust, and line highlights
 use surface0. Use the color named by `flavor.onAccent` for text on solid accents.
 Semantic CSS variables, soft-intent mixes, backdrops, and glass belong to
-`@nightwire/css`.
+`@nyxwire/css`.
 
 ## CSS and scopes
 
 ```css
-@import '@nightwire/palette/css';
-/* To pin a single flavor instead: @import '@nightwire/palette/css/abyss.css'; */
+@import '@nyxwire/palette/css';
+/* To pin a single flavor instead: @import '@nyxwire/palette/css/abyss.css'; */
 
 body {
   background: var(--nw-base);
@@ -103,11 +103,11 @@ hex values.
 From the workspace root:
 
 ```sh
-pnpm --filter @nightwire/palette build
-pnpm --filter @nightwire/palette test
-pnpm --filter @nightwire/palette typecheck
+pnpm --filter @nyxwire/palette build
+pnpm --filter @nyxwire/palette test
+pnpm --filter @nyxwire/palette typecheck
 pnpm check:contrast
-pnpm --filter @nightwire/palette preview
+pnpm --filter @nyxwire/palette preview
 ```
 
 The preview writes `packages/palette/preview/index.html`, with switchable flavor

@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import {
-  NwProvider,
-  NwSplitterGroup,
-  NwSplitterPanel,
-  NwSplitterResizeHandle,
-} from '@nightwire/vue'
+import { NwProvider, NwSplitterGroup, NwSplitterPanel, NwSplitterResizeHandle } from '@nyxwire/vue'
 </script>
 
 <template>

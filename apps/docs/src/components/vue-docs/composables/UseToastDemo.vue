@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NwProvider, NwToaster } from '@nightwire/vue'
+import { NwProvider, NwToaster } from '@nyxwire/vue'
 import ToastQueue from './ToastQueue.vue'
 </script>
 

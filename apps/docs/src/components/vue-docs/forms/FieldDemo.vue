@@ -9,7 +9,7 @@ import {
   NwSelectItem,
   NwSelectTrigger,
   NwSelectValue,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const registered = ['relay-01']
 const host = ref<string | number>('relay-01')

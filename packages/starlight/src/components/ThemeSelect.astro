@@ -1,6 +1,6 @@
 ---
 import Select from '@astrojs/starlight/components/Select.astro'
-import { flavorMeta, flavorNames } from '@nightwire/palette'
+import { flavorMeta, flavorNames } from '@nyxwire/palette'
 
 const options = [
   { label: Astro.locals.t('themeSelect.auto'), value: 'auto', selected: true },
@@ -26,13 +26,13 @@ const width = `${Math.max(7.75, 0.56 * longestLabel + 3.2).toFixed(2)}em`
 </script>
 
 <script>
-  import { isFlavorPreference } from '@nightwire/astro'
+  import { isFlavorPreference } from '@nyxwire/astro'
   import type {} from '../theme-bridge.ts'
 
   class NwStarlightFlavorSelect extends HTMLElement {
     private readonly change = (event: Event) => {
       const value = event.target instanceof HTMLSelectElement ? event.target.value : undefined
-      if (isFlavorPreference(value)) window.nightwire?.setFlavor(value)
+      if (isFlavorPreference(value)) window.nyxwire?.setFlavor(value)
     }
 
     connectedCallback() {

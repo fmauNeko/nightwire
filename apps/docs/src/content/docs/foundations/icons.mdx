@@ -9,7 +9,7 @@ sidebar:
 import Demo from '../../../components/Demo.astro'
 import IconSamples from '../../../components/demos/IconSamples.vue'
 
-Nightwire uses [Lucide](https://lucide.dev/) through `@lucide/vue`, a dependency of `@nightwire/vue`: one stroked set, 24×24 grid, 2px stroke, ISC licensed. Icons are Vue components bundled with your app, so nothing loads from the network.
+Nyxwire uses [Lucide](https://lucide.dev/) through `@lucide/vue`, a dependency of `@nyxwire/vue`: one stroked set, 24×24 grid, 2px stroke, ISC licensed. Icons are Vue components bundled with your app, so nothing loads from the network.
 
 <Demo label="Icons inside components">
   <IconSamples />
@@ -41,7 +41,7 @@ Every icon is exported under its name and with an `Icon` suffix (`Map` and `MapI
 | `non-scaling-stroke` | `false`        | Keeps the stroke width constant at any size         |
 | `color`              | `currentColor` | The stroke; usually leave it and set the text color |
 
-Inside Nightwire components you rarely set `size`: the CSS sizes direct `svg` children to the text. Buttons use 1.2em (an icon button is square at the control height), badges 1em, and a stat icon fills its 20px box in the stat's intent color. Elsewhere, use 16px next to small text, 20px next to body text and 24px for standalone icons. Each icon also gets the classes `lucide` and `lucide-<name>` for styling.
+Inside Nyxwire components you rarely set `size`: the CSS sizes direct `svg` children to the text. Buttons use 1.2em (an icon button is square at the control height), badges 1em, and a stat icon fills its 20px box in the stat's intent color. Elsewhere, use 16px next to small text, 20px next to body text and 24px for standalone icons. Each icon also gets the classes `lucide` and `lucide-<name>` for styling.
 
 ## Accessibility
 

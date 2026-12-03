@@ -1,6 +1,6 @@
 ---
 title: Color
-description: NwColorPicker, NwColorArea, NwColorSlider, NwColorField, NwColorSwatch and NwColorSwatchPicker, Reka's color primitives drawn in the page with Nightwire's wire edges and cut swatches.
+description: NwColorPicker, NwColorArea, NwColorSlider, NwColorField, NwColorSwatch and NwColorSwatchPicker, Reka's color primitives drawn in the page with Nyxwire's wire edges and cut swatches.
 sidebar:
   label: Color
   order: 5
@@ -29,7 +29,7 @@ Values are hex strings or Reka `Color` objects (`{ space: 'hsl', h, s, l, alpha 
 
 `NwColorPicker` is a complete picker behind one button. The button opens a Reka `Popover` with a saturation and brightness area, hue and opacity sliders, a hex field and a row of presets. The button shows a swatch of the current color.
 
-Without `presets`, the picker offers the twelve accents of the active flavor (indigo to steel), read from `@nightwire/palette`, and the row follows the flavor scoped by the nearest `NwProvider`. The popover content carries that provider's `data-flavor` and `data-accent`, so a scoped island keeps its flavor even though the popover is portalled to `<body>`.
+Without `presets`, the picker offers the twelve accents of the active flavor (indigo to steel), read from `@nyxwire/palette`, and the row follows the flavor scoped by the nearest `NwProvider`. The popover content carries that provider's `data-flavor` and `data-accent`, so a scoped island keeps its flavor even though the popover is portalled to `<body>`.
 
 <Demo label="Color picker demo">
   <ColorPickerDemo client:visible />

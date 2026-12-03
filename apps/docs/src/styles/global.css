@@ -1,11 +1,11 @@
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
-@import '@nightwire/tailwind/theme.css';
-@import '@nightwire/vue/tailwind.css';
-@import '@nightwire/css/base.css';
-@import '@nightwire/css/components.css';
-@import '@nightwire/css/utilities.css';
+@import '@nyxwire/tailwind/theme.css';
+@import '@nyxwire/vue/tailwind.css';
+@import '@nyxwire/css/base.css';
+@import '@nyxwire/css/components.css';
+@import '@nyxwire/css/utilities.css';
 
 @layer components {
   /* Live demo stage (src/components/Demo.astro). It sets background-color, not the background

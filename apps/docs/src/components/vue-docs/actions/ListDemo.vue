@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwButton, NwList, NwProvider } from '@nightwire/vue'
+import { NwButton, NwList, NwProvider } from '@nyxwire/vue'
 const ordered = ref(true)
-const steps = ['Install @nightwire/vue', 'Import the stylesheet', 'Wrap the app in NwProvider']
+const steps = ['Install @nyxwire/vue', 'Import the stylesheet', 'Wrap the app in NwProvider']
 </script>
 
 <template>

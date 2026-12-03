@@ -37,7 +37,7 @@ import editableSource from '../../../components/vue-docs/forms/EditableDemo.vue?
 import TagGroupDemo from '../../../components/vue-docs/forms/TagGroupDemo.vue'
 import tagGroupSource from '../../../components/vue-docs/forms/TagGroupDemo.vue?raw'
 
-Each example imports from `@nightwire/vue`, wraps its controls in `NwProvider`, and hydrates when visible. [Vue setup](/vue/) explains the styles and the provider.
+Each example imports from `@nyxwire/vue`, wraps its controls in `NwProvider`, and hydrates when visible. [Vue setup](/vue/) explains the styles and the provider.
 
 Tables describe what each wrapper adds and its defaults, theme defaults included. Every component accepts a merged `class` (`HTMLAttributes['class']`, unset). Unless a table says otherwise, optional flags are false and optional values are unset. The remaining props and declared emits of each named Reka primitive pass through; use its root model with `v-model` and `update:modelValue`. Input and textarea expose their own native text model.
 
@@ -114,7 +114,7 @@ It emits `update:modelValue`; native textarea attributes, `rows` included, pass 
 
 ## NwField
 
-`NwField` wraps Reka `FieldRoot`. It associates a label, a description and an error with one control, and carries `name`, `required`, `invalid` and `disabled` for the whole field. Two Nightwire shortcuts sit on top of the parts: the `label`, `hint` and `error` props render the label, description and error for you, and the default slot's `control` binding wires a control that does not join the field by itself.
+`NwField` wraps Reka `FieldRoot`. It associates a label, a description and an error with one control, and carries `name`, `required`, `invalid` and `disabled` for the whole field. Two Nyxwire shortcuts sit on top of the parts: the `label`, `hint` and `error` props render the label, description and error for you, and the default slot's `control` binding wires a control that does not join the field by itself.
 
 <Demo label="Field demo" layout="stack">
   <FieldDemo client:visible />
@@ -152,7 +152,7 @@ Remaining `FieldRootProps` pass through. `NwFieldLabel` appends a glowing `*` (h
 The default slot receives `{ invalid, errors, control }`. `control` holds `id`, `name`, `disabled`, `required`, `aria-labelledby`, `aria-describedby` and `aria-invalid`; it is empty outside a field. `NwInput` and `NwTextarea` join the field without it and drop a duplicate binding if you pass one. In your own components, `useNwFieldControl()` returns the same attributes as a computed ref:
 
 ```ts
-import { useNwFieldControl } from '@nightwire/vue'
+import { useNwFieldControl } from '@nyxwire/vue'
 
 const control = useNwFieldControl() // bind on the focusable element: v-bind="control"
 ```

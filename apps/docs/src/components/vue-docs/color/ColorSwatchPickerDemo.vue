@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { flavors } from '@nightwire/palette'
-import { NwColorSwatchPicker, NwColorSwatchPickerItem, NwProvider } from '@nightwire/vue'
+import { flavors } from '@nyxwire/palette'
+import { NwColorSwatchPicker, NwColorSwatchPickerItem, NwProvider } from '@nyxwire/vue'
 
 const { colors } = flavors.nocturne
 const presets = (['indigo', 'synth', 'ice', 'matrix', 'volt', 'alarm'] as const).map((name) => ({

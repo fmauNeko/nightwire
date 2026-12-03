@@ -1,12 +1,12 @@
-/* Showcase page, outside Starlight. The page imports the full @nightwire/css bundle (tokens, fonts,
+/* Showcase page, outside Starlight. The page imports the full @nyxwire/css bundle (tokens, fonts,
    reset, components, utilities); this file adds Tailwind's theme and utilities for the layout
    classes and for the Vue islands, then the few rules every section of the page shares. Tailwind's
    preflight stays out: the bundle's base layer is the reset. */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
-@import '@nightwire/tailwind/theme.css';
-@import '@nightwire/vue/tailwind.css';
+@import '@nyxwire/tailwind/theme.css';
+@import '@nyxwire/vue/tailwind.css';
 
 @layer base {
   :root {

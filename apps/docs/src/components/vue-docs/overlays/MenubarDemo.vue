@@ -16,7 +16,7 @@ import {
   NwMenubarSubTrigger,
   NwMenubarTrigger,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const last = ref('none')
 const showLatency = ref(true)

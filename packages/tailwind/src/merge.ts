@@ -1,7 +1,7 @@
 import { extendTailwindMerge, fromTheme } from 'tailwind-merge'
 import type { ConfigExtension, DefaultClassGroupIds, DefaultThemeGroupIds } from 'tailwind-merge'
 
-export type NightwireClassGroupIds =
+export type NyxwireClassGroupIds =
   | 'nw-cut'
   | 'nw-wire'
   | 'nw-grid'
@@ -14,7 +14,7 @@ export type ClassDictionary = { readonly [className: string]: unknown }
 export type ClassValue =
   string | number | bigint | boolean | null | undefined | ClassDictionary | readonly ClassValue[]
 export type TwMergeConfig = ConfigExtension<
-  DefaultClassGroupIds | NightwireClassGroupIds,
+  DefaultClassGroupIds | NyxwireClassGroupIds,
   DefaultThemeGroupIds
 >
 

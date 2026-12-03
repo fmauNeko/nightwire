@@ -1,36 +1,36 @@
-# @nightwire/css
+# @nyxwire/css
 
-Nightwire for plain HTML: flavored design tokens, local variable fonts, a reset, typography, and `nw-*` components. The styles do not require a framework or client-side JavaScript. Use native HTML interactions where available, or bring your own behavior for custom widgets.
+Nyxwire for plain HTML: flavored design tokens, local variable fonts, a reset, typography, and `nw-*` components. The styles do not require a framework or client-side JavaScript. Use native HTML interactions where available, or bring your own behavior for custom widgets.
 
 ```sh
-pnpm add @nightwire/css
+pnpm add @nyxwire/css
 ```
 
 ## Entry points
 
-| Import                          | Contents                                                                   |
-| ------------------------------- | -------------------------------------------------------------------------- |
-| `@nightwire/css`                | All styles, with the layer order declared first                            |
-| `@nightwire/css/tokens.css`     | Four palette scopes, semantic roles, and design scales                     |
-| `@nightwire/css/fonts.css`      | Local `@font-face` rules for Space Grotesk, Inter, and Martian Mono        |
-| `@nightwire/css/base.css`       | Element defaults, typography and prose, focus rings, and shared motion     |
-| `@nightwire/css/components.css` | Layout primitives and the `nw-*` component classes                         |
-| `@nightwire/css/utilities.css`  | Cut, wire, glow, scanlines, circuit grid, glitch, and visually hidden text |
-| `@nightwire/css/fonts/*`        | Bundled WOFF2 assets                                                       |
-| `@nightwire/css/src/*`          | Unbundled CSS sources                                                      |
+| Import                        | Contents                                                                   |
+| ----------------------------- | -------------------------------------------------------------------------- |
+| `@nyxwire/css`                | All styles, with the layer order declared first                            |
+| `@nyxwire/css/tokens.css`     | Four palette scopes, semantic roles, and design scales                     |
+| `@nyxwire/css/fonts.css`      | Local `@font-face` rules for Space Grotesk, Inter, and Martian Mono        |
+| `@nyxwire/css/base.css`       | Element defaults, typography and prose, focus rings, and shared motion     |
+| `@nyxwire/css/components.css` | Layout primitives and the `nw-*` component classes                         |
+| `@nyxwire/css/utilities.css`  | Cut, wire, glow, scanlines, circuit grid, glitch, and visually hidden text |
+| `@nyxwire/css/fonts/*`        | Bundled WOFF2 assets                                                       |
+| `@nyxwire/css/src/*`          | Unbundled CSS sources                                                      |
 
 ```css
 /* Everything */
-@import '@nightwire/css';
+@import '@nyxwire/css';
 
 /* Or choose entries; start with tokens for variables the other styles use. */
 @layer theme, base, components, utilities;
-@import '@nightwire/css/tokens.css';
-@import '@nightwire/css/base.css';
-@import '@nightwire/css/components.css';
+@import '@nyxwire/css/tokens.css';
+@import '@nyxwire/css/base.css';
+@import '@nyxwire/css/components.css';
 ```
 
-The shared cascade order is `theme, base, components, utilities`. For example, a utility can override a component without `!important`. The bundled font rules reference relative URLs and do not request fonts from a CDN. In TypeScript, `import '@nightwire/css'` is typed as a side-effect import.
+The shared cascade order is `theme, base, components, utilities`. For example, a utility can override a component without `!important`. The bundled font rules reference relative URLs and do not request fonts from a CDN. In TypeScript, `import '@nyxwire/css'` is typed as a side-effect import.
 
 ## Flavors and accents
 
@@ -42,11 +42,11 @@ The shared cascade order is `theme, base, components, utilities`. For example, a
 </html>
 ```
 
-- `data-flavor`: `nocturne`, `abyss`, and `twilight` are dark; `lumen` is light. Without an explicit root flavor, Nightwire defaults to Nocturne or selects Lumen for a light system preference. Flavor scopes can nest.
+- `data-flavor`: `nocturne`, `abyss`, and `twilight` are dark; `lumen` is light. Without an explicit root flavor, Nyxwire defaults to Nocturne or selects Lumen for a light system preference. Flavor scopes can nest.
 - `data-theme`: set `light` or `dark` alongside `data-flavor` when integrating with a consumer that reads the theme, such as Starlight. CSS palette selection uses `data-flavor`.
 - `data-accent`: choose `indigo`, `iris`, `flux`, `synth`, `alarm`, `flare`, `volt`, `matrix`, `circuit`, `ice`, `arc`, or `steel`. The choice becomes `--nw-primary` and retints the focus ring in that scope. The link token remains Iris.
 
-The CSS does not persist preferences. The optional flavor runtime in `@nightwire/astro` sets the attributes and uses `nightwire-flavor` as its default storage key.
+The CSS does not persist preferences. The optional flavor runtime in `@nyxwire/astro` sets the attributes and uses `nyxwire-flavor` as its default storage key.
 
 ## Tokens
 
@@ -123,8 +123,8 @@ From the repository root, run `pnpm build:css`, then serve `packages/css/` over 
 
 ```sh
 pnpm build:css
-pnpm --filter @nightwire/css test
-pnpm --filter @nightwire/css typecheck
+pnpm --filter @nyxwire/css test
+pnpm --filter @nyxwire/css typecheck
 ```
 
 The build produces six stylesheets and copies the WOFF2 assets into `dist/fonts/`. Lightning CSS targets Chrome 111, Firefox 128, Safari 16.4, and iOS Safari 16.4. The tests inspect compiled stylesheets, so run the build before the test suite.

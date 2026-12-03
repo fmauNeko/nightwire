@@ -1,12 +1,12 @@
-import { FLAVOR_CHANGE_EVENT, FLAVOR_STORAGE_KEY, buildFlavorScript } from '@nightwire/astro'
-import { palette } from '@nightwire/palette'
+import { FLAVOR_CHANGE_EVENT, FLAVOR_STORAGE_KEY, buildFlavorScript } from '@nyxwire/astro'
+import { palette } from '@nyxwire/palette'
 import type { AstroIntegration } from 'astro'
-import type { NightwireStarlightConfig } from './options.js'
+import type { NyxwireStarlightConfig } from './options.js'
 import { starlightThemeBridge } from './theme-bridge.js'
 import type { StarlightThemeBridgeConfig } from './theme-bridge.js'
 
 /** Virtual module read by the ThemeProvider override. */
-export const RUNTIME_MODULE_ID = 'virtual:nightwire/starlight-runtime'
+export const RUNTIME_MODULE_ID = 'virtual:nyxwire/starlight-runtime'
 /** Starlight's own localStorage key for its dark/light/auto select. */
 export const STARLIGHT_THEME_STORAGE_KEY = 'starlight-theme'
 
@@ -17,7 +17,7 @@ export type StarlightThemeRuntime = {
   readonly themeColor: string
 }
 
-export function buildThemeProviderScript(config: NightwireStarlightConfig): string {
+export function buildThemeProviderScript(config: NyxwireStarlightConfig): string {
   const bridge = {
     dark: config.flavors.dark,
     light: config.flavors.light,
@@ -34,7 +34,7 @@ export function buildThemeProviderScript(config: NightwireStarlightConfig): stri
   return `${runtime}\n(${starlightThemeBridge.toString()})(${serialized});`
 }
 
-export function createThemeRuntime(config: NightwireStarlightConfig): StarlightThemeRuntime {
+export function createThemeRuntime(config: NyxwireStarlightConfig): StarlightThemeRuntime {
   return {
     script: buildThemeProviderScript(config),
     themeColor:
@@ -43,18 +43,18 @@ export function createThemeRuntime(config: NightwireStarlightConfig): StarlightT
 }
 
 /** Astro integration exposing the runtime to the ThemeProvider through a Vite virtual module. */
-export function createRuntimeIntegration(config: NightwireStarlightConfig): AstroIntegration {
+export function createRuntimeIntegration(config: NyxwireStarlightConfig): AstroIntegration {
   const resolvedId = `\0${RUNTIME_MODULE_ID}`
   const code = `export default ${JSON.stringify(createThemeRuntime(config))};`
   return {
-    name: '@nightwire/starlight/runtime',
+    name: '@nyxwire/starlight/runtime',
     hooks: {
       'astro:config:setup': ({ updateConfig }) => {
         updateConfig({
           vite: {
             plugins: [
               {
-                name: 'nightwire-starlight-runtime',
+                name: 'nyxwire-starlight-runtime',
                 resolveId: (id: string) => (id === RUNTIME_MODULE_ID ? resolvedId : undefined),
                 load: (id: string) => (id === resolvedId ? code : undefined),
               },

@@ -1,8 +1,8 @@
-# Nightwire
+# Nyxwire
 
 An indigo neon design system for web apps: one palette, four flavors, and matching implementations for plain CSS, Tailwind CSS v4, Vue 3, Astro and Starlight. Its signature details are chamfered corners, gradient wire edges, indigo glow, scanlines and a circuit grid, set in Space Grotesk, Inter and Martian Mono.
 
-The documentation is live at [nightwire.dissidence.ovh](https://nightwire.dissidence.ovh).
+The documentation is live at [nyxwire.dissidence.ovh](https://nyxwire.dissidence.ovh).
 
 ## Flavors
 
@@ -17,14 +17,14 @@ Every flavor has 24 colors: 12 neutrals (`crust` to `text`) and 12 accents (indi
 
 ## Packages
 
-| Package                                      | What it gives you                                                                                                                                      |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`@nightwire/palette`](packages/palette)     | The colors as TS/JS and JSON (hex, RGB, HSL and OKLCH) and as CSS variables, semantic and syntax role maps, the contrast gate and a preview page       |
-| [`@nightwire/css`](packages/css)             | Tokens, locally bundled fonts, a base layer, typography, motif utilities and 38 framework-free `nw-*` components, HUD panels included                  |
-| [`@nightwire/tailwind`](packages/tailwind)   | A CSS-first Tailwind v4 theme: semantic colors, flavor variants, wire, glass, glow and animation utilities, and `cn()`                                 |
-| [`@nightwire/vue`](packages/vue)             | `Nw*` Vue 3 components on Reka UI in seven families (actions, forms, selection, datetime, color, overlays, navigation), styled with the Tailwind theme |
-| [`@nightwire/astro`](packages/astro)         | An Astro integration with a flash-free flavor runtime (Auto follows the system), a layout and a flavor select                                          |
-| [`@nightwire/starlight`](packages/starlight) | A Starlight plugin that themes every surface, adds a flavor select and per-flavor code themes generated from the palette                               |
+| Package                                    | What it gives you                                                                                                                                      |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`@nyxwire/palette`](packages/palette)     | The colors as TS/JS and JSON (hex, RGB, HSL and OKLCH) and as CSS variables, semantic and syntax role maps, the contrast gate and a preview page       |
+| [`@nyxwire/css`](packages/css)             | Tokens, locally bundled fonts, a base layer, typography, motif utilities and 38 framework-free `nw-*` components, HUD panels included                  |
+| [`@nyxwire/tailwind`](packages/tailwind)   | A CSS-first Tailwind v4 theme: semantic colors, flavor variants, wire, glass, glow and animation utilities, and `cn()`                                 |
+| [`@nyxwire/vue`](packages/vue)             | `Nw*` Vue 3 components on Reka UI in seven families (actions, forms, selection, datetime, color, overlays, navigation), styled with the Tailwind theme |
+| [`@nyxwire/astro`](packages/astro)         | An Astro integration with a flash-free flavor runtime (Auto follows the system), a layout and a flavor select                                          |
+| [`@nyxwire/starlight`](packages/starlight) | A Starlight plugin that themes every surface, adds a flavor select and per-flavor code themes generated from the palette                               |
 
 | App                      | What it is                                                              |
 | ------------------------ | ----------------------------------------------------------------------- |
@@ -37,7 +37,7 @@ Pick the surface you are building. Each package README has the full setup.
 **Plain HTML and CSS**
 
 ```css
-@import '@nightwire/css';
+@import '@nyxwire/css';
 ```
 
 ```html
@@ -50,15 +50,15 @@ Pick the surface you are building. Each package README has the full setup.
 
 ```css
 @import 'tailwindcss';
-@import '@nightwire/tailwind';
-@import '@nightwire/vue/tailwind.css'; /* only when you use the Vue components */
+@import '@nyxwire/tailwind';
+@import '@nyxwire/vue/tailwind.css'; /* only when you use the Vue components */
 ```
 
 **Vue 3**
 
 ```vue
 <script setup lang="ts">
-import { NwButton, NwFlavorSelect, NwProvider } from '@nightwire/vue'
+import { NwButton, NwFlavorSelect, NwProvider } from '@nyxwire/vue'
 </script>
 
 <template>
@@ -74,19 +74,19 @@ import { NwButton, NwFlavorSelect, NwProvider } from '@nightwire/vue'
 ```js
 // astro.config.mjs (a plain Astro site)
 import { defineConfig } from 'astro/config'
-import nightwire from '@nightwire/astro'
+import nyxwire from '@nyxwire/astro'
 
-export default defineConfig({ integrations: [nightwire()] })
+export default defineConfig({ integrations: [nyxwire()] })
 ```
 
 ```js
 // astro.config.mjs (a Starlight site)
 import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
-import nightwireStarlight from '@nightwire/starlight'
+import nyxwireStarlight from '@nyxwire/starlight'
 
 export default defineConfig({
-  integrations: [starlight({ title: 'Docs', plugins: [nightwireStarlight()] })],
+  integrations: [starlight({ title: 'Docs', plugins: [nyxwireStarlight()] })],
 })
 ```
 
@@ -102,17 +102,17 @@ pnpm typecheck
 pnpm check:contrast # the palette contrast, accent-distance and identity gate
 ```
 
-| Script                                                                                                | Purpose                                                                                         |
-| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `pnpm dev:docs`                                                                                       | Docs site with live reload                                                                      |
-| `pnpm dev:vue`                                                                                        | The Vue component showcase (`packages/vue/dev`)                                                 |
-| `pnpm dev:css`                                                                                        | Rebuild `@nightwire/css` whenever its sources change, for the demo pages in `packages/css/demo` |
-| `pnpm preview`                                                                                        | Regenerate the palette preview, `packages/palette/preview/index.html`                           |
-| `pnpm build:docs`                                                                                     | Production build of the docs (run `pnpm build` first)                                           |
-| `pnpm build:css`, `pnpm build:tailwind`, `pnpm build:vue`, `pnpm build:astro`, `pnpm build:starlight` | Rebuild one package and the packages it depends on                                              |
-| `pnpm format`, `pnpm format:check`                                                                    | Prettier                                                                                        |
+| Script                                                                                                | Purpose                                                                                       |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `pnpm dev:docs`                                                                                       | Docs site with live reload                                                                    |
+| `pnpm dev:vue`                                                                                        | The Vue component showcase (`packages/vue/dev`)                                               |
+| `pnpm dev:css`                                                                                        | Rebuild `@nyxwire/css` whenever its sources change, for the demo pages in `packages/css/demo` |
+| `pnpm preview`                                                                                        | Regenerate the palette preview, `packages/palette/preview/index.html`                         |
+| `pnpm build:docs`                                                                                     | Production build of the docs (run `pnpm build` first)                                         |
+| `pnpm build:css`, `pnpm build:tailwind`, `pnpm build:vue`, `pnpm build:astro`, `pnpm build:starlight` | Rebuild one package and the packages it depends on                                            |
+| `pnpm format`, `pnpm format:check`                                                                    | Prettier                                                                                      |
 
-The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @nightwire/vue exec playwright install chromium`. Set `SITE_URL` when building the docs for deployment to get a sitemap and canonical URLs.
+The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @nyxwire/vue exec playwright install chromium`. Set `SITE_URL` when building the docs for deployment to get a sitemap and canonical URLs.
 
 ```text
 packages/
@@ -137,11 +137,11 @@ scripts/
 The [`Dockerfile`](Dockerfile) builds the packages and the docs, and serves the docs from unprivileged nginx on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf)). Pass the public URL of the site as `SITE_URL` to give the docs a sitemap and canonical links:
 
 ```sh
-docker build --build-arg SITE_URL=https://nightwire.example.com -t nightwire .
-docker run --rm -p 8080:8080 nightwire   # http://localhost:8080
+docker build --build-arg SITE_URL=https://nyxwire.example.com -t nyxwire .
+docker run --rm -p 8080:8080 nyxwire   # http://localhost:8080
 ```
 
-CI ([`.github/workflows/image.yaml`](.github/workflows/image.yaml)) builds the image for amd64 and arm64 on pull requests and on pushes to `main` that change it. On `main` it pushes `ghcr.io/fmauneko/nightwire:sha-<commit>`, built with the `SITE_URL` repository variable, then commits that tag and its digest to [`deploy/kubernetes/kustomization.yaml`](deploy/kubernetes/kustomization.yaml). That commit lands on `main` after each image build, so pull before you push.
+CI ([`.github/workflows/image.yaml`](.github/workflows/image.yaml)) builds the image for amd64 and arm64 on pull requests and on pushes to `main` that change it. On `main` it pushes `ghcr.io/fmauneko/nyxwire:sha-<commit>`, built with the `SITE_URL` repository variable, then commits that tag and its digest to [`deploy/kubernetes/kustomization.yaml`](deploy/kubernetes/kustomization.yaml). That commit lands on `main` after each image build, so pull before you push.
 
 ## Kubernetes
 

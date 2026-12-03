@@ -7,7 +7,7 @@ import {
   NwTabsIndicator,
   NwTabsList,
   NwTabsTrigger,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const view = ref('traffic')
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwColorField, NwColorSwatch, NwProvider, type NwColorFieldProps } from '@nightwire/vue'
+import { NwColorField, NwColorSwatch, NwProvider, type NwColorFieldProps } from '@nyxwire/vue'
 
 const status = ref<NwColorFieldProps['modelValue']>('#4bf677')
 </script>

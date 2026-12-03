@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwProvider, NwSlider } from '@nightwire/vue'
+import { NwProvider, NwSlider } from '@nyxwire/vue'
 const gain = ref<number[]>([40])
 const latency = ref<number[]>([20, 80])
 </script>

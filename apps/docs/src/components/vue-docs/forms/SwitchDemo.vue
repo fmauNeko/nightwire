@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwProvider, NwSwitch } from '@nightwire/vue'
+import { NwProvider, NwSwitch } from '@nyxwire/vue'
 const telemetry = ref(true)
 </script>
 

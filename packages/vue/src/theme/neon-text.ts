@@ -2,7 +2,7 @@ import type { VariantProps } from 'tailwind-variants'
 import { tv } from '../utils/tv.js'
 import { intents } from './shared.js'
 
-/** Nightwire glow text: the intent ink with its own neon halo, or the wire gradient. */
+/** Nyxwire glow text: the intent ink with its own neon halo, or the wire gradient. */
 export const neonText = tv({
   base: 'font-display text-(color:--_ink) [--nw-glow-color:var(--_ink)]',
   variants: {

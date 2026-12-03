@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NwBadge, NwButton, NwProvider } from '@nightwire/vue'
-import type { NwIntent } from '@nightwire/vue'
+import { NwBadge, NwButton, NwProvider } from '@nyxwire/vue'
+import type { NwIntent } from '@nyxwire/vue'
 
 const states = [
   { label: 'Online', intent: 'success' },

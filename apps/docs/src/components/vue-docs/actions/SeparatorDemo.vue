@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwButton, NwProvider, NwSeparator } from '@nightwire/vue'
+import { NwButton, NwProvider, NwSeparator } from '@nyxwire/vue'
 const wire = ref(false)
 </script>
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwProvider, NwTree, NwTreeItem } from '@nightwire/vue'
+import { NwProvider, NwTree, NwTreeItem } from '@nyxwire/vue'
 
 interface Site {
   name: string

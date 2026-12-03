@@ -9,7 +9,7 @@ import {
   NwBreadcrumbPage,
   NwBreadcrumbSeparator,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const path = ['Regions', 'eu-north', 'Relays', 'hel-01']
 const depth = ref(path.length)

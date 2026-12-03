@@ -1,5 +1,5 @@
 {
-  "name": "@nightwire/tailwind",
+  "name": "@nyxwire/tailwind",
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
@@ -26,7 +26,7 @@
     "demo": "tailwindcss -i demo/input.css -o demo/output.css && node demo/copy-fonts.ts"
   },
   "dependencies": {
-    "@nightwire/css": "workspace:*",
+    "@nyxwire/css": "workspace:*",
     "tailwind-merge": "catalog:"
   },
   "peerDependencies": {

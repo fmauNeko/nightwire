@@ -1,6 +1,6 @@
 ---
 title: Theme reference
-description: Every color key, font, type step, spacing unit, radius, shadow, easing, animation and variant that @nightwire/tailwind adds to Tailwind CSS 4.
+description: Every color key, font, type step, spacing unit, radius, shadow, easing, animation and variant that @nyxwire/tailwind adds to Tailwind CSS 4.
 sidebar:
   order: 2
 ---
@@ -9,7 +9,7 @@ import { Aside } from '@astrojs/starlight/components'
 import Demo from '../../../components/Demo.astro'
 import TailwindColorKeys from '../../../components/guides/TailwindColorKeys.astro'
 
-`@nightwire/tailwind` maps its theme with `@theme inline`, so every utility below compiles to a `var(--nw-*)` reference. A flavor or accent change restyles the page at runtime; nothing is recompiled. Tailwind's breakpoints, its larger radius and shadow steps and its other defaults stay as they are.
+`@nyxwire/tailwind` maps its theme with `@theme inline`, so every utility below compiles to a `var(--nw-*)` reference. A flavor or accent change restyles the page at runtime; nothing is recompiled. Tailwind's breakpoints, its larger radius and shadow steps and its other defaults stay as they are.
 
 ## Colors
 
@@ -50,11 +50,11 @@ Every intent has its pair and its soft tint: `bg-danger text-on-danger` for a so
   <p class="m-0 font-mono text-sm text-fg-muted">font-mono: relay 07 · latency 18ms · uplink ok</p>
 </Demo>
 
-`@import '@nightwire/tailwind'` also loads the bundled font files; `@nightwire/tailwind/theme.css` maps the families without loading them.
+`@import '@nyxwire/tailwind'` also loads the bundled font files; `@nyxwire/tailwind/theme.css` maps the families without loading them.
 
 ## Type scale
 
-`text-2xs` through `text-7xl` map to `--nw-text-2xs` through `--nw-text-7xl`. From `text-xl` up, each step also sets the Nightwire leading (`snug` for `xl` and `2xl`, `tight` above); smaller steps inherit the leading of their context. `leading-{none,tight,snug,normal,relaxed}` and `tracking-{tighter,tight,normal,wide,wider,widest}` map to the matching `--nw-leading-*` and `--nw-tracking-*` tokens.
+`text-2xs` through `text-7xl` map to `--nw-text-2xs` through `--nw-text-7xl`. From `text-xl` up, each step also sets the Nyxwire leading (`snug` for `xl` and `2xl`, `tight` above); smaller steps inherit the leading of their context. `leading-{none,tight,snug,normal,relaxed}` and `tracking-{tighter,tight,normal,wide,wider,widest}` map to the matching `--nw-leading-*` and `--nw-tracking-*` tokens.
 
 <Demo layout="stack" label="Type scale">
   <p class="m-0 font-mono text-2xs text-fg-muted">text-2xs · status strips</p>
@@ -66,7 +66,7 @@ Every intent has its pair and its soft tint: `bg-danger text-on-danger` for a so
 
 ## Spacing
 
-Tailwind's spacing multiplier is `var(--nw-space-1)` (0.25rem), so `p-4`, `gap-1.5`, `mt-8` and every other spacing utility land on the Nightwire 4px grid. Tokens without a Tailwind scale of the same name stay reachable with arbitrary values: `h-(--nw-control-md)`, `z-(--nw-z-modal)`, `[--nw-cut:1rem]`.
+Tailwind's spacing multiplier is `var(--nw-space-1)` (0.25rem), so `p-4`, `gap-1.5`, `mt-8` and every other spacing utility land on the Nyxwire 4px grid. Tokens without a Tailwind scale of the same name stay reachable with arbitrary values: `h-(--nw-control-md)`, `z-(--nw-z-modal)`, `[--nw-cut:1rem]`.
 
 ## Radius
 
@@ -139,7 +139,7 @@ Shadows are drawn in `--nw-shadow-ink` and are stronger on the dark flavors than
 
 ## Animations
 
-Each utility runs a keyframe of the same name with an `nw-` prefix, defined in `@nightwire/css/base.css`. Entrances and exits run once with the motion tokens; the decorative ones loop.
+Each utility runs a keyframe of the same name with an `nw-` prefix, defined in `@nyxwire/css/base.css`. Entrances and exits run once with the motion tokens; the decorative ones loop.
 
 | Utility                                         | Timing                  | Notes                                                |
 | ----------------------------------------------- | ----------------------- | ---------------------------------------------------- |

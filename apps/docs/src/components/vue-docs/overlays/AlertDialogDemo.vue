@@ -12,7 +12,7 @@ import {
   NwAlertDialogTrigger,
   NwButton,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const nodes = ref(4)
 </script>

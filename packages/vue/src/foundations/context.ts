@@ -1,4 +1,4 @@
-import type { AccentName, FlavorName } from '@nightwire/palette'
+import type { AccentName, FlavorName } from '@nyxwire/palette'
 import { computed, inject } from 'vue'
 import type { ComputedRef, InjectionKey } from 'vue'
 import { themeScopeAttrs } from '../theme/provider.js'
@@ -8,9 +8,9 @@ export type ThemeScope = {
   readonly accent?: AccentName
   readonly provided?: boolean
 }
-export const themeKey: InjectionKey<ComputedRef<ThemeScope>> = Symbol('Nightwire theme')
+export const themeKey: InjectionKey<ComputedRef<ThemeScope>> = Symbol('Nyxwire theme')
 
-export function useNightwireTheme() {
+export function useNyxwireTheme() {
   return inject(
     themeKey,
     computed<ThemeScope>(() => ({})),
@@ -18,6 +18,6 @@ export function useNightwireTheme() {
 }
 
 export function useThemeAttrs() {
-  const scope = useNightwireTheme()
+  const scope = useNyxwireTheme()
   return computed(() => themeScopeAttrs(scope.value))
 }

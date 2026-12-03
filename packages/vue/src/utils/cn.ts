@@ -1,1 +1,1 @@
-export { cn } from '@nightwire/tailwind/merge'
+export { cn } from '@nyxwire/tailwind/merge'

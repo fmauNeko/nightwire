@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwAlert, NwAlertDescription, NwAlertTitle, NwButton, NwProvider } from '@nightwire/vue'
+import { NwAlert, NwAlertDescription, NwAlertTitle, NwButton, NwProvider } from '@nyxwire/vue'
 const visible = ref(true)
 </script>
 

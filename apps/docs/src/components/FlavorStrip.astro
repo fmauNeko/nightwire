@@ -1,7 +1,7 @@
 ---
 /* The four flavors side by side, each a nested scope. Buttons call the page runtime
-   (`window.nightwire.setFlavor`) and reflect the resolved flavor through `aria-pressed`. */
-import { flavorEntries } from '@nightwire/palette'
+   (`window.nyxwire.setFlavor`) and reflect the resolved flavor through `aria-pressed`. */
+import { flavorEntries } from '@nyxwire/palette'
 import FlavorPreview from './FlavorPreview.astro'
 ---
 
@@ -10,7 +10,7 @@ import FlavorPreview from './FlavorPreview.astro'
 </div>
 
 <script>
-  import type {} from '@nightwire/astro'
+  import type {} from '@nyxwire/astro'
 
   const buttons = (): NodeListOf<HTMLButtonElement> =>
     document.querySelectorAll<HTMLButtonElement>('button[data-use-flavor]')
@@ -29,14 +29,14 @@ import FlavorPreview from './FlavorPreview.astro'
         case 'nocturne':
         case 'twilight':
         case 'lumen':
-          window.nightwire?.setFlavor(value)
+          window.nyxwire?.setFlavor(value)
           break
       }
     })
   }
 
-  document.addEventListener('nightwire:flavor', (event) => sync(event.detail.resolved))
-  sync(window.nightwire?.resolve())
+  document.addEventListener('nyxwire:flavor', (event) => sync(event.detail.resolved))
+  sync(window.nyxwire?.resolve())
 </script>
 
 <style>

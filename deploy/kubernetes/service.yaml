@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: nightwire
+  name: nyxwire
   labels:
-    app.kubernetes.io/name: nightwire
+    app.kubernetes.io/name: nyxwire
 spec:
   selector:
-    app.kubernetes.io/name: nightwire
+    app.kubernetes.io/name: nyxwire
   ports:
     - name: http
       port: 80

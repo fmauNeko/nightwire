@@ -7,7 +7,7 @@ import {
   NwPopoverContent,
   NwPopoverTrigger,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const pinned = ref(false)
 </script>

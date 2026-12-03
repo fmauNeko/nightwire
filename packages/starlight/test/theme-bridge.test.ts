@@ -1,5 +1,5 @@
-import { FLAVOR_STORAGE_KEY } from '@nightwire/astro'
-import type { NightwireRuntime } from '@nightwire/astro'
+import { FLAVOR_STORAGE_KEY } from '@nyxwire/astro'
+import type { NyxwireRuntime } from '@nyxwire/astro'
 import { runInNewContext } from 'node:vm'
 import { expect, test } from 'vitest'
 import {
@@ -7,13 +7,13 @@ import {
   buildThemeProviderScript,
   normalizeStarlightOptions,
 } from '../src/index.ts'
-import type { NightwireStarlightOptions } from '../src/index.ts'
+import type { NyxwireStarlightOptions } from '../src/index.ts'
 
 type Picker = { readonly localName: string; readonly select: { value: string } }
 type ThemeProvider = { readonly updatePickers: (theme?: string) => void }
 
 /** Runs the inline ThemeProvider script against a minimal document, like a page head would. */
-function boot(stored: Readonly<Record<string, string>>, options: NightwireStarlightOptions = {}) {
+function boot(stored: Readonly<Record<string, string>>, options: NyxwireStarlightOptions = {}) {
   const attributes = new Map<string, string>()
   const storage = new Map(Object.entries(stored))
   const events = new EventTarget()
@@ -21,7 +21,7 @@ function boot(stored: Readonly<Record<string, string>>, options: NightwireStarli
     { localName: 'starlight-theme-select', select: { value: '' } },
     { localName: 'nw-starlight-flavor-select', select: { value: '' } },
   ]
-  const window: { StarlightThemeProvider?: ThemeProvider; nightwire?: NightwireRuntime } = {}
+  const window: { StarlightThemeProvider?: ThemeProvider; nyxwire?: NyxwireRuntime } = {}
   const document = {
     documentElement: {
       setAttribute: (name: string, value: string) => attributes.set(name, value),
@@ -54,7 +54,7 @@ function boot(stored: Readonly<Record<string, string>>, options: NightwireStarli
     matchMedia: () => Object.assign(new EventTarget(), { matches: false }),
   })
   const provider = window.StarlightThemeProvider
-  const runtime = window.nightwire
+  const runtime = window.nyxwire
   if (!provider || !runtime) throw new Error('ThemeProvider script did not expose its runtimes')
   const [starlightSelect, flavorSelect] = pickers.map((picker) => picker.select)
   return { attributes, storage, provider, runtime, starlightSelect, flavorSelect }
@@ -97,7 +97,7 @@ test('syncs both picker kinds without changing a matching flavor', () => {
   expect(page.starlightSelect?.value).toBe('dark')
 })
 
-test('follows flavor changes made through the Nightwire runtime', () => {
+test('follows flavor changes made through the Nyxwire runtime', () => {
   const page = boot({})
   expect(page.storage.get(STARLIGHT_THEME_STORAGE_KEY)).toBe('')
   page.runtime.setFlavor('lumen')

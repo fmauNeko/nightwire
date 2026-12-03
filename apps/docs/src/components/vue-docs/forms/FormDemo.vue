@@ -9,7 +9,7 @@ import {
   NwForm,
   NwInput,
   NwProvider,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const saved = ref('')
 function onSubmit(values: Record<string, unknown>) {

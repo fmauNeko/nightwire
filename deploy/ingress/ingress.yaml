@@ -1,9 +1,9 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: nightwire
+  name: nyxwire
   labels:
-    app.kubernetes.io/name: nightwire
+    app.kubernetes.io/name: nyxwire
   # With cert-manager, an issuer annotation has the TLS Secret below issued for you:
   # annotations:
   #   cert-manager.io/cluster-issuer: letsencrypt
@@ -11,16 +11,16 @@ spec:
   # Without ingressClassName, the cluster's default IngressClass serves this Ingress.
   tls:
     - hosts:
-        - nightwire.example.com
-      secretName: nightwire-tls
+        - nyxwire.example.com
+      secretName: nyxwire-tls
   rules:
-    - host: nightwire.example.com
+    - host: nyxwire.example.com
       http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: nightwire
+                name: nyxwire
                 port:
                   name: http

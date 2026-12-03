@@ -16,8 +16,8 @@ import {
   NwProvider,
   isFlavorName,
   useFlavor,
-} from '@nightwire/vue'
-import type { NwCommand } from '@nightwire/vue'
+} from '@nyxwire/vue'
+import type { NwCommand } from '@nyxwire/vue'
 
 const FLAVOR_PREFIX = 'flavor:'
 

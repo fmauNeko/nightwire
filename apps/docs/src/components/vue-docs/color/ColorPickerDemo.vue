@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwColorPicker, NwProvider } from '@nightwire/vue'
+import { NwColorPicker, NwProvider } from '@nyxwire/vue'
 
 const signal = ref('#848fff')
 </script>

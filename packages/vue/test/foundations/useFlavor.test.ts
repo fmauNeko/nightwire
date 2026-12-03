@@ -7,7 +7,7 @@ import {
   type UseFlavorReturn,
 } from '../../src/foundations/useFlavor.js'
 
-const STORAGE_KEY = 'nightwire-flavor'
+const STORAGE_KEY = 'nyxwire-flavor'
 
 class FakeMediaQuery {
   matches: boolean
@@ -65,7 +65,7 @@ test('applies data-flavor, data-theme and color-scheme to the target on mount', 
   expect(target.style.colorScheme).toBe('dark')
 })
 
-test('setFlavor updates attributes and persists under nightwire-flavor', async () => {
+test('setFlavor updates attributes and persists under nyxwire-flavor', async () => {
   const target = makeTarget()
   const { api } = await mountFlavor({ target, matchMedia: () => new FakeMediaQuery(false) })
   api.setFlavor('lumen')
@@ -169,7 +169,7 @@ test('exposes flavor metadata and readonly refs', async () => {
 test('mirrors document flavor events from the page selector', async () => {
   const { api } = await mountFlavor({ target: makeTarget(), storage: null })
   document.dispatchEvent(
-    new CustomEvent('nightwire:flavor', {
+    new CustomEvent('nyxwire:flavor', {
       detail: { flavor: 'auto', resolved: 'twilight', theme: 'dark' },
     }),
   )
@@ -179,17 +179,17 @@ test('mirrors document flavor events from the page selector', async () => {
   expect(api.isDark.value).toBe(true)
 })
 
-test('delegates website changes to window.nightwire and mirrors its resolved default', async () => {
+test('delegates website changes to window.nyxwire and mirrors its resolved default', async () => {
   let preference = 'auto'
   let resolved = 'twilight'
-  vi.stubGlobal('nightwire', {
+  vi.stubGlobal('nyxwire', {
     getFlavor: () => preference,
     resolve: () => resolved,
     setFlavor(value: string) {
       preference = value
       resolved = value
       document.dispatchEvent(
-        new CustomEvent('nightwire:flavor', {
+        new CustomEvent('nyxwire:flavor', {
           detail: { flavor: value, resolved: value, theme: 'light' },
         }),
       )
@@ -209,13 +209,13 @@ test('delegates website changes to window.nightwire and mirrors its resolved def
 
 test('follows changes in the system scheme through the concrete-only Astro runtime', async () => {
   let applied = 'twilight'
-  vi.stubGlobal('nightwire', {
+  vi.stubGlobal('nyxwire', {
     getFlavor: () => applied,
     setFlavor(value: 'nocturne' | 'lumen') {
       if (value !== 'nocturne' && value !== 'lumen')
         throw new TypeError('Expected a concrete flavor')
       applied = value
-      document.dispatchEvent(new CustomEvent('nightwire:flavor', { detail: { flavor: value } }))
+      document.dispatchEvent(new CustomEvent('nyxwire:flavor', { detail: { flavor: value } }))
     },
   })
   const media = new FakeMediaQuery(true)

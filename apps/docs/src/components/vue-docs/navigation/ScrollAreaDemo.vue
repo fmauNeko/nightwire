@@ -5,7 +5,7 @@ import {
   NwScrollAreaScrollbar,
   NwScrollAreaThumb,
   NwScrollAreaViewport,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const lines = Array.from({ length: 20 }, (_, index) => ({
   id: index + 1,

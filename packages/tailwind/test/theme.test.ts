@@ -43,7 +43,7 @@ describe('token coverage', () => {
     }
   })
 
-  test('every referenced Nightwire token exists in the built foundation', () => {
+  test('every referenced Nyxwire token exists in the built foundation', () => {
     const available = declarations(tokens)
     for (const [, property] of tokens.matchAll(/@property\s+(--nw-[\w-]+)/g)) {
       if (property) available.add(property)
@@ -212,7 +212,7 @@ describe('compiled utilities', () => {
     expect(css).toMatch(/\.hover\\:animate-glow-pulse:hover\s*\{\s*animation: nw-glow-pulse /)
   })
 
-  test('preflight resolves Nightwire font families', () => {
+  test('preflight resolves Nyxwire font families', () => {
     expect(css).toContain('--default-font-family: var(--nw-font-sans)')
     expect(css).toContain('--default-mono-font-family: var(--nw-font-mono)')
   })

@@ -1,10 +1,10 @@
-import { accentNames, defaultFlavor as paletteDefaultFlavor, flavorNames } from '@nightwire/palette'
-import type { AccentName, DarkFlavorName, FlavorName } from '@nightwire/palette'
+import { accentNames, defaultFlavor as paletteDefaultFlavor, flavorNames } from '@nyxwire/palette'
+import type { AccentName, DarkFlavorName, FlavorName } from '@nyxwire/palette'
 
 export type FlavorPreference = 'auto' | FlavorName
 export type StyleMode = 'full' | 'tokens' | false
 
-export interface NightwireOptions {
+export interface NyxwireOptions {
   readonly flavors?: { readonly dark?: DarkFlavorName; readonly light?: 'lumen' }
   /** Preference used when no valid flavor is stored. */
   readonly defaultFlavor?: FlavorPreference
@@ -17,7 +17,7 @@ export interface NightwireOptions {
   readonly css?: boolean
 }
 
-export interface NightwireConfig {
+export interface NyxwireConfig {
   readonly flavors: { readonly dark: DarkFlavorName; readonly light: 'lumen' }
   readonly defaultFlavor: FlavorPreference
   readonly accent: AccentName | null
@@ -26,11 +26,11 @@ export interface NightwireConfig {
   readonly styles: StyleMode
 }
 
-export type FlavorConfig = NightwireConfig
+export type FlavorConfig = NyxwireConfig
 
-export const FLAVOR_STORAGE_KEY = 'nightwire-flavor'
-export const ACCENT_STORAGE_KEY = 'nightwire-accent'
-export const FLAVOR_CHANGE_EVENT = 'nightwire:flavor'
+export const FLAVOR_STORAGE_KEY = 'nyxwire-flavor'
+export const ACCENT_STORAGE_KEY = 'nyxwire-accent'
+export const FLAVOR_CHANGE_EVENT = 'nyxwire:flavor'
 export const FLAVOR_EVENT = FLAVOR_CHANGE_EVENT
 export const flavorIds: readonly FlavorName[] = flavorNames
 export const FLAVOR_IDS = flavorIds
@@ -38,13 +38,13 @@ export const darkFlavorIds: readonly DarkFlavorName[] = flavorIds.filter((id) =>
 
 const optionNames = ['flavors', 'defaultFlavor', 'accent', 'persist', 'styles', 'css'] as const
 
-export class NightwireOptionsError extends TypeError {
+export class NyxwireOptionsError extends TypeError {
   readonly option: string
   readonly expected: string
 
   constructor(option: string, expected: string, received: unknown) {
-    super(`@nightwire/astro: ${option} must be ${expected}; received ${describe(received)}.`)
-    this.name = 'NightwireOptionsError'
+    super(`@nyxwire/astro: ${option} must be ${expected}; received ${describe(received)}.`)
+    this.name = 'NyxwireOptionsError'
     this.option = option
     this.expected = expected
   }
@@ -74,16 +74,16 @@ export function isFlavorPreference(value: unknown): value is FlavorPreference {
 
 function record(value: unknown, name: string): Readonly<Record<string, unknown>> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    throw new NightwireOptionsError(name, 'an object', value)
+    throw new NyxwireOptionsError(name, 'an object', value)
   }
   return Object.fromEntries(Object.entries(value))
 }
 
-export function normalizeOptions(options: unknown = {}): NightwireConfig {
+export function normalizeOptions(options: unknown = {}): NyxwireConfig {
   const input = record(options, 'options')
   for (const key of Object.keys(input)) {
     if (!optionNames.some((name) => name === key)) {
-      throw new NightwireOptionsError(
+      throw new NyxwireOptionsError(
         `option "${key}"`,
         `a known option (${optionNames.join(', ')})`,
         key,
@@ -94,30 +94,30 @@ export function normalizeOptions(options: unknown = {}): NightwireConfig {
   const variants = input['flavors'] === undefined ? {} : record(input['flavors'], 'flavors')
   for (const key of Object.keys(variants)) {
     if (key !== 'dark' && key !== 'light') {
-      throw new NightwireOptionsError(`flavors.${key}`, 'dark or light', key)
+      throw new NyxwireOptionsError(`flavors.${key}`, 'dark or light', key)
     }
   }
   const dark = variants['dark'] === undefined ? paletteDefaultFlavor : variants['dark']
   if (!isFlavorName(dark) || dark === 'lumen') {
-    throw new NightwireOptionsError('flavors.dark', oneOf(darkFlavorIds), dark)
+    throw new NyxwireOptionsError('flavors.dark', oneOf(darkFlavorIds), dark)
   }
   const light = variants['light'] === undefined ? 'lumen' : variants['light']
-  if (light !== 'lumen') throw new NightwireOptionsError('flavors.light', '"lumen"', light)
+  if (light !== 'lumen') throw new NyxwireOptionsError('flavors.light', '"lumen"', light)
   const defaultFlavor = input['defaultFlavor'] === undefined ? 'auto' : input['defaultFlavor']
   if (!isFlavorPreference(defaultFlavor)) {
-    throw new NightwireOptionsError('defaultFlavor', oneOf(['auto', ...flavorIds]), defaultFlavor)
+    throw new NyxwireOptionsError('defaultFlavor', oneOf(['auto', ...flavorIds]), defaultFlavor)
   }
   const accent = input['accent']
   if (accent !== undefined && !isAccentName(accent)) {
-    throw new NightwireOptionsError('accent', oneOf(accentNames), accent)
+    throw new NyxwireOptionsError('accent', oneOf(accentNames), accent)
   }
   const persist = input['persist'] === undefined ? true : input['persist']
-  if (typeof persist !== 'boolean') throw new NightwireOptionsError('persist', 'a boolean', persist)
+  if (typeof persist !== 'boolean') throw new NyxwireOptionsError('persist', 'a boolean', persist)
   const css = input['css'] === undefined ? true : input['css']
-  if (typeof css !== 'boolean') throw new NightwireOptionsError('css', 'a boolean', css)
+  if (typeof css !== 'boolean') throw new NyxwireOptionsError('css', 'a boolean', css)
   const styles = input['styles'] === undefined ? (css ? 'full' : false) : input['styles']
   if (styles !== 'full' && styles !== 'tokens' && styles !== false) {
-    throw new NightwireOptionsError('styles', '"full", "tokens", or false', styles)
+    throw new NyxwireOptionsError('styles', '"full", "tokens", or false', styles)
   }
 
   return {

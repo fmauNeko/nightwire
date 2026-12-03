@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Install Nightwire for plain CSS, Tailwind, Vue, Astro or Starlight.
+description: Install Nyxwire for plain CSS, Tailwind, Vue, Astro or Starlight.
 sidebar:
   label: Installation
   order: 2
@@ -18,22 +18,22 @@ Pick the tab that matches your stack. Every setup bundles its fonts locally and 
 1. Install the CSS package.
 
    ```sh
-   pnpm add @nightwire/css
+   pnpm add @nyxwire/css
    ```
 
 2. Import the full bundle: tokens, fonts, base styles, components and utilities.
 
    ```css
-   @import '@nightwire/css';
+   @import '@nyxwire/css';
    ```
 
    To take only some layers, declare the layer order first, then import the entry points you need:
 
    ```css
    @layer theme, base, components, utilities;
-   @import '@nightwire/css/tokens.css';
-   @import '@nightwire/css/fonts.css';
-   @import '@nightwire/css/components.css';
+   @import '@nyxwire/css/tokens.css';
+   @import '@nyxwire/css/fonts.css';
+   @import '@nyxwire/css/components.css';
    ```
 
 3. Set a flavor on the document and use the `nw-*` classes.
@@ -59,14 +59,14 @@ Without `data-flavor`, Nocturne applies, and a system that prefers light gets Lu
 
    ```sh
    pnpm add -D tailwindcss @tailwindcss/vite
-   pnpm add @nightwire/tailwind
+   pnpm add @nyxwire/tailwind
    ```
 
 2. Import the theme after Tailwind in your stylesheet.
 
    ```css
    @import 'tailwindcss';
-   @import '@nightwire/tailwind';
+   @import '@nyxwire/tailwind';
    ```
 
 3. Use semantic utilities. They reference CSS variables, so flavors switch at runtime.
@@ -91,7 +91,7 @@ See [Tailwind setup](/tailwind/setup/) for the theme-only entry and for opting o
 1. Install the components, the theme they are styled with, and Tailwind.
 
    ```sh
-   pnpm add @nightwire/vue @nightwire/tailwind vue
+   pnpm add @nyxwire/vue @nyxwire/tailwind vue
    pnpm add -D tailwindcss @tailwindcss/vite @vitejs/plugin-vue
    ```
 
@@ -99,19 +99,19 @@ See [Tailwind setup](/tailwind/setup/) for the theme-only entry and for opting o
 
    ```css title="src/style.css"
    @import 'tailwindcss';
-   @import '@nightwire/tailwind';
-   @import '@nightwire/vue/tailwind.css';
+   @import '@nyxwire/tailwind';
+   @import '@nyxwire/vue/tailwind.css';
    ```
 
 3. Register the components (or import them by name) and wrap the app in `NwProvider`.
 
    ```ts title="src/main.ts"
    import { createApp } from 'vue'
-   import { NightwirePlugin } from '@nightwire/vue'
+   import { NyxwirePlugin } from '@nyxwire/vue'
    import App from './App.vue'
    import './style.css'
 
-   createApp(App).use(NightwirePlugin).mount('#app')
+   createApp(App).use(NyxwirePlugin).mount('#app')
    ```
 
    ```vue title="src/App.vue"
@@ -134,17 +134,17 @@ More in [Vue](/vue/).
 1. Install the integration and the CSS it imports.
 
    ```sh
-   pnpm add @nightwire/astro @nightwire/css
+   pnpm add @nyxwire/astro @nyxwire/css
    ```
 
 2. Register it. It injects the flavor script into every page head and imports the full CSS.
 
    ```js title="astro.config.mjs"
    import { defineConfig } from 'astro/config'
-   import nightwire from '@nightwire/astro'
+   import nyxwire from '@nyxwire/astro'
 
    export default defineConfig({
-     integrations: [nightwire({ flavors: { dark: 'abyss' }, accent: 'indigo' })],
+     integrations: [nyxwire({ flavors: { dark: 'abyss' }, accent: 'indigo' })],
    })
    ```
 
@@ -152,8 +152,8 @@ More in [Vue](/vue/).
 
    ```astro title="src/pages/index.astro"
    ---
-   import Layout from '@nightwire/astro/components/Layout.astro'
-   import FlavorSelect from '@nightwire/astro/components/FlavorSelect.astro'
+   import Layout from '@nyxwire/astro/components/Layout.astro'
+   import FlavorSelect from '@nyxwire/astro/components/FlavorSelect.astro'
    ---
    <Layout title="Home">
      <main class="nw-container">
@@ -175,7 +175,7 @@ More in [Astro integration](/astro/integration/).
 1. Install the plugin next to Starlight.
 
    ```sh
-   pnpm add @nightwire/starlight
+   pnpm add @nyxwire/starlight
    ```
 
 2. Add it to Starlight's `plugins`.
@@ -183,13 +183,13 @@ More in [Astro integration](/astro/integration/).
    ```js title="astro.config.mjs" ins={3,9}
    import { defineConfig } from 'astro/config'
    import starlight from '@astrojs/starlight'
-   import nightwireStarlight from '@nightwire/starlight'
+   import nyxwireStarlight from '@nyxwire/starlight'
 
    export default defineConfig({
      integrations: [
        starlight({
          title: 'My docs',
-         plugins: [nightwireStarlight()],
+         plugins: [nyxwireStarlight()],
        }),
      ],
    })

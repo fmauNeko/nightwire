@@ -67,6 +67,6 @@ const columns: readonly NwColumn<(typeof rows)[number]>[] = [
       description="A session will appear here after you start a replay."
     />
     <NwList :items="['Read the endpoint status.', 'Check the logs for details.']" ordered />
-    <NwCode block>pnpm --filter @nightwire/vue dev</NwCode>
+    <NwCode block>pnpm --filter @nyxwire/vue dev</NwCode>
   </div>
 </template>

@@ -3,7 +3,7 @@ import {
   FLAVOR_IDS,
   darkFlavorIds,
   flavorIds,
-  NightwireOptionsError,
+  NyxwireOptionsError,
   normalizeOptions,
 } from '../src/index.ts'
 
@@ -48,7 +48,7 @@ test.each([
   [{ flavors: { dim: 'twilight' } }, /flavors.dim must be dark or light/],
   [{ unexpected: false }, /option "unexpected" must be a known option/],
 ])('rejects %j with a descriptive error', (options, message) => {
-  expect(() => normalizeOptions(options)).toThrow(NightwireOptionsError)
+  expect(() => normalizeOptions(options)).toThrow(NyxwireOptionsError)
   expect(() => normalizeOptions(options)).toThrow(message)
 })
 

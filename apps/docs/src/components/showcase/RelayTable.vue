@@ -2,8 +2,8 @@
 // Island: the sample relays in an NwDataTable. Every column sorts; the cell slot adds units to the
 // numbers and turns the state into a badge.
 import { ref } from 'vue'
-import { NwBadge, NwDataTable, NwProvider } from '@nightwire/vue'
-import type { NwColumn, NwIntent, NwSort } from '@nightwire/vue'
+import { NwBadge, NwDataTable, NwProvider } from '@nyxwire/vue'
+import type { NwColumn, NwIntent, NwSort } from '@nyxwire/vue'
 import { relays } from './relays'
 import type { Relay, RelayState } from './relays'
 

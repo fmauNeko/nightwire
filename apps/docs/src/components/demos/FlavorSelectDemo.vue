@@ -1,11 +1,11 @@
 <script setup lang="ts">
 /*
  * Island: the foundation's NwFlavorSelect inside NwProvider, driven by useFlavor(). On these pages
- * window.nightwire (the Starlight plugin's runtime) owns <html>; useFlavor delegates to it and
- * mirrors its `nightwire:flavor` events, so this island and the header select always agree.
+ * window.nyxwire (the Starlight plugin's runtime) owns <html>; useFlavor delegates to it and
+ * mirrors its `nyxwire:flavor` events, so this island and the header select always agree.
  */
-import { NwFlavorSelect, NwProvider, useFlavor } from '@nightwire/vue'
-import type { FlavorName } from '@nightwire/palette'
+import { NwFlavorSelect, NwProvider, useFlavor } from '@nyxwire/vue'
+import type { FlavorName } from '@nyxwire/palette'
 
 const props = withDefaults(
   defineProps<{

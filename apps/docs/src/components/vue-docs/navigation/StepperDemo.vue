@@ -10,7 +10,7 @@ import {
   NwStepperSeparator,
   NwStepperTitle,
   NwStepperTrigger,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const step = ref(2)
 const stages = [

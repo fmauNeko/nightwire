@@ -1,4 +1,4 @@
-export { useNightwireTheme } from './context.js'
+export { useNyxwireTheme } from './context.js'
 export * from './flavors.js'
 export { default as NwProvider } from './NwProvider.vue'
 export type { NwProviderProps } from './NwProvider.vue'

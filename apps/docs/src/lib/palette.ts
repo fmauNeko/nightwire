@@ -1,5 +1,5 @@
-import { accentNames } from '@nightwire/palette'
-import type { AccentName, ColorFormat, ColorName, Flavor } from '@nightwire/palette'
+import { accentNames } from '@nyxwire/palette'
+import type { AccentName, ColorFormat, ColorName, Flavor } from '@nyxwire/palette'
 
 export type Rgb = ColorFormat['rgb']
 export type Theme = 'dark' | 'light'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwPinInput, NwPinInputInput, NwProvider } from '@nightwire/vue'
+import { NwPinInput, NwPinInputInput, NwProvider } from '@nyxwire/vue'
 const code = ref<string[]>([])
 const complete = ref(false)
 </script>

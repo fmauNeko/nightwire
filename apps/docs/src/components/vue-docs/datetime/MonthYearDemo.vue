@@ -8,7 +8,7 @@ import {
   NwYearRangePicker,
   type NwMonthPickerProps,
   type NwYearPickerProps,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const months = shallowRef<NwMonthPickerProps['modelValue']>([])
 const year = shallowRef<NwYearPickerProps['modelValue']>()

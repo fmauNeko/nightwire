@@ -1,5 +1,5 @@
 {
-  "name": "nightwire",
+  "name": "nyxwire",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.34.1",
@@ -8,21 +8,21 @@
   },
   "scripts": {
     "build": "pnpm -r --filter \"./packages/**\" build",
-    "build:css": "node scripts/with-lock.mjs css-build -- pnpm --filter @nightwire/css... build",
-    "build:tailwind": "node scripts/with-lock.mjs tailwind-build -- pnpm --filter @nightwire/tailwind... build",
-    "build:vue": "node scripts/with-lock.mjs vue-build -- pnpm --filter @nightwire/vue... build",
-    "build:astro": "node scripts/with-lock.mjs astro-build -- pnpm --filter @nightwire/astro... build",
-    "build:starlight": "node scripts/with-lock.mjs starlight-build -- pnpm --filter @nightwire/starlight... build",
+    "build:css": "node scripts/with-lock.mjs css-build -- pnpm --filter @nyxwire/css... build",
+    "build:tailwind": "node scripts/with-lock.mjs tailwind-build -- pnpm --filter @nyxwire/tailwind... build",
+    "build:vue": "node scripts/with-lock.mjs vue-build -- pnpm --filter @nyxwire/vue... build",
+    "build:astro": "node scripts/with-lock.mjs astro-build -- pnpm --filter @nyxwire/astro... build",
+    "build:starlight": "node scripts/with-lock.mjs starlight-build -- pnpm --filter @nyxwire/starlight... build",
     "build:docs": "node scripts/with-lock.mjs docs-build -- pnpm --filter docs build",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
-    "check:contrast": "pnpm --filter @nightwire/palette check",
-    "preview": "pnpm --filter @nightwire/palette preview",
+    "check:contrast": "pnpm --filter @nyxwire/palette check",
+    "preview": "pnpm --filter @nyxwire/palette preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "dev:css": "pnpm --filter @nightwire/css dev",
+    "dev:css": "pnpm --filter @nyxwire/css dev",
     "dev:docs": "pnpm --filter docs dev",
-    "dev:vue": "pnpm --filter @nightwire/vue dev"
+    "dev:vue": "pnpm --filter @nyxwire/vue dev"
   },
   "devDependencies": {
     "prettier": "catalog:",

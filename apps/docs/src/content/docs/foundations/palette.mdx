@@ -1,6 +1,6 @@
 ---
 title: Palette
-description: Every Nightwire color in all four flavors, generated from @nightwire/palette with hex, RGB, OKLCH and contrast against the flavor's base.
+description: Every Nyxwire color in all four flavors, generated from @nyxwire/palette with hex, RGB, OKLCH and contrast against the flavor's base.
 sidebar:
   label: Palette
   order: 2
@@ -48,8 +48,8 @@ The light flavor: lavender daylight with a deeper accent set.
   <TabItem label="JavaScript">
 
 ```ts
-import { flavors, flavorEntries, semanticRoles } from '@nightwire/palette'
-import type { ColorName, FlavorName } from '@nightwire/palette'
+import { flavors, flavorEntries, semanticRoles } from '@nyxwire/palette'
+import type { ColorName, FlavorName } from '@nyxwire/palette'
 
 const nocturne = flavors.nocturne
 nocturne.colors.indigo.hex // '#848fff'
@@ -65,7 +65,7 @@ Each color carries `name`, `label`, `order`, `accent`, `hex`, `rgb`, `hsl` and `
   <TabItem label="JSON">
 
 ```js
-import palette from '@nightwire/palette/palette.json' with { type: 'json' }
+import palette from '@nyxwire/palette/palette.json' with { type: 'json' }
 
 palette.flavors.lumen.colors.base.hex // '#eae6ff'
 ```
@@ -76,7 +76,7 @@ The JSON holds the same data as the JavaScript exports, role maps included.
   <TabItem label="CSS">
 
 ```css
-@import '@nightwire/palette/css';
+@import '@nyxwire/palette/css';
 
 body {
   background: var(--nw-base);
@@ -87,10 +87,10 @@ body {
 `palette.css` declares `--nw-<color>` for all 24 colors in `@layer theme`, for Nocturne on `:root` (with a light-scheme fallback to Lumen) and for every `[data-flavor]` value, plus `--nw-<color>-rgb` channels, `--nw-on-accent`, `--nw-flavor-dark` (`1` or `0`) and `color-scheme`. Use the RGB channels for alpha without `color-mix`: `rgb(var(--nw-indigo-rgb) / 50%)`. `[data-accent]` scopes set `--nw-accent`; the default is `var(--nw-indigo)`. To pin one flavor on `:root`, import its file instead:
 
 ```css
-@import '@nightwire/palette/css/abyss.css';
+@import '@nyxwire/palette/css/abyss.css';
 ```
 
-For components, prefer the semantic tokens from `@nightwire/css` ([Color roles](/foundations/color-roles/)) over raw palette variables.
+For components, prefer the semantic tokens from `@nyxwire/css` ([Color roles](/foundations/color-roles/)) over raw palette variables.
 
   </TabItem>
 </Tabs>

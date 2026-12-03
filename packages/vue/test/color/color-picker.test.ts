@@ -45,7 +45,7 @@ test('picker commits field edits in the requested Reka format', async () => {
   expect(update).toHaveBeenLastCalledWith('rgb(0, 255, 0)')
 })
 
-test('default presets are the active flavor accents from @nightwire/palette', async () => {
+test('default presets are the active flavor accents from @nyxwire/palette', async () => {
   const Harness = defineComponent({
     setup() {
       const value = ref('#ff0000')

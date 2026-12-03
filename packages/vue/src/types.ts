@@ -1,5 +1,5 @@
-export type { AccentName, FlavorName } from '@nightwire/palette'
-export type { ClassValue } from '@nightwire/tailwind/merge'
+export type { AccentName, FlavorName } from '@nyxwire/palette'
+export type { ClassValue } from '@nyxwire/tailwind/merge'
 export type { VariantProps } from 'tailwind-variants'
 
 export type NwIntent =
@@ -36,7 +36,7 @@ export interface NwSort {
 }
 
 /** The user can choose a flavor or follow the system scheme. */
-export type FlavorPreference = 'auto' | import('@nightwire/palette').FlavorName
+export type FlavorPreference = 'auto' | import('@nyxwire/palette').FlavorName
 export type LightFlavorName = 'lumen'
-export type DarkFlavorName = Exclude<import('@nightwire/palette').FlavorName, LightFlavorName>
+export type DarkFlavorName = Exclude<import('@nyxwire/palette').FlavorName, LightFlavorName>
 export type ThemeName = 'dark' | 'light'

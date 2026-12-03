@@ -20,7 +20,7 @@
 
   function stored(key, allowed, fallback) {
     try {
-      const value = localStorage.getItem(`nightwire:${key}`)
+      const value = localStorage.getItem(`nyxwire:${key}`)
       return allowed.includes(value) ? value : fallback
     } catch {
       return fallback
@@ -29,7 +29,7 @@
 
   function persist(key, value) {
     try {
-      localStorage.setItem(`nightwire:${key}`, value)
+      localStorage.setItem(`nyxwire:${key}`, value)
     } catch {
       // The choice still applies when storage is unavailable.
     }

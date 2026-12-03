@@ -1,5 +1,5 @@
 {
-  "name": "@nightwire/starlight",
+  "name": "@nyxwire/starlight",
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
@@ -29,9 +29,9 @@
     "astro": "^7"
   },
   "dependencies": {
-    "@nightwire/palette": "workspace:*",
-    "@nightwire/css": "workspace:*",
-    "@nightwire/astro": "workspace:*",
+    "@nyxwire/palette": "workspace:*",
+    "@nyxwire/css": "workspace:*",
+    "@nyxwire/astro": "workspace:*",
     "@expressive-code/core": "catalog:"
   },
   "devDependencies": {

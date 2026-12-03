@@ -1,6 +1,6 @@
 import { ExpressiveCodeTheme } from '@expressive-code/core'
-import { defaultFlavor, flavorMeta, flavorNames, palette, syntaxRoles } from '@nightwire/palette'
-import type { ColorName, DarkFlavorName, FlavorName } from '@nightwire/palette'
+import { defaultFlavor, flavorMeta, flavorNames, palette, syntaxRoles } from '@nyxwire/palette'
+import type { ColorName, DarkFlavorName, FlavorName } from '@nyxwire/palette'
 
 type SyntaxRoleName = keyof typeof syntaxRoles
 export type TokenRoleName = Exclude<SyntaxRoleName, 'editor-bg' | 'selection' | 'line-highlight'>
@@ -12,7 +12,7 @@ export type ExpressiveCodeTokenColor = {
 }
 
 /** A VS Code / TextMate theme object: plain JSON, accepted by Expressive Code and Shiki. */
-export type NightwireExpressiveCodeTheme = {
+export type NyxwireExpressiveCodeTheme = {
   readonly name: string
   readonly type: 'dark' | 'light'
   readonly colors: Readonly<Record<string, string>>
@@ -134,7 +134,7 @@ function withAlpha(hex: string, opacity: number): string {
  * differs in its neutral editor colors; code-block surfaces are re-pointed to CSS variables by
  * `expressiveCodeStyleOverrides`, which keeps them in sync with the active flavor at runtime.
  */
-export function createExpressiveCodeTheme(flavorName: FlavorName): NightwireExpressiveCodeTheme {
+export function createExpressiveCodeTheme(flavorName: FlavorName): NyxwireExpressiveCodeTheme {
   const colors = palette[flavorName]
   const { dark } = flavorMeta[flavorName]
   const color = (name: ColorName): string => colors[name]
@@ -156,7 +156,7 @@ export function createExpressiveCodeTheme(flavorName: FlavorName): NightwireExpr
       }
     })
   return {
-    name: `nightwire-${flavorName}`,
+    name: `nyxwire-${flavorName}`,
     type: dark ? 'dark' : 'light',
     colors: {
       'editor.background': role('editor-bg'),
@@ -209,9 +209,9 @@ export function createExpressiveCodeTheme(flavorName: FlavorName): NightwireExpr
 }
 
 /** Raw dark theme built from Nocturne neutrals and the accents shared by every dark flavor. */
-export const nightwireDark: NightwireExpressiveCodeTheme = createExpressiveCodeTheme('nocturne')
+export const nyxwireDark: NyxwireExpressiveCodeTheme = createExpressiveCodeTheme('nocturne')
 /** Raw light theme built from Lumen. */
-export const nightwireLight: NightwireExpressiveCodeTheme = createExpressiveCodeTheme('lumen')
+export const nyxwireLight: NyxwireExpressiveCodeTheme = createExpressiveCodeTheme('lumen')
 
 /**
  * Rendered theme for one flavor: syntax ink is lifted to 5.5:1 on the dimmer of the two code
@@ -241,6 +241,6 @@ export function createCodeThemes(
 
 /** Scopes each generated theme to `[data-flavor]`; any other theme gets no selector. */
 export function flavorThemeSelector(theme: { readonly name: string }): string | false {
-  const flavor = flavorNames.find((id) => theme.name === `nightwire-${id}`)
+  const flavor = flavorNames.find((id) => theme.name === `nyxwire-${id}`)
   return flavor ? `[data-flavor='${flavor}']` : false
 }

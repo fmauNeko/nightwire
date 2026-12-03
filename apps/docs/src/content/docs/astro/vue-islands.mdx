@@ -1,6 +1,6 @@
 ---
 title: Vue islands
-description: Render @nightwire/vue components in Astro pages, hydrate them as islands, and keep them in sync with the page's flavor.
+description: Render @nyxwire/vue components in Astro pages, hydrate them as islands, and keep them in sync with the page's flavor.
 sidebar:
   order: 3
 ---
@@ -10,13 +10,13 @@ import Demo from '../../../components/Demo.astro'
 import RelayConsole from '../../../components/guides/RelayConsole.vue'
 import relayConsoleSource from '../../../components/guides/RelayConsole.vue?raw'
 
-Astro renders Vue components to HTML on the server and hydrates only the ones you mark with a `client:*` directive. Nightwire's Vue components work both ways: without a directive they ship as static HTML, and as islands they become interactive.
+Astro renders Vue components to HTML on the server and hydrates only the ones you mark with a `client:*` directive. Nyxwire's Vue components work both ways: without a directive they ship as static HTML, and as islands they become interactive.
 
 <Demo label="Relay console island">
   <RelayConsole client:visible />
 </Demo>
 
-The console above is a Vue island on this Starlight page: a switch, a slider and a radio group from `@nightwire/vue`, plus `useFlavor` reporting the flavor in use. Switch the flavor in the header and it follows; turn the broadcast off and the other controls are disabled.
+The console above is a Vue island on this Starlight page: a switch, a slider and a radio group from `@nyxwire/vue`, plus `useFlavor` reporting the flavor in use. Switch the flavor in the header and it follows; turn the broadcast off and the other controls are disabled.
 
 ## Setup
 
@@ -25,7 +25,7 @@ The console above is a Vue island on this Starlight page: a switch, a slider and
 1. Add Vue, the Astro renderer, the components and Tailwind.
 
    ```sh
-   pnpm add @astrojs/vue vue @nightwire/astro @nightwire/vue @nightwire/tailwind @nightwire/css
+   pnpm add @astrojs/vue vue @nyxwire/astro @nyxwire/vue @nyxwire/tailwind @nyxwire/css
    pnpm add -D tailwindcss @tailwindcss/vite
    ```
 
@@ -35,10 +35,10 @@ The console above is a Vue island on this Starlight page: a switch, a slider and
    import { defineConfig } from 'astro/config'
    import vue from '@astrojs/vue'
    import tailwindcss from '@tailwindcss/vite'
-   import nightwire from '@nightwire/astro'
+   import nyxwire from '@nyxwire/astro'
 
    export default defineConfig({
-     integrations: [vue(), nightwire({ styles: false })],
+     integrations: [vue(), nyxwire({ styles: false })],
      vite: { plugins: [tailwindcss()] },
    })
    ```
@@ -47,8 +47,8 @@ The console above is a Vue island on this Starlight page: a switch, a slider and
 
    ```css title="src/styles/global.css"
    @import 'tailwindcss';
-   @import '@nightwire/tailwind';
-   @import '@nightwire/vue/tailwind.css';
+   @import '@nyxwire/tailwind';
+   @import '@nyxwire/vue/tailwind.css';
    ```
 
    The last line makes Tailwind scan the components' build, so the classes they use are generated.
@@ -83,15 +83,15 @@ Islands do not share Vue state. Pass data through props, or keep shared state ou
 
 ## Flavors
 
-The flavor runtime from the integration (or the Starlight plugin) owns `<html>`. Inside an island, `useFlavor` detects `window.nightwire`, delegates `setFlavor` to it, and listens to `nightwire:flavor`, so every island and the page's own selectors agree. The head script applies the flavor before islands hydrate, so nothing flashes. Without a page runtime, `useFlavor` stores the preference under the same `nightwire-flavor` key and sets the attributes on `<html>` itself.
+The flavor runtime from the integration (or the Starlight plugin) owns `<html>`. Inside an island, `useFlavor` detects `window.nyxwire`, delegates `setFlavor` to it, and listens to `nyxwire:flavor`, so every island and the page's own selectors agree. The head script applies the flavor before islands hydrate, so nothing flashes. Without a page runtime, `useFlavor` stores the preference under the same `nyxwire-flavor` key and sets the attributes on `<html>` itself.
 
 To pin one island to a flavor or an accent, pass it to the provider: `<NwProvider flavor="abyss" accent="volt">` wraps the content in a `data-flavor` and `data-accent` scope. `NwFlavorSelect` inside the island edits that scope through `v-model`:
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { FlavorName } from '@nightwire/vue'
-import { NwFlavorSelect, NwProvider } from '@nightwire/vue'
+import type { FlavorName } from '@nyxwire/vue'
+import { NwFlavorSelect, NwProvider } from '@nyxwire/vue'
 
 const flavor = ref<FlavorName>('abyss')
 </script>
@@ -111,4 +111,4 @@ const flavor = ref<FlavorName>('abyss')
 
 ## Server rendering
 
-Nightwire's components are safe to render on the server: `NwProvider` hands Vue's `useId` to Reka so ids match after hydration, and `useFlavor` reads nothing from `window` until the component mounts. Avoid `client:only="vue"` unless a component cannot render on the server; it removes the HTML until the script loads.
+Nyxwire's components are safe to render on the server: `NwProvider` hands Vue's `useId` to Reka so ids match after hydration, and `useFlavor` reads nothing from `window` until the component mounts. Avoid `client:only="vue"` unless a component cannot render on the server; it removes the HTML until the script loads.

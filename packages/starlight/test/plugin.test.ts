@@ -1,7 +1,7 @@
-import { palette, syntaxRoles } from '@nightwire/palette'
+import { palette, syntaxRoles } from '@nyxwire/palette'
 import type { AstroIntegration } from 'astro'
 import { describe, expect, test } from 'vitest'
-import nightwireStarlight, {
+import nyxwireStarlight, {
   MIN_SYNTAX_CONTRAST,
   RUNTIME_MODULE_ID,
   STYLES_ENTRY,
@@ -11,7 +11,7 @@ import nightwireStarlight, {
   flavorThemeSelector,
 } from '../src/index.ts'
 import type {
-  NightwireStarlightOptions,
+  NyxwireStarlightOptions,
   StarlightConfigUpdate,
   StarlightThemeRuntime,
 } from '../src/index.ts'
@@ -25,9 +25,9 @@ type Setup = {
 /** Runs the plugin's `config:setup` hook the way Starlight's plugin runner calls it. */
 function setup(
   user: Readonly<Record<string, unknown>>,
-  options: NightwireStarlightOptions = {},
+  options: NyxwireStarlightOptions = {},
 ): Setup {
-  const hook = nightwireStarlight(options).hooks['config:setup']
+  const hook = nyxwireStarlight(options).hooks['config:setup']
   if (!hook) throw new Error('Missing config:setup hook')
   const updates: StarlightConfigUpdate[] = []
   const integrations: AstroIntegration[] = []
@@ -102,7 +102,7 @@ describe('Expressive Code', () => {
   ] satisfies readonly (readonly [
     string,
     Readonly<Record<string, unknown>>,
-    NightwireStarlightOptions,
+    NyxwireStarlightOptions,
   ])[])('is left untouched when %s', (_reason, user, options) => {
     expect('expressiveCode' in setup(user, options).update).toBe(false)
   })
@@ -113,14 +113,14 @@ describe('Expressive Code', () => {
       palette[flavor][syntaxRoles['editor-bg'].color]
     expect(ec.themes).toMatchObject([
       {
-        name: 'nightwire-abyss',
+        name: 'nyxwire-abyss',
         type: 'dark',
         colors: { 'editor.background': background('abyss') },
       },
-      { name: 'nightwire-nocturne', type: 'dark' },
-      { name: 'nightwire-twilight', type: 'dark' },
+      { name: 'nyxwire-nocturne', type: 'dark' },
+      { name: 'nyxwire-twilight', type: 'dark' },
       {
-        name: 'nightwire-lumen',
+        name: 'nyxwire-lumen',
         type: 'light',
         colors: { 'editor.background': background('lumen') },
       },
@@ -177,8 +177,8 @@ test('produces a config update that survives serialization apart from the theme 
   expect(JSON.parse(JSON.stringify(serializable))).toEqual(serializable)
 })
 
-/** Loads `virtual:nightwire/starlight-runtime` through the Vite plugin the runtime integration adds. */
-function loadRuntime(options: NightwireStarlightOptions): StarlightThemeRuntime {
+/** Loads `virtual:nyxwire/starlight-runtime` through the Vite plugin the runtime integration adds. */
+function loadRuntime(options: NyxwireStarlightOptions): StarlightThemeRuntime {
   const hook = setup({}, options).integrations[0]?.hooks['astro:config:setup']
   if (!hook) throw new Error('Missing runtime integration')
   const plugins: { resolveId: (id: string) => unknown; load: (id: string) => unknown }[] = []

@@ -1,9 +1,9 @@
 ---
-title: Nightwire
+title: Nyxwire
 description: An indigo neon design system. Four flavors, CSS components, a Tailwind theme, Vue components, and Astro and Starlight themes.
 template: splash
 hero:
-  title: Nightwire
+  title: Nyxwire
   tagline: An indigo neon design system, from palette to Starlight
   image:
     dark: ../../assets/logo.svg
@@ -27,24 +27,23 @@ import FlavorStrip from '../../components/FlavorStrip.astro'
 
 <CardGrid>
   <Card title="Palette" icon="star">
-    `@nightwire/palette`: four flavors of 24 colors, frozen as hex with RGB, HSL and OKLCH, shipped
-    as JavaScript, JSON and CSS. A contrast gate checks every color.
-    [Palette](/foundations/palette/)
+    `@nyxwire/palette`: four flavors of 24 colors, frozen as hex with RGB, HSL and OKLCH, shipped as
+    JavaScript, JSON and CSS. A contrast gate checks every color. [Palette](/foundations/palette/)
   </Card>
   <Card title="CSS" icon="seti:css">
-    `@nightwire/css`: tokens, locally bundled fonts, a base layer and framework-free `nw-*`
+    `@nyxwire/css`: tokens, locally bundled fonts, a base layer and framework-free `nw-*`
     components, from buttons to HUD panels. [CSS components](/css-components/)
   </Card>
   <Card title="Tailwind" icon="list-format">
-    `@nightwire/tailwind`: a CSS-first Tailwind 4 theme with semantic colors, glow, wire and cut
+    `@nyxwire/tailwind`: a CSS-first Tailwind 4 theme with semantic colors, glow, wire and cut
     utilities, flavor variants and a merge config. [Tailwind setup](/tailwind/setup/)
   </Card>
   <Card title="Vue" icon="seti:vue">
-    `@nightwire/vue`: `Nw*` components on Reka UI, styled with the Tailwind theme, plus `NwProvider`
+    `@nyxwire/vue`: `Nw*` components on Reka UI, styled with the Tailwind theme, plus `NwProvider`
     and `useFlavor`. [Vue](/vue/)
   </Card>
   <Card title="Astro & Starlight" icon="astro">
-    `@nightwire/astro` adds a flash-free flavor runtime and a layout; `@nightwire/starlight` themes
+    `@nyxwire/astro` adds a flash-free flavor runtime and a layout; `@nyxwire/starlight` themes
     every Starlight surface, this site included. [Astro](/astro/integration/)
   </Card>
   <Card title="Showcase" icon="open">
@@ -66,11 +65,11 @@ Abyss, Nocturne and Twilight share one set of neon accents over different neutra
 ## Install
 
 ```sh
-pnpm add @nightwire/css
+pnpm add @nyxwire/css
 ```
 
 ```css
-@import '@nightwire/css';
+@import '@nyxwire/css';
 ```
 
 ```html
@@ -81,4 +80,4 @@ The [installation guide](/getting-started/installation/) covers Tailwind, Vue, A
 
 ## Not the usual neon
 
-Nightwire is indigo-first, not cyan-first: the accents were designed in OKLCH and the gate fails the build when any two accents come within ΔE<sub>OK</sub> 0.06 of each other, so `volt` reads as warning, not as `ice` at a different size. The signatures are cut corners, a primary-to-secondary wire edge, neon glow, scanlines, a circuit grid and a hover glitch. Every accent meets 4.5:1 on all four page backgrounds in its flavor, and the palette's `base` stays at least 0.03 ΔE<sub>OK</sub> away from sixteen popular themes, so Nightwire pages do not read as anyone else's terminal.
+Nyxwire is indigo-first, not cyan-first: the accents were designed in OKLCH and the gate fails the build when any two accents come within ΔE<sub>OK</sub> 0.06 of each other, so `volt` reads as warning, not as `ice` at a different size. The signatures are cut corners, a primary-to-secondary wire edge, neon glow, scanlines, a circuit grid and a hover glitch. Every accent meets 4.5:1 on all four page backgrounds in its flavor, and the palette's `base` stays at least 0.03 ΔE<sub>OK</sub> away from sixteen popular themes, so Nyxwire pages do not read as anyone else's terminal.

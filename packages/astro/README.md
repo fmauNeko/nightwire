@@ -1,12 +1,12 @@
-# @nightwire/astro
+# @nyxwire/astro
 
-Astro 7 integration and framework-free components for Nightwire websites. Fonts, colors and
+Astro 7 integration and framework-free components for Nyxwire websites. Fonts, colors and
 styles are bundled locally; nothing loads from a CDN.
 
 ## Install
 
 ```sh
-pnpm add @nightwire/astro @nightwire/css
+pnpm add @nyxwire/astro @nyxwire/css
 ```
 
 ## Integration
@@ -14,17 +14,17 @@ pnpm add @nightwire/astro @nightwire/css
 ```js
 // astro.config.mjs
 import { defineConfig } from 'astro/config'
-import nightwire from '@nightwire/astro'
+import nyxwire from '@nyxwire/astro'
 
 export default defineConfig({
-  integrations: [nightwire({ flavors: { dark: 'nocturne' }, accent: 'indigo' })],
+  integrations: [nyxwire({ flavors: { dark: 'nocturne' }, accent: 'indigo' })],
 })
 ```
 
 The integration inserts a synchronous, self-contained script into the `<head>` of every page
 (`injectScript('head-inline')`), so the flavor is applied before first paint and before any island
 hydrates. It imports the chosen stylesheet through Astro's `page-ssr` stage. Invalid values and
-unknown option names throw `NightwireOptionsError`, naming the option, the accepted values and
+unknown option names throw `NyxwireOptionsError`, naming the option, the accepted values and
 what was received.
 
 | Option          | Values                                                                                                  | Default    |
@@ -44,16 +44,16 @@ what was received.
 - `accent` sets `data-accent` on `<html>` and re-points `--nw-primary` (links, active states,
   focus rings). Without it, the palette default (indigo) applies.
 - `persist: false` keeps choices in memory only and ignores stored values.
-- `styles: 'full'` imports `@nightwire/css`. `'tokens'` imports `@nightwire/css/tokens.css` and
-  `@nightwire/css/fonts.css` only, leaving element and component styling to your app. `false`
+- `styles: 'full'` imports `@nyxwire/css`. `'tokens'` imports `@nyxwire/css/tokens.css` and
+  `@nyxwire/css/fonts.css` only, leaving element and component styling to your app. `false`
   imports no CSS. `css: false` is shorthand for `styles: false`.
 
 ## Layout
 
 ```astro
 ---
-import Layout from '@nightwire/astro/components/Layout.astro'
-import FlavorSelect from '@nightwire/astro/components/FlavorSelect.astro'
+import Layout from '@nyxwire/astro/components/Layout.astro'
+import FlavorSelect from '@nyxwire/astro/components/FlavorSelect.astro'
 ---
 
 <Layout title="Settings" description="Choose your appearance." lang="en" class="settings">
@@ -66,7 +66,7 @@ import FlavorSelect from '@nightwire/astro/components/FlavorSelect.astro'
 ```
 
 Layout renders a complete document for non-Starlight routes. It accepts `title` (default
-`Nightwire`), `description`, `lang` (default `en`), `flavor`, `accent` and `class` (on `<body>`).
+`Nyxwire`), `description`, `lang` (default `en`), `flavor`, `accent` and `class` (on `<body>`).
 The default slot holds the page, and the `head` slot holds extra metadata. It applies the
 token-based page background, foreground, font and line height. It does not impose a content grid
 or wrap your content in landmarks.
@@ -92,9 +92,9 @@ bundled variable families: Space Grotesk (display), Inter (body) and Martian Mon
 
 ```astro
 ---
-import '@nightwire/css'
-import Layout from '@nightwire/astro/components/Layout.astro'
-import FlavorScript from '@nightwire/astro/components/FlavorScript.astro'
+import '@nyxwire/css'
+import Layout from '@nyxwire/astro/components/Layout.astro'
+import FlavorScript from '@nyxwire/astro/components/FlavorScript.astro'
 ---
 
 <Layout title="Standalone page">
@@ -117,46 +117,46 @@ and `class` applies to the custom element.
 
 The active option is highlighted from the `data-nw-flavor-preference` attribute on `<html>`, so it
 is correct before the element hydrates. Every selector on the page stays in sync through the
-`nightwire:flavor` event. Listeners are removed when an element disconnects. Buttons stay disabled
+`nyxwire:flavor` event. Listeners are removed when an element disconnects. Buttons stay disabled
 until a runtime is available, including when JavaScript is disabled. Focus rings, hover states,
-`prefers-reduced-motion` and forced-colors mode are handled with Nightwire tokens.
+`prefers-reduced-motion` and forced-colors mode are handled with Nyxwire tokens.
 
 ## Shared runtime API
 
 The package root exports:
 
-- Default `nightwire(options?): AstroIntegration`.
+- Default `nyxwire(options?): AstroIntegration`.
 - `buildFlavorScript(options?): string`: a validated, self-contained inline IIFE, also used by the
-  `@nightwire/starlight` ThemeProvider.
+  `@nyxwire/starlight` ThemeProvider.
 - `resolveFlavor(stored, prefersLight, options?): FlavorName`: pure resolution; invalid or missing
   storage falls back to `defaultFlavor`.
 - `flavorRuntime(config: FlavorRuntimeConfig)`: the self-contained browser entry.
-- `normalizeOptions`, `NightwireOptionsError`, `isFlavorName`, `isFlavorPreference` and
+- `normalizeOptions`, `NyxwireOptionsError`, `isFlavorName`, `isFlavorPreference` and
   `isAccentName`.
-- `FLAVOR_STORAGE_KEY` (`nightwire-flavor`), `ACCENT_STORAGE_KEY` (`nightwire-accent`),
-  `FLAVOR_CHANGE_EVENT` (`nightwire:flavor`, also exported as `FLAVOR_EVENT`), `flavorIds` /
+- `FLAVOR_STORAGE_KEY` (`nyxwire-flavor`), `ACCENT_STORAGE_KEY` (`nyxwire-accent`),
+  `FLAVOR_CHANGE_EVENT` (`nyxwire:flavor`, also exported as `FLAVOR_EVENT`), `flavorIds` /
   `FLAVOR_IDS` and `darkFlavorIds`, all derived from the palette.
-- Types `NightwireOptions`, `NightwireConfig` (alias `FlavorConfig`), `FlavorRuntimeConfig`,
-  `FlavorPreference`, `StyleMode`, `FlavorController`, `NightwireRuntime`, `FlavorChangeDetail`,
+- Types `NyxwireOptions`, `NyxwireConfig` (alias `FlavorConfig`), `FlavorRuntimeConfig`,
+  `FlavorPreference`, `StyleMode`, `FlavorController`, `NyxwireRuntime`, `FlavorChangeDetail`,
   `FlavorName`, `DarkFlavorName` and `AccentName`.
 
-The runtime stores the preference under `nightwire-flavor` (`auto`, `abyss`, `nocturne`,
-`twilight` or `lumen`) and the accent under `nightwire-accent`; Vue's `useFlavor` uses the same key.
+The runtime stores the preference under `nyxwire-flavor` (`auto`, `abyss`, `nocturne`,
+`twilight` or `lumen`) and the accent under `nyxwire-accent`; Vue's `useFlavor` uses the same key.
 Auto resolves `prefers-color-scheme: light` to the light flavor and anything else to the configured
 dark flavor. The runtime sets `data-flavor`, `data-theme` (`dark` or `light`),
 `data-nw-flavor-preference`, `data-accent` and `color-scheme` on `<html>`. Blocked storage (privacy
 mode, sandboxed frames) still allows an in-memory choice. Only Auto follows later system changes.
 
 ```js
-window.nightwire.getFlavor() // selected preference, including 'auto'
-window.nightwire.resolve() // resolved concrete flavor
-window.nightwire.setFlavor('twilight') // persists and applies
-window.nightwire.setFlavor('auto')
-window.nightwire.setAccent('volt') // persists and sets data-accent
-window.nightwire.setAccent(null) // removes data-accent (palette default)
-window.nightwire.getAccent()
+window.nyxwire.getFlavor() // selected preference, including 'auto'
+window.nyxwire.resolve() // resolved concrete flavor
+window.nyxwire.setFlavor('twilight') // persists and applies
+window.nyxwire.setFlavor('auto')
+window.nyxwire.setAccent('volt') // persists and sets data-accent
+window.nyxwire.setAccent(null) // removes data-accent (palette default)
+window.nyxwire.getAccent()
 
-document.addEventListener('nightwire:flavor', ({ detail }) => {
+document.addEventListener('nyxwire:flavor', ({ detail }) => {
   console.log(detail.flavor, detail.resolved, detail.theme, detail.accent)
 })
 ```
@@ -164,7 +164,7 @@ document.addEventListener('nightwire:flavor', ({ detail }) => {
 The change event fires on initialization, on DOM readiness (so theme-color metadata parsed after
 the script is updated), on explicit changes, and on system changes while Auto is selected.
 Invalid programmatic flavors or accents throw before anything changes. Importing anything from
-`@nightwire/astro`, even `import type {} from '@nightwire/astro'`, adds the `window.nightwire` and
+`@nyxwire/astro`, even `import type {} from '@nyxwire/astro'`, adds the `window.nyxwire` and
 event typings.
 
 ## Tailwind
@@ -173,18 +173,18 @@ Configure Tailwind v4 through its Vite plugin, then use this global CSS:
 
 ```css
 @import 'tailwindcss';
-@import '@nightwire/tailwind';
-@import '@nightwire/vue/tailwind.css';
+@import '@nyxwire/tailwind';
+@import '@nyxwire/vue/tailwind.css';
 ```
 
 Use `styles: 'tokens'` if Tailwind owns your base and component styling, or `styles: false` if
 your global CSS already imports tokens and fonts. FlavorSelect styles itself from tokens alone, so
 it needs no component stylesheet. Starlight sites have their own layer order: use
-`@nightwire/starlight` for their document shell.
+`@nyxwire/starlight` for their document shell.
 
 ## Vue islands
 
-Configure `@astrojs/vue` alongside Nightwire and import components from `@nightwire/vue`. Render
+Configure `@astrojs/vue` alongside Nyxwire and import components from `@nyxwire/vue`. Render
 static content through SSR, and add `client:visible` or `client:load` only to islands that need
 interaction. Use `NwProvider` for the Vue component context. The head runtime applies flavor
 attributes before islands hydrate, and both packages share the persisted flavor.
@@ -193,8 +193,8 @@ attributes before islands hydrate, and both packages share the persisted flavor.
 
 ```sh
 pnpm build:astro
-pnpm --filter @nightwire/astro test
-pnpm --filter @nightwire/astro typecheck
+pnpm --filter @nyxwire/astro test
+pnpm --filter @nyxwire/astro typecheck
 pnpm build:docs
 ```
 

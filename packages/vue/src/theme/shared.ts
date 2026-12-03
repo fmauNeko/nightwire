@@ -18,7 +18,7 @@ export const intents = {
   danger: '[--_ink:var(--nw-danger)] [--_on:var(--nw-on-danger)] [--_soft:var(--nw-danger-soft)]',
 } as const
 
-/** Opt-in Nightwire motif variants for paints and other recipes. */
+/** Opt-in Nyxwire motif variants for paints and other recipes. */
 export const motifs = {
   cut: { true: 'cut' },
   wire: { true: 'wire' },

@@ -32,7 +32,7 @@ export type SelectionInputVariants = VariantProps<typeof selectionInput>
 
 /**
  * Slot recipes shared by every picker of the family. Dropdown panels take the cut-corner
- * Nightwire surface; highlighted options keep a primary accent bar next to the soft wash.
+ * Nyxwire surface; highlighted options keep a primary accent bar next to the soft wash.
  */
 export const selection = tv({
   slots: {

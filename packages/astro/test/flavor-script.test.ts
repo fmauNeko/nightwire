@@ -1,8 +1,8 @@
 import { runInNewContext } from 'node:vm'
 import { expect, test } from 'vitest'
-import { palette } from '@nightwire/palette'
+import { palette } from '@nyxwire/palette'
 import { buildFlavorScript, resolveFlavor } from '../src/index.ts'
-import type { FlavorChangeDetail, NightwireOptions, NightwireRuntime } from '../src/index.ts'
+import type { FlavorChangeDetail, NyxwireOptions, NyxwireRuntime } from '../src/index.ts'
 
 interface BrowserSetup {
   readonly storage?: Record<string, string>
@@ -11,7 +11,7 @@ interface BrowserSetup {
   readonly attributes?: Record<string, string>
 }
 
-function browser(options: NightwireOptions = {}, setup: BrowserSetup = {}) {
+function browser(options: NyxwireOptions = {}, setup: BrowserSetup = {}) {
   const attributes = new Map(Object.entries(setup.attributes ?? {}))
   const storage = new Map(Object.entries(setup.storage ?? {}))
   const events: CustomEvent<FlavorChangeDetail>[] = []
@@ -25,7 +25,7 @@ function browser(options: NightwireOptions = {}, setup: BrowserSetup = {}) {
   }[] = []
   const lifecycle = new EventTarget()
   const style = { colorScheme: '' }
-  const window: { nightwire?: NightwireRuntime } = {}
+  const window: { nyxwire?: NyxwireRuntime } = {}
   runInNewContext(buildFlavorScript(options), {
     window,
     document: {
@@ -53,22 +53,22 @@ function browser(options: NightwireOptions = {}, setup: BrowserSetup = {}) {
     CustomEvent,
     DOMException,
   })
-  const runtime = window.nightwire
-  if (!runtime) throw new Error('The flavor script did not expose window.nightwire')
+  const runtime = window.nyxwire
+  if (!runtime) throw new Error('The flavor script did not expose window.nyxwire')
   return { attributes, storage, events, query, runtime, style, lifecycle, metas }
 }
 
 test('is a standalone expression that parses on its own', () => {
   const script = buildFlavorScript()
   expect(() => new Function(script)).not.toThrow()
-  expect(script).toContain('"nightwire-flavor"')
+  expect(script).toContain('"nyxwire-flavor"')
   expect(script).not.toMatch(/<\/script/i)
 })
 
 test('uses the stored flavor before anything else', () => {
   const { attributes, runtime } = browser(
     {},
-    { storage: { 'nightwire-flavor': 'twilight' }, prefersLight: true },
+    { storage: { 'nyxwire-flavor': 'twilight' }, prefersLight: true },
   )
   expect(attributes.get('data-flavor')).toBe('twilight')
   expect(runtime.getFlavor()).toBe('twilight')
@@ -86,7 +86,7 @@ test('falls back to the configured default', () => {
 test('ignores an invalid stored value', () => {
   const { attributes } = browser(
     { defaultFlavor: 'abyss' },
-    { storage: { 'nightwire-flavor': 'midnight' } },
+    { storage: { 'nyxwire-flavor': 'midnight' } },
   )
   expect(attributes.get('data-flavor')).toBe('abyss')
 })
@@ -94,11 +94,11 @@ test('ignores an invalid stored value', () => {
 test('ignores storage when persist is false', () => {
   const { attributes, storage, runtime } = browser(
     { persist: false },
-    { storage: { 'nightwire-flavor': 'twilight' } },
+    { storage: { 'nyxwire-flavor': 'twilight' } },
   )
   expect(attributes.get('data-flavor')).toBe('nocturne')
   runtime.setFlavor('abyss')
-  expect(storage.get('nightwire-flavor')).toBe('twilight')
+  expect(storage.get('nyxwire-flavor')).toBe('twilight')
 })
 
 test('still paints the default when storage is blocked', () => {
@@ -108,12 +108,12 @@ test('still paints the default when storage is blocked', () => {
   expect(attributes.get('data-flavor')).toBe('lumen')
 })
 
-test('setFlavor applies, persists and dispatches nightwire:flavor', () => {
+test('setFlavor applies, persists and dispatches nyxwire:flavor', () => {
   const { attributes, storage, events, runtime } = browser({ accent: 'flare' })
   runtime.setFlavor('abyss')
   expect(attributes.get('data-flavor')).toBe('abyss')
-  expect(storage.get('nightwire-flavor')).toBe('abyss')
-  expect(events.at(-1)?.type).toBe('nightwire:flavor')
+  expect(storage.get('nyxwire-flavor')).toBe('abyss')
+  expect(events.at(-1)?.type).toBe('nyxwire:flavor')
   expect(events.at(-1)?.detail).toEqual({
     flavor: 'abyss',
     resolved: 'abyss',
@@ -139,12 +139,12 @@ test('applies the configured or stored accent and lets setAccent change or clear
   expect(browser({ accent: 'volt' }).attributes.get('data-accent')).toBe('volt')
   const { attributes, storage, events, runtime } = browser(
     { accent: 'volt' },
-    { storage: { 'nightwire-accent': 'matrix' } },
+    { storage: { 'nyxwire-accent': 'matrix' } },
   )
   expect(attributes.get('data-accent')).toBe('matrix')
   runtime.setAccent('ice')
   expect(attributes.get('data-accent')).toBe('ice')
-  expect(storage.get('nightwire-accent')).toBe('ice')
+  expect(storage.get('nyxwire-accent')).toBe('ice')
   expect(events.at(-1)?.detail).toEqual({
     flavor: 'auto',
     resolved: 'nocturne',
@@ -153,7 +153,7 @@ test('applies the configured or stored accent and lets setAccent change or clear
   })
   runtime.setAccent(null)
   expect(attributes.has('data-accent')).toBe(false)
-  expect(storage.has('nightwire-accent')).toBe(false)
+  expect(storage.has('nyxwire-accent')).toBe(false)
   expect(() => runtime.setAccent('cyan' as never)).toThrow(/unknown accent "cyan"/)
 })
 
@@ -170,7 +170,7 @@ test.each([
   [null, true, { defaultFlavor: 'abyss' }, 'abyss'],
   ['bad', true, {}, 'lumen'],
   ['toString', false, { flavors: { dark: 'twilight' } }, 'twilight'],
-] satisfies readonly (readonly [string | null, boolean, NightwireOptions, string])[])(
+] satisfies readonly (readonly [string | null, boolean, NyxwireOptions, string])[])(
   'resolves %j with prefersLight=%s and %j to %s',
   (stored, prefersLight, options, expected) => {
     expect(resolveFlavor(stored, prefersLight, options)).toBe(expected)
@@ -180,12 +180,12 @@ test.each([
 test('selecting Auto persists the preference and restores the current system flavor', () => {
   const { runtime, attributes, style, storage, events } = browser(
     { flavors: { dark: 'twilight' } },
-    { storage: { 'nightwire-flavor': 'abyss' }, prefersLight: true },
+    { storage: { 'nyxwire-flavor': 'abyss' }, prefersLight: true },
   )
   runtime.setFlavor('auto')
   expect(runtime.getFlavor()).toBe('auto')
   expect(runtime.resolve()).toBe('lumen')
-  expect(storage.get('nightwire-flavor')).toBe('auto')
+  expect(storage.get('nyxwire-flavor')).toBe('auto')
   expect(attributes.get('data-theme')).toBe('light')
   expect(style.colorScheme).toBe('light')
   expect(events.at(-1)?.detail).toEqual({

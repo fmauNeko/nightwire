@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NwProvider, NwRadioGroup, NwRadioGroupItem } from '@nightwire/vue'
+import { NwProvider, NwRadioGroup, NwRadioGroupItem } from '@nyxwire/vue'
 const routing = ref('latency')
 </script>
 

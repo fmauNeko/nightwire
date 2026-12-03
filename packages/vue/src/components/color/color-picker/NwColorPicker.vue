@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, type HTMLAttributes } from 'vue'
 import { X } from '@lucide/vue'
-import { accentNames, flavors, type FlavorName } from '@nightwire/palette'
+import { accentNames, flavors, type FlavorName } from '@nyxwire/palette'
 import {
   PopoverRoot,
   PopoverTrigger,
@@ -13,7 +13,7 @@ import {
   type Color,
   type ColorFormat,
 } from 'reka-ui'
-import { useNightwireTheme, useThemeAttrs } from '../../../foundations/context.js'
+import { useNyxwireTheme, useThemeAttrs } from '../../../foundations/context.js'
 import { colorPicker } from '../../../theme/color-picker.js'
 import { cn } from '../../../utils/index.js'
 import NwColorArea from '../color-area/NwColorArea.vue'
@@ -41,7 +41,7 @@ export interface NwColorPickerProps {
   readonly closeLabel?: string
 }
 
-/** Default presets: the accent colors of the active flavor, straight from @nightwire/palette. */
+/** Default presets: the accent colors of the active flavor, straight from @nyxwire/palette. */
 function flavorPresets(flavor: FlavorName | undefined): readonly NwColorPreset[] {
   const active = flavors[flavor ?? 'nocturne']
   return accentNames.map((name) => {
@@ -61,7 +61,7 @@ const emits = defineEmits<{
   'update:open': [value: boolean]
 }>()
 const theme = useThemeAttrs()
-const scope = useNightwireTheme()
+const scope = useNyxwireTheme()
 const presets = computed(() => props.presets ?? flavorPresets(scope.value.flavor))
 const internalColor = ref<string | Color>(
   props.defaultValue ?? { space: 'hsl', h: 0, s: 100, l: 50, alpha: 1 },

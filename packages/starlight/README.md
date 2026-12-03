@@ -1,6 +1,6 @@
-# @nightwire/starlight
+# @nyxwire/starlight
 
-Starlight 0.42 plugin that themes every Starlight surface with Nightwire: page chrome, search,
+Starlight 0.42 plugin that themes every Starlight surface with Nyxwire: page chrome, search,
 sidebar, table of contents, content typography, asides, badges, cards, tabs, steps, file trees,
 pagination, hero, banner and Expressive Code blocks. It adds a flavor selector (Auto, Abyss,
 Nocturne, Twilight, Lumen) and per-flavor code themes generated from the palette. Fonts are bundled
@@ -9,7 +9,7 @@ locally; nothing loads from a CDN.
 ## Install
 
 ```sh
-pnpm add @nightwire/starlight
+pnpm add @nyxwire/starlight
 ```
 
 Peer dependencies: `astro` 7 and `@astrojs/starlight` 0.42 or later.
@@ -20,13 +20,13 @@ Peer dependencies: `astro` 7 and `@astrojs/starlight` 0.42 or later.
 // astro.config.mjs
 import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
-import nightwireStarlight from '@nightwire/starlight'
+import nyxwireStarlight from '@nyxwire/starlight'
 
 export default defineConfig({
   integrations: [
     starlight({
       title: 'My docs',
-      plugins: [nightwireStarlight({ flavors: { dark: 'nocturne' }, accent: 'indigo' })],
+      plugins: [nyxwireStarlight({ flavors: { dark: 'nocturne' }, accent: 'indigo' })],
       customCss: ['./src/styles/custom.css'],
     }),
   ],
@@ -35,21 +35,21 @@ export default defineConfig({
 
 During `config:setup` the plugin:
 
-- prepends `@nightwire/starlight/styles.css` to `customCss`, so your stylesheets load after it
+- prepends `@nyxwire/starlight/styles.css` to `customCss`, so your stylesheets load after it
   and win;
 - overrides the `ThemeProvider` component and, with `flavorSelect`, the `ThemeSelect` component,
   keeping every other component override you configured;
 - sets the Expressive Code themes, theme selector and `styleOverrides` (see below);
-- registers a Vite virtual module (`virtual:nightwire/starlight-runtime`) that hands the configured
+- registers a Vite virtual module (`virtual:nyxwire/starlight-runtime`) that hands the configured
   flavor runtime to the ThemeProvider.
 
 If you already override `ThemeProvider` or `ThemeSelect`, your component is kept and the plugin
-logs a warning. Nightwire's ThemeSelect needs Nightwire's ThemeProvider runtime.
+logs a warning. Nyxwire's ThemeSelect needs Nyxwire's ThemeProvider runtime.
 
 ## Options
 
-Invalid values and unknown keys throw `NightwireStarlightOptionsError` when the plugin is created.
-Flavor and accent rules are shared with `@nightwire/astro`.
+Invalid values and unknown keys throw `NyxwireStarlightOptionsError` when the plugin is created.
+Flavor and accent rules are shared with `@nyxwire/astro`.
 
 | Option           | Values                                                                                                  | Default    |
 | ---------------- | ------------------------------------------------------------------------------------------------------- | ---------- |
@@ -68,20 +68,20 @@ re-points the primary color (links, active states, focus rings). Without it, the
 ## Flavor runtime and selector
 
 The ThemeProvider override inlines a script in `<head>` that runs before first paint. The script
-reads the stored preference (`localStorage["nightwire-flavor"]`: `auto`, `abyss`, `nocturne`,
+reads the stored preference (`localStorage["nyxwire-flavor"]`: `auto`, `abyss`, `nocturne`,
 `twilight` or `lumen`) and resolves Auto through `prefers-color-scheme`. It then sets several
 attributes on `<html>`:
 
-- `data-flavor`, which the Nightwire tokens and the code themes read;
+- `data-flavor`, which the Nyxwire tokens and the code themes read;
 - `data-theme` (`dark` or `light`), which Starlight reads;
 - `data-accent` and `color-scheme`.
 
 It also keeps `<meta name="theme-color">` on the active flavor's base color. This is the same
-runtime as `@nightwire/astro`, so the preference is shared with Astro pages and Vue's `useFlavor`:
+runtime as `@nyxwire/astro`, so the preference is shared with Astro pages and Vue's `useFlavor`:
 
 ```js
-window.nightwire.setFlavor('abyss')
-document.addEventListener('nightwire:flavor', ({ detail }) => {
+window.nyxwire.setFlavor('abyss')
+document.addEventListener('nyxwire:flavor', ({ detail }) => {
   console.log(detail.flavor, detail.resolved, detail.theme, detail.accent)
 })
 ```
@@ -103,7 +103,7 @@ flavor has been stored yet.
 Unless you pass `expressiveCode: false` (to the plugin or to Starlight), the plugin configures:
 
 - `themes`: one VS Code theme object per flavor, the configured dark flavor first, generated from
-  `@nightwire/palette` `syntaxRoles` (keywords flux, strings matrix, comments italic overlay2, and
+  `@nyxwire/palette` `syntaxRoles` (keywords flux, strings matrix, comments italic overlay2, and
   so on). Syntax ink is lifted to at least 5.5:1 on each flavor's dimmest code surface.
 - `themeCssSelector`: each theme applies under `[data-flavor='<flavor>']`, so code blocks switch
   with the flavor, not just with dark/light. `useStarlightDarkModeSwitch`,
@@ -127,9 +127,9 @@ The themes are also exported for other Expressive Code or Shiki setups:
 import {
   createCodeThemes,
   createExpressiveCodeTheme,
-  nightwireDark,
-  nightwireLight,
-} from '@nightwire/starlight'
+  nyxwireDark,
+  nyxwireLight,
+} from '@nyxwire/starlight'
 
 const twilightTheme = createExpressiveCodeTheme('twilight') // raw palette colors
 const rendered = createCodeThemes('abyss') // contrast-adjusted, one per flavor
@@ -137,7 +137,7 @@ const rendered = createCodeThemes('abyss') // contrast-adjusted, one per flavor
 
 ## Tailwind in Starlight
 
-`@astrojs/starlight-tailwind` is optional. To use Nightwire's Tailwind theme and the Vue
+`@astrojs/starlight-tailwind` is optional. To use Nyxwire's Tailwind theme and the Vue
 components on a Starlight site, add a global stylesheet to `customCss`. It loads after the
 plugin's stylesheet:
 
@@ -146,8 +146,8 @@ plugin's stylesheet:
 @layer base, starlight, theme, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
-@import '@nightwire/tailwind';
-@import '@nightwire/vue/tailwind.css';
+@import '@nyxwire/tailwind';
+@import '@nyxwire/vue/tailwind.css';
 
 @layer base {
   *,
@@ -163,18 +163,18 @@ Tailwind's preflight is left out on purpose: Starlight ships its own reset.
 ## Customizing
 
 `styles.css` declares the page's layer order:
-`base < starlight (base, reset, core, content, components, utils, nightwire) < theme < nightwire-print < components < utilities`.
+`base < starlight (base, reset, core, content, components, utils, nyxwire) < theme < nyxwire-print < components < utilities`.
 
 - Starlight variables (`--sl-color-*`, `--sl-shadow-*`, `--sl-font`, `--sl-font-mono`, the
-  `--sl-text-*` scale and line heights) are mapped to Nightwire tokens in unlayered CSS
+  `--sl-text-*` scale and line heights) are mapped to Nyxwire tokens in unlayered CSS
   (`src/theme-bridge.css`). Override them in your own unlayered CSS, which loads later and wins.
 - Component restyles (`src/chrome.css`, `src/prose.css`, `src/content-components.css` and the rules
-  in `styles.css`) live in `@layer starlight.nightwire`. Any unlayered rule, or a rule in a later
+  in `styles.css`) live in `@layer starlight.nyxwire`. Any unlayered rule, or a rule in a later
   layer such as Tailwind's `utilities`, overrides them.
-- To restyle Starlight and Nightwire components together, change colors at the token level
+- To restyle Starlight and Nyxwire components together, change colors at the token level
   (`--nw-primary`, `--nw-canvas`, and so on). A nested `data-flavor` or `data-accent` attribute
   scopes a region to another flavor or accent.
-- The theme carries Nightwire's motifs: a wire-gradient header edge, wire-bordered cards and link
+- The theme carries Nyxwire's motifs: a wire-gradient header edge, wire-bordered cards and link
   cards, cut-corner asides, glass surfaces, and gradient hero titles.
 - Printing uses the Lumen palette, matching Starlight's light print stylesheet. Component restyles
   apply to screens only.
@@ -185,30 +185,30 @@ Tailwind's preflight is left out on purpose: Starlight ships its own reset.
 
 The package root exports:
 
-- the default plugin, also named `nightwireStarlight`;
-- options: `normalizeStarlightOptions` and `NightwireStarlightOptionsError`;
+- the default plugin, also named `nyxwireStarlight`;
+- options: `normalizeStarlightOptions` and `NyxwireStarlightOptionsError`;
 - config: `createConfigUpdate`, plus the specifiers `PACKAGE_NAME`, `STYLES_ENTRY`,
   `THEME_PROVIDER_COMPONENT` and `THEME_SELECT_COMPONENT`;
 - Expressive Code: `createExpressiveCodeOptions`, `mergeStyleOverrides`,
   `expressiveCodeStyleOverrides` and `MIN_SYNTAX_CONTRAST`;
 - code themes: `createExpressiveCodeTheme`, `createCodeTheme`, `createCodeThemes`,
-  `flavorThemeSelector`, `nightwireDark`, `nightwireLight` and `TOKEN_SCOPES`;
+  `flavorThemeSelector`, `nyxwireDark`, `nyxwireLight` and `TOKEN_SCOPES`;
 - runtime: `buildThemeProviderScript`, `createThemeRuntime`, `createRuntimeIntegration`,
   `RUNTIME_MODULE_ID` and `STARLIGHT_THEME_STORAGE_KEY`;
-- types: `NightwireStarlightOptions`, `NightwireStarlightConfig`,
-  `NightwireExpressiveCodeTheme`, `ExpressiveCodeTokenColor`, `TokenRoleName`,
+- types: `NyxwireStarlightOptions`, `NyxwireStarlightConfig`,
+  `NyxwireExpressiveCodeTheme`, `ExpressiveCodeTokenColor`, `TokenRoleName`,
   `StarlightConfigUpdate`, `StarlightThemeRuntime`, `StarlightThemeBridgeConfig`, `AccentName`,
   `DarkFlavorName` and `FlavorName`.
 
-Other entry points: `@nightwire/starlight/styles.css` and
-`@nightwire/starlight/components/{ThemeProvider,ThemeSelect}.astro`.
+Other entry points: `@nyxwire/starlight/styles.css` and
+`@nyxwire/starlight/components/{ThemeProvider,ThemeSelect}.astro`.
 
 ## Verification
 
 ```sh
 pnpm build:starlight
-pnpm --filter @nightwire/starlight test
-pnpm --filter @nightwire/starlight typecheck
+pnpm --filter @nyxwire/starlight test
+pnpm --filter @nyxwire/starlight typecheck
 pnpm build:docs
 ```
 

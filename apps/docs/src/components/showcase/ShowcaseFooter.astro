@@ -1,10 +1,10 @@
 ---
 /* The footer holds the page's second flavor control: the Astro FlavorSelect, a custom element with
-   no framework runtime. It and the header's Vue select drive the same window.nightwire runtime. */
-import FlavorSelect from '@nightwire/astro/components/FlavorSelect.astro'
+   no framework runtime. It and the header's Vue select drive the same window.nyxwire runtime. */
+import FlavorSelect from '@nyxwire/astro/components/FlavorSelect.astro'
 
 const links = [
-  { href: '/', label: 'Nightwire docs' },
+  { href: '/', label: 'Nyxwire docs' },
   { href: '/css-components/', label: 'CSS components' },
   { href: '/tailwind/utilities/', label: 'Tailwind utilities' },
   { href: '/astro/vue-islands/', label: 'Vue islands' },
@@ -15,8 +15,8 @@ const links = [
 <footer class="footer">
   <div class="nw-container bar">
     <div class="nw-stack nw-stack-sm">
-      <p class="about">Patchbay is a fictional product. This page is built with Nightwire.</p>
-      <nav aria-label="Nightwire documentation">
+      <p class="about">Patchbay is a fictional product. This page is built with Nyxwire.</p>
+      <nav aria-label="Nyxwire documentation">
         <ul class="nw-cluster nw-cluster-md">
           {
             links.map((link) => (

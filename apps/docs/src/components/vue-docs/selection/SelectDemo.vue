@@ -11,7 +11,7 @@ import {
   NwSelectSeparator,
   NwSelectTrigger,
   NwSelectValue,
-} from '@nightwire/vue'
+} from '@nyxwire/vue'
 
 const zone = ref('arc')
 const id = useId()
