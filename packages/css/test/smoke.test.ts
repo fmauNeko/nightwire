@@ -33,7 +33,7 @@ describe('dist', () => {
     for (const sheet of sheets) expect(read(sheet), sheet).not.toMatch(/^\s*@import\b/m)
   })
 
-  it('bundles the three font families as local woff2 files', () => {
+  it('bundles the three font families as local woff2 files with their licenses', () => {
     const faces = rules(read('fonts.css')).map((rule) => rule.declarations)
     const copied = readdirSync(new URL('../dist/fonts/', import.meta.url))
     const count = (family: string) =>
@@ -47,7 +47,11 @@ describe('dist', () => {
       expect(copied, face.src).toContain(file)
       expect(face['font-display']).toBe('swap')
     }
-    expect(copied.every((file) => file.endsWith('.woff2'))).toBe(true)
+    expect(copied.filter((file) => !file.endsWith('.woff2')).sort()).toEqual([
+      'inter-OFL.txt',
+      'martian-mono-OFL.txt',
+      'space-grotesk-OFL.txt',
+    ])
   })
 })
 
