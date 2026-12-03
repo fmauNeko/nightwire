@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
@@ -5,6 +6,13 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { DocsData } from '../src/data.ts'
 import { createServer, filterSections } from '../src/mcp.ts'
+
+const { version: vueVersion } = JSON.parse(
+  readFileSync(
+    path.resolve(import.meta.dirname, '../node_modules/@nyxwire/vue/package.json'),
+    'utf8',
+  ),
+) as { version: string }
 
 let client: Client
 
@@ -53,8 +61,8 @@ describe('nyxwire mcp', () => {
 
   it('get-component returns the docs of a component or one of its parts, filtered by section', async () => {
     const dialog = await call('get-component', { name: 'NwDialogTitle' })
-    expect(dialog.text).toMatch(
-      /^Source: @nyxwire\/vue 0\.1\.0, dist\/docs\/components\/dialog\.md/,
+    expect(dialog.text.split('\n')[0]).toBe(
+      `Source: @nyxwire/vue ${vueVersion}, dist/docs/components/dialog.md`,
     )
     expect(dialog.text).toContain('# NwDialog')
     expect(dialog.text).toContain('### NwDialogTitle')
@@ -97,7 +105,9 @@ describe('nyxwire mcp', () => {
     expect(page.text).toContain('## Accents')
     expect(page.text).not.toContain('## Nested scopes')
     const scoped = await call('get-docs-page', { path: '@nyxwire/vue/dist/docs/composables' })
-    expect(scoped.text).toMatch(/^Source: @nyxwire\/vue 0\.1\.0, dist\/docs\/composables\.md/)
+    expect(scoped.text.split('\n')[0]).toBe(
+      `Source: @nyxwire/vue ${vueVersion}, dist/docs/composables.md`,
+    )
   })
 
   it('get-tokens returns roles and colors for one flavor or all', async () => {
