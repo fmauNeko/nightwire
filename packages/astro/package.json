@@ -26,6 +26,9 @@
     "dist",
     "src"
   ],
+  "skills": [
+    "npm:@nyxwire/css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

@@ -25,6 +25,7 @@
   "type": "module",
   "files": [
     "dist",
+    "skills",
     "src",
     "nyxwire.d.ts"
   ],

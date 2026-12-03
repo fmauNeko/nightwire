@@ -26,6 +26,9 @@
     "index.css",
     "theme.css"
   ],
+  "skills": [
+    "npm:@nyxwire/css"
+  ],
   "sideEffects": [
     "**/*.css"
   ],
