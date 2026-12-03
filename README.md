@@ -146,6 +146,21 @@ scripts/
   with-lock.mjs  the lock the build:* scripts take
 ```
 
+## Releasing
+
+Releases go through [Changesets](https://changesets.dev), and every `@nyxwire/*` package shares one version. Describe a change with `pnpm changeset`. On `main`, the release workflow ([`.github/workflows/release.yaml`](.github/workflows/release.yaml)) opens a "chore(release): version packages" pull request from the pending changesets, and merging it publishes the new version to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers): no npm token is stored, and every version carries provenance.
+
+npm only accepts a trusted publisher for a package that already exists, so a package's first version is published by hand, from a clean checkout of `main`:
+
+```sh
+npm login
+pnpm build
+pnpm -r publish --access public
+npm trust github @nyxwire/<package> --repo fmauNeko/nyxwire --file release.yaml --allow-publish --yes
+```
+
+The workflow's publish job waits for the `NPM_TRUSTED_PUBLISHING` repository variable: set it to `true` once every package has been published and trusts the workflow.
+
 ## Container image
 
 The [`Dockerfile`](Dockerfile) builds the packages and the docs, and serves the docs from unprivileged nginx on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf)). Pass the public URL of the site as `SITE_URL` to give the docs a sitemap and canonical links:
