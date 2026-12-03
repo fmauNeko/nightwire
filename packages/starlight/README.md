@@ -216,3 +216,7 @@ pnpm build:docs
 test/fixture` from the package directory). The docs app (`apps/docs`) is the end-to-end surface:
 its `/starlight/kitchen-sink/` page exercises every Starlight component and Markdown element with
 this theme, and its `ec.config.mjs` shows the Expressive Code setup that `<Code>` components need.
+
+## For AI agents
+
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @nyxwire/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://nyxwire.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.

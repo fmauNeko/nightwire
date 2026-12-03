@@ -119,6 +119,10 @@ Utilities include `nw-cut`, `nw-wire`, `nw-wire-glow`, `nw-glow-sm/md/lg`, `nw-g
 
 From the repository root, run `pnpm build:css`, then serve `packages/css/` over HTTP or open the HTML pages from disk. `demo/index.html` shows foundations, `demo/components-a.html` shows actions, forms and HUD panels, `demo/components-b.html` shows navigation and content, and `demo/components-c.html` shows overlays and data. Each page lets you change flavor and accent.
 
+## For AI agents
+
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @nyxwire/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://nyxwire.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
+
 ## Development
 
 ```sh

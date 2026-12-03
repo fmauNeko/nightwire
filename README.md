@@ -25,6 +25,7 @@ Every flavor has 24 colors: 12 neutrals (`crust` to `text`) and 12 accents (indi
 | [`@nyxwire/vue`](packages/vue)             | `Nw*` Vue 3 components on Reka UI in seven families (actions, forms, selection, datetime, color, overlays, navigation), styled with the Tailwind theme |
 | [`@nyxwire/astro`](packages/astro)         | An Astro integration with a flash-free flavor runtime (Auto follows the system), a layout and a flavor select                                          |
 | [`@nyxwire/starlight`](packages/starlight) | A Starlight plugin that themes every surface, adds a flavor select and per-flavor code themes generated from the palette                               |
+| [`@nyxwire/cli`](packages/cli)             | For coding agents: `agents-md` writes an index of the installed packages' docs into `AGENTS.md`, `mcp` serves the docs over MCP                        |
 
 | App                      | What it is                                                              |
 | ------------------------ | ----------------------------------------------------------------------- |
@@ -90,6 +91,17 @@ export default defineConfig({
 })
 ```
 
+## AI agents
+
+Every package ships Markdown docs for its exact version in `dist/docs/`, generated from the documentation site and from the component types, so coding agents read the API instead of guessing it:
+
+- `npx @nyxwire/cli agents-md` writes an index of the installed packages' docs into `AGENTS.md`.
+- `npx skills add fmauNeko/nyxwire` installs the `nyxwire` agent skill; `npx skills sync` links the copy that ships in `@nyxwire/css`.
+- `npx @nyxwire/cli mcp` serves the docs over MCP.
+- [`/llms.txt`](https://nyxwire.dissidence.ovh/llms.txt) and [`/llms-full.txt`](https://nyxwire.dissidence.ovh/llms-full.txt) serve them to chat assistants.
+
+[AI tools](https://nyxwire.dissidence.ovh/getting-started/ai/) has the details.
+
 ## Development
 
 Requirements: Node.js 22.18 or newer and pnpm 10 (pinned in `packageManager`).
@@ -122,6 +134,8 @@ packages/
   vue/        Vue components, tests and dev showcase
   astro/      Astro integration and components
   starlight/  Starlight plugin
+  cli/        @nyxwire/cli: the AGENTS.md index and the MCP server
+  agent-docs/ the generator of the docs every package ships for agents (private)
 apps/
   docs/       documentation site
 deploy/

@@ -132,6 +132,10 @@ The components render on the server: `NwProvider` passes Vue's `useId` to Reka s
 
 Every interactive part has a visible `:focus-visible` ring, disabled states and `prefers-reduced-motion` handling; portalled popups keep focus trapped and restore it on close. Composite widgets take their accessible names from props (`label`, `triggerLabel`, `calendarLabel`, `aria-label`), so pass one whenever the visible text is not enough. The test suite runs axe-core over every family once animations have settled, renders each component under SSR, and checks keyboard paths and the 320px reflow of the whole showcase.
 
+## For AI agents
+
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @nyxwire/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://nyxwire.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
+
 ## Development
 
 ```sh

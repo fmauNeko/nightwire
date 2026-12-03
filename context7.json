@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Nyxwire",
+  "description": "An indigo neon design system: a palette in four flavors, plain-CSS nw-* components, a Tailwind CSS 4 theme, Vue 3 Nw* components built on Reka UI, an Astro integration and a Starlight theme.",
+  "folders": ["apps/docs/src/content/docs", "packages"],
+  "excludeFolders": ["node_modules", "dist", "test", "demo", "dev", "preview"],
+  "excludeFiles": ["CHANGELOG.md", "404.md"],
+  "rules": [
+    "Read the Markdown docs each @nyxwire package ships for its installed version in node_modules/@nyxwire/<package>/dist/docs/ before writing code with it.",
+    "Set data-flavor (abyss, nocturne, twilight or lumen) with the matching data-theme (dark or light) on <html>, or on an element to scope a flavor to it.",
+    "Color by role (primary, secondary, tertiary, neutral, info, success, warning, danger), not by hue.",
+    "In Tailwind, import @nyxwire/tailwind after tailwindcss and use the semantic utilities such as bg-canvas, text-fg and bg-primary.",
+    "In Vue, add @import '@nyxwire/vue/tailwind.css' after the Tailwind imports, and wrap the app and every Astro island in NwProvider.",
+    "Merge classes with cn() from @nyxwire/tailwind/merge or @nyxwire/vue so they replace a component's own classes."
+  ]
+}

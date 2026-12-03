@@ -1,0 +1,94 @@
+---
+title: AI tools
+description: Give coding agents and chat assistants Nyxwire's version-matched docs through an AGENTS.md index, an agent skill, an MCP server or llms.txt.
+sidebar:
+  label: AI tools
+  order: 3
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components'
+
+Nyxwire is newer than the training data of today's models, so an agent left to its memory invents props and class names. Every `@nyxwire/*` package therefore ships Markdown docs for its exact version in `dist/docs/`: an `index.md` with the setup and the conventions, then one file per component or topic, generated from this site and from the component types. The tools below point agents at those files.
+
+| Tool                               | Serves                                                          | Setup                                 |
+| ---------------------------------- | --------------------------------------------------------------- | ------------------------------------- |
+| [AGENTS.md index](#agentsmd-index) | coding agents in a project: Claude Code, Codex, Cursor, Copilot | one command, run again after upgrades |
+| [Agent skill](#agent-skill)        | agents that load skills, for setup and theming tasks            | one command                           |
+| [MCP server](#mcp-server)          | chat clients, and agents without the packages on disk           | one configuration entry               |
+| [llms.txt](#llmstxt)               | chat assistants and tools that read a URL                       | none                                  |
+
+## AGENTS.md index
+
+Start here. In Vercel's evaluations on Next.js, a compact docs index in `AGENTS.md` reached a 100% pass rate where skills peaked at 79% ([AGENTS.md outperforms skills](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)): the index is in every prompt, so the agent never has to decide to look the docs up.
+
+```sh
+npx @nyxwire/cli agents-md
+```
+
+The command finds the `@nyxwire/*` packages installed in the project and writes an index of their docs between two markers in `AGENTS.md`. It creates the file when needed and leaves the rest of it untouched. Run it again after upgrading Nyxwire.
+
+| Option          | Effect                                      |
+| --------------- | ------------------------------------------- |
+| `--file <name>` | Writes to another file, such as `CLAUDE.md` |
+| `--cwd <dir>`   | Indexes the project in another directory    |
+| `--dry-run`     | Prints the block without writing it         |
+
+Claude Code reads `CLAUDE.md`: add the line `@AGENTS.md` to it, or write the index there with `--file CLAUDE.md`.
+
+## Agent skill
+
+The `nyxwire` skill teaches an agent the workflow: read the installed docs first, pick the packages for the stack, and follow the conventions (flavors, role colors, the `nw-` and `Nw` prefixes, `NwProvider`).
+
+```sh
+npx skills add fmauNeko/nyxwire
+```
+
+The skill also ships inside the packages: `npx skills sync` links it from `node_modules`, so it updates with Nyxwire. The [skills CLI](https://github.com/vercel-labs/skills) installs it for Claude Code, Codex, Cursor, OpenCode and many other agents.
+
+## MCP server
+
+`npx @nyxwire/cli mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio. It bundles the docs of its own version, so it works outside any project. Its tools search the components (`search-components`, `get-component`, `get-component-api`), the docs pages (`search-docs`, `get-docs-page`) and the palette (`get-tokens`).
+
+<Tabs syncKey="mcp-client">
+  <TabItem label="Claude Code">
+
+```sh
+claude mcp add nyxwire -- npx -y @nyxwire/cli mcp
+```
+
+  </TabItem>
+  <TabItem label="Cursor">
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "nyxwire": { "command": "npx", "args": ["-y", "@nyxwire/cli", "mcp"] }
+  }
+}
+```
+
+  </TabItem>
+  <TabItem label="VS Code">
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "nyxwire": { "type": "stdio", "command": "npx", "args": ["-y", "@nyxwire/cli", "mcp"] }
+  }
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## llms.txt
+
+This site serves the same docs for language models, following [llmstxt.org](https://llmstxt.org):
+
+- [`/llms.txt`](/llms.txt): the index, with a link to every file
+- [`/llms-full.txt`](/llms-full.txt): every package's docs in one document
+- [`/llms-small.txt`](/llms-small.txt): the flavors page and every package's overview, for small context windows
+- `/llms/<package>.txt`, such as [`/llms/vue.txt`](/llms/vue.txt): one package's docs
+- `/llms/<package>/<file>.md`, such as [`/llms/vue/index.md`](/llms/vue/index.md): one file
+
+Paste one of these URLs into a chat, or give it to any tool that reads llms.txt.

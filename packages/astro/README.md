@@ -200,3 +200,7 @@ pnpm build:docs
 
 The docs app (`apps/docs`) is the end-to-end surface: it renders the flavor runtime in a real
 Astro build.
+
+## For AI agents
+
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @nyxwire/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://nyxwire.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.

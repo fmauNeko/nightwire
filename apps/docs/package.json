@@ -22,8 +22,7 @@
     "@nyxwire/vue": "workspace:*",
     "@nyxwire/astro": "workspace:*",
     "@nyxwire/starlight": "workspace:*",
-    "@lucide/vue": "catalog:",
-    "starlight-llms-txt": "catalog:"
+    "@lucide/vue": "catalog:"
   },
   "devDependencies": {
     "@astrojs/check": "catalog:",

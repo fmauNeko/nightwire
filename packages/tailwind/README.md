@@ -190,3 +190,7 @@ pnpm --filter @nyxwire/tailwind demo
 Build emits `dist/merge.js` and `dist/merge.d.ts`. Vitest checks token coverage against the CSS foundation, compiles the real package entry through `@tailwindcss/node`, and tests source and built class merging. The compiler is resolved from the installed CLI's dependency context rather than through pnpm hoisting.
 
 This package supplies styling primitives; WCAG 2.2 AA for an application still depends on its chosen color pairs, markup and interactions. Compile tests verify generated CSS, not a rendered application's contrast, focus, target size, keyboard use or reflow.
+
+## For AI agents
+
+This package ships Markdown docs for its exact version in `dist/docs/`, so coding agents can read the API instead of guessing it. Run `npx @nyxwire/cli agents-md` in your project to index them in `AGENTS.md`; [AI tools](https://nyxwire.dissidence.ovh/getting-started/ai/) also covers the agent skill, the MCP server and llms.txt.
