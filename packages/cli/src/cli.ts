@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+/* The `nyxwire` command. */
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { parseArgs } from 'node:util'
+import { agentsMd } from './agents-md.ts'
+
+const USAGE = `Usage: nyxwire <command> [options]
+
+Commands:
+  agents-md   Write the Nyxwire docs index of the installed packages into AGENTS.md
+  mcp         Serve the Nyxwire docs over MCP (stdio)
+
+Options for agents-md:
+  --cwd <dir>     Project directory (default: the current directory)
+  --file <name>   File to write, relative to --cwd (default: AGENTS.md)
+  --dry-run       Print the index without writing anything
+
+  -h, --help      Show this help
+  -v, --version   Show the version`
+
+function version(): string {
+  const file = path.join(import.meta.dirname, '..', 'package.json')
+  return (JSON.parse(readFileSync(file, 'utf8')) as { version: string }).version
+}
+
+export async function main(argv: readonly string[]): Promise<number> {
+  let parsed
+  try {
+    parsed = parseArgs({
+      args: [...argv],
+      allowPositionals: true,
+      options: {
+        cwd: { type: 'string' },
+        file: { type: 'string' },
+        'dry-run': { type: 'boolean' },
+        help: { type: 'boolean', short: 'h' },
+        version: { type: 'boolean', short: 'v' },
+      },
+    })
+  } catch (error) {
+    console.error(`${error instanceof Error ? error.message : String(error)}\n\n${USAGE}`)
+    return 1
+  }
+  const { values, positionals } = parsed
+  if (values.version === true) {
+    console.log(version())
+    return 0
+  }
+  const [command, ...extra] = positionals
+  if (values.help === true || command === undefined) {
+    console.log(USAGE)
+    return values.help === true ? 0 : 1
+  }
+  if (extra.length > 0) {
+    console.error(`Unexpected argument: ${extra.join(' ')}\n\n${USAGE}`)
+    return 1
+  }
+  switch (command) {
+    case 'agents-md':
+      return agentsMd({
+        cwd: path.resolve(values.cwd ?? process.cwd()),
+        ...(values.file === undefined ? {} : { file: values.file }),
+        dryRun: values['dry-run'] === true,
+      })
+    case 'mcp': {
+      const { runMcp } = await import('./mcp.ts')
+      await runMcp()
+      return 0
+    }
+    default:
+      console.error(`Unknown command: ${command}\n\n${USAGE}`)
+      return 1
+  }
+}
+
+const code = await main(process.argv.slice(2))
+if (code !== 0) process.exitCode = code

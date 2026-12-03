@@ -23,6 +23,20 @@
   "license": "MIT",
   "author": "Florian Maunier",
   "type": "module",
+  "bin": {
+    "nyxwire": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/bundle-data.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "catalog:",
     "zod": "catalog:"
