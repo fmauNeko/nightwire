@@ -9,5 +9,5 @@ resources:
 images:
   - name: nightwire
     newName: ghcr.io/fmauneko/nightwire
-    newTag: sha-b01fd07
-    digest: sha256:e6db7d67ad9872d7b63b9f40f72d9543ccfe646120cfe56ebedde64f6e1e4c94
+    newTag: sha-3d06257
+    digest: sha256:989d266eae31871bac93a795b3364e9cb80dd3b1e4413b4dc464e529e04c29c1
