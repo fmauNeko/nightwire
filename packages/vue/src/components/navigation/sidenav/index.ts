@@ -1,1 +1,5 @@
-export { default as NwSidenav } from './NwSidenav.vue'
+export { default as NwSidenav, type NwSidenavProps, type NwSidenavEntry } from './NwSidenav.vue'
+export { default as NwSidenavItem, type NwSidenavItemProps } from './NwSidenavItem.vue'
+export { default as NwSidenavLink, type NwSidenavLinkProps } from './NwSidenavLink.vue'
+export { default as NwSidenavList, type NwSidenavListProps } from './NwSidenavList.vue'
+export { default as NwSidenavGroup, type NwSidenavGroupProps } from './NwSidenavGroup.vue'

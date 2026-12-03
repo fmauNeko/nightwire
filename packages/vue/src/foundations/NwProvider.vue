@@ -6,16 +6,20 @@ import type { AccentName, FlavorName } from '@nightwire/palette'
 import { themeKey, useNightwireTheme } from './context.js'
 import { provideToasts } from '../components/overlays/toast/useToast.js'
 
+export interface NwProviderProps {
+  readonly dir?: 'ltr' | 'rtl'
+  readonly locale?: string
+  readonly toastDuration?: number
+  readonly tooltipDelay?: number
+}
+
 defineOptions({ inheritAttrs: false })
-const props = withDefaults(
-  defineProps<{
-    readonly dir?: 'ltr' | 'rtl'
-    readonly locale?: string
-    readonly toastDuration?: number
-    readonly tooltipDelay?: number
-  }>(),
-  { dir: 'ltr', locale: 'en', toastDuration: 5000, tooltipDelay: 300 },
-)
+const props = withDefaults(defineProps<NwProviderProps>(), {
+  dir: 'ltr',
+  locale: 'en',
+  toastDuration: 5000,
+  tooltipDelay: 300,
+})
 const flavor = defineModel<FlavorName>('flavor')
 const accent = defineModel<AccentName>('accent')
 const parent = useNightwireTheme()

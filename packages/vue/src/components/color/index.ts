@@ -1,1 +1,6 @@
+export * from './color-area/index.js'
+export * from './color-field/index.js'
+export * from './color-slider/index.js'
+export * from './color-swatch/index.js'
+export * from './color-swatch-picker/index.js'
 export * from './color-picker/index.js'

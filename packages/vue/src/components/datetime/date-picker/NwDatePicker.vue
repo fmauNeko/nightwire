@@ -1,123 +1,101 @@
 <script setup lang="ts">
-import { arrow, datePickerSlots } from '../../../theme/date-picker.js'
-import { CalendarDays, ChevronLeft, ChevronRight } from '@lucide/vue'
-import type { DateValue } from '@internationalized/date'
+import { computed, type HTMLAttributes } from 'vue'
+import { reactiveOmit } from '@vueuse/core'
 import {
   DatePickerRoot,
-  DatePickerAnchor,
-  DatePickerField,
-  DatePickerInput,
-  DatePickerTrigger,
-  DatePickerContent,
-  DatePickerCalendar,
-  DatePickerHeader,
-  DatePickerHeading,
-  DatePickerPrev,
-  DatePickerNext,
-  DatePickerGrid,
-  DatePickerGridHead,
-  DatePickerGridRow,
-  DatePickerHeadCell,
-  DatePickerGridBody,
-  DatePickerCell,
-  DatePickerCellTrigger,
+  useForwardPropsEmits,
+  type DatePickerRootProps,
+  type DatePickerRootEmits,
 } from 'reka-ui'
-import { useThemeAttrs } from '../../../foundations/context.js'
-import { entry, interactive, panel } from '../../../theme/shared.js'
-import type { NwSize } from '../../../types.js'
-
+import { CalendarDays, ChevronLeft, ChevronRight } from '@lucide/vue'
+import { datePicker, type DatePickerVariants } from '../../../theme/date-picker.js'
+import { calendar } from '../../../theme/calendar.js'
+import { cn } from '../../../utils/index.js'
+import {
+  NwDatePickerAnchor,
+  NwDatePickerField,
+  NwDatePickerInput,
+  NwDatePickerTrigger,
+  NwDatePickerContent,
+  NwDatePickerCalendar,
+  NwDatePickerHeader,
+  NwDatePickerHeading,
+  NwDatePickerPrev,
+  NwDatePickerNext,
+  NwDatePickerGrid,
+  NwDatePickerGridHead,
+  NwDatePickerGridBody,
+  NwDatePickerGridRow,
+  NwDatePickerHeadCell,
+  NwDatePickerCell,
+  NwDatePickerCellTrigger,
+} from './parts.js'
+export interface NwDatePickerProps extends DatePickerRootProps {
+  class?: HTMLAttributes['class']
+  size?: DatePickerVariants['size']
+  invalid?: boolean
+  label?: string
+  triggerLabel?: string
+}
 defineOptions({ inheritAttrs: false })
-withDefaults(
-  defineProps<{
-    readonly id?: string
-    readonly name?: string
-    readonly label: string
-    readonly disabled?: boolean
-    readonly required?: boolean
-    readonly min?: DateValue
-    readonly max?: DateValue
-    readonly placeholder?: DateValue
-    readonly size?: NwSize
-    readonly calendarLabel?: string
-  }>(),
-  { calendarLabel: 'Open calendar' },
+const props = withDefaults(defineProps<NwDatePickerProps>(), {
+  label: 'Date',
+  triggerLabel: 'Open calendar',
+})
+const emits = defineEmits<DatePickerRootEmits>()
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, 'class', 'size', 'invalid', 'label', 'triggerLabel'),
+  emits,
 )
-const model = defineModel<DateValue>()
-const theme = useThemeAttrs()
+const ui = computed(() => datePicker({ size: props.size, invalid: props.invalid }))
+const cal = calendar()
 </script>
 <template>
-  <DatePickerRoot
-    v-model="model"
-    :id="id"
-    :name="name"
-    :min-value="min"
-    :max-value="max"
-    :placeholder="placeholder"
-    :disabled="disabled"
-    :required="required"
-    granularity="day"
-    close-on-select
-    prevent-deselect
-    weekday-format="short"
-  >
-    <DatePickerAnchor :class="[entry({ size }), datePickerSlots.anchor]">
-      <DatePickerField
-        v-bind="$attrs"
-        v-slot="{ segments }"
-        :aria-label="label"
-        :class="datePickerSlots.field"
-      >
-        <DatePickerInput
-          v-for="{ part, value } in segments"
-          :key="part"
-          :part="part"
-          :class="datePickerSlots.segment"
-          >{{ value }}</DatePickerInput
+  <DatePickerRoot v-slot="scope" v-bind="forwarded">
+    <slot v-bind="scope">
+      <NwDatePickerAnchor as-child>
+        <NwDatePickerField
+          v-slot="field"
+          v-bind="$attrs"
+          :aria-label="props.label"
+          :aria-invalid="props.invalid || undefined"
+          :class="ui.root({ class: cn(props.class) })"
         >
-      </DatePickerField>
-      <DatePickerTrigger :aria-label="calendarLabel" :title="calendarLabel" :class="arrow"
-        ><CalendarDays aria-hidden="true" :class="datePickerSlots.calendarIcon"
-      /></DatePickerTrigger>
-    </DatePickerAnchor>
-    <DatePickerContent v-bind="theme" :aria-label="label" :side-offset="4" :class="panel">
-      <DatePickerCalendar v-slot="{ weekDays, grid }">
-        <DatePickerHeader :class="datePickerSlots.header">
-          <DatePickerPrev :class="arrow"
-            ><ChevronLeft aria-hidden="true" :class="datePickerSlots.directionIcon"
-          /></DatePickerPrev>
-          <DatePickerHeading :class="datePickerSlots.heading" />
-          <DatePickerNext :class="arrow"
-            ><ChevronRight aria-hidden="true" :class="datePickerSlots.directionIcon"
-          /></DatePickerNext>
-        </DatePickerHeader>
-        <DatePickerGrid
-          v-for="month in grid"
-          :key="month.value.toString()"
-          :class="datePickerSlots.grid"
-        >
-          <DatePickerGridHead>
-            <DatePickerGridRow>
-              <DatePickerHeadCell
-                v-for="(day, index) in weekDays"
-                :key="index"
-                :class="datePickerSlots.weekday"
-                >{{ day }}</DatePickerHeadCell
+          <NwDatePickerInput v-for="(segment, i) in field.segments" :key="i" :part="segment.part">{{
+            segment.value
+          }}</NwDatePickerInput>
+          <NwDatePickerTrigger :aria-label="props.triggerLabel"
+            ><CalendarDays class="size-4" aria-hidden="true"
+          /></NwDatePickerTrigger>
+        </NwDatePickerField>
+      </NwDatePickerAnchor>
+      <NwDatePickerContent :aria-label="props.label">
+        <NwDatePickerCalendar v-slot="{ grid, weekDays }" disable-days-outside-current-view>
+          <NwDatePickerHeader
+            ><NwDatePickerPrev><ChevronLeft class="size-4" aria-hidden="true" /></NwDatePickerPrev
+            ><NwDatePickerHeading /><NwDatePickerNext
+              ><ChevronRight class="size-4" aria-hidden="true" /></NwDatePickerNext
+          ></NwDatePickerHeader>
+          <div :class="cal.months()">
+            <NwDatePickerGrid v-for="month in grid" :key="month.value.toString()">
+              <NwDatePickerGridHead
+                ><NwDatePickerGridRow
+                  ><NwDatePickerHeadCell v-for="(day, i) in weekDays" :key="i">{{
+                    day
+                  }}</NwDatePickerHeadCell></NwDatePickerGridRow
+                ></NwDatePickerGridHead
               >
-            </DatePickerGridRow>
-          </DatePickerGridHead>
-          <DatePickerGridBody>
-            <DatePickerGridRow v-for="(week, index) in month.rows" :key="index">
-              <DatePickerCell v-for="day in week" :key="day.toString()" :date="day">
-                <DatePickerCellTrigger
-                  :day="day"
-                  :month="month.value"
-                  :class="[datePickerSlots.day, interactive]"
-                />
-              </DatePickerCell>
-            </DatePickerGridRow>
-          </DatePickerGridBody>
-        </DatePickerGrid>
-      </DatePickerCalendar>
-    </DatePickerContent>
+              <NwDatePickerGridBody
+                ><NwDatePickerGridRow v-for="(week, i) in month.rows" :key="i"
+                  ><NwDatePickerCell v-for="day in week" :key="day.toString()" :date="day"
+                    ><NwDatePickerCellTrigger
+                      :day="day"
+                      :month="month.value" /></NwDatePickerCell></NwDatePickerGridRow
+              ></NwDatePickerGridBody>
+            </NwDatePickerGrid>
+          </div>
+        </NwDatePickerCalendar>
+      </NwDatePickerContent>
+    </slot>
   </DatePickerRoot>
 </template>

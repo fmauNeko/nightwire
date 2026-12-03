@@ -10,6 +10,8 @@ reimplement its keyboard, focus, or dismissal behavior.
 - Required content: flavor and accent controls; Foundations, Actions, Forms,
   Selection, Datetime, Color, Overlays, and Navigation in that order; and every
   existing specimen, including pending table measurements and portalled toasts.
+- Each family lives in its own `showcase/<Family>.vue`. Foundations shows a
+  nested provider whose flavor is independent of the page controls.
 - Forms and Selection share the routing-zone value; moving the examples does
   not reset that value when the preview flavor or accent changes.
 - Left out on purpose: hero metrics, decorative badges, simulated testimonials,

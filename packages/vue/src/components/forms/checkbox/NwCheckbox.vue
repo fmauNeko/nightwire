@@ -1,43 +1,54 @@
-<script setup lang="ts">
-import { checkboxSlots } from '../../../theme/checkbox.js'
-import { Check, Minus } from '@lucide/vue'
-import { CheckboxRoot, CheckboxIndicator, Label } from 'reka-ui'
-import { useId } from 'vue'
-import { interactive } from '../../../theme/shared.js'
-
-defineOptions({ inheritAttrs: false })
-defineProps<{
-  readonly id?: string
-  readonly label: string
-  readonly name?: string
-  readonly value?: string
-  readonly required?: boolean
-  readonly disabled?: boolean
-}>()
-const model = defineModel<boolean | 'indeterminate'>({ default: false })
-const fallbackId = useId()
-function change(value: boolean | 'indeterminate' | null) {
-  model.value = value ?? false
+<script lang="ts">
+import type { CheckboxRootProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import type { CheckboxVariants } from '../../../theme/checkbox.js'
+export interface NwCheckboxProps extends CheckboxRootProps {
+  readonly class?: HTMLAttributes['class']
+  readonly size?: CheckboxVariants['size']
+  readonly intent?: CheckboxVariants['intent']
+  readonly invalid?: boolean
+  /** Renders a visible label after the box. */
+  readonly label?: string
 }
 </script>
+<script setup lang="ts">
+import { Check, Minus } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import {
+  CheckboxIndicator,
+  CheckboxRoot,
+  useForwardExpose,
+  useForwardPropsEmits,
+  useId,
+  type CheckboxRootEmits,
+} from 'reka-ui'
+import { normalizeClass } from 'vue'
+import { checkbox } from '../../../theme/checkbox.js'
+import ChoiceLabel from '../choice-label/ChoiceLabel.vue'
+
+defineOptions({ inheritAttrs: false })
+const props = defineProps<NwCheckboxProps>()
+const emit = defineEmits<CheckboxRootEmits>()
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, 'class', 'size', 'intent', 'invalid', 'label', 'id'),
+  emit,
+)
+const id = useId(props.id, 'nw-checkbox')
+const { forwardRef } = useForwardExpose()
+</script>
 <template>
-  <div :class="checkboxSlots.wrapper">
-    <CheckboxRoot
-      v-bind="$attrs"
-      :id="id ?? fallbackId"
-      :name="name"
-      :value="value"
-      :required="required"
-      :disabled="disabled"
-      :model-value="model"
-      :class="[checkboxSlots.control, interactive]"
-      @update:model-value="change"
-    >
-      <CheckboxIndicator>
-        <Minus v-if="model === 'indeterminate'" aria-hidden="true" :class="checkboxSlots.icon" />
-        <Check v-else aria-hidden="true" :class="checkboxSlots.icon" />
-      </CheckboxIndicator>
-    </CheckboxRoot>
-    <Label :for="id ?? fallbackId" :class="checkboxSlots.label">{{ label }}</Label>
-  </div>
+  <ChoiceLabel :control="id" :label="label"
+    ><CheckboxRoot
+      :id="id"
+      :ref="forwardRef"
+      v-slot="scope"
+      v-bind="{ ...$attrs, ...forwarded }"
+      :aria-invalid="invalid || undefined"
+      :class="checkbox({ size, intent, class: normalizeClass(props.class) })"
+      ><CheckboxIndicator class="relative z-2 grid place-content-center"
+        ><slot v-bind="scope"
+          ><Minus v-if="scope.state === 'indeterminate'" aria-hidden="true" /><Check
+            v-else
+            aria-hidden="true" /></slot></CheckboxIndicator></CheckboxRoot
+  ></ChoiceLabel>
 </template>

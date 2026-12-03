@@ -1,1 +1,5 @@
 export { default as NwKbd } from './NwKbd.vue'
+export type { NwKbdProps } from './NwKbd.vue'
+export { default as NwKeyHint } from './NwKeyHint.vue'
+export type { NwKeyHintProps } from './NwKeyHint.vue'
+export type { NwKbdSize } from '../../../theme/kbd.js'

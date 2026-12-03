@@ -1,8 +1,15 @@
 import { tv } from '../utils/tv.js'
 
-/** Variant classes for ButtonGroup rendering. */
-export const group = tv({
-  base: 'inline-flex items-stretch gap-1',
-  variants: { orientation: { horizontal: 'flex-wrap', vertical: 'flex-col' } },
+/** Attached buttons: shared edges collapse and only the outer corners stay rounded. */
+export const buttonGroup = tv({
+  base: 'isolate inline-flex items-stretch align-middle [&>*]:relative [&>*:focus-visible]:z-10 [&>*:hover]:z-10',
+  variants: {
+    orientation: {
+      horizontal:
+        '[&>*:not(:first-child)]:-ms-px [&>*:not(:first-child)]:rounded-s-none [&>*:not(:last-child)]:rounded-e-none',
+      vertical:
+        'flex-col [&>*:not(:first-child)]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none',
+    },
+  },
   defaultVariants: { orientation: 'horizontal' },
 })

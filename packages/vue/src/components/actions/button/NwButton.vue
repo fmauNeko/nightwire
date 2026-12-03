@@ -1,29 +1,63 @@
-<script setup lang="ts">
-import { buttonSlots, buttonStyle } from '../../../theme/button.js'
-import { LoaderCircle } from '@lucide/vue'
+<script lang="ts">
+import type { PrimitiveProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 import type { NwAppearance } from '../../../types.js'
 
-withDefaults(
-  defineProps<
-    NwAppearance & {
-      readonly disabled?: boolean
-      readonly loading?: boolean
-      readonly icon?: boolean
-      readonly type?: 'button' | 'submit' | 'reset'
-    }
-  >(),
-  { type: 'button' },
+export interface NwButtonProps extends PrimitiveProps, NwAppearance {
+  readonly class?: HTMLAttributes['class']
+  /** Square icon-only button; name it with aria-label. */
+  readonly icon?: boolean
+  /** Fills the width of its container. */
+  readonly block?: boolean
+  /** Sets aria-busy and disables the button; a spinner covers the label, which stays for assistive tech. */
+  readonly loading?: boolean
+  readonly disabled?: boolean
+  readonly type?: 'button' | 'submit' | 'reset'
+}
+</script>
+
+<script setup lang="ts">
+import { Primitive } from 'reka-ui'
+import { computed } from 'vue'
+import { buttonSlots, buttonStyle } from '../../../theme/button.js'
+import { cn } from '../../../utils/cn.js'
+import NwSpinner from '../spinner/NwSpinner.vue'
+
+const props = withDefaults(defineProps<NwButtonProps>(), { as: 'button', type: 'button' })
+const native = computed(() => props.as === 'button' && !props.asChild)
+const inactive = computed(() => props.disabled || props.loading)
+const classes = computed(() =>
+  cn(
+    buttonStyle({
+      intent: props.intent,
+      variant: props.variant,
+      size: props.size,
+      cut: props.cut,
+      wire: props.wire,
+      glow: props.glow,
+      icon: props.icon,
+      block: props.block,
+    }),
+    props.class,
+  ),
 )
 </script>
 
 <template>
-  <button
-    :type="type"
-    :disabled="disabled || loading"
+  <Primitive
+    :as="as"
+    :as-child="asChild"
+    :type="native ? type : undefined"
+    :disabled="native && inactive ? true : undefined"
+    :aria-disabled="!native && inactive ? true : undefined"
     :aria-busy="loading || undefined"
-    :class="buttonStyle({ intent, variant, size, cut, wire, glow, icon })"
+    :data-disabled="inactive ? '' : undefined"
+    :class="classes"
   >
-    <span :class="[buttonSlots.label, { [buttonSlots.loading]: loading }]"><slot /></span>
-    <LoaderCircle v-if="loading" aria-hidden="true" :class="buttonSlots.spinner" />
-  </button>
+    <slot v-if="asChild" />
+    <template v-else>
+      <span :class="[buttonSlots.label, loading && buttonSlots.loading]"><slot /></span>
+      <span v-if="loading" :class="buttonSlots.spinner"><NwSpinner decorative size="sm" /></span>
+    </template>
+  </Primitive>
 </template>

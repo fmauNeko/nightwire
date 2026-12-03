@@ -1,1 +1,6 @@
-export { default as NwPopover } from './NwPopover.vue'
+export { default as NwPopover, type NwPopoverProps } from './NwPopover.vue'
+export { default as NwPopoverTrigger, type NwPopoverTriggerProps } from './NwPopoverTrigger.vue'
+export { default as NwPopoverAnchor, type NwPopoverAnchorProps } from './NwPopoverAnchor.vue'
+export { default as NwPopoverContent, type NwPopoverContentProps } from './NwPopoverContent.vue'
+export { default as NwPopoverClose, type NwPopoverCloseProps } from './NwPopoverClose.vue'
+export type { PopoverVariants } from '../../../theme/popover.js'

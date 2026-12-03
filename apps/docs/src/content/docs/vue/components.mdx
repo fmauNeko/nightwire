@@ -14,15 +14,24 @@ These are live Vue examples. Astro renders their initial HTML and hydrates each 
   <DialogExample client:visible />
 </div>
 
-`NwDialog` binds open state with `v-model:open` and uses its title and description to name and describe the dialog. Try opening it and pressing Escape. Use `NwDrawer` when the overlay belongs at an edge of the screen.
+`NwDialog` binds open state with `v-model:open`; `NwDialogTitle` and `NwDialogDescription` name and describe the dialog for screen readers. Try opening it and pressing Escape. Use `NwDrawer` when the overlay belongs at an edge of the screen.
 
 ```vue
-<NwDialog
-  v-model:open="open"
-  title="Connection details"
-  description="Review the current connection."
-  trigger-label="Open dialog"
-/>
+<NwDialog v-model:open="open">
+  <NwDialogTrigger as-child>
+    <NwButton variant="outline">Open dialog</NwButton>
+  </NwDialogTrigger>
+  <NwDialogContent>
+    <NwDialogHeader>
+      <NwDialogTitle>Connection details</NwDialogTitle>
+      <NwDialogDescription>Review the current connection.</NwDialogDescription>
+    </NwDialogHeader>
+    <NwDialogBody>Endpoint status and latency.</NwDialogBody>
+    <NwDialogFooter>
+      <NwDialogClose as-child><NwButton>Close</NwButton></NwDialogClose>
+    </NwDialogFooter>
+  </NwDialogContent>
+</NwDialog>
 ```
 
 ## Form controls
@@ -41,13 +50,13 @@ Use `v-model` for the text and switch state. Pass `NwField`’s `control` slot b
 
 ## Choose a component
 
-| Task                            | Components                                                                                                                                  |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Take an action or label an item | `NwButton`, `NwIconButton`, `NwButtonGroup`, `NwBadge`, `NwChip`                                                                            |
-| Edit a value                    | `NwField`, `NwInput`, `NwTextarea`, `NwInputGroup`, `NwCheckbox`, `NwRadioGroup`, `NwSwitch`, `NwSlider`                                    |
-| Choose from options             | `NwSelect`, `NwCombobox`, `NwDatePicker`, `NwColorPicker`                                                                                   |
-| Navigate or group content       | `NwTabs`, `NwBreadcrumbs`, `NwPagination`, `NwDropdownMenu`, `NwNavbar`, `NwSidenav`, `NwLink`, `NwLayout`, `NwCard`, `NwList`, `NwDivider` |
-| Open an overlay or notify       | `NwDialog`, `NwDrawer`, `NwPopover`, `NwTooltip`, `NwCommandPalette`, `NwAlert`, `NwToast`, `NwToaster`                                     |
-| Show status or data             | `NwProgress`, `NwMeter`, `NwSpinner`, `NwSkeleton`, `NwTable`, `NwDataTable`, `NwAccordion`, `NwStat`, `NwEmpty`, `NwSteps`                 |
-| Label inline content            | `NwKbd`, `NwCode`, `NwAvatar`                                                                                                               |
-| Set the theme                   | `NwProvider`, `NwFlavorSelect`                                                                                                              |
+| Task                            | Components                                                                                                                                   |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Take an action or label an item | `NwButton`, `NwIconButton`, `NwButtonGroup`, `NwBadge`, `NwChip`                                                                             |
+| Edit a value                    | `NwField`, `NwInput`, `NwTextarea`, `NwInputGroup`, `NwCheckbox`, `NwRadioGroup`, `NwSwitch`, `NwSlider`                                     |
+| Choose from options             | `NwSelect`, `NwCombobox`, `NwDatePicker`, `NwColorPicker`                                                                                    |
+| Navigate or group content       | `NwTabs`, `NwBreadcrumb`, `NwPagination`, `NwDropdownMenu`, `NwNavbar`, `NwSidenav`, `NwLink`, `NwLayout`, `NwCard`, `NwList`, `NwSeparator` |
+| Open an overlay or notify       | `NwDialog`, `NwDrawer`, `NwPopover`, `NwTooltip`, `NwCommandPalette`, `NwAlert`, `NwToast`, `NwToaster`                                      |
+| Show status or data             | `NwProgress`, `NwMeter`, `NwSpinner`, `NwSkeleton`, `NwTable`, `NwDataTable`, `NwAccordion`, `NwStat`, `NwEmpty`, `NwStepper`                |
+| Label inline content            | `NwKbd`, `NwCode`, `NwAvatar`                                                                                                                |
+| Set the theme                   | `NwProvider`, `NwFlavorSelect`                                                                                                               |

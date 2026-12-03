@@ -1,5 +1,7 @@
 export { useNightwireTheme } from './context.js'
 export * from './flavors.js'
 export { default as NwProvider } from './NwProvider.vue'
+export type { NwProviderProps } from './NwProvider.vue'
 export { default as NwFlavorSelect } from './NwFlavorSelect.vue'
+export type { NwFlavorSelectProps } from './NwFlavorSelect.vue'
 export * from './useFlavor.js'

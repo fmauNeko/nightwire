@@ -1,19 +1,18 @@
-import { interactive } from './shared.js'
+import type { VariantProps } from 'tailwind-variants'
+import { tv } from '../utils/index.js'
+import { focus } from './shared.js'
+import { dateField } from './date-field.js'
 
-/** Reusable keyboard control for DatePicker navigation. */
-export const arrow = `grid size-8 shrink-0 place-items-center rounded-sm hover:bg-panel-hover ${interactive}`
-
-/** Slot classes for NwDatePicker. */
-export const datePickerSlots = {
-  field: 'inline-flex min-w-0 flex-wrap items-center',
-  segment: 'rounded-xs px-0.5 tabular-nums focus:bg-panel-active data-placeholder:text-fg-muted',
-  calendarIcon: 'size-4',
-  header: 'mb-2 flex items-center justify-between gap-1',
-  directionIcon: 'size-4 rtl:rotate-180',
-  heading: 'text-sm font-semibold',
-  grid: 'w-full border-separate border-spacing-0.5',
-  weekday: 'px-0.5 text-center text-xs font-medium text-fg-muted',
-  anchor:
-    'flex items-center justify-between gap-1 px-2 focus-within:outline-2 focus-within:outline-ring',
-  day: 'grid size-8 place-items-center rounded-sm text-sm tabular-nums hover:bg-panel-hover data-selected:bg-primary data-selected:text-on-primary data-today:font-bold data-outside-view:text-fg-muted',
-} as const
+/**
+ * Picker recipe shared by NwDatePicker and NwDateRangePicker: the segmented field with a
+ * calendar trigger, and the portalled panel that carries the cut-corner surface.
+ */
+export const datePicker = tv({
+  extend: dateField,
+  slots: {
+    trigger: `ms-2 -me-1.5 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-sm text-fg-muted hover:bg-panel-hover active:bg-panel-active disabled:pointer-events-none disabled:text-fg-disabled ${focus} focus-visible:glow-sm`,
+    content: `z-(--nw-z-popover) w-max max-w-[calc(100dvw-2rem)] overflow-auto cut [--nw-cut:12px] [--nw-fill:var(--nw-panel)] [--nw-edge:var(--nw-line-strong)] p-4 text-fg data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out motion-reduce:animate-none motion-reduce:transition-none ${focus}`,
+    arrow: 'fill-panel stroke-line-strong',
+  },
+})
+export type DatePickerVariants = VariantProps<typeof datePicker>

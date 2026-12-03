@@ -1,35 +1,21 @@
 <script setup lang="ts">
-import { tooltipSlots } from '../../../theme/tooltip.js'
 import {
   TooltipRoot,
-  TooltipTrigger,
-  TooltipPortal,
-  TooltipContent,
-  TooltipProvider,
+  useForwardPropsEmits,
+  type TooltipRootEmits,
+  type TooltipRootProps,
 } from 'reka-ui'
-import { useThemeAttrs } from '../../../foundations/context.js'
-import { useNightwireTheme } from '../../../foundations/context.js'
-import { panel } from '../../../theme/shared.js'
-defineProps<{ readonly text: string; readonly side?: 'top' | 'right' | 'bottom' | 'left' }>()
-const theme = useThemeAttrs()
-const nightwire = useNightwireTheme()
+
+/** Needs the TooltipProvider that NwProvider already mounts; never add another provider. */
+export type NwTooltipProps = TooltipRootProps
+
+const props = defineProps<NwTooltipProps>()
+const emits = defineEmits<TooltipRootEmits>()
+const forwarded = useForwardPropsEmits(props, emits)
 </script>
+
 <template>
-  <component
-    :is="nightwire.provided ? 'div' : TooltipProvider"
-    :class="nightwire.provided ? tooltipSlots.provider : undefined"
-  >
-    <TooltipRoot>
-      <TooltipTrigger as-child><slot /></TooltipTrigger>
-      <TooltipPortal>
-        <TooltipContent
-          v-bind="theme"
-          :side="side"
-          :side-offset="6"
-          :class="[panel, tooltipSlots.panel]"
-          >{{ text }}</TooltipContent
-        >
-      </TooltipPortal>
-    </TooltipRoot>
-  </component>
+  <TooltipRoot v-slot="slotProps" v-bind="forwarded">
+    <slot v-bind="slotProps" />
+  </TooltipRoot>
 </template>

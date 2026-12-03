@@ -1,26 +1,30 @@
 <script setup lang="ts">
-import { sidenavSlots } from '../../../theme/sidenav.js'
-import { focus } from '../../../theme/shared.js'
-defineProps<{
+import type { HTMLAttributes } from 'vue'
+import { cn } from '../../../utils/index.js'
+import { sidenav } from '../../../theme/sidenav.js'
+import NwSidenavList from './NwSidenavList.vue'
+import NwSidenavItem from './NwSidenavItem.vue'
+import NwSidenavLink from './NwSidenavLink.vue'
+export interface NwSidenavEntry {
+  readonly href: string
   readonly label: string
-  readonly items: readonly {
-    readonly href: string
-    readonly label: string
-    readonly current?: boolean
-  }[]
-}>()
+  readonly current?: boolean
+}
+export interface NwSidenavProps {
+  class?: HTMLAttributes['class']
+  label: string
+  /** Renders one link per entry; without it the default slot holds lists and groups. */
+  items?: readonly NwSidenavEntry[]
+}
+const props = defineProps<NwSidenavProps>()
 </script>
 <template>
-  <nav :aria-label="label" :class="sidenavSlots.root">
-    <ul :class="sidenavSlots.list">
-      <li v-for="item in items" :key="item.href">
-        <a
-          :href="item.href"
-          :aria-current="item.current ? 'page' : undefined"
-          :class="[sidenavSlots.link, focus]"
-          >{{ item.label }}</a
-        >
-      </li>
-    </ul>
+  <nav :aria-label="label" :class="cn(sidenav().root(), props.class)">
+    <NwSidenavList v-if="items">
+      <NwSidenavItem v-for="item in items" :key="item.href">
+        <NwSidenavLink :href="item.href" :current="item.current">{{ item.label }}</NwSidenavLink>
+      </NwSidenavItem>
+    </NwSidenavList>
+    <slot v-else />
   </nav>
 </template>

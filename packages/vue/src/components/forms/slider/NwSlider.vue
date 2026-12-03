@@ -1,46 +1,54 @@
+<script lang="ts">
+import type { SliderRootProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import type { SliderVariants } from '../../../theme/slider.js'
+export interface NwSliderProps extends SliderRootProps {
+  readonly class?: HTMLAttributes['class']
+  readonly size?: SliderVariants['size']
+  /** Accessible name of each thumb, in order. */
+  readonly thumbLabels?: readonly string[]
+  /** Names an unnamed thumb; a range numbers its thumbs after it. */
+  readonly label?: string
+}
+</script>
 <script setup lang="ts">
-import { sliderSlots } from '../../../theme/slider.js'
-import { SliderRoot, SliderTrack, SliderRange, SliderThumb } from 'reka-ui'
-import { interactive } from '../../../theme/shared.js'
+import { reactiveOmit } from '@vueuse/core'
+import {
+  SliderRange,
+  SliderRoot,
+  SliderThumb,
+  SliderTrack,
+  useForwardPropsEmits,
+  type SliderRootEmits,
+} from 'reka-ui'
+import { computed, normalizeClass } from 'vue'
+import { slider } from '../../../theme/slider.js'
 
-const props = withDefaults(
-  defineProps<{
-    readonly label: string
-    readonly thumbLabels?: readonly string[]
-    readonly min?: number
-    readonly max?: number
-    readonly step?: number
-    readonly name?: string
-    readonly disabled?: boolean
-  }>(),
-  { min: 0, max: 100, step: 1 },
+const props = defineProps<NwSliderProps>()
+const emit = defineEmits<SliderRootEmits>()
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, 'class', 'size', 'thumbLabels', 'label'),
+  emit,
 )
-const model = defineModel<number[]>()
-function change(value: number[] | undefined) {
-  if (value) model.value = value
+const ui = computed(() => slider({ size: props.size }))
+function thumbLabel(index: number, count: number) {
+  const named = props.thumbLabels?.[index]
+  if (named) return named
+  if (!props.label) return `Value ${index + 1}`
+  return count > 1 ? `${props.label} ${index + 1}` : props.label
 }
 </script>
 <template>
   <SliderRoot
-    :model-value="model ?? [props.min]"
-    :min="min"
-    :max="max"
-    :step="step"
-    :name="name"
-    :disabled="disabled"
-    :class="sliderSlots.root"
-    @update:model-value="change"
-  >
-    <SliderTrack :class="sliderSlots.track">
-      <SliderRange :class="sliderSlots.range" />
-    </SliderTrack>
-    <SliderThumb
-      v-for="(_, index) in model ?? [props.min]"
-      :key="index"
-      :aria-label="
-        thumbLabels?.[index] ?? (model && model.length > 1 ? `${label} ${index + 1}` : label)
-      "
-      :class="[sliderSlots.thumb, interactive]"
-    />
-  </SliderRoot>
+    v-slot="scope"
+    v-bind="forwarded"
+    :class="ui.root({ class: normalizeClass(props.class) })"
+    ><slot v-bind="scope"
+      ><SliderTrack :class="ui.track()"><SliderRange :class="ui.range()" /></SliderTrack
+      ><SliderThumb
+        v-for="(_, index) in scope.modelValue ?? [0]"
+        :key="index"
+        :aria-label="thumbLabel(index, scope.modelValue?.length ?? 1)"
+        :class="ui.thumb()" /></slot
+  ></SliderRoot>
 </template>

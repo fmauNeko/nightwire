@@ -1,9 +1,15 @@
-/** Slot classes for NwSelect. */
-export const selectSlots = {
-  value: 'min-w-0 truncate',
-  triggerIcon: 'size-4 shrink-0',
-  viewport: 'max-h-64 overflow-auto',
-  check: 'size-4',
-  trigger: 'inline-flex items-center justify-between text-start data-placeholder:text-fg-muted',
-  panel: 'min-w-(--reka-select-trigger-width)',
-} as const
+import type { VariantProps } from 'tailwind-variants'
+import { tv } from '../utils/index.js'
+import { selection, selectionInput } from './selection.js'
+
+export { selectionInput } from './selection.js'
+
+/** NwSelect: the trigger reads like an input well with a trailing chevron. */
+export const select = tv({
+  extend: selection,
+  slots: {
+    trigger:
+      'flex cursor-pointer items-center justify-between gap-2 text-start data-placeholder:text-fg-subtle [&>span]:min-w-0 [&>span]:truncate',
+  },
+})
+export type SelectVariants = VariantProps<typeof selectionInput>

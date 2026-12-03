@@ -1,61 +1,64 @@
 <script setup lang="ts">
-import { cell, paginationSlots } from '../../../theme/pagination.js'
+import type { HTMLAttributes } from 'vue'
+import { reactiveOmit } from '@vueuse/core'
 import {
   PaginationRoot,
-  PaginationList,
-  PaginationListItem,
-  PaginationEllipsis,
-  PaginationPrev,
-  PaginationNext,
+  useForwardPropsEmits,
+  useForwardExpose,
+  type PaginationRootProps,
+  type PaginationRootEmits,
 } from 'reka-ui'
-withDefaults(
-  defineProps<{
-    readonly total: number
-    readonly pageSize?: number
-    readonly siblingCount?: number
-    readonly label?: string
-    readonly previousLabel?: string
-    readonly nextLabel?: string
-  }>(),
-  {
-    pageSize: 10,
-    siblingCount: 1,
-    label: 'Pagination',
-    previousLabel: 'Previous page',
-    nextLabel: 'Next page',
-  },
+import { cn } from '../../../utils/index.js'
+import { intents } from '../../../theme/shared.js'
+import type { NavigationSize } from '../../../theme/navigation.js'
+import { pagination } from '../../../theme/pagination.js'
+import type { NwIntent } from '../../../types.js'
+import NwPaginationList from './NwPaginationList.vue'
+import NwPaginationListItem from './NwPaginationListItem.vue'
+import NwPaginationEllipsis from './NwPaginationEllipsis.vue'
+import NwPaginationFirst from './NwPaginationFirst.vue'
+import NwPaginationPrev from './NwPaginationPrev.vue'
+import NwPaginationNext from './NwPaginationNext.vue'
+import NwPaginationLast from './NwPaginationLast.vue'
+export interface NwPaginationProps extends Omit<PaginationRootProps, 'itemsPerPage'> {
+  class?: HTMLAttributes['class']
+  itemsPerPage?: number
+  size?: NavigationSize
+  intent?: NwIntent
+  label?: string
+}
+const props = withDefaults(defineProps<NwPaginationProps>(), {
+  itemsPerPage: 10,
+  size: 'md',
+  intent: 'primary',
+  label: 'Pagination',
+})
+const emits = defineEmits<PaginationRootEmits>()
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, 'class', 'size', 'intent', 'label'),
+  emits,
 )
-const page = defineModel<number>({ default: 1 })
+const { forwardRef } = useForwardExpose()
 </script>
 <template>
   <PaginationRoot
-    v-model:page="page"
-    :total="total"
-    :items-per-page="pageSize"
-    :sibling-count="siblingCount"
-    show-edges
+    :ref="forwardRef"
+    v-slot="slotProps"
+    v-bind="forwarded"
     :aria-label="label"
+    :data-size="size"
+    :class="cn(pagination().root(), intents[intent], props.class)"
   >
-    <PaginationList v-slot="{ items }" :class="paginationSlots.list">
-      <PaginationPrev :class="cell" :aria-label="previousLabel">{{ previousLabel }}</PaginationPrev>
+    <slot v-if="$slots.default" v-bind="slotProps" />
+    <NwPaginationList v-else v-slot="{ items }">
+      <NwPaginationFirst />
+      <NwPaginationPrev />
       <template v-for="(item, index) in items" :key="index">
-        <PaginationListItem
-          v-if="item.type === 'page'"
-          :value="item.value"
-          :aria-current="page === item.value ? 'page' : undefined"
-          :class="cell"
-        >
-          {{ item.value }}
-        </PaginationListItem>
-        <PaginationEllipsis
-          v-else
-          :index="index"
-          aria-hidden="true"
-          :class="paginationSlots.ellipsis"
-          >…</PaginationEllipsis
-        >
+        <NwPaginationListItem v-if="item.type === 'page'" :value="item.value" />
+        <NwPaginationEllipsis v-else />
       </template>
-      <PaginationNext :class="cell" :aria-label="nextLabel">{{ nextLabel }}</PaginationNext>
-    </PaginationList>
+      <NwPaginationNext />
+      <NwPaginationLast />
+    </NwPaginationList>
   </PaginationRoot>
 </template>

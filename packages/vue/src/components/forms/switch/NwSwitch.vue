@@ -1,37 +1,49 @@
-<script setup lang="ts">
-import { switchSlots } from '../../../theme/switch.js'
-import { Label, SwitchRoot, SwitchThumb } from 'reka-ui'
-import { useId } from 'vue'
-import { interactive } from '../../../theme/shared.js'
-
-defineOptions({ inheritAttrs: false })
-defineProps<{
-  readonly id?: string
-  readonly label: string
-  readonly name?: string
-  readonly required?: boolean
-  readonly disabled?: boolean
-}>()
-const model = defineModel<boolean>({ default: false })
-const fallbackId = useId()
-function change(value: boolean | null) {
-  model.value = value ?? false
+<script lang="ts">
+import type { SwitchRootProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import type { SwitchVariants } from '../../../theme/switch.js'
+export interface NwSwitchProps extends SwitchRootProps {
+  readonly class?: HTMLAttributes['class']
+  readonly size?: SwitchVariants['size']
+  readonly intent?: SwitchVariants['intent']
+  readonly invalid?: boolean
+  /** Renders a visible label after the switch. */
+  readonly label?: string
 }
 </script>
+<script setup lang="ts">
+import { reactiveOmit } from '@vueuse/core'
+import {
+  SwitchRoot,
+  SwitchThumb,
+  useForwardExpose,
+  useForwardPropsEmits,
+  useId,
+  type SwitchRootEmits,
+} from 'reka-ui'
+import { computed, normalizeClass } from 'vue'
+import { switchTheme } from '../../../theme/switch.js'
+import ChoiceLabel from '../choice-label/ChoiceLabel.vue'
+
+defineOptions({ inheritAttrs: false })
+const props = defineProps<NwSwitchProps>()
+const emit = defineEmits<SwitchRootEmits>()
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, 'class', 'size', 'intent', 'invalid', 'label', 'id'),
+  emit,
+)
+const id = useId(props.id, 'nw-switch')
+const ui = computed(() => switchTheme({ size: props.size, intent: props.intent }))
+const { forwardRef } = useForwardExpose()
+</script>
 <template>
-  <div :class="switchSlots.wrapper">
-    <SwitchRoot
-      v-bind="$attrs"
-      :id="id ?? fallbackId"
-      :name="name"
-      :required="required"
-      :disabled="disabled"
-      :model-value="model"
-      :class="[switchSlots.control, interactive]"
-      @update:model-value="change"
-    >
-      <SwitchThumb :class="switchSlots.thumb" />
-    </SwitchRoot>
-    <Label :for="id ?? fallbackId" :class="switchSlots.label">{{ label }}</Label>
-  </div>
+  <ChoiceLabel :control="id" :label="label"
+    ><SwitchRoot
+      :id="id"
+      :ref="forwardRef"
+      v-bind="{ ...$attrs, ...forwarded }"
+      :aria-invalid="invalid || undefined"
+      :class="ui.base({ class: normalizeClass(props.class) })"
+      ><SwitchThumb :class="ui.thumb()" /></SwitchRoot
+  ></ChoiceLabel>
 </template>

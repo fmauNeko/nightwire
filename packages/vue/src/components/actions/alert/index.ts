@@ -1,1 +1,6 @@
 export { default as NwAlert } from './NwAlert.vue'
+export type { NwAlertProps } from './NwAlert.vue'
+export { default as NwAlertTitle } from './NwAlertTitle.vue'
+export type { NwAlertTitleProps } from './NwAlertTitle.vue'
+export { default as NwAlertDescription } from './NwAlertDescription.vue'
+export type { NwAlertDescriptionProps } from './NwAlertDescription.vue'

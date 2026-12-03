@@ -1,20 +1,36 @@
 <script setup lang="ts">
 import { accentNames } from '@nightwire/palette'
 import { ref, watch } from 'vue'
-import { NwFlavorSelect, NwLayout, NwLink, NwNavbar, NwProvider, NwSelect } from '../src/index.js'
+import {
+  NwFlavorSelect,
+  NwLayout,
+  NwLink,
+  NwNavbar,
+  NwProvider,
+  NwSelect,
+  NwSelectContent,
+  NwSelectItem,
+  NwSelectTrigger,
+  NwSelectValue,
+} from '../src/index.js'
+import type { AcceptableValue } from 'reka-ui'
 import type { AccentName, FlavorName } from '../src/index.js'
+import Foundations from './showcase/Foundations.vue'
 import Actions from './showcase/Actions.vue'
+import Forms from './showcase/Forms.vue'
+import Selection from './showcase/Selection.vue'
+import Datetime from './showcase/Datetime.vue'
+import Color from './showcase/Color.vue'
+import Overlays from './showcase/Overlays.vue'
 import Navigation from './showcase/Navigation.vue'
-import Feedback from './showcase/Feedback.vue'
 
 const flavor = ref<FlavorName>('nocturne')
 const accent = ref<AccentName>('indigo')
-const accents = accentNames.map((value) => ({ value, label: value }))
 watch([flavor, accent], ([nextFlavor, nextAccent]) => {
   document.documentElement.dataset['flavor'] = nextFlavor
   document.documentElement.dataset['accent'] = nextAccent
 })
-function chooseAccent(value: string | undefined) {
+function chooseAccent(value: AcceptableValue) {
   const found = accentNames.find((name) => name === value)
   if (found) accent.value = found
 }
@@ -32,13 +48,18 @@ function chooseAccent(value: string | undefined) {
             >Nightwire</a
           ></template
         >
-        <NwLink href="#actions">Actions and forms</NwLink>
-        <NwLink href="#navigation">Navigation and content</NwLink>
-        <NwLink href="#feedback">Overlays and data</NwLink>
+        <NwLink href="#foundations">Foundations</NwLink>
+        <NwLink href="#actions">Actions</NwLink>
+        <NwLink href="#forms">Forms</NwLink>
+        <NwLink href="#selection">Selection</NwLink>
+        <NwLink href="#datetime">Datetime</NwLink>
+        <NwLink href="#color">Color</NwLink>
+        <NwLink href="#overlays">Overlays</NwLink>
+        <NwLink href="#navigation">Navigation</NwLink>
       </NwNavbar>
     </header>
     <main id="main">
-      <NwLayout layout="container" class="grid gap-12 py-8 sm:py-12">
+      <NwLayout layout="container" class="grid grid-cols-1 gap-12 py-8 sm:py-12">
         <div class="grid gap-5">
           <h1 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
             Vue components
@@ -49,21 +70,26 @@ function chooseAccent(value: string | undefined) {
           <div class="grid max-w-lg grid-cols-2 gap-3">
             <NwFlavorSelect v-model="flavor" />
             <div class="grid gap-1">
-              <label id="accent-label" for="showcase-accent" class="text-sm font-semibold"
-                >Accent</label
-              >
-              <NwSelect
-                id="showcase-accent"
-                :options="accents"
-                :model-value="accent"
-                @update:model-value="chooseAccent"
-              />
+              <label for="showcase-accent" class="text-sm font-semibold">Accent</label>
+              <NwSelect :model-value="accent" @update:model-value="chooseAccent">
+                <NwSelectTrigger id="showcase-accent"><NwSelectValue /></NwSelectTrigger>
+                <NwSelectContent aria-label="Accents">
+                  <NwSelectItem v-for="name in accentNames" :key="name" :value="name">{{
+                    name
+                  }}</NwSelectItem>
+                </NwSelectContent>
+              </NwSelect>
             </div>
           </div>
         </div>
+        <Foundations />
         <Actions />
+        <Forms />
+        <Selection />
+        <Datetime />
+        <Color />
+        <Overlays />
         <Navigation />
-        <Feedback />
       </NwLayout>
     </main>
   </NwProvider>

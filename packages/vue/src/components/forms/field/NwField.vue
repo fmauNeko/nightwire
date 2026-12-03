@@ -1,36 +1,53 @@
-<script setup lang="ts">
-import { fieldSlots } from '../../../theme/field.js'
-import { Label } from 'reka-ui'
-import { computed, useId } from 'vue'
-
-const props = defineProps<{
-  readonly id?: string
-  readonly label: string
+<script lang="ts">
+import type { FieldRootProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import type { FieldVariants } from '../../../theme/field.js'
+import type { NwFieldControlAttrs } from './useNwFieldControl.js'
+export interface NwFieldProps extends FieldRootProps {
+  readonly class?: HTMLAttributes['class']
+  readonly orientation?: FieldVariants['orientation']
+  /** Renders an NwFieldLabel before the control. */
+  readonly label?: string
+  /** Renders an NwFieldDescription after the control. */
   readonly hint?: string
+  /** Marks the field invalid and renders this message in an NwFieldError. */
   readonly error?: string
-  readonly required?: boolean
-}>()
-const fallbackId = useId()
-const id = computed(() => props.id ?? fallbackId)
-const control = computed(() => ({
-  id: id.value,
-  'aria-describedby':
-    [props.hint && `${id.value}-hint`, props.error && `${id.value}-error`]
-      .filter(Boolean)
-      .join(' ') || undefined,
-  'aria-invalid': props.error ? true : undefined,
-  required: props.required,
-}))
+}
+export interface NwFieldSlotProps {
+  readonly invalid: boolean
+  readonly errors: string[]
+  /** Wiring for a control that does not join the field by itself; see useNwFieldControl. */
+  readonly control: NwFieldControlAttrs
+}
+</script>
+<script setup lang="ts">
+import { reactiveOmit } from '@vueuse/core'
+import { FieldRoot, useForwardExpose, useForwardProps } from 'reka-ui'
+import { normalizeClass } from 'vue'
+import { field } from '../../../theme/field.js'
+import FieldScope from './FieldScope.vue'
+import NwFieldDescription from './NwFieldDescription.vue'
+import NwFieldError from './NwFieldError.vue'
+import NwFieldLabel from './NwFieldLabel.vue'
+
+const props = defineProps<NwFieldProps>()
+defineSlots<{ default?(props: NwFieldSlotProps): unknown }>()
+const forwarded = useForwardProps(
+  reactiveOmit(props, 'class', 'orientation', 'label', 'hint', 'error', 'invalid'),
+)
+const { forwardRef } = useForwardExpose()
 </script>
 <template>
-  <div :class="fieldSlots.root">
-    <Label :for="id" :class="fieldSlots.label"
-      >{{ label }}<span v-if="required" aria-hidden="true"> *</span></Label
-    >
-    <slot :control="control" />
-    <p v-if="hint" :id="`${id}-hint`" :class="fieldSlots.hint">{{ hint }}</p>
-    <p v-if="error" :id="`${id}-error`" :class="fieldSlots.error">
-      {{ error }}
-    </p>
-  </div>
+  <FieldRoot
+    :ref="forwardRef"
+    v-slot="scope"
+    v-bind="forwarded"
+    :invalid="invalid || Boolean(error) || undefined"
+    :class="field({ orientation }).root({ class: normalizeClass(props.class) })"
+    ><NwFieldLabel v-if="label">{{ label }}</NwFieldLabel
+    ><FieldScope v-slot="{ control }"
+      ><slot :invalid="scope.invalid" :errors="scope.errors" :control="control" /></FieldScope
+    ><NwFieldDescription v-if="hint">{{ hint }}</NwFieldDescription
+    ><NwFieldError v-if="error">{{ error }}</NwFieldError></FieldRoot
+  >
 </template>

@@ -35,13 +35,6 @@ export interface NwSort {
   readonly direction: 'ascending' | 'descending'
 }
 
-export interface NwToastMessage {
-  readonly title: string
-  readonly description?: string
-  readonly intent?: NwIntent
-  readonly duration?: number
-}
-
 /** The user can choose a flavor or follow the system scheme. */
 export type FlavorPreference = 'auto' | import('@nightwire/palette').FlavorName
 export type LightFlavorName = 'lumen'

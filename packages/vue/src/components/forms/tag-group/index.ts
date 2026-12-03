@@ -1,0 +1,8 @@
+export { default as NwTagGroup } from './NwTagGroup.vue'
+export { default as NwTagGroupItem } from './NwTagGroupItem.vue'
+export { default as NwTagGroupItemText } from './NwTagGroupItemText.vue'
+export { default as NwTagGroupItemDelete } from './NwTagGroupItemDelete.vue'
+export type { NwTagGroupProps } from './NwTagGroup.vue'
+export type { NwTagGroupItemProps } from './NwTagGroupItem.vue'
+export type { NwTagGroupItemTextProps } from './NwTagGroupItemText.vue'
+export type { NwTagGroupItemDeleteProps } from './NwTagGroupItemDelete.vue'

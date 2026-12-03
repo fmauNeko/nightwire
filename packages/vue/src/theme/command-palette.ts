@@ -1,7 +1,11 @@
-/** Slot classes for NwCommandPalette. */
-export const commandPaletteSlots = {
-  root: 'grid gap-2',
-  results: 'max-h-64 overflow-auto',
-  empty: 'px-2 text-sm text-fg-muted',
-  input: 'cursor-text caret-primary',
-} as const
+import { tv } from '../utils/tv.js'
+
+/** Search field and result list inside the command palette dialog; results use the menu item recipe. */
+export const commandPalette = tv({
+  slots: {
+    root: 'grid gap-2',
+    input: 'cursor-text caret-primary',
+    results: 'grid max-h-72 overflow-y-auto',
+    empty: 'px-3 py-2 text-sm text-fg-muted',
+  },
+})

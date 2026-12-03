@@ -1,1 +1,6 @@
-export { default as NwTabs } from './NwTabs.vue'
+export { default as NwTabs, type NwTabsProps } from './NwTabs.vue'
+export { default as NwTabsList, type NwTabsListProps } from './NwTabsList.vue'
+export { default as NwTabsContent, type NwTabsContentProps } from './NwTabsContent.vue'
+export { default as NwTabsTrigger, type NwTabsTriggerProps } from './NwTabsTrigger.vue'
+export { default as NwTabsIndicator, type NwTabsIndicatorProps } from './NwTabsIndicator.vue'
+export type { TabsVariant as NwTabsVariant } from '../../../theme/tabs.js'

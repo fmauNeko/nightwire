@@ -37,6 +37,6 @@ const flavor = ref<FlavorName>('nocturne')
 </template>
 ```
 
-For notifications, render one `NwToaster` per provider and call `useToast().add()` inside it.
+For notifications, render one `NwToaster` per provider and queue toasts with `useToast().toast()`; `dismiss()` closes one by id or all of them.
 
 Continue to [live Vue components](/vue/components/) to try the controls.

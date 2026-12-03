@@ -1,45 +1,56 @@
-<script setup lang="ts">
-import { radioGroupSlots } from '../../../theme/radio-group.js'
-import { Label, RadioGroupRoot, RadioGroupItem, RadioGroupIndicator } from 'reka-ui'
-import { useId } from 'vue'
-import { interactive } from '../../../theme/shared.js'
+<script lang="ts">
+import type { RadioGroupRootProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 import type { NwOption } from '../../../types.js'
+export interface NwRadioGroupProps extends RadioGroupRootProps {
+  readonly class?: HTMLAttributes['class']
+  /** Accessible name of the group. */
+  readonly label?: string
+  /** Renders one NwRadioGroupItem per option when the default slot is empty. */
+  readonly options?: readonly NwOption[]
+}
+</script>
+<script setup lang="ts">
+import { reactiveOmit } from '@vueuse/core'
+import { RadioGroupRoot, useForwardPropsEmits, type RadioGroupRootEmits } from 'reka-ui'
+import { nextTick, normalizeClass } from 'vue'
+import { radioGroup } from '../../../theme/radio-group.js'
+import NwRadioGroupItem from './NwRadioGroupItem.vue'
 
-defineProps<{
-  readonly label: string
-  readonly options: readonly NwOption[]
-  readonly name?: string
-  readonly required?: boolean
-  readonly disabled?: boolean
-  readonly orientation?: 'horizontal' | 'vertical'
-}>()
-const model = defineModel<string>()
-const id = useId()
-function change(value: unknown) {
-  if (typeof value === 'string') model.value = value
+const props = defineProps<NwRadioGroupProps>()
+const emit = defineEmits<RadioGroupRootEmits>()
+const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'label', 'options'), emit)
+const arrows = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']
+// Reka's roving focus moves between radios without checking them; a radio group selects on arrow keys.
+async function selectFocusedRadio(event: KeyboardEvent) {
+  if (props.disabled || !arrows.includes(event.key)) return
+  const group = event.currentTarget
+  await nextTick()
+  const focused = document.activeElement
+  if (
+    group instanceof HTMLElement &&
+    focused instanceof HTMLElement &&
+    group.contains(focused) &&
+    focused.getAttribute('role') === 'radio'
+  )
+    focused.click()
 }
 </script>
 <template>
   <RadioGroupRoot
+    v-slot="scope"
+    v-bind="forwarded"
     :aria-label="label"
-    :model-value="model"
-    :name="name"
-    :required="required"
-    :disabled="disabled"
-    :orientation="orientation ?? 'vertical'"
-    :class="[radioGroupSlots.root, orientation !== 'horizontal' && radioGroupSlots.vertical]"
-    @update:model-value="change"
+    :class="radioGroup({ orientation, class: normalizeClass(props.class) })"
+    @keydown="selectFocusedRadio"
+    ><slot v-bind="scope"
+      ><NwRadioGroupItem
+        v-for="option in options"
+        :key="option.value"
+        :value="option.value"
+        :disabled="option.disabled"
+        >{{ option.label }}</NwRadioGroupItem
+      ></slot
+    ></RadioGroupRoot
   >
-    <div v-for="(item, index) in options" :key="item.value" :class="radioGroupSlots.choice">
-      <RadioGroupItem
-        :id="`${id}-${index}`"
-        :value="item.value"
-        :disabled="item.disabled"
-        :class="[radioGroupSlots.control, interactive]"
-      >
-        <RadioGroupIndicator :class="radioGroupSlots.indicator" />
-      </RadioGroupItem>
-      <Label :for="`${id}-${index}`" :class="radioGroupSlots.label">{{ item.label }}</Label>
-    </div>
-  </RadioGroupRoot>
 </template>

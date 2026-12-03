@@ -6,9 +6,12 @@ import { useId } from 'vue'
 import { useNightwireTheme } from './context.js'
 import { entry } from '../theme/shared.js'
 
-withDefaults(defineProps<{ readonly label?: string; readonly disabled?: boolean }>(), {
-  label: 'Flavor',
-})
+export interface NwFlavorSelectProps {
+  readonly label?: string
+  readonly disabled?: boolean
+}
+
+withDefaults(defineProps<NwFlavorSelectProps>(), { label: 'Flavor' })
 const model = defineModel<FlavorName>()
 const theme = useNightwireTheme()
 const id = useId()

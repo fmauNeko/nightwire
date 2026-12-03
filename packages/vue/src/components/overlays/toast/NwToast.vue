@@ -1,33 +1,26 @@
 <script setup lang="ts">
-import { toastSlots } from '../../../theme/toast.js'
-import { X } from '@lucide/vue'
-import { ToastRoot, ToastTitle, ToastDescription, ToastClose } from 'reka-ui'
-import { interactive, surfaceStyle } from '../../../theme/shared.js'
-import type { NwToastMessage } from '../../../types.js'
-withDefaults(defineProps<NwToastMessage & { readonly closeLabel?: string }>(), {
-  intent: 'neutral',
-  closeLabel: 'Dismiss notification',
-})
-const open = defineModel<boolean>('open', { default: true })
+import { computed, type HTMLAttributes } from 'vue'
+import { reactiveOmit } from '@vueuse/core'
+import { ToastRoot, useForwardPropsEmits, type ToastRootEmits, type ToastRootProps } from 'reka-ui'
+import { toast, type ToastVariants } from '../../../theme/toast.js'
+import { cn } from '../../../utils/index.js'
+
+export interface NwToastProps extends ToastRootProps {
+  class?: HTMLAttributes['class']
+  /** Ink of the intent bar and icon. @default 'primary' */
+  intent?: ToastVariants['intent']
+  /** `glass` blurs what is behind the card. @default 'solid' */
+  variant?: ToastVariants['variant']
+}
+
+const props = defineProps<NwToastProps>()
+const emits = defineEmits<ToastRootEmits>()
+const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'intent', 'variant'), emits)
+const ui = computed(() => toast({ intent: props.intent, variant: props.variant }))
 </script>
+
 <template>
-  <ToastRoot
-    v-model:open="open"
-    :duration="duration"
-    :class="[toastSlots.root, surfaceStyle({ intent, variant: 'soft', size: 'sm' })]"
-  >
-    <div :class="toastSlots.body">
-      <ToastTitle :class="toastSlots.title">{{ title }}</ToastTitle>
-      <ToastDescription v-if="description" :class="toastSlots.description">{{
-        description
-      }}</ToastDescription>
-    </div>
-    <ToastClose
-      :aria-label="closeLabel"
-      :title="closeLabel"
-      :class="[toastSlots.close, interactive]"
-    >
-      <X aria-hidden="true" :class="toastSlots.closeIcon" />
-    </ToastClose>
+  <ToastRoot v-bind="forwarded" :class="cn(ui.root(), props.class)">
+    <slot />
   </ToastRoot>
 </template>

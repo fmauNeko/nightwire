@@ -1,47 +1,72 @@
 <script setup lang="ts">
-import { tabsSlots } from '../../../theme/tabs.js'
-import { TabsRoot, TabsList, TabsTrigger, TabsContent } from 'reka-ui'
-import { focus, interactive } from '../../../theme/shared.js'
-import type { NwOption } from '../../../types.js'
-defineProps<{
-  readonly label: string
-  readonly tabs: readonly NwOption[]
-  readonly orientation?: 'horizontal' | 'vertical'
-  readonly activationMode?: 'automatic' | 'manual'
-}>()
-const model = defineModel<string>()
-function choose(value: string | number) {
-  if (typeof value === 'string') model.value = value
+import type { HTMLAttributes } from 'vue'
+import { reactiveOmit } from '@vueuse/core'
+import {
+  TabsRoot,
+  useForwardPropsEmits,
+  useForwardExpose,
+  type TabsRootProps,
+  type TabsRootEmits,
+} from 'reka-ui'
+import { cn } from '../../../utils/index.js'
+import { intents } from '../../../theme/shared.js'
+import type { NavigationSize } from '../../../theme/navigation.js'
+import { tabs, type TabsVariant } from '../../../theme/tabs.js'
+import type { NwIntent, NwOption } from '../../../types.js'
+import NwTabsList from './NwTabsList.vue'
+import NwTabsTrigger from './NwTabsTrigger.vue'
+import NwTabsContent from './NwTabsContent.vue'
+import NwTabsIndicator from './NwTabsIndicator.vue'
+export interface NwTabsProps extends TabsRootProps {
+  class?: HTMLAttributes['class']
+  variant?: TabsVariant
+  size?: NavigationSize
+  stretch?: boolean
+  intent?: NwIntent
+  /** Renders one tab per option; each panel's content comes from the slot named after its value. */
+  items?: readonly NwOption[]
+  /** Accessible name of the generated tab list. */
+  label?: string
 }
+const props = withDefaults(defineProps<NwTabsProps>(), {
+  variant: 'line',
+  size: 'md',
+  stretch: false,
+  intent: 'primary',
+})
+const emits = defineEmits<TabsRootEmits>()
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, 'class', 'variant', 'size', 'stretch', 'intent', 'items', 'label'),
+  emits,
+)
+const { forwardRef } = useForwardExpose()
 </script>
 <template>
   <TabsRoot
-    :model-value="model ?? tabs.find((tab) => !tab.disabled)?.value"
-    :orientation="orientation"
-    :activation-mode="activationMode"
-    @update:model-value="choose"
+    :ref="forwardRef"
+    v-slot="slotProps"
+    v-bind="forwarded"
+    :default-value="defaultValue ?? items?.find((item) => !item.disabled)?.value"
+    :data-variant="variant"
+    :data-size="size"
+    :data-stretch="stretch"
+    :class="cn(tabs().root(), intents[intent], props.class)"
   >
-    <TabsList
-      :aria-label="label"
-      :class="[tabsSlots.list, orientation === 'vertical' && tabsSlots.vertical]"
-    >
-      <TabsTrigger
-        v-for="tab in tabs"
-        :key="tab.value"
-        :value="tab.value"
-        :disabled="tab.disabled"
-        :class="[tabsSlots.trigger, interactive]"
-      >
-        {{ tab.label }}
-      </TabsTrigger>
-    </TabsList>
-    <TabsContent
-      v-for="tab in tabs"
-      :key="tab.value"
-      :value="tab.value"
-      :class="[tabsSlots.content, focus]"
-    >
-      <slot :name="tab.value" :tab="tab" />
-    </TabsContent>
+    <template v-if="items">
+      <NwTabsList :aria-label="label">
+        <NwTabsTrigger
+          v-for="item in items"
+          :key="item.value"
+          :value="item.value"
+          :disabled="item.disabled"
+          >{{ item.label }}</NwTabsTrigger
+        >
+        <NwTabsIndicator />
+      </NwTabsList>
+      <NwTabsContent v-for="item in items" :key="item.value" :value="item.value"
+        ><slot :name="item.value" :item="item"
+      /></NwTabsContent>
+    </template>
+    <slot v-else v-bind="slotProps" />
   </TabsRoot>
 </template>

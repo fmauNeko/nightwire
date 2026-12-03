@@ -1,1 +1,5 @@
-export { default as NwCommandPalette } from './NwCommandPalette.vue'
+export {
+  default as NwCommandPalette,
+  type NwCommand,
+  type NwCommandPaletteProps,
+} from './NwCommandPalette.vue'
