@@ -3,6 +3,13 @@
   "private": true,
   "description": "Generates the version-matched Markdown docs that every published Nyxwire package ships in dist/docs for coding agents.",
   "type": "module",
+  "exports": {
+    ".": "./src/generate.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "typescript": "catalog:",
     "vue-component-meta": "catalog:"

@@ -38,7 +38,7 @@
     "./tailwind.css": "./dist/tailwind.css"
   },
   "scripts": {
-    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "build": "vite build && vue-tsc -p tsconfig.build.json && node ../agent-docs/src/run.ts",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "dev": "vite --config vite.dev.config.ts",
