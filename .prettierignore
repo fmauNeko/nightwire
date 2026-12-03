@@ -6,4 +6,5 @@
 dist
 node_modules
 packages/palette/preview/index.html
+packages/tailwind/demo/output.css
 pnpm-lock.yaml
