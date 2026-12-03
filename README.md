@@ -124,7 +124,7 @@ pnpm check:contrast # the palette contrast, accent-distance and identity gate
 | `pnpm build:css`, `pnpm build:tailwind`, `pnpm build:vue`, `pnpm build:astro`, `pnpm build:starlight` | Rebuild one package and the packages it depends on                                            |
 | `pnpm format`, `pnpm format:check`                                                                    | Prettier                                                                                      |
 
-The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @nyxwire/vue exec playwright install chromium`. Set `SITE_URL` when building the docs for deployment to get a sitemap and canonical URLs. CI ([`.github/workflows/ci.yaml`](.github/workflows/ci.yaml)) runs these gates, plus `astro check` on the docs, on every pull request and every push to `main`.
+The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @nyxwire/vue exec playwright install chromium`. The docs build for https://nyxwire.dissidence.ovh; set `SITE_URL` to build them for another host. CI ([`.github/workflows/ci.yaml`](.github/workflows/ci.yaml)) runs these gates, plus `astro check` on the docs, on every pull request and every push to `main`.
 
 ```text
 packages/
@@ -163,7 +163,7 @@ The workflow's publish job waits for the `NPM_TRUSTED_PUBLISHING` repository var
 
 ## Container image
 
-The [`Dockerfile`](Dockerfile) builds the packages and the docs, and serves the docs from unprivileged nginx on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf)). Pass the public URL of the site as `SITE_URL` to give the docs a sitemap and canonical links:
+The [`Dockerfile`](Dockerfile) builds the packages and the docs, and serves the docs from unprivileged nginx on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf)). The docs are built for https://nyxwire.dissidence.ovh; pass another public URL as `SITE_URL` to serve them from your own host:
 
 ```sh
 docker build --build-arg SITE_URL=https://nyxwire.example.com -t nyxwire .
