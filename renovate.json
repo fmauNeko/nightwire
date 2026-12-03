@@ -1,6 +1,24 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:best-practices",
+    "config:js-lib",
+    ":rebaseStalePrs",
+    ":semanticCommits",
+    ":semanticCommitScope(deps)",
+    ":automergeMinor",
+    ":automergeDigest",
+    ":maintainLockFilesWeekly"
+  ],
+  "lockFileMaintenance": {
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "description": "CI pins the site image to every build it pushes, in deploy/kubernetes/kustomization.yaml",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/fmauneko/nyxwire"],
+      "enabled": false
+    }
   ]
 }
