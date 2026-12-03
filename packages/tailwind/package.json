@@ -1,7 +1,25 @@
 {
   "name": "@nyxwire/tailwind",
   "version": "0.1.0",
+  "description": "Nyxwire's Tailwind CSS v4 theme: palette and role colors, fonts, motif utilities and class merging.",
+  "keywords": [
+    "nyxwire",
+    "design-system",
+    "tailwindcss",
+    "tailwindcss-v4",
+    "tailwind-theme"
+  ],
+  "homepage": "https://nyxwire.dissidence.ovh/tailwind/setup/",
+  "bugs": {
+    "url": "https://github.com/fmauNeko/nyxwire/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmauNeko/nyxwire.git",
+    "directory": "packages/tailwind"
+  },
   "license": "MIT",
+  "author": "Florian Maunier",
   "type": "module",
   "files": [
     "dist",
@@ -33,10 +51,13 @@
     "tailwindcss": "^4"
   },
   "devDependencies": {
-    "tailwindcss": "catalog:",
     "@tailwindcss/cli": "catalog:",
+    "@types/node": "catalog:",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:",
-    "@types/node": "catalog:"
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -1,7 +1,27 @@
 {
   "name": "@nyxwire/css",
   "version": "0.1.0",
+  "description": "Nyxwire's CSS: tokens, fonts, typography and nw-* components for any HTML page, in four flavors.",
+  "keywords": [
+    "nyxwire",
+    "design-system",
+    "css",
+    "css-components",
+    "design-tokens",
+    "dark-mode",
+    "cyberpunk"
+  ],
+  "homepage": "https://nyxwire.dissidence.ovh/css-components/",
+  "bugs": {
+    "url": "https://github.com/fmauNeko/nyxwire/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmauNeko/nyxwire.git",
+    "directory": "packages/css"
+  },
   "license": "MIT",
+  "author": "Florian Maunier",
   "type": "module",
   "files": [
     "dist",
@@ -31,15 +51,18 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "catalog:",
-    "@fontsource-variable/martian-mono": "catalog:",
-    "@fontsource-variable/space-grotesk": "catalog:",
     "@nyxwire/palette": "workspace:*"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "catalog:",
+    "@fontsource-variable/martian-mono": "catalog:",
+    "@fontsource-variable/space-grotesk": "catalog:",
     "@types/node": "catalog:",
     "lightningcss": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

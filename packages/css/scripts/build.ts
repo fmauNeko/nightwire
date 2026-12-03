@@ -47,6 +47,17 @@ await Promise.all(
     return emit(`fonts/${file}`, (scratch) => copyFile(source, scratch))
   }),
 )
+// The fonts are under the SIL Open Font License, whose text has to travel with every copy of them.
+await Promise.all(
+  FONT_PACKAGES.map((family) => {
+    const file = fontFiles.find((name) => name.startsWith(`${family}-`))
+    if (!file) throw new Error(`fonts.css uses no ${family} file`)
+    const files = dirname(require.resolve(`@fontsource-variable/${family}/files/${file}`))
+    return emit(`fonts/${family}-OFL.txt`, (scratch) =>
+      copyFile(resolve(files, '../LICENSE'), scratch),
+    )
+  }),
+)
 
 await Promise.all(
   Object.entries(ENTRIES).map(async ([output, input]) => {

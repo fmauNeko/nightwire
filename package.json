@@ -22,11 +22,15 @@
     "format:check": "prettier --check .",
     "dev:css": "pnpm --filter @nyxwire/css dev",
     "dev:docs": "pnpm --filter docs dev",
-    "dev:vue": "pnpm --filter @nyxwire/vue dev"
+    "dev:vue": "pnpm --filter @nyxwire/vue dev",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "@types/node": "catalog:",
     "prettier": "catalog:",
-    "typescript": "catalog:",
-    "@types/node": "catalog:"
+    "typescript": "catalog:"
   }
 }

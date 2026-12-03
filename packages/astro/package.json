@@ -1,7 +1,26 @@
 {
   "name": "@nyxwire/astro",
   "version": "0.1.0",
+  "description": "Nyxwire for Astro: an integration, a page layout and a flavor switcher that never flashes the wrong theme.",
+  "keywords": [
+    "nyxwire",
+    "design-system",
+    "astro",
+    "astro-integration",
+    "withastro",
+    "theme"
+  ],
+  "homepage": "https://nyxwire.dissidence.ovh/astro/integration/",
+  "bugs": {
+    "url": "https://github.com/fmauNeko/nyxwire/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmauNeko/nyxwire.git",
+    "directory": "packages/astro"
+  },
   "license": "MIT",
+  "author": "Florian Maunier",
   "type": "module",
   "files": [
     "dist",
@@ -27,9 +46,12 @@
     "astro": "^7"
   },
   "devDependencies": {
+    "@types/node": "catalog:",
     "astro": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:",
-    "@types/node": "catalog:"
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

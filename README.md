@@ -151,4 +151,6 @@ It ships no route: add your own next to it (for example as a second source of th
 
 ## License
 
-MIT.
+[MIT](LICENSE). The fonts that `@nyxwire/css` bundles (Space Grotesk, Inter and Martian
+Mono) are under the SIL Open Font License 1.1; their license texts ship next to them in
+`dist/fonts`.

@@ -1,0 +1,44 @@
+{
+  "name": "@nyxwire/cli",
+  "version": "0.1.0",
+  "description": "Nyxwire for coding agents: writes a version-matched docs index into AGENTS.md and serves Nyxwire's docs over MCP.",
+  "keywords": [
+    "nyxwire",
+    "design-system",
+    "agents-md",
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "ai"
+  ],
+  "homepage": "https://nyxwire.dissidence.ovh/getting-started/ai/",
+  "bugs": {
+    "url": "https://github.com/fmauNeko/nyxwire/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmauNeko/nyxwire.git",
+    "directory": "packages/cli"
+  },
+  "license": "MIT",
+  "author": "Florian Maunier",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@nyxwire/astro": "workspace:*",
+    "@nyxwire/css": "workspace:*",
+    "@nyxwire/palette": "workspace:*",
+    "@nyxwire/starlight": "workspace:*",
+    "@nyxwire/tailwind": "workspace:*",
+    "@nyxwire/vue": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

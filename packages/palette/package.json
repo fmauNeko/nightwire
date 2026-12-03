@@ -1,7 +1,27 @@
 {
   "name": "@nyxwire/palette",
   "version": "0.1.0",
+  "description": "Nyxwire's indigo neon palette: four flavors of 24 colors as hex, RGB, HSL and OKLCH, in JavaScript, JSON and CSS.",
+  "keywords": [
+    "nyxwire",
+    "design-system",
+    "palette",
+    "colors",
+    "design-tokens",
+    "oklch",
+    "dark-mode"
+  ],
+  "homepage": "https://nyxwire.dissidence.ovh/foundations/palette/",
+  "bugs": {
+    "url": "https://github.com/fmauNeko/nyxwire/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmauNeko/nyxwire.git",
+    "directory": "packages/palette"
+  },
   "license": "MIT",
+  "author": "Florian Maunier",
   "type": "module",
   "files": [
     "dist"
@@ -25,14 +45,16 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
-  "dependencies": {
-    "culori": "catalog:"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@types/culori": "catalog:",
     "@types/node": "catalog:",
     "apca-w3": "catalog:",
+    "culori": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -1,7 +1,26 @@
 {
   "name": "@nyxwire/starlight",
   "version": "0.1.0",
+  "description": "Nyxwire's Starlight theme: every docs surface, the code blocks and the flavor switch in Nyxwire's identity.",
+  "keywords": [
+    "nyxwire",
+    "design-system",
+    "astro",
+    "starlight",
+    "starlight-theme",
+    "withastro"
+  ],
+  "homepage": "https://nyxwire.dissidence.ovh/starlight/setup/",
+  "bugs": {
+    "url": "https://github.com/fmauNeko/nyxwire/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fmauNeko/nyxwire.git",
+    "directory": "packages/starlight"
+  },
   "license": "MIT",
+  "author": "Florian Maunier",
   "type": "module",
   "files": [
     "dist",
@@ -36,10 +55,13 @@
   },
   "devDependencies": {
     "@astrojs/starlight": "catalog:",
+    "@types/node": "catalog:",
     "astro": "catalog:",
     "astro-expressive-code": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:",
-    "@types/node": "catalog:"
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

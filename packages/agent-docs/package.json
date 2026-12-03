@@ -1,0 +1,14 @@
+{
+  "name": "agent-docs",
+  "private": true,
+  "description": "Generates the version-matched Markdown docs that every published Nyxwire package ships in dist/docs for coding agents.",
+  "type": "module",
+  "dependencies": {
+    "typescript": "catalog:",
+    "vue-component-meta": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "vitest": "catalog:"
+  }
+}
