@@ -123,21 +123,25 @@
         <div class="demo-block">
           <h3 class="nw-eyebrow">Live</h3>
           <div class="demo-row">
-            <button class="nw-btn nw-btn-primary" data-open-dialog="dlg-default">
+            <button type="button" class="nw-btn nw-btn-primary" data-open-dialog="dlg-default">
               Open dialog
             </button>
-            <button class="nw-btn nw-btn-danger" data-open-dialog="dlg-danger">
+            <button type="button" class="nw-btn nw-btn-danger" data-open-dialog="dlg-danger">
               Danger dialog
             </button>
-            <button class="nw-btn nw-btn-outline" data-open-dialog="dlg-cut">Cut + glow</button>
-            <button class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer">Drawer right</button>
-            <button class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer-left">
+            <button type="button" class="nw-btn nw-btn-outline" data-open-dialog="dlg-cut">
+              Cut + glow
+            </button>
+            <button type="button" class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer">
+              Drawer right
+            </button>
+            <button type="button" class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer-left">
               Drawer left
             </button>
-            <button class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer-top">
+            <button type="button" class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer-top">
               Drawer top
             </button>
-            <button class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer-bottom">
+            <button type="button" class="nw-btn nw-btn-ghost" data-open-dialog="dlg-drawer-bottom">
               Drawer bottom
             </button>
           </div>
@@ -156,7 +160,7 @@
                   <p class="nw-dialog-description">
                     Nodes reconnect with the new key on their next heartbeat.
                   </p>
-                  <button class="nw-dialog-close" aria-label="Close">
+                  <button type="button" class="nw-dialog-close" aria-label="Close">
                     <span data-icon="x"></span>
                   </button>
                 </header>
@@ -168,8 +172,8 @@
                 </div>
                 <footer class="nw-dialog-footer">
                   <span class="nw-dialog-footer-start">12 nodes affected</span>
-                  <button class="nw-btn nw-btn-ghost nw-btn-sm">Cancel</button>
-                  <button class="nw-btn nw-btn-primary nw-btn-sm">Rotate keys</button>
+                  <button type="button" class="nw-btn nw-btn-ghost nw-btn-sm">Cancel</button>
+                  <button type="button" class="nw-btn nw-btn-primary nw-btn-sm">Rotate keys</button>
                 </footer>
               </dialog>
             </div>
@@ -188,7 +192,7 @@
                   ></span>
                   <h4 class="nw-dialog-title" id="inline-cut-title">Uplink established</h4>
                   <p class="nw-dialog-description">Latency is inside the operating envelope.</p>
-                  <button class="nw-dialog-close" aria-label="Close">
+                  <button type="button" class="nw-dialog-close" aria-label="Close">
                     <span data-icon="x"></span>
                   </button>
                 </header>
@@ -198,7 +202,7 @@
                   </p>
                 </div>
                 <footer class="nw-dialog-footer">
-                  <button class="nw-btn nw-btn-primary nw-btn-sm">Acknowledge</button>
+                  <button type="button" class="nw-btn nw-btn-primary nw-btn-sm">Acknowledge</button>
                 </footer>
               </dialog>
             </div>
@@ -220,7 +224,9 @@
         <div class="demo-block">
           <h3 class="nw-eyebrow">Native popover</h3>
           <div class="demo-row">
-            <button class="nw-btn nw-btn-outline" popovertarget="pop-native">Toggle popover</button>
+            <button type="button" class="nw-btn nw-btn-outline" popovertarget="pop-native">
+              Toggle popover
+            </button>
           </div>
         </div>
 
@@ -233,7 +239,7 @@
                 <header class="nw-popover-header">
                   <h4 class="nw-popover-title">Filter nodes</h4>
                   <p class="nw-popover-description">Narrow the list before you drain it.</p>
-                  <button class="nw-popover-close" aria-label="Close">
+                  <button type="button" class="nw-popover-close" aria-label="Close">
                     <span data-icon="x"></span>
                   </button>
                 </header>
@@ -241,8 +247,8 @@
                   <p class="nw-text-sm nw-text-muted">Region, role and health combine with AND.</p>
                 </div>
                 <footer class="nw-popover-footer">
-                  <button class="nw-btn nw-btn-ghost nw-btn-sm">Reset</button>
-                  <button class="nw-btn nw-btn-primary nw-btn-sm">Apply</button>
+                  <button type="button" class="nw-btn nw-btn-ghost nw-btn-sm">Reset</button>
+                  <button type="button" class="nw-btn nw-btn-primary nw-btn-sm">Apply</button>
                 </footer>
               </div>
             </div>
@@ -283,7 +289,7 @@
                   <p class="nw-text-sm nw-text-muted">Sessions using it end immediately.</p>
                 </div>
                 <footer class="nw-popover-footer">
-                  <button class="nw-btn nw-btn-danger nw-btn-sm">Revoke</button>
+                  <button type="button" class="nw-btn nw-btn-danger nw-btn-sm">Revoke</button>
                 </footer>
               </div>
             </div>
@@ -306,12 +312,14 @@
           <h3 class="nw-eyebrow">data-tooltip, no markup</h3>
           <div class="demo-row">
             <button
+              type="button"
               class="nw-btn nw-btn-outline nw-btn-sm"
               data-tooltip="Above the trigger (default)"
             >
               Top
             </button>
             <button
+              type="button"
               class="nw-btn nw-btn-outline nw-btn-sm"
               data-tooltip="Below the trigger"
               data-side="bottom"
@@ -319,6 +327,7 @@
               Bottom
             </button>
             <button
+              type="button"
               class="nw-btn nw-btn-outline nw-btn-sm"
               data-tooltip="To the left"
               data-side="left"
@@ -326,13 +335,14 @@
               Left
             </button>
             <button
+              type="button"
               class="nw-btn nw-btn-outline nw-btn-sm"
               data-tooltip="To the right"
               data-side="right"
             >
               Right
             </button>
-            <button class="nw-btn nw-btn-ghost nw-btn-sm" data-tooltip="">
+            <button type="button" class="nw-btn nw-btn-ghost nw-btn-sm" data-tooltip="">
               Empty label renders nothing
             </button>
           </div>
@@ -433,11 +443,15 @@
         <div class="demo-block">
           <h3 class="nw-eyebrow">Live region, bottom right</h3>
           <div class="demo-row">
-            <button class="nw-btn nw-btn-primary nw-btn-sm" data-toast="success">
+            <button type="button" class="nw-btn nw-btn-primary nw-btn-sm" data-toast="success">
               Success toast
             </button>
-            <button class="nw-btn nw-btn-danger nw-btn-sm" data-toast="danger">Danger toast</button>
-            <button class="nw-btn nw-btn-outline nw-btn-sm" data-toast="info">Info toast</button>
+            <button type="button" class="nw-btn nw-btn-danger nw-btn-sm" data-toast="danger">
+              Danger toast
+            </button>
+            <button type="button" class="nw-btn nw-btn-outline nw-btn-sm" data-toast="info">
+              Info toast
+            </button>
           </div>
         </div>
 
@@ -453,7 +467,7 @@
                   <p class="nw-toast-title">Deployed</p>
                   <p class="nw-toast-description">Build 412 is serving traffic.</p>
                 </div>
-                <button class="nw-toast-close" aria-label="Dismiss">
+                <button type="button" class="nw-toast-close" aria-label="Dismiss">
                   <span data-icon="x"></span>
                 </button>
                 <span
@@ -470,7 +484,7 @@
                     A tint of the intent over the panel, no accent stripe.
                   </p>
                 </div>
-                <button class="nw-toast-close" aria-label="Dismiss">
+                <button type="button" class="nw-toast-close" aria-label="Dismiss">
                   <span data-icon="x"></span>
                 </button>
               </div>
@@ -482,10 +496,10 @@
                   <p class="nw-toast-title">Solid danger</p>
                   <p class="nw-toast-description">Ink flips to --nw-on-danger.</p>
                   <div class="nw-toast-actions">
-                    <button class="nw-btn nw-btn-sm nw-btn-ghost">Undo</button>
+                    <button type="button" class="nw-btn nw-btn-sm nw-btn-ghost">Undo</button>
                   </div>
                 </div>
-                <button class="nw-toast-close" aria-label="Dismiss">
+                <button type="button" class="nw-toast-close" aria-label="Dismiss">
                   <span data-icon="x"></span>
                 </button>
               </div>
@@ -503,7 +517,7 @@
                   <p class="nw-toast-title">data-swipe="move"</p>
                   <p class="nw-toast-description">Dragged 24px toward dismissal.</p>
                 </div>
-                <button class="nw-toast-close" aria-label="Dismiss">
+                <button type="button" class="nw-toast-close" aria-label="Dismiss">
                   <span data-icon="x"></span>
                 </button>
               </div>
@@ -524,7 +538,7 @@
                   <p class="nw-toast-title">Wire edge</p>
                   <p class="nw-toast-description">The gradient runs around the notification.</p>
                 </div>
-                <button class="nw-toast-close" aria-label="Dismiss">
+                <button type="button" class="nw-toast-close" aria-label="Dismiss">
                   <span data-icon="x"></span>
                 </button>
               </div>
@@ -540,7 +554,7 @@
                   <p class="nw-toast-title">Cut corners</p>
                   <p class="nw-toast-description">Chamfered, with the glow on a filter.</p>
                 </div>
-                <button class="nw-toast-close" aria-label="Dismiss">
+                <button type="button" class="nw-toast-close" aria-label="Dismiss">
                   <span data-icon="x"></span>
                 </button>
                 <span
@@ -556,7 +570,7 @@
                     The grid drops the icon column when there is none.
                   </p>
                 </div>
-                <button class="nw-toast-close" aria-label="Dismiss">
+                <button type="button" class="nw-toast-close" aria-label="Dismiss">
                   <span data-icon="x"></span>
                 </button>
               </div>
@@ -568,25 +582,25 @@
           <div class="demo-toast-stack">
             <div class="nw-toast nw-toast-xs" role="status" data-state="open">
               <div class="nw-toast-body"><p class="nw-toast-title">nw-toast-xs</p></div>
-              <button class="nw-toast-close" aria-label="Dismiss">
+              <button type="button" class="nw-toast-close" aria-label="Dismiss">
                 <span data-icon="x"></span>
               </button>
             </div>
             <div class="nw-toast nw-toast-sm" role="status" data-state="open">
               <div class="nw-toast-body"><p class="nw-toast-title">nw-toast-sm</p></div>
-              <button class="nw-toast-close" aria-label="Dismiss">
+              <button type="button" class="nw-toast-close" aria-label="Dismiss">
                 <span data-icon="x"></span>
               </button>
             </div>
             <div class="nw-toast nw-toast-md" role="status" data-state="open">
               <div class="nw-toast-body"><p class="nw-toast-title">nw-toast-md (default)</p></div>
-              <button class="nw-toast-close" aria-label="Dismiss">
+              <button type="button" class="nw-toast-close" aria-label="Dismiss">
                 <span data-icon="x"></span>
               </button>
             </div>
             <div class="nw-toast nw-toast-lg" role="status" data-state="open">
               <div class="nw-toast-body"><p class="nw-toast-title">nw-toast-lg</p></div>
-              <button class="nw-toast-close" aria-label="Dismiss">
+              <button type="button" class="nw-toast-close" aria-label="Dismiss">
                 <span data-icon="x"></span>
               </button>
             </div>
@@ -1276,6 +1290,7 @@
             <div class="nw-accordion nw-accordion-ghost nw-accordion-sm nw-accordion-tertiary">
               <div class="nw-accordion-item" data-state="open">
                 <button
+                  type="button"
                   class="nw-accordion-trigger"
                   aria-expanded="true"
                   aria-controls="acc-panel"
@@ -1413,8 +1428,8 @@
                 Add a node to start routing traffic through the grid.
               </p>
               <div class="nw-empty-actions">
-                <button class="nw-btn nw-btn-primary nw-btn-sm">Add node</button>
-                <button class="nw-btn nw-btn-ghost nw-btn-sm">Read the docs</button>
+                <button type="button" class="nw-btn nw-btn-primary nw-btn-sm">Add node</button>
+                <button type="button" class="nw-btn nw-btn-ghost nw-btn-sm">Read the docs</button>
               </div>
             </div>
           </div>
@@ -1427,7 +1442,7 @@
                 Nothing matches "hel-09". Clear the filter to see all nodes.
               </p>
               <div class="nw-empty-actions">
-                <button class="nw-btn nw-btn-outline nw-btn-sm">Clear filter</button>
+                <button type="button" class="nw-btn nw-btn-outline nw-btn-sm">Clear filter</button>
               </div>
             </div>
           </div>
@@ -1454,7 +1469,7 @@
                   Cached data is shown until the connection returns.
                 </p>
                 <div class="nw-empty-actions">
-                  <button class="nw-btn nw-btn-outline nw-btn-sm">Retry</button>
+                  <button type="button" class="nw-btn nw-btn-outline nw-btn-sm">Retry</button>
                 </div>
               </div>
             </div>
@@ -1507,7 +1522,9 @@
             </li>
           </ol>
           <div class="demo-row">
-            <button class="nw-btn nw-btn-outline nw-btn-sm" id="flow-advance">Advance flow</button>
+            <button type="button" class="nw-btn nw-btn-outline nw-btn-sm" id="flow-advance">
+              Advance flow
+            </button>
           </div>
         </div>
 
@@ -1530,7 +1547,11 @@
                 </div>
               </li>
               <li class="nw-step" data-state="upcoming">
-                <button class="nw-step-marker" aria-label="Go to verify step"></button>
+                <button
+                  type="button"
+                  class="nw-step-marker"
+                  aria-label="Go to verify step"
+                ></button>
                 <div class="nw-step-body">
                   <span class="nw-step-title">Verify</span
                   ><span class="nw-step-description">Button markers are clickable.</span>
@@ -1569,7 +1590,7 @@
                 <div class="nw-step-body"><span class="nw-step-title">Markers</span></div>
               </li>
               <li class="nw-step" data-state="upcoming">
-                <button class="nw-step-marker" aria-label="Go to last step"></button>
+                <button type="button" class="nw-step-marker" aria-label="Go to last step"></button>
                 <div class="nw-step-body"><span class="nw-step-title">Large</span></div>
               </li>
             </ol>
@@ -1585,7 +1606,7 @@
         <p class="nw-dialog-description">
           Nodes reconnect with the new key on their next heartbeat.
         </p>
-        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+        <button type="button" class="nw-dialog-close" aria-label="Close" data-close-dialog>
           <span data-icon="x"></span>
         </button>
       </header>
@@ -1597,8 +1618,8 @@
       </div>
       <footer class="nw-dialog-footer">
         <span class="nw-dialog-footer-start">12 nodes affected</span>
-        <button class="nw-btn nw-btn-ghost" data-close-dialog>Cancel</button>
-        <button class="nw-btn nw-btn-primary" data-close-dialog>Rotate keys</button>
+        <button type="button" class="nw-btn nw-btn-ghost" data-close-dialog>Cancel</button>
+        <button type="button" class="nw-btn nw-btn-primary" data-close-dialog>Rotate keys</button>
       </footer>
     </dialog>
 
@@ -1611,7 +1632,7 @@
         <span class="nw-dialog-icon" aria-hidden="true"><span data-icon="alarm"></span></span>
         <h2 class="nw-dialog-title" id="dlg-danger-title">Drain osl-05?</h2>
         <p class="nw-dialog-description">Traffic moves to the nearest healthy node.</p>
-        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+        <button type="button" class="nw-dialog-close" aria-label="Close" data-close-dialog>
           <span data-icon="x"></span>
         </button>
       </header>
@@ -1621,8 +1642,8 @@
         </p>
       </div>
       <footer class="nw-dialog-footer">
-        <button class="nw-btn nw-btn-ghost" data-close-dialog>Cancel</button>
-        <button class="nw-btn nw-btn-danger" data-close-dialog>Drain node</button>
+        <button type="button" class="nw-btn nw-btn-ghost" data-close-dialog>Cancel</button>
+        <button type="button" class="nw-btn nw-btn-danger" data-close-dialog>Drain node</button>
       </footer>
     </dialog>
 
@@ -1634,7 +1655,7 @@
       <header class="nw-dialog-header">
         <h2 class="nw-dialog-title" id="dlg-cut-title">Cut corners, large</h2>
         <p class="nw-dialog-description">The chamfer is sized by --nw-cut on this variant.</p>
-        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+        <button type="button" class="nw-dialog-close" aria-label="Close" data-close-dialog>
           <span data-icon="x"></span>
         </button>
       </header>
@@ -1645,7 +1666,7 @@
         </p>
       </div>
       <footer class="nw-dialog-footer">
-        <button class="nw-btn nw-btn-primary" data-close-dialog>Done</button>
+        <button type="button" class="nw-btn nw-btn-primary" data-close-dialog>Done</button>
       </footer>
     </dialog>
 
@@ -1653,7 +1674,7 @@
       <header class="nw-dialog-header">
         <h2 class="nw-dialog-title" id="dlg-drawer-title">Node detail</h2>
         <p class="nw-dialog-description">Docked right, full height.</p>
-        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+        <button type="button" class="nw-dialog-close" aria-label="Close" data-close-dialog>
           <span data-icon="x"></span>
         </button>
       </header>
@@ -1661,7 +1682,7 @@
         <p class="nw-text-sm nw-text-muted">Drawers slide from their edge instead of rising.</p>
       </div>
       <footer class="nw-dialog-footer">
-        <button class="nw-btn nw-btn-primary" data-close-dialog>Close</button>
+        <button type="button" class="nw-btn nw-btn-primary" data-close-dialog>Close</button>
       </footer>
     </dialog>
     <dialog
@@ -1671,7 +1692,7 @@
     >
       <header class="nw-dialog-header">
         <h2 class="nw-dialog-title" id="dlg-drawer-left-title">Docked left</h2>
-        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+        <button type="button" class="nw-dialog-close" aria-label="Close" data-close-dialog>
           <span data-icon="x"></span>
         </button>
       </header>
@@ -1686,7 +1707,7 @@
     >
       <header class="nw-dialog-header">
         <h2 class="nw-dialog-title" id="dlg-drawer-top-title">Docked top</h2>
-        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+        <button type="button" class="nw-dialog-close" aria-label="Close" data-close-dialog>
           <span data-icon="x"></span>
         </button>
       </header>
@@ -1701,7 +1722,7 @@
     >
       <header class="nw-dialog-header">
         <h2 class="nw-dialog-title" id="dlg-drawer-bottom-title">Docked bottom</h2>
-        <button class="nw-dialog-close" aria-label="Close" data-close-dialog>
+        <button type="button" class="nw-dialog-close" aria-label="Close" data-close-dialog>
           <span data-icon="x"></span>
         </button>
       </header>
@@ -1716,6 +1737,7 @@
         <h3 class="nw-popover-title">Native popover</h3>
         <p class="nw-popover-description">Light-dismiss works out of the box.</p>
         <button
+          type="button"
           class="nw-popover-close"
           aria-label="Close"
           popovertarget="pop-native"
@@ -1731,6 +1753,7 @@
       </div>
       <footer class="nw-popover-footer">
         <button
+          type="button"
           class="nw-btn nw-btn-primary nw-btn-sm"
           popovertarget="pop-native"
           popovertargetaction="hide"
@@ -1741,12 +1764,11 @@
     </div>
 
     <!-- Toast region ------------------------------------------------------------------------- -->
-    <div
+    <section
       class="nw-toast-region nw-toast-region-bottom-right"
       id="live-toasts"
-      role="region"
       aria-label="Notifications"
-    ></div>
+    ></section>
 
     <script>
       // Page-only behavior: icons, live dialogs, toast stack, library accordion, flow state.
@@ -1830,7 +1852,7 @@
                 <p class="nw-toast-title">${title}</p>
                 <p class="nw-toast-description">${description}</p>
               </div>
-              <button class="nw-toast-close" aria-label="Dismiss">${svg('x')}</button>
+              <button type="button" class="nw-toast-close" aria-label="Dismiss">${svg('x')}</button>
               <span class="nw-toast-timer nw-motion-essential" aria-hidden="true"></span>`
             region.append(toast)
             while (region.children.length > 3) region.firstElementChild.remove()

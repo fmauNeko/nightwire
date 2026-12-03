@@ -390,7 +390,7 @@ function render(flavor) {
 function setFlavor(flavor) {
   document.documentElement.dataset.flavor = flavor;
   document.querySelectorAll('[data-set]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.set === flavor)); });
-  history.replaceState(null, '', '#' + flavor);
+  history.replaceState(null, '', \`#\${flavor}\`);
   render(flavor);
 }
 document.querySelectorAll('[data-set]').forEach((b) => { b.addEventListener('click', () => setFlavor(b.dataset.set)); });
