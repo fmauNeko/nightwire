@@ -1,0 +1,95 @@
+---
+/* The twelve accents: meaning, the intents that point at them, tokens, and a live badge. Each badge
+   is a `nw-badge-primary` inside a `data-accent` scope, rendered in Nocturne (the three dark
+   flavors share their accents) and in Lumen. */
+import { accentNames, flavors, semanticRoles } from '@nightwire/palette'
+import type { AccentName, SemanticRole } from '@nightwire/palette'
+import { colorRoles, paletteKey, paletteVar, themeOf } from '../lib/palette'
+
+const intentRoles = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'info',
+  'success',
+  'warning',
+  'danger',
+  'ring',
+  'link',
+] as const satisfies readonly SemanticRole[]
+const intentsOf = (accent: AccentName): string[] =>
+  intentRoles.filter((role) => semanticRoles[role] === accent)
+const rows = accentNames.map((name) => ({ name, intents: intentsOf(name) }))
+const scopes = [flavors.nocturne, flavors.lumen]
+---
+
+<div class="not-content nw-table-wrap nw-docs-table">
+  <table class="nw-table nw-table-sm nw-table-hover">
+    <caption class="nw-sr-only">
+      The twelve accents with their meaning, tokens and a badge in a dark and a light flavor
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Accent</th>
+        <th scope="col">Meaning</th>
+        <th scope="col">Tokens</th>
+        {scopes.map((flavor) => <th scope="col">{flavor.name}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">{row.name}</th>
+            <td>
+              <span class="meaning">{colorRoles[row.name]}</span>
+              {row.intents.length > 0 && (
+                <span class="intents">
+                  {row.intents.map((intent) => (
+                    <code>{intent}</code>
+                  ))}
+                </span>
+              )}
+            </td>
+            <td>
+              <span class="tokens">
+                <code>{paletteVar(row.name)}</code>
+                <code>{paletteKey(row.name)}</code>
+              </span>
+            </td>
+            {scopes.map((flavor) => (
+              <td class="scope" data-flavor={flavor.id} data-theme={themeOf(flavor)}>
+                <span data-accent={row.name} class="nw-badge nw-badge-soft nw-badge-primary">
+                  {row.name}
+                </span>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .meaning {
+    display: block;
+  }
+
+  .intents,
+  .tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nw-space-1) var(--nw-space-2);
+    margin-block-start: var(--nw-space-1);
+  }
+
+  .tokens {
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .scope {
+    background-color: var(--nw-canvas);
+  }
+</style>

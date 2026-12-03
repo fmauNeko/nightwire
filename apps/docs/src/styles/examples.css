@@ -1,8 +1,0 @@
-@layer theme, base, components, utilities;
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/utilities.css' layer(utilities);
-@import '@nightwire/tailwind/theme.css';
-@import '@nightwire/vue/tailwind.css';
-@import '@nightwire/css/base.css';
-@import '@nightwire/css/components.css';
-@import '@nightwire/css/utilities.css';

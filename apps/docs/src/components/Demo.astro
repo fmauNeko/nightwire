@@ -1,0 +1,38 @@
+---
+/* Live demo stage: a `not-content` region, so Starlight's prose styles stay out. It can scope a
+   flavor or an accent and paint a Nightwire motif behind the demo to check legibility over it.
+   Styles: `.nw-docs-demo*` in src/styles/global.css. */
+import { flavorMeta } from '@nightwire/palette'
+import type { AccentName, FlavorName } from '@nightwire/palette'
+
+interface Props {
+  /** cluster: wrapping row (default) · stack: column · grid: intrinsic columns */
+  readonly layout?: 'cluster' | 'stack' | 'grid'
+  readonly flavor?: FlavorName
+  readonly accent?: AccentName
+  /** `grid` paints the circuit grid behind the demo, `scanlines` overlays the scanlines. */
+  readonly backdrop?: 'none' | 'grid' | 'scanlines'
+  readonly label?: string
+  readonly class?: string
+}
+
+const { layout = 'cluster', flavor, accent, backdrop = 'none', label, class: className } = Astro.props
+const theme = flavor === undefined ? undefined : flavorMeta[flavor].dark ? 'dark' : 'light'
+---
+
+<div
+  class:list={[
+    'not-content nw-docs-demo',
+    layout !== 'cluster' && `nw-docs-demo-${layout}`,
+    backdrop === 'grid' && 'nw-grid-bg',
+    backdrop === 'scanlines' && 'nw-scanlines',
+    className,
+  ]}
+  data-flavor={flavor}
+  data-theme={theme}
+  data-accent={accent}
+  role={label ? 'group' : undefined}
+  aria-label={label}
+>
+  <slot />
+</div>

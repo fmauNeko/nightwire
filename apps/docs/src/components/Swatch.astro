@@ -1,0 +1,25 @@
+---
+/* Color chip. `color` is any CSS color, normally `var(--nw-*)` resolved in the chip's own scope.
+   Without a label the chip is decorative (the table row carries the value). */
+import type { FlavorName } from '@nightwire/palette'
+import { flavors } from '@nightwire/palette'
+import { themeOf } from '../lib/palette'
+
+interface Props {
+  readonly color: string
+  readonly flavor?: FlavorName
+  readonly size?: 'sm' | 'md'
+  readonly label?: string
+}
+
+const { color, flavor, size = 'md', label } = Astro.props
+---
+
+<span
+  class:list={['nw-docs-swatch', size === 'sm' && 'nw-docs-swatch-sm']}
+  style={`--swatch: ${color}`}
+  data-flavor={flavor}
+  data-theme={flavor === undefined ? undefined : themeOf(flavors[flavor])}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}></span>

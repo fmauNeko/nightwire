@@ -1,0 +1,157 @@
+---
+title: Effects & motion
+description: Cut corners, the wire edge, neon glow, scanlines, the circuit grid, glitch, glass, and motion tokens that respect reduced motion.
+sidebar:
+  label: Effects & motion
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+
+The effects are the identity: cut corners, a wire edge, neon glow, scanlines, a circuit grid and a hover glitch. Use them as accents on a few elements, not as texture for every surface. The examples use the CSS utility classes; the Tailwind equivalents are on [Utilities & variants](/tailwind/utilities/).
+
+## Glow
+
+Glow is a colored shadow built from `--nw-glow-color`, which defaults to the primary intent. Its strength is `--nw-glow-strength`: 1 on the dark flavors, 0.45 on Lumen, where a full glow would smudge.
+
+<Demo layout="grid" label="Glow sizes and colors">
+  <div class="nw-docs-tile nw-docs-tile-neon nw-glow-sm">
+    nw-glow-sm <code>--nw-glow-sm</code>
+  </div>
+  <div class="nw-docs-tile nw-docs-tile-neon nw-glow-md">
+    nw-glow-md <code>--nw-glow-md</code>
+  </div>
+  <div class="nw-docs-tile nw-docs-tile-neon nw-glow-lg">
+    nw-glow-lg <code>--nw-glow-lg</code>
+  </div>
+  <div class="nw-docs-tile nw-docs-tile-neon nw-glow-md nw-glow-info">nw-glow-info</div>
+  <div class="nw-docs-tile nw-docs-tile-neon nw-glow-md nw-glow-success">nw-glow-success</div>
+  <div class="nw-docs-tile nw-docs-tile-neon nw-glow-md nw-glow-danger">nw-glow-danger</div>
+</Demo>
+
+Pick a color with `.nw-glow-<intent>` (the seven intents), or set `--nw-glow-color` yourself. In Tailwind, `glow-<color>` accepts every palette and semantic color (`glow-matrix`, `glow-info`), and `text-glow` / `text-glow-<color>` put the same bloom on text. The glow tokens are declared on every element, so changing the color on one element rebuilds its own glow. Components already glow on hover and focus in their intent color.
+
+<Demo layout="stack" label="Text glow and gradient">
+  <p class="nw-h3 nw-text-glow" style="color: var(--nw-primary)">
+    Text glow follows the accent
+  </p>
+  <p class="nw-h3 nw-text-glow" style="color: var(--nw-info)">
+    or any color you pick
+  </p>
+  <p class="nw-display text-wire">Nightwire</p>
+</Demo>
+
+`text-wire` (Tailwind) clips `--nw-gradient-wire` (135°, primary to secondary) to the glyphs; `bg-wire` paints the same gradient as a fill.
+
+## Cut corners
+
+`.nw-cut` chamfers the top-right and bottom-left corners, sized by `--nw-cut` (10px). The element paints its own chamfered fill and stays unclipped, and `::before` draws the 1px edge, so a glow still fits in the box: `clip-path` would clip a `box-shadow`, so the cut utilities swap to a `drop-shadow` filter instead.
+
+<Demo layout="grid" label="Cut corners">
+  <div class="nw-docs-tile nw-cut">
+    nw-cut <code>panel fill, line edge</code>
+  </div>
+  <div
+    class="nw-docs-tile nw-cut"
+    style="--nw-fill: var(--nw-canvas-sunken); --nw-edge: var(--nw-line-strong)"
+  >
+    custom <code>--nw-fill / --nw-edge</code>
+  </div>
+  <div class="nw-docs-tile nw-cut nw-glow-sm">
+    cut + glow <code>filter, not box-shadow</code>
+  </div>
+  <div class="nw-docs-tile nw-cut nw-wire">
+    cut + wire <code>gradient edge</code>
+  </div>
+</Demo>
+
+Paint the fill through `--nw-fill` (a flat color, default panel) and the edge through `--nw-edge` (any paint, default line), not through `background` and `border`. Replaced elements (`img`, `video`, `svg`) have no pseudo-elements, so they are clipped directly and cannot glow; wrap one to give it a glow. Forced-colors mode falls back to a plain system-colored box with a real border.
+
+## Wire edge
+
+`.nw-wire` draws a 1px border in `--nw-gradient-wire`, primary toward the top left and secondary opposite, over an opaque `--nw-fill`; `.nw-wire-glow` adds the matching bloom. On a cut surface the wire becomes the edge paint, which also works over a translucent fill. Buttons (`.nw-btn-wire`), cards and HUD panels have wire variants.
+
+<Demo layout="grid" label="Wire edge">
+  <div class="nw-docs-tile nw-wire">
+    nw-wire <code>1px gradient border</code>
+  </div>
+  <div class="nw-docs-tile nw-wire nw-wire-glow">
+    nw-wire-glow <code>bloom follows the wire</code>
+  </div>
+</Demo>
+
+## Scanlines, grid and glitch
+
+<Demo layout="grid" label="Surface effects">
+  <div class="nw-docs-tile nw-scanlines">
+    nw-scanlines <code>pointer-transparent overlay</code>
+  </div>
+  <div class="nw-docs-tile nw-grid-bg" style="background-color: var(--nw-canvas-sunken)">
+    nw-grid-bg <code>--nw-grid-size 32px</code>
+  </div>
+  <a class="nw-link nw-glitch" href="#scanlines-grid-and-glitch">
+    nw-glitch <code>hover or focus me</code>
+  </a>
+  <div class="nw-docs-tile nw-cut nw-scanlines nw-glow-sm">
+    All three <code>cut, scanlines, glow</code>
+  </div>
+</Demo>
+
+| Class           | Effect                                                                                          | Tune with                                      |
+| --------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `.nw-scanlines` | Horizontal lines from `--nw-scanlines` in a pointer-transparent `::after`                       | the shadow ink and flavor; lines are 3px apart |
+| `.nw-grid-bg`   | Circuit grid: lines every `--nw-grid-size`, a node on every fourth crossing                     | `--nw-grid-size` (32px), `--nw-grid-line`      |
+| `.nw-glitch`    | One 480ms chromatic burst when the text, or the link or button around it, is hovered or focused | disabled under reduced motion                  |
+
+Cut and scanlines combine (the overlay is clipped to the chamfer); the grid paints `background`, so it does not combine with cut or wire, which paint `background` too. Glitch splits the text in the secondary and tertiary colors with a step timing function.
+
+## Glass
+
+`glass` (a Tailwind utility) is `--nw-glass` (canvas at 78%) with a `--nw-blur-md` backdrop blur, for panels over imagery or busy backdrops. Its legibility depends on the flavor and the scene behind it: put text on a solid or cut panel when the backdrop is loud, and check the pair where you use it.
+
+<Demo backdrop="grid" label="Glass over a busy backdrop">
+  <div class="nw-docs-tile glass">
+    glass <code>canvas at 78% + blur</code>
+  </div>
+  <div class="nw-docs-tile nw-cut" style="--nw-fill: var(--nw-glass)">
+    cut + glass fill <code>translucent --nw-fill</code>
+  </div>
+</Demo>
+
+Blur tokens: `--nw-blur-sm` 4px, `--nw-blur-md` 12px, `--nw-blur-lg` 24px.
+
+## Motion
+
+Motion answers an interaction or a state change. Durations and easings are tokens:
+
+| Duration                | Value | Easing               | Curve                               |
+| ----------------------- | ----- | -------------------- | ----------------------------------- |
+| `--nw-duration-instant` | 80ms  | `--nw-ease-standard` | `cubic-bezier(0.2, 0, 0, 1)`        |
+| `--nw-duration-fast`    | 140ms | `--nw-ease-out`      | `cubic-bezier(0.16, 1, 0.3, 1)`     |
+| `--nw-duration-base`    | 220ms | `--nw-ease-in`       | `cubic-bezier(0.7, 0, 0.84, 0)`     |
+| `--nw-duration-slow`    | 360ms | `--nw-ease-in-out`   | `cubic-bezier(0.65, 0, 0.35, 1)`    |
+| `--nw-duration-slower`  | 560ms | `--nw-ease-back`     | `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+
+Hover and color changes use `fast` with `standard`; entrances use `base` with `out`; exits use `fast` with `in`; a small overshoot (`back`) suits elements that pop in. Keyframes ship as `nw-spin`, `nw-pulse`, `nw-glow-pulse`, `nw-shimmer`, `nw-fade-in`, `nw-fade-out`, `nw-zoom-in`, `nw-zoom-out`, `nw-slide-in-from-{top,bottom,left,right}` and `nw-slide-out-to-{top,bottom,left,right}`; the slides travel `--nw-slide-distance` (0.5rem for a popover, 100% for a drawer). In Tailwind they are `animate-*` utilities of the same names.
+
+<Demo layout="grid" label="Decorative loops">
+  <div
+    class="nw-docs-tile nw-docs-tile-neon"
+    style="animation: nw-glow-pulse 2s var(--nw-ease-standard) infinite"
+  >
+    nw-glow-pulse <code>alarms, live states</code>
+  </div>
+  <div class="nw-docs-tile" style="animation: nw-pulse 2s var(--nw-ease-standard) infinite">
+    nw-pulse <code>idle work, skeletons</code>
+  </div>
+</Demo>
+
+<Aside title="Reduced motion">
+  Under `prefers-reduced-motion: reduce`, the duration tokens drop to 0.01ms and every animation and
+  transition jumps to its end state, so `animationend` and `transitionend` still fire. Add
+  `.nw-motion-essential` to an element whose motion carries meaning, such as a spinner for pending
+  work. The switch lives in `@nightwire/css` base, which the full bundle and the
+  `@nightwire/tailwind` entry both import; import the Tailwind theme alone and Tailwind animations
+  follow the browser defaults, so bring the base import or your own switch.
+</Aside>

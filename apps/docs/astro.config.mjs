@@ -10,34 +10,25 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Nightwire',
-      description: 'Nightwire foundations, components, and setup guides.',
-      plugins: [nightwireStarlight()],
-      customCss: ['./src/styles/examples.css'],
+      description:
+        'An indigo neon design system: palette, CSS components, Tailwind theme, Vue components, and Astro and Starlight themes.',
+      logo: { dark: './src/assets/logo.svg', light: './src/assets/logo-light.svg' },
+      favicon: '/favicon.svg',
+      // src/content/docs/404.md is the 404 page. The docs route renders it to 404.html; Starlight's
+      // own 404 route would render the same entry a second time and trigger a route conflict.
+      disable404Route: true,
+      // Code themes are configured in ec.config.mjs (see the note there).
+      plugins: [nightwireStarlight({ expressiveCode: false })],
+      customCss: ['./src/styles/global.css'],
+      // Each group lists its directory; pages order themselves with `sidebar.order` in their frontmatter.
       sidebar: [
-        { label: 'Getting started', slug: 'getting-started' },
-        {
-          label: 'Foundations',
-          items: [
-            'foundations/flavors',
-            'foundations/palette',
-            'foundations/color-roles',
-            'foundations/typography',
-            'foundations/spacing',
-            'foundations/motion-and-motifs',
-          ],
-        },
-        {
-          label: 'CSS components',
-          items: [
-            'css-components/actions-and-forms',
-            'css-components/navigation-layout-and-content',
-            'css-components/overlays-feedback-and-data',
-          ],
-        },
-        { label: 'Tailwind', slug: 'tailwind' },
-        { label: 'Vue', items: ['vue/setup', 'vue/components'] },
-        { label: 'Astro', slug: 'astro' },
-        { label: 'Starlight', slug: 'starlight' },
+        { label: 'Start here', items: [{ autogenerate: { directory: 'getting-started' } }] },
+        { label: 'Foundations', items: [{ autogenerate: { directory: 'foundations' } }] },
+        { label: 'CSS components', items: [{ autogenerate: { directory: 'css-components' } }] },
+        { label: 'Tailwind', items: [{ autogenerate: { directory: 'tailwind' } }] },
+        { label: 'Vue', items: [{ autogenerate: { directory: 'vue' } }] },
+        { label: 'Astro', items: [{ autogenerate: { directory: 'astro' } }] },
+        { label: 'Starlight', items: [{ autogenerate: { directory: 'starlight' } }] },
       ],
     }),
     vue(),

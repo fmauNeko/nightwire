@@ -1,0 +1,126 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@nightwire/tailwind/theme.css';
+@import '@nightwire/vue/tailwind.css';
+@import '@nightwire/css/base.css';
+@import '@nightwire/css/components.css';
+@import '@nightwire/css/utilities.css';
+
+@layer components {
+  /* Live demo stage (src/components/Demo.astro). It sets background-color, not the background
+     shorthand, so the circuit-grid backdrop's background-image survives. */
+  .nw-docs-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nw-space-4);
+    margin-block: var(--nw-space-4);
+    padding: var(--nw-space-6);
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-lg);
+    background-color: var(--nw-canvas);
+    color: var(--nw-fg);
+    font-family: var(--nw-font-sans);
+    overflow-x: auto;
+  }
+
+  .nw-docs-demo-stack {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nw-docs-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+}
+
+@layer components {
+  /* Token tiles (radius, shadow, surface and effect samples on the foundations pages). */
+  .nw-docs-tile {
+    display: grid;
+    align-content: end;
+    gap: var(--nw-space-1);
+    min-block-size: 6.5rem;
+    padding: var(--nw-space-4);
+    color: var(--nw-fg);
+    background-color: var(--nw-panel);
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-md);
+    font-weight: 600;
+  }
+
+  .nw-docs-tile code {
+    font-size: var(--nw-text-xs);
+    font-weight: 400;
+    color: var(--nw-fg-muted);
+  }
+
+  .nw-docs-tile-neon {
+    border-color: color-mix(in oklab, var(--nw-glow-color) 70%, var(--nw-line));
+  }
+
+  /* Spacing ruler: token name beside a wire bar of that width. */
+  .nw-docs-ruler {
+    display: grid;
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 4rem;
+    align-items: center;
+    gap: var(--nw-space-3);
+    inline-size: 100%;
+  }
+
+  .nw-docs-ruler code {
+    font-size: var(--nw-text-xs);
+  }
+
+  .nw-docs-ruler i {
+    display: block;
+    block-size: 0.625rem;
+    inline-size: var(--size);
+    background-image: var(--nw-gradient-wire);
+  }
+
+  .nw-docs-ruler span {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-muted);
+    text-align: end;
+  }
+
+  /* Tables that render palette data (nw-table inside nw-table-wrap). */
+  .nw-docs-table {
+    margin-block: var(--nw-space-6);
+  }
+
+  .nw-docs-table code {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-muted);
+    white-space: nowrap;
+  }
+
+  .nw-docs-table .nw-docs-mono {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Color chip used by every generated table. `--swatch` holds any CSS color. */
+  .nw-docs-swatch {
+    display: inline-block;
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
+    vertical-align: middle;
+    background-color: var(--swatch);
+    border-radius: var(--nw-radius-sm);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--nw-fg) 16%, transparent);
+  }
+
+  .nw-docs-swatch-sm {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+}

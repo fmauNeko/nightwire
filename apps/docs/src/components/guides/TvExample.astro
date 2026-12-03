@@ -1,0 +1,84 @@
+---
+/* The `signal` recipe from the Class merging page, built with the `tv` that @nightwire/vue exports
+   (createTV with twMergeConfig) and evaluated at build time: each row renders the chip and shows
+   the class list the recipe produced. Keep the recipe in sync with the code block on that page. */
+import { tv } from '@nightwire/vue'
+
+const signal = tv({
+  base: 'inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-xs',
+  variants: {
+    intent: {
+      primary: 'bg-primary-soft text-primary',
+      danger: 'bg-danger-soft text-danger',
+    },
+    glowing: { true: 'glow-sm' },
+  },
+  compoundVariants: [{ intent: 'danger', glowing: true, class: 'glow-danger' }],
+  defaultVariants: { intent: 'primary' },
+})
+
+const rows = [
+  { call: 'signal()', classes: signal() },
+  { call: 'signal({ glowing: true })', classes: signal({ glowing: true }) },
+  {
+    call: "signal({ intent: 'danger', glowing: true })",
+    classes: signal({ intent: 'danger', glowing: true }),
+  },
+  {
+    call: "signal({ intent: 'danger', class: 'rounded-full' })",
+    classes: signal({ intent: 'danger', class: 'rounded-full' }),
+  },
+]
+---
+
+<div class="not-content wrap">
+  <table class="nw-table nw-table-sm">
+    <caption class="nw-sr-only">
+      Calls of the signal recipe, the rendered chip and the resulting class list
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Call</th>
+        <th scope="col">Rendered</th>
+        <th scope="col">Classes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <td>
+              <code>{row.call}</code>
+            </td>
+            <td class="sample">
+              <span class={row.classes}>uplink</span>
+            </td>
+            <td>
+              <code class="classes">{row.classes}</code>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .wrap {
+    margin-block: var(--nw-space-6);
+    overflow-x: auto;
+  }
+
+  code {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+  }
+
+  .sample {
+    padding-inline: var(--nw-space-5);
+  }
+
+  .classes {
+    color: var(--nw-fg);
+  }
+</style>

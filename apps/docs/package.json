@@ -21,7 +21,8 @@
     "@nightwire/tailwind": "workspace:*",
     "@nightwire/vue": "workspace:*",
     "@nightwire/astro": "workspace:*",
-    "@nightwire/starlight": "workspace:*"
+    "@nightwire/starlight": "workspace:*",
+    "@lucide/vue": "catalog:"
   },
   "devDependencies": {
     "@astrojs/check": "catalog:",

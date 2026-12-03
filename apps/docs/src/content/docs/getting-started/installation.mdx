@@ -1,0 +1,203 @@
+---
+title: Installation
+description: Install Nightwire for plain CSS, Tailwind, Vue, Astro or Starlight.
+sidebar:
+  label: Installation
+  order: 2
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components'
+
+Pick the tab that matches your stack. Every setup bundles its fonts locally and reads the same flavor attributes. Commands use pnpm; npm, Yarn and Bun work the same way.
+
+<Tabs syncKey="stack">
+  <TabItem label="CSS only">
+
+<Steps>
+
+1. Install the CSS package.
+
+   ```sh
+   pnpm add @nightwire/css
+   ```
+
+2. Import the full bundle: tokens, fonts, base styles, components and utilities.
+
+   ```css
+   @import '@nightwire/css';
+   ```
+
+   To take only some layers, declare the layer order first, then import the entry points you need:
+
+   ```css
+   @layer theme, base, components, utilities;
+   @import '@nightwire/css/tokens.css';
+   @import '@nightwire/css/fonts.css';
+   @import '@nightwire/css/components.css';
+   ```
+
+3. Set a flavor on the document and use the `nw-*` classes.
+
+   ```html
+   <html data-flavor="nocturne" data-theme="dark">
+     <body>
+       <button class="nw-btn nw-btn-primary">Connect</button>
+     </body>
+   </html>
+   ```
+
+</Steps>
+
+Without `data-flavor`, Nocturne applies, and a system that prefers light gets Lumen. To persist a visitor's choice, use the Astro `FlavorScript` or Vue's `useFlavor`.
+
+  </TabItem>
+  <TabItem label="Tailwind">
+
+<Steps>
+
+1. Install Tailwind 4 with its Vite plugin (or CLI) and the theme.
+
+   ```sh
+   pnpm add -D tailwindcss @tailwindcss/vite
+   pnpm add @nightwire/tailwind
+   ```
+
+2. Import the theme after Tailwind in your stylesheet.
+
+   ```css
+   @import 'tailwindcss';
+   @import '@nightwire/tailwind';
+   ```
+
+3. Use semantic utilities. They reference CSS variables, so flavors switch at runtime.
+
+   ```html
+   <html data-flavor="nocturne" data-theme="dark">
+     <body class="bg-canvas text-fg font-sans">
+       <button class="bg-primary text-on-primary rounded-md glow-sm">Connect</button>
+     </body>
+   </html>
+   ```
+
+</Steps>
+
+See [Tailwind setup](/tailwind/setup/) for the theme-only entry and for opting out of Tailwind's default colors.
+
+  </TabItem>
+  <TabItem label="Vue">
+
+<Steps>
+
+1. Install the components, the theme they are styled with, and Tailwind.
+
+   ```sh
+   pnpm add @nightwire/vue @nightwire/tailwind vue
+   pnpm add -D tailwindcss @tailwindcss/vite @vitejs/plugin-vue
+   ```
+
+2. Add the three-line stylesheet. The last line points Tailwind at the component sources.
+
+   ```css title="src/style.css"
+   @import 'tailwindcss';
+   @import '@nightwire/tailwind';
+   @import '@nightwire/vue/tailwind.css';
+   ```
+
+3. Register the components (or import them by name) and wrap the app in `NwProvider`.
+
+   ```ts title="src/main.ts"
+   import { createApp } from 'vue'
+   import { NightwirePlugin } from '@nightwire/vue'
+   import App from './App.vue'
+   import './style.css'
+
+   createApp(App).use(NightwirePlugin).mount('#app')
+   ```
+
+   ```vue title="src/App.vue"
+   <template>
+     <NwProvider>
+       <NwFlavorSelect />
+     </NwProvider>
+   </template>
+   ```
+
+</Steps>
+
+More in [Vue](/vue/).
+
+  </TabItem>
+  <TabItem label="Astro">
+
+<Steps>
+
+1. Install the integration and the CSS it imports.
+
+   ```sh
+   pnpm add @nightwire/astro @nightwire/css
+   ```
+
+2. Register it. It injects the flavor script into every page head and imports the full CSS.
+
+   ```js title="astro.config.mjs"
+   import { defineConfig } from 'astro/config'
+   import nightwire from '@nightwire/astro'
+
+   export default defineConfig({
+     integrations: [nightwire({ flavors: { dark: 'abyss' }, accent: 'indigo' })],
+   })
+   ```
+
+3. Render pages with the layout and offer a flavor picker.
+
+   ```astro title="src/pages/index.astro"
+   ---
+   import Layout from '@nightwire/astro/components/Layout.astro'
+   import FlavorSelect from '@nightwire/astro/components/FlavorSelect.astro'
+   ---
+   <Layout title="Home">
+     <main class="nw-container">
+       <h1>Signal online</h1>
+       <FlavorSelect />
+     </main>
+   </Layout>
+   ```
+
+</Steps>
+
+More in [Astro integration](/astro/integration/).
+
+  </TabItem>
+  <TabItem label="Starlight">
+
+<Steps>
+
+1. Install the plugin next to Starlight.
+
+   ```sh
+   pnpm add @nightwire/starlight
+   ```
+
+2. Add it to Starlight's `plugins`.
+
+   ```js title="astro.config.mjs" ins={3,9}
+   import { defineConfig } from 'astro/config'
+   import starlight from '@astrojs/starlight'
+   import nightwireStarlight from '@nightwire/starlight'
+
+   export default defineConfig({
+     integrations: [
+       starlight({
+         title: 'My docs',
+         plugins: [nightwireStarlight()],
+       }),
+     ],
+   })
+   ```
+
+</Steps>
+
+The plugin themes the whole site, swaps the theme picker for a flavor picker and generates code themes from the palette's syntax roles. More in [Starlight setup](/starlight/setup/).
+
+  </TabItem>
+</Tabs>

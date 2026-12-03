@@ -1,0 +1,49 @@
+---
+/* The four flavors side by side, each a nested scope. Buttons call the page runtime
+   (`window.nightwire.setFlavor`) and reflect the resolved flavor through `aria-pressed`. */
+import { flavorEntries } from '@nightwire/palette'
+import FlavorPreview from './FlavorPreview.astro'
+---
+
+<div class="not-content strip">
+  {flavorEntries.map((flavor) => <FlavorPreview flavor={flavor.id} />)}
+</div>
+
+<script>
+  import type {} from '@nightwire/astro'
+
+  const buttons = (): NodeListOf<HTMLButtonElement> =>
+    document.querySelectorAll<HTMLButtonElement>('button[data-use-flavor]')
+
+  function sync(resolved: string | undefined): void {
+    for (const button of buttons()) {
+      button.setAttribute('aria-pressed', String(button.dataset['useFlavor'] === resolved))
+    }
+  }
+
+  for (const button of buttons()) {
+    button.addEventListener('click', () => {
+      const value = button.dataset['useFlavor']
+      switch (value) {
+        case 'abyss':
+        case 'nocturne':
+        case 'twilight':
+        case 'lumen':
+          window.nightwire?.setFlavor(value)
+          break
+      }
+    })
+  }
+
+  document.addEventListener('nightwire:flavor', (event) => sync(event.detail.resolved))
+  sync(window.nightwire?.resolve())
+</script>
+
+<style>
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr));
+    gap: var(--nw-space-4);
+    margin-block: var(--nw-space-6);
+  }
+</style>

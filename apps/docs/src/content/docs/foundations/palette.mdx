@@ -1,20 +1,96 @@
 ---
 title: Palette
-description: Inspect the twelve neutrals and twelve accents in each flavor.
+description: Every Nightwire color in all four flavors, generated from @nightwire/palette with hex, RGB, OKLCH and contrast against the flavor's base.
+sidebar:
+  label: Palette
+  order: 2
 ---
 
-import PaletteSwatches from '../../../components/PaletteSwatches.astro'
+import { TabItem, Tabs } from '@astrojs/starlight/components'
+import PaletteStrip from '../../../components/PaletteStrip.astro'
+import PaletteTable from '../../../components/PaletteTable.astro'
 
-Each flavor has twelve neutrals and twelve accents. The swatches and hex labels below are generated from `@nightwire/palette` at build time.
+Each flavor has 24 named colors: twelve neutrals and twelve accents. The names are the API; the values are tuned per flavor. Colors were designed in OKLCH, gamut-mapped, and frozen as hex, the canonical form. RGB and OKLCH below are derived from that hex, and every table on this page is generated from the published package at build time.
 
-<PaletteSwatches />
+<PaletteStrip />
 
-## Read a color in code
+**Neutrals**, darkest to lightest on dark flavors: `crust`, `mantle` and `base` are backgrounds; `surface0` to `surface2` are raised fills; `overlay0` to `overlay2` are lines and icons; `subtext0`, `subtext1` and `text` are text. Lumen runs the background ramp the other way (`crust` lightest around the edges, `base` the page). **Accents** are identical across the three dark flavors; Lumen has a deeper set that stays readable on light backgrounds.
+
+The last column is the WCAG contrast ratio against the flavor's `base`. Ratios are truncated, never rounded up, and badges mark AAA (7:1), AA (4.5:1) and AA large text or UI (3:1). Backgrounds and hairlines sit below 3:1 by design.
+
+## Abyss
+
+The deepest dark: near-black indigo with the highest contrast, for dense dashboards and HUD frames.
+
+<PaletteTable flavor="abyss" />
+
+## Nocturne
+
+The default dark: deep electric indigo. Websites and docs start here.
+
+<PaletteTable flavor="nocturne" />
+
+## Twilight
+
+The softest dark: dusky violet-indigo with the lightest dark base, for long reading sessions.
+
+<PaletteTable flavor="twilight" />
+
+## Lumen
+
+The light flavor: lavender daylight with a deeper accent set.
+
+<PaletteTable flavor="lumen" />
+
+## Use the values
+
+<Tabs syncKey="palette-format">
+  <TabItem label="JavaScript">
 
 ```ts
-import { palette } from '@nightwire/palette'
+import { flavors, flavorEntries, semanticRoles } from '@nightwire/palette'
+import type { ColorName, FlavorName } from '@nightwire/palette'
 
-const indigo = palette.nocturne.indigo
+const nocturne = flavors.nocturne
+nocturne.colors.indigo.hex // '#848fff'
+nocturne.colors.indigo.oklch // { l, c, h }
+nocturne.colors[semanticRoles.primary].rgb // { r: 132, g: 143, b: 255 }
+
+for (const flavor of flavorEntries) console.log(flavor.id, flavor.dark, flavor.onAccent)
 ```
 
-With `@nightwire/palette/css`, use `var(--nw-indigo)` for the hex color or `rgb(var(--nw-indigo-rgb) / 0.5)` for a half-opacity color. Prefer [semantic roles](/foundations/color-roles/) for interface decisions.
+Each color carries `name`, `label`, `order`, `accent`, `hex`, `rgb`, `hsl` and `oklch`. Each flavor carries `id`, `name`, `order`, `dark`, `colors` and `onAccent`, the palette color used for text on solid accent fills. The package also exports `colorNames`, `neutralNames`, `accentNames`, `flavorNames`, `flavorMeta`, `defaultFlavor`, `semanticRoles`, `syntaxRoles` and the `FlavorName`, `DarkFlavorName`, `ColorName`, `NeutralName`, `AccentName`, `Flavor` and `ColorFormat` types. No color library is needed at runtime.
+
+  </TabItem>
+  <TabItem label="JSON">
+
+```js
+import palette from '@nightwire/palette/palette.json' with { type: 'json' }
+
+palette.flavors.lumen.colors.base.hex // '#eae6ff'
+```
+
+The JSON holds the same data as the JavaScript exports, role maps included.
+
+  </TabItem>
+  <TabItem label="CSS">
+
+```css
+@import '@nightwire/palette/css';
+
+body {
+  background: var(--nw-base);
+  color: var(--nw-text);
+}
+```
+
+`palette.css` declares `--nw-<color>` for all 24 colors in `@layer theme`, for Nocturne on `:root` (with a light-scheme fallback to Lumen) and for every `[data-flavor]` value, plus `--nw-<color>-rgb` channels, `--nw-on-accent`, `--nw-flavor-dark` (`1` or `0`) and `color-scheme`. Use the RGB channels for alpha without `color-mix`: `rgb(var(--nw-indigo-rgb) / 50%)`. `[data-accent]` scopes set `--nw-accent`; the default is `var(--nw-indigo)`. To pin one flavor on `:root`, import its file instead:
+
+```css
+@import '@nightwire/palette/css/abyss.css';
+```
+
+For components, prefer the semantic tokens from `@nightwire/css` ([Color roles](/foundations/color-roles/)) over raw palette variables.
+
+  </TabItem>
+</Tabs>

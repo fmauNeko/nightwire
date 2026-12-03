@@ -1,0 +1,101 @@
+---
+/* Tailwind color keys of @nightwire/tailwind, each with a chip resolved in the current flavor. Raw
+   keys come from the palette's color names; semantic keys mirror the theme's @theme block. */
+import { accentNames, neutralNames } from '@nightwire/palette'
+
+const intents = ['primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger']
+const semantic = [
+  {
+    group: 'Surfaces',
+    keys: ['canvas', 'canvas-subtle', 'canvas-sunken', 'panel', 'panel-hover', 'panel-active'],
+  },
+  { group: 'Foreground', keys: ['fg', 'fg-muted', 'fg-subtle', 'fg-faint', 'fg-disabled'] },
+  { group: 'Lines', keys: ['line', 'line-strong', 'line-bright'] },
+  {
+    group: 'Intents',
+    keys: intents.flatMap((intent) => [intent, `on-${intent}`, `${intent}-soft`]),
+  },
+  { group: 'Other', keys: ['ring', 'link', 'selection', 'shadow-ink', 'backdrop', 'glass'] },
+]
+const groups = [
+  ...semantic.map(({ group, keys }) => ({
+    group,
+    keys: keys.map((key) => ({ key, value: `var(--nw-${key})` })),
+  })),
+  ...[
+    { group: 'Raw neutrals', names: neutralNames },
+    { group: 'Raw accents', names: accentNames },
+  ].map(({ group, names }) => ({
+    group,
+    keys: names.map((name) => ({ key: `nw-${name}`, value: `var(--nw-${name})` })),
+  })),
+]
+---
+
+<div class="not-content keys">
+  {
+    groups.map(({ group, keys }) => (
+      <section class="group" aria-label={group}>
+        <p class="nw-eyebrow">{group}</p>
+        <ul class="grid">
+          {keys.map(({ key, value }) => (
+            <li class="key">
+              <span class="chip" style={`--chip: ${value}`} aria-hidden="true" />
+              <code>{key}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .keys {
+    display: grid;
+    gap: var(--nw-space-5);
+    margin-block: var(--nw-space-6);
+  }
+
+  .group {
+    display: grid;
+    gap: var(--nw-space-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+    gap: var(--nw-space-2) var(--nw-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .key {
+    display: flex;
+    align-items: center;
+    gap: var(--nw-space-2);
+    min-inline-size: 0;
+  }
+
+  .chip {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border: 1px solid var(--nw-line-strong);
+    border-radius: var(--nw-radius-sm);
+    background: var(--chip);
+  }
+
+  code {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg);
+  }
+
+  @media (forced-colors: active) {
+    .chip {
+      forced-color-adjust: none;
+    }
+  }
+</style>

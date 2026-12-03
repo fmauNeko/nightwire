@@ -1,0 +1,129 @@
+---
+/* One flavor's 24 colors, generated from @nightwire/palette at build time. The table is a nested
+   `data-flavor` scope, so it renders on that flavor's own base color. */
+import { colorNames, flavors } from '@nightwire/palette'
+import type { FlavorName } from '@nightwire/palette'
+import {
+  colorRoles,
+  contrastRatio,
+  formatOklch,
+  formatRgb,
+  paletteVar,
+  themeOf,
+} from '../lib/palette'
+import ContrastBadge from './ContrastBadge.astro'
+import Swatch from './Swatch.astro'
+
+interface Props {
+  readonly flavor: FlavorName
+}
+
+const flavor = flavors[Astro.props.flavor]
+const base = flavor.colors.base
+const rows = colorNames.map((name) => {
+  const color = flavor.colors[name]
+  return {
+    name,
+    color,
+    cssVar: paletteVar(name),
+    role: colorRoles[name],
+    ratio: name === 'base' ? undefined : contrastRatio(color.rgb, base.rgb),
+  }
+})
+---
+
+<div
+  class="not-content nw-table-wrap nw-docs-table palette"
+  data-flavor={flavor.id}
+  data-theme={themeOf(flavor)}
+>
+  <table class="nw-table nw-table-sm nw-table-hover">
+    <caption class="nw-sr-only">
+      {flavor.name} palette: every color with its hex, RGB and OKLCH values and its contrast against {
+        flavor.name
+      } base
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col"><span class="nw-sr-only">Swatch</span></th>
+        <th scope="col">Color</th>
+        <th scope="col">Hex</th>
+        <th scope="col">RGB</th>
+        <th scope="col">OKLCH</th>
+        <th scope="col" class="nw-table-num">vs base</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <td class="chip">
+              <Swatch color={`var(${row.cssVar})`} />
+            </td>
+            <th scope="row">
+              <span class="color">
+                <span class="head">
+                  <span class="name">{row.color.label}</span>
+                  <code>{row.cssVar}</code>
+                </span>
+                <span class="role">{row.role}</span>
+              </span>
+            </th>
+            <td class="nw-docs-mono">{row.color.hex}</td>
+            <td class="nw-docs-mono">{formatRgb(row.color.rgb)}</td>
+            <td class="nw-docs-mono">{formatOklch(row.color.oklch)}</td>
+            <td class="nw-table-num">
+              {row.ratio === undefined ? (
+                <span class="self">base</span>
+              ) : (
+                <ContrastBadge ratio={row.ratio} />
+              )}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  th[scope='row'] {
+    white-space: normal;
+  }
+
+  .color {
+    display: grid;
+    min-inline-size: 9rem;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--nw-space-2);
+  }
+
+  .name {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .role {
+    font-family: var(--nw-font-sans);
+    font-size: var(--nw-text-xs);
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--nw-fg-muted);
+  }
+
+  .chip {
+    inline-size: 2.75rem;
+  }
+
+  .self {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-subtle);
+  }
+</style>

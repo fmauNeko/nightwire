@@ -1,0 +1,79 @@
+---
+title: Accessibility
+description: The palette's contrast gate with live results, focus rings, keyboard support, reduced motion and forced-colors fallbacks.
+sidebar:
+  label: Accessibility
+  order: 7
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import ContrastGate from '../../../components/ContrastGate.astro'
+import Demo from '../../../components/Demo.astro'
+
+Nightwire guarantees what a palette can guarantee: every color meant for text is readable on the backgrounds it is meant for, in every flavor. The rest (focus, keyboard, motion, layout) is built into the components and is yours to keep when you compose them.
+
+## Contrast gate
+
+`pnpm check:contrast` runs the palette gate and exits with an error on any failure, so a color that drops below its threshold cannot be released. The table recomputes the WCAG 2.x rules from the published palette when this site is built. Each cell shows the weakest pair the rule covers.
+
+<ContrastGate />
+
+The gate also checks two things the table cannot show:
+
+- **Accent separation.** No two accents inside one flavor may come within ΔE<sub>OK</sub> 0.06, so `volt` never reads as `flare` at a different size and `ice` never collapses into `arc`.
+- **Identity.** Every flavor's `base` stays at least 0.03 ΔE<sub>OK</sub> from sixteen popular dark and light themes (Static Bloom, Catppuccin, Rose Pine, Tokyo Night, Dracula, Nord and friends), with 0.045 as an advisory margin. The gate prints APCA Lc values for text roles as information.
+
+What follows from the table:
+
+- `text` is 7:1 (AAA) on `crust`, `mantle`, `base` and `surface0`, and 4.5:1 on the raised fills; `subtext1` and `subtext0` are body-safe on the page backgrounds.
+- Every accent is AA on `crust`, `mantle`, `base` and `surface0`, so colored text, links and soft badges stay readable in any accent scope.
+- Soft badges and buttons sit on a 16% tint of their own color, so their text mixes the intent with `fg` per flavor (`--nw-soft-ink`: 100% in Abyss, 90% in Nocturne, 75% in Twilight, 70% in Lumen). That keeps them AA on the same four grounds.
+- `on-accent` text is AA on every solid accent fill, which covers solid buttons and badges.
+- `overlay1` (`line-strong`) meets the 3:1 non-text minimum for input borders and control edges; `overlay0` (`line`) is decorative only, and the circuit grid sits on it by design.
+
+<Aside type="caution">
+  These are solid-color guarantees. Text over imagery, colors at reduced opacity, and new color
+  pairs need checking where you use them: put text on a solid, glass or cut panel when the backdrop
+  is loud.
+</Aside>
+
+## Focus
+
+Every focusable element gets a visible ring on keyboard focus: the base layer styles `:focus-visible` with a 2px outline in `--nw-ring` (the primary intent, so it follows `data-accent`) at a 2px offset, and interactive components add their intent glow on top. Tab through these controls to see it:
+
+<Demo label="Focus rings">
+  <button type="button" class="nw-btn nw-btn-primary">
+    Solid
+  </button>
+  <button type="button" class="nw-btn nw-btn-outline nw-btn-secondary">
+    Outline
+  </button>
+  <a class="nw-link" href="#focus">
+    Link
+  </a>
+  <input class="nw-input" aria-label="Callsign" placeholder="Callsign" />
+</Demo>
+
+Tokens: `--nw-ring`, `--nw-ring-width` (2px) and `--nw-ring-offset` (2px). Do not remove the outline; restyle it through the tokens instead.
+
+## Keyboard
+
+- **CSS components** build on native elements (`<button>`, `<a>`, `<details>`, `<dialog>`, `<meter>`, the Popover API), so keyboard behavior comes from the browser.
+- **Vue components** wrap [Reka UI](https://reka-ui.com/) primitives: arrow-key roving focus in toolbars and toggle groups, typeahead in lists, Escape to close the topmost overlay, focus trapped inside dialogs and returned to the trigger on close, and the ARIA roles and states each pattern needs.
+- Icon-only buttons need an accessible name: give them `aria-label`.
+
+## Motion
+
+Decorative animation stops under `prefers-reduced-motion: reduce`: durations collapse to 0.01ms, loops run once, and `.nw-motion-essential` opts meaning-bearing motion (a spinner for pending work) back in. See [Effects & motion](/foundations/effects-motion/#motion).
+
+## Forced colors
+
+Under `forced-colors: active` the motif utilities fall back to system colors: cut and wire surfaces become a plain `Canvas` box with a real border, the scanline overlay and circuit grid are removed, and buttons keep their state through `Highlight`/`HighlightText` rather than color. Disabled controls show as `GrayText`.
+
+## Color is never the only signal
+
+Intent colors always travel with words or icons: alerts have titles, badges have text, meters show their value, and form errors are written out under the field with `aria-invalid` set. Keep that pairing when you compose your own components.
+
+## Targets
+
+Control heights are 1.75rem (`xs`), 2rem (`sm`), 2.5rem (`md`, the default) and 3rem (`lg`), above the 24px WCAG 2.2 minimum. Inputs are 2.5rem tall. On touch layouts, prefer `md` or larger.

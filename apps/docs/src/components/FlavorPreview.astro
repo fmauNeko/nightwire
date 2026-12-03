@@ -1,0 +1,135 @@
+---
+/* Mini UI rendered inside one flavor: a nested `data-flavor` + `data-theme` scope built from the
+   CSS component classes. The meters are illustrative; the button switches the site's flavor. */
+import { flavorMeta, flavors } from '@nightwire/palette'
+import type { FlavorName } from '@nightwire/palette'
+import { themeOf } from '../lib/palette'
+
+interface Props {
+  readonly flavor: FlavorName
+}
+
+const flavor = flavors[Astro.props.flavor]
+const theme = themeOf(flavor)
+const intents = ['primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger'] as const
+const meters = [
+  { label: 'Uplink', value: 72, intent: 'primary' },
+  { label: 'Load', value: 45, intent: 'success' },
+] as const
+---
+
+<article class="preview" data-flavor={flavor.id} data-theme={theme}>
+  <header class="head">
+    <h3 class="name">{flavor.name}</h3>
+    <span class="nw-badge nw-badge-sm nw-badge-soft nw-badge-neutral">{theme}</span>
+  </header>
+  <p class="tagline">{flavorMeta[flavor.id].mood}.</p>
+  <div class="hud nw-cut" aria-hidden="true">
+    {
+      meters.map((meter) => (
+        <div class="meter">
+          <div class="nw-meter-row">
+            <span>{meter.label}</span>
+            <span class="nw-meter-value">{meter.value}%</span>
+          </div>
+          <div
+            class:list={['nw-meter nw-meter-sm', `nw-meter-${meter.intent}`]}
+            style={`--nw-meter: ${meter.value / 100}`}
+          >
+            <div class="nw-meter-fill" />
+          </div>
+        </div>
+      ))
+    }
+    <div class="intents">
+      {intents.map((intent) => <span class="intent" style={`--swatch: var(--nw-${intent})`} />)}
+    </div>
+  </div>
+  <button
+    type="button"
+    class="nw-btn nw-btn-sm nw-btn-soft nw-btn-block use"
+    data-use-flavor={flavor.id}
+    aria-pressed="false"
+  >
+    Use {flavor.name}
+  </button>
+  <code class="attr">data-flavor="{flavor.id}"</code>
+</article>
+
+<style>
+  .preview {
+    display: grid;
+    align-content: start;
+    gap: var(--nw-space-3);
+    min-inline-size: 0;
+    padding: var(--nw-space-5);
+    color: var(--nw-fg);
+    background-color: var(--nw-canvas);
+    border: 1px solid var(--nw-line);
+    border-radius: var(--nw-radius-xl);
+    box-shadow: var(--nw-shadow-md);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nw-space-2);
+  }
+
+  .name {
+    margin: 0;
+    font-family: var(--nw-font-display);
+    font-size: var(--nw-text-xl);
+    font-weight: 650;
+    letter-spacing: var(--nw-tracking-tight);
+    color: var(--nw-fg);
+  }
+
+  .tagline {
+    margin: 0;
+    min-block-size: 2lh;
+    font-size: var(--nw-text-sm);
+    line-height: var(--nw-leading-snug);
+    color: var(--nw-fg-muted);
+  }
+
+  .hud {
+    --nw-fill: var(--nw-canvas-sunken);
+    display: grid;
+    gap: var(--nw-space-2);
+    padding: var(--nw-space-3);
+  }
+
+  .meter {
+    display: grid;
+    gap: var(--nw-space-1);
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-2xs);
+    color: var(--nw-fg-muted);
+  }
+
+  .intents {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--nw-space-1);
+    margin-block-start: var(--nw-space-1);
+  }
+
+  .intent {
+    block-size: 0.5rem;
+    background-color: var(--swatch);
+    border-radius: var(--nw-radius-full);
+  }
+
+  .use[aria-pressed='true'] {
+    color: var(--nw-on-primary);
+    background-color: var(--nw-primary);
+  }
+
+  .attr {
+    font-family: var(--nw-font-mono);
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-subtle);
+  }
+</style>

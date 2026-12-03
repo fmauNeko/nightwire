@@ -1,22 +1,86 @@
 ---
 title: Typography
-description: Choose between the display, body, and monospaced roles.
+description: Three bundled variable fonts, the type scale, heading roles and the typography classes.
+sidebar:
+  label: Typography
+  order: 4
 ---
 
-The bundled variable fonts are Space Grotesk for display, Inter for body and controls, and Martian Mono for code. Use the role variables instead of naming a font family directly.
+import Demo from '../../../components/Demo.astro'
 
-| Role                    | Token               | Example class                         |
-| ----------------------- | ------------------- | ------------------------------------- |
-| Display and headings    | `--nw-font-display` | `nw-display`, `nw-h1` through `nw-h6` |
-| Body and interface text | `--nw-font-sans`    | `nw-text-base`, `nw-lead`, `nw-prose` |
-| Code and identifiers    | `--nw-font-mono`    | `nw-mono`                             |
+## Fonts
 
-## Type specimens
+| Role    | Family                 | Token               | Tailwind       | Use                                          |
+| ------- | ---------------------- | ------------------- | -------------- | -------------------------------------------- |
+| Display | Space Grotesk Variable | `--nw-font-display` | `font-display` | Headings h1 to h6, display text, stat values |
+| Sans    | Inter Variable         | `--nw-font-sans`    | `font-sans`    | Body text, controls, lead                    |
+| Mono    | Martian Mono Variable  | `--nw-font-mono`    | `font-mono`    | Code, values, eyebrows, table headers        |
 
-<p class="nw-h2">Display: connection settings</p>
+All three are open-licensed (OFL) variable fonts shipped as local `woff2` files, Latin and Latin Extended subsets, with `font-display: swap`. They load from `@nightwire/css/fonts.css`, which the full CSS bundle, `@nightwire/tailwind` and the Starlight plugin import. No request leaves your origin.
 
-<p class="nw-lead">Body: choose which events to receive.</p>
+Space Grotesk leans technical and slightly wide, which is why it carries headings and numbers; Inter carries everything you read at length; Martian Mono is a wide monospace with tall x-height, tuned for short labels and code.
 
-<p class="nw-mono">Mono: channel.alerts</p>
+## Specimen
 
-The size scale runs from `--nw-text-2xs` (0.6875rem) to `--nw-text-7xl` (4.5rem). Choose the heading tag for document structure and use the class for its appearance.
+<Demo layout="stack" label="Type specimen">
+  <p class="nw-display">Signal on the wire</p>
+  <p class="nw-h1">Indigo tubes and quiet panels</p>
+  <p class="nw-h2">Cut corners, readable in every flavor</p>
+  <p class="nw-h3">Panels, cards and HUD frames</p>
+  <p class="nw-h4">Section headings in the display face</p>
+  <p class="nw-h5">Section label in the body face</p>
+  <p class="nw-h6">h6 keeps the display face here</p>
+  <p class="nw-eyebrow">Mono uppercase eyebrow</p>
+  <p class="nw-lead">Lead text opens a section at 1.25rem with normal leading and muted ink.</p>
+  <p>
+    Body copy is Inter at 1rem with 1.55 line height. It carries <strong>strong text</strong>,{' '}
+    <em>emphasis</em> and <code>inline code</code> without changing rhythm.
+  </p>
+  <p class="nw-mono">channel.alerts · latency 12ms · 0123456789 != =&gt;</p>
+</Demo>
+
+## Heading roles
+
+Element defaults in `@nightwire/css` base styles, mirrored by classes so any tag can take a role:
+
+| Role    | Class         | Font    | Size                              | Weight | Notes                                     |
+| ------- | ------------- | ------- | --------------------------------- | ------ | ----------------------------------------- |
+| Display | `.nw-display` | display | `clamp(3rem, 2rem + 5vw, 4.5rem)` | 700    | leading 1, tracking −0.03em               |
+| h1      | `.nw-h1`      | display | 2.25rem (`--nw-text-4xl`)         | 700    | leading 1.15, tracking −0.03em            |
+| h2      | `.nw-h2`      | display | 1.875rem (`--nw-text-3xl`)        | 700    | leading 1.15, tracking −0.015em           |
+| h3      | `.nw-h3`      | display | 1.5rem (`--nw-text-2xl`)          | 600    | leading 1.3, tracking −0.015em            |
+| h4      | `.nw-h4`      | display | 1.25rem (`--nw-text-xl`)          | 600    | leading 1.3, tracking −0.015em            |
+| h5      | `.nw-h5`      | display | 1.125rem (`--nw-text-lg`)         | 600    | leading 1.3, tracking −0.015em            |
+| h6      | `.nw-h6`      | display | 1rem (`--nw-text-base`)           | 600    | leading 1.3, tracking −0.015em            |
+| Eyebrow | `.nw-eyebrow` | mono    | 0.6875rem (`--nw-text-2xs`)       | 500    | uppercase, tracking 0.18em, `primary` ink |
+| Lead    | `.nw-lead`    | sans    | 1.25rem (`--nw-text-xl`)          | 400    | leading 1.55, `fg-muted`                  |
+
+Headings balance their lines (`text-wrap: balance`) and paragraphs avoid orphans (`text-wrap: pretty`). Helpers: `.nw-mono` (mono font), `.nw-text-muted`, `.nw-text-subtle`, `.nw-text-faint`, `.nw-text-disabled` and `.nw-text-<intent>` for colored text. For long-form HTML, wrap it in `.nw-prose` (`.nw-prose-sm`, `.nw-prose-lg`, `.nw-prose-wide`), which styles lists, quotes, code, tables and rules at a 68ch measure.
+
+## Scale
+
+| Token            | Size      | Tailwind    |
+| ---------------- | --------- | ----------- |
+| `--nw-text-2xs`  | 0.6875rem | `text-2xs`  |
+| `--nw-text-xs`   | 0.75rem   | `text-xs`   |
+| `--nw-text-sm`   | 0.875rem  | `text-sm`   |
+| `--nw-text-base` | 1rem      | `text-base` |
+| `--nw-text-lg`   | 1.125rem  | `text-lg`   |
+| `--nw-text-xl`   | 1.25rem   | `text-xl`   |
+| `--nw-text-2xl`  | 1.5rem    | `text-2xl`  |
+| `--nw-text-3xl`  | 1.875rem  | `text-3xl`  |
+| `--nw-text-4xl`  | 2.25rem   | `text-4xl`  |
+| `--nw-text-5xl`  | 3rem      | `text-5xl`  |
+| `--nw-text-6xl`  | 3.75rem   | `text-6xl`  |
+| `--nw-text-7xl`  | 4.5rem    | `text-7xl`  |
+
+The Tailwind theme re-binds Tailwind's own size names to these tokens, with leading from `snug` up. `text-base`, `text-sm` and smaller keep Tailwind's default line heights; `text-xl` and up pair with the tighter leading tokens.
+
+| Leading                | Value | Tracking                | Value    |
+| ---------------------- | ----- | ----------------------- | -------- |
+| `--nw-leading-none`    | 1     | `--nw-tracking-tighter` | −0.03em  |
+| `--nw-leading-tight`   | 1.15  | `--nw-tracking-tight`   | −0.015em |
+| `--nw-leading-snug`    | 1.3   | `--nw-tracking-normal`  | 0        |
+| `--nw-leading-normal`  | 1.55  | `--nw-tracking-wide`    | 0.04em   |
+| `--nw-leading-relaxed` | 1.7   | `--nw-tracking-wider`   | 0.08em   |
+|                        |       | `--nw-tracking-widest`  | 0.18em   |

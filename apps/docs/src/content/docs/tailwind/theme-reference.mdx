@@ -1,0 +1,166 @@
+---
+title: Theme reference
+description: Every color key, font, type step, spacing unit, radius, shadow, easing, animation and variant that @nightwire/tailwind adds to Tailwind CSS 4.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import TailwindColorKeys from '../../../components/guides/TailwindColorKeys.astro'
+
+`@nightwire/tailwind` maps its theme with `@theme inline`, so every utility below compiles to a `var(--nw-*)` reference. A flavor or accent change restyles the page at runtime; nothing is recompiled. Tailwind's breakpoints, its larger radius and shadow steps and its other defaults stay as they are.
+
+## Colors
+
+Two families of color keys. **Semantic** keys have no prefix and follow the nearest flavor scope; use them for components. **Raw** palette keys always carry the `nw-` prefix; use them when you mean one specific color. The chips resolve in the flavor you picked in the header.
+
+<TailwindColorKeys />
+
+Every key works with all of Tailwind's color utilities: `bg-*`, `text-*`, `border-*`, `ring-*`, `outline-*`, `fill-*`, `stroke-*`, `decoration-*`, `caret-*` and the rest.
+
+```html
+<div class="rounded-lg border border-line bg-panel text-fg">
+  <p class="text-fg-muted">Relay 07</p>
+  <span class="text-nw-matrix">online</span>
+  <span class="bg-warning-soft text-warning">degraded</span>
+</div>
+```
+
+Every intent has its pair and its soft tint: `bg-danger text-on-danger` for a solid fill, `bg-danger-soft text-danger` for a quiet one. `on-*` is `crust` on the dark flavors and `base` on Lumen. Opacity modifiers mix the variable, so they follow the flavor too: `bg-primary/20` compiles to `color-mix(in oklab, var(--nw-primary) 20%, transparent)`.
+
+<Aside>
+  `text-base` stays the 1rem font size. The raw `base` color is `nw-base` (`bg-nw-base`), because an
+  unprefixed `base` color would make Tailwind read `text-base` as a color.
+</Aside>
+
+## Fonts
+
+| Utility        | Token               | Family                 |
+| -------------- | ------------------- | ---------------------- |
+| `font-display` | `--nw-font-display` | Space Grotesk Variable |
+| `font-sans`    | `--nw-font-sans`    | Inter Variable         |
+| `font-mono`    | `--nw-font-mono`    | Martian Mono Variable  |
+
+<Demo layout="stack" label="Font utilities">
+  <p class="m-0 font-display text-2xl font-semibold tracking-tight">
+    font-display: The grid wakes at midnight
+  </p>
+  <p class="m-0 font-sans text-base">font-sans: Body copy, labels and controls.</p>
+  <p class="m-0 font-mono text-sm text-fg-muted">font-mono: relay 07 · latency 18ms · uplink ok</p>
+</Demo>
+
+`@import '@nightwire/tailwind'` also loads the bundled font files; `@nightwire/tailwind/theme.css` maps the families without loading them.
+
+## Type scale
+
+`text-2xs` through `text-7xl` map to `--nw-text-2xs` through `--nw-text-7xl`. From `text-xl` up, each step also sets the Nightwire leading (`snug` for `xl` and `2xl`, `tight` above); smaller steps inherit the leading of their context. `leading-{none,tight,snug,normal,relaxed}` and `tracking-{tighter,tight,normal,wide,wider,widest}` map to the matching `--nw-leading-*` and `--nw-tracking-*` tokens.
+
+<Demo layout="stack" label="Type scale">
+  <p class="m-0 font-mono text-2xs text-fg-muted">text-2xs · status strips</p>
+  <p class="m-0 text-sm">text-sm · controls and table cells</p>
+  <p class="m-0 text-base">text-base · body copy</p>
+  <p class="m-0 font-display text-2xl font-semibold">text-2xl · section title</p>
+  <p class="m-0 font-display text-4xl font-bold tracking-tight">text-4xl · hero</p>
+</Demo>
+
+## Spacing
+
+Tailwind's spacing multiplier is `var(--nw-space-1)` (0.25rem), so `p-4`, `gap-1.5`, `mt-8` and every other spacing utility land on the Nightwire 4px grid. Tokens without a Tailwind scale of the same name stay reachable with arbitrary values: `h-(--nw-control-md)`, `z-(--nw-z-modal)`, `[--nw-cut:1rem]`.
+
+## Radius
+
+| Utility        | Token              | Value  |
+| -------------- | ------------------ | ------ |
+| `rounded-xs`   | `--nw-radius-xs`   | 2px    |
+| `rounded-sm`   | `--nw-radius-sm`   | 4px    |
+| `rounded-md`   | `--nw-radius-md`   | 8px    |
+| `rounded-lg`   | `--nw-radius-lg`   | 12px   |
+| `rounded-xl`   | `--nw-radius-xl`   | 16px   |
+| `rounded-2xl`  | `--nw-radius-2xl`  | 24px   |
+| `rounded-full` | `--nw-radius-full` | 9999px |
+
+Directional forms (`rounded-t-lg`, `rounded-s-md`, …) use the same values.
+
+<Demo layout="grid" label="Radius utilities">
+  <div class="rounded-xs border border-line bg-panel p-4 font-mono text-sm">rounded-xs</div>
+  <div class="rounded-sm border border-line bg-panel p-4 font-mono text-sm">rounded-sm</div>
+  <div class="rounded-md border border-line bg-panel p-4 font-mono text-sm">rounded-md</div>
+  <div class="rounded-lg border border-line bg-panel p-4 font-mono text-sm">rounded-lg</div>
+  <div class="rounded-xl border border-line bg-panel p-4 font-mono text-sm">rounded-xl</div>
+  <div class="rounded-2xl border border-line bg-panel p-4 font-mono text-sm">rounded-2xl</div>
+</Demo>
+
+## Shadows
+
+| Utility            | Token            | Use                              |
+| ------------------ | ---------------- | -------------------------------- |
+| `shadow-sm`        | `--nw-shadow-sm` | Cards                            |
+| `shadow-md`        | `--nw-shadow-md` | Toasts, HUD panels               |
+| `shadow-lg`        | `--nw-shadow-lg` | Menus, popovers, dialogs         |
+| `shadow-glow-sm`   | `--nw-glow-sm`   | The neon glow as a plain shadow  |
+| `shadow-glow-md`   | `--nw-glow-md`   |                                  |
+| `shadow-glow-lg`   | `--nw-glow-lg`   |                                  |
+| `shadow-glow-wire` | `--nw-glow-wire` | Primary-to-secondary bloom       |
+| `text-shadow-glow` | `--nw-glow-text` | Text glow as a plain text shadow |
+
+<Demo layout="grid" label="Shadow utilities">
+  <div class="rounded-lg border border-line bg-panel p-4 font-mono text-sm shadow-sm">
+    shadow-sm
+  </div>
+  <div class="rounded-lg border border-line bg-panel p-4 font-mono text-sm shadow-md">
+    shadow-md
+  </div>
+  <div class="rounded-lg border border-line bg-panel p-4 font-mono text-sm shadow-lg">
+    shadow-lg
+  </div>
+  <div class="rounded-lg border border-primary/60 bg-panel p-4 font-mono text-sm shadow-glow-md">
+    shadow-glow-md
+  </div>
+</Demo>
+
+Shadows are drawn in `--nw-shadow-ink` and are stronger on the dark flavors than on Lumen. The `glow-*` motif utilities, which also handle cut corners, are on [Utilities & variants](/tailwind/utilities/#glow).
+
+## Blur
+
+`blur-sm`, `blur-md` and `blur-lg` (and their `backdrop-blur-*` forms) map to `--nw-blur-sm` (4px), `--nw-blur-md` (12px) and `--nw-blur-lg` (24px). The [`glass`](/tailwind/utilities/#glass) utility uses `--nw-blur-md`.
+
+## Easing
+
+| Utility         | Token                | Curve                               | Use                     |
+| --------------- | -------------------- | ----------------------------------- | ----------------------- |
+| `ease-standard` | `--nw-ease-standard` | `cubic-bezier(0.2, 0, 0, 1)`        | Hover and state changes |
+| `ease-out`      | `--nw-ease-out`      | `cubic-bezier(0.16, 1, 0.3, 1)`     | Entrances               |
+| `ease-in`       | `--nw-ease-in`       | `cubic-bezier(0.7, 0, 0.84, 0)`     | Exits                   |
+| `ease-in-out`   | `--nw-ease-in-out`   | `cubic-bezier(0.65, 0, 0.35, 1)`    | Moves across the screen |
+| `ease-back`     | `--nw-ease-back`     | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Small overshoot         |
+
+`ease-out`, `ease-in` and `ease-in-out` replace Tailwind's curves of the same name. A bare `transition` uses `--nw-duration-fast` (140ms) and `--nw-ease-standard`; pair the easings with Tailwind's `duration-*` utilities for anything else.
+
+## Animations
+
+Each utility runs a keyframe of the same name with an `nw-` prefix, defined in `@nightwire/css/base.css`. Entrances and exits run once with the motion tokens; the decorative ones loop.
+
+| Utility                                         | Timing                  | Notes                                                |
+| ----------------------------------------------- | ----------------------- | ---------------------------------------------------- |
+| `animate-fade-in`, `animate-zoom-in`            | 220ms, `ease-out`, once | Entrances                                            |
+| `animate-fade-out`, `animate-zoom-out`          | 140ms, `ease-in`, once  | Exits                                                |
+| `animate-slide-in-from-{top,bottom,left,right}` | 220ms, `ease-out`, once | Moves `--nw-slide-distance` (0.5rem) while fading in |
+| `animate-slide-out-to-{top,bottom,left,right}`  | 140ms, `ease-in`, once  | Moves `--nw-slide-distance` while fading out         |
+| `animate-glitch`                                | 480ms, stepped, once    | One glitch burst                                     |
+| `animate-glow-pulse`                            | 2s loop                 | The glow breathes                                    |
+| `animate-pulse`                                 | 2s loop                 | Opacity pulse                                        |
+| `animate-spin`                                  | 1s linear loop          | Spinners                                             |
+| `animate-shimmer`                               | 2s linear loop          | Slides an oversized background image                 |
+
+Under `prefers-reduced-motion: reduce`, the imported base collapses decorative animations, variant forms included, to one near-instant iteration. Live examples are on [Utilities & variants](/tailwind/utilities/#animations).
+
+## Variants
+
+| Variant                                      | Matches                                                                          |
+| -------------------------------------------- | -------------------------------------------------------------------------------- |
+| `abyss:`, `nocturne:`, `twilight:`, `lumen:` | the matching `[data-flavor]` on the element or an ancestor                       |
+| `dark:`                                      | `data-flavor` of `abyss`, `nocturne` or `twilight` on the element or an ancestor |
+| `light:`                                     | `data-flavor="lumen"` on the element or an ancestor                              |
+
+`dark:` follows the `data-flavor` attribute, not `prefers-color-scheme`. See [Utilities & variants](/tailwind/utilities/#variants) for how the variants behave in nested scopes.

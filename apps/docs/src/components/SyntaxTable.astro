@@ -1,0 +1,94 @@
+---
+/* Syntax roles, generated from @nightwire/palette `syntaxRoles`, sampled on the code background
+   (crust) of Nocturne and Lumen. Background roles render as fills instead of text. */
+import { flavors, syntaxRoles } from '@nightwire/palette'
+import { paletteVar, themeOf } from '../lib/palette'
+
+const fills = new Set(['editor-bg', 'selection', 'line-highlight'])
+const rows = Object.entries(syntaxRoles).map(([role, spec]) => {
+  const opacity = 'opacity' in spec ? spec.opacity : undefined
+  const fontStyle = 'fontStyle' in spec ? spec.fontStyle : undefined
+  const percent = opacity === undefined ? undefined : Math.round(opacity * 100)
+  const value =
+    percent === undefined
+      ? `var(${paletteVar(spec.color)})`
+      : `color-mix(in oklab, var(${paletteVar(spec.color)}) ${percent}%, transparent)`
+  return { role, color: spec.color, percent, fontStyle, value, fill: fills.has(role) }
+})
+const scopes = [flavors.nocturne, flavors.lumen]
+---
+
+<div class="not-content nw-table-wrap nw-docs-table">
+  <table class="nw-table nw-table-sm">
+    <caption class="nw-sr-only">
+      Syntax highlighting roles with their palette color and samples in Nocturne and Lumen
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Role</th>
+        <th scope="col">Palette</th>
+        {scopes.map((flavor) => <th scope="col">{flavor.name}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">{row.role}</th>
+            <td>
+              <code>{row.color}</code>
+              {row.fontStyle && <span class="note">{row.fontStyle}</span>}
+              {row.percent !== undefined && <span class="note">{row.percent}%</span>}
+            </td>
+            {scopes.map((flavor) => (
+              <td class="sample" data-flavor={flavor.id} data-theme={themeOf(flavor)}>
+                {row.fill ? (
+                  <span class="fill" style={`--sample: ${row.value}`}>
+                    <span class="nw-sr-only">{row.color} fill</span>
+                  </span>
+                ) : (
+                  <code
+                    class:list={['ink', row.fontStyle === 'italic' && 'italic']}
+                    style={`--sample: ${row.value}`}
+                  >
+                    {row.role}
+                  </code>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .sample {
+    background-color: var(--nw-canvas-sunken);
+  }
+
+  .nw-docs-table .ink {
+    color: var(--sample);
+    font-size: var(--nw-text-sm);
+  }
+
+  .italic {
+    font-style: italic;
+  }
+
+  .fill {
+    display: block;
+    inline-size: 4.5rem;
+    block-size: 1.25rem;
+    background-color: var(--sample);
+    border-radius: var(--nw-radius-xs);
+    box-shadow: inset 0 0 0 1px var(--nw-line);
+  }
+
+  .note {
+    margin-inline-start: var(--nw-space-2);
+    font-size: var(--nw-text-xs);
+    color: var(--nw-fg-muted);
+  }
+</style>
