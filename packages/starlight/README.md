@@ -214,4 +214,5 @@ pnpm build:docs
 
 `test/fixture` is a minimal Starlight site using the plugin (`pnpm exec astro build --root
 test/fixture` from the package directory). The docs app (`apps/docs`) is the end-to-end surface:
-it builds a full Starlight site with this plugin.
+its `/starlight/kitchen-sink/` page exercises every Starlight component and Markdown element with
+this theme, and its `ec.config.mjs` shows the Expressive Code setup that `<Code>` components need.
