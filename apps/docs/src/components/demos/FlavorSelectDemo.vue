@@ -5,7 +5,6 @@
  * mirrors its `nyxwire:flavor` events, so this island and the header select always agree.
  */
 import { NwFlavorSelect, NwProvider, useFlavor } from '@nyxwire/vue'
-import type { FlavorName } from '@nyxwire/palette'
 
 const props = withDefaults(
   defineProps<{
@@ -16,10 +15,6 @@ const props = withDefaults(
 )
 
 const { flavor, resolvedFlavor, isDark, setFlavor } = useFlavor()
-
-function choose(next: FlavorName | undefined): void {
-  if (next !== undefined) setFlavor(next)
-}
 </script>
 
 <template>
@@ -28,7 +23,7 @@ function choose(next: FlavorName | undefined): void {
       <NwFlavorSelect
         :model-value="resolvedFlavor"
         :label="props.label"
-        @update:model-value="choose"
+        @update:model-value="setFlavor"
       />
       <p
         v-if="props.status"

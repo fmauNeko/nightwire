@@ -1,9 +1,10 @@
 import { expect, test, vi } from 'vitest'
-import { NwFlavorSelect } from '../../src/index.js'
+import { NwFlavorSelect, type useFlavor } from '../../src/index.js'
 import { expectNoAxeViolations, renderWithProvider } from '../helpers.js'
 
 test('inherits its initial selection and emits the native select choice', async () => {
-  const update = vi.fn()
+  // Typed as useFlavor's setFlavor, so the payload type must be a flavor, never undefined.
+  const update = vi.fn<ReturnType<typeof useFlavor>['setFlavor']>()
   const screen = await renderWithProvider(NwFlavorSelect, {
     props: { label: 'Preview flavor', 'onUpdate:modelValue': update },
     provider: { flavor: 'twilight' },

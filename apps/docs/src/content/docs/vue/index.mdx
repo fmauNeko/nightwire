@@ -70,10 +70,7 @@ This is `NwFlavorSelect` driven by `useFlavor()`, hydrated as an Astro island. C
 
    <template>
      <NwProvider>
-       <NwFlavorSelect
-         :model-value="resolvedFlavor"
-         @update:model-value="(next) => next && setFlavor(next)"
-       />
+       <NwFlavorSelect :model-value="resolvedFlavor" @update:model-value="setFlavor" />
        <NwButton cut>Deploy</NwButton>
      </NwProvider>
    </template>
