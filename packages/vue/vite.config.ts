@@ -20,10 +20,12 @@ export default defineConfig({
     },
   ],
   build: {
-    lib: { entry: 'src/index.ts', formats: ['es'], fileName: 'index' },
+    // One output module per source module, so apps split and tree-shake the library per component.
+    lib: { entry: 'src/index.ts', formats: ['es'], fileName: (_format, name) => `${name}.js` },
     minify: false,
     rolldownOptions: {
       external: (id) => external.some((name) => id === name || id.startsWith(`${name}/`)),
+      output: { preserveModules: true, preserveModulesRoot: 'src' },
     },
   },
 })
