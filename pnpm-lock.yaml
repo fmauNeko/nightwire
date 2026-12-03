@@ -22,8 +22,8 @@ catalogs:
       specifier: 3.1.0
       version: 3.1.0
     '@expressive-code/core':
-      specifier: 0.44.3
-      version: 0.44.3
+      specifier: 0.44.4
+      version: 0.44.4
     '@fontsource-variable/inter':
       specifier: 5.3.0
       version: 5.3.0
@@ -325,7 +325,7 @@ importers:
     dependencies:
       '@expressive-code/core':
         specifier: 'catalog:'
-        version: 0.44.3
+        version: 0.44.4
       '@nyxwire/astro':
         specifier: workspace:*
         version: link:../astro
@@ -983,9 +983,6 @@ packages:
 
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
-
-  '@expressive-code/core@0.44.3':
-    resolution: {integrity: sha512-pffktF0TJoxC08dgNcutl/0LcSnTrjF6vXR39qVpwZ0EyxpwO9zjI7dbni6sO7w3yHpRBO0voLFvhzB+EPJRsA==}
 
   '@expressive-code/core@0.44.4':
     resolution: {integrity: sha512-dkn3fyIZeHaqQCnpX5ESSR7eI9FMeLFiKDCzFliFy2SPog6sf9NFmiO9wzvEMfgmL8GMWK6P25l6JYLP2wRoLA==}
@@ -4711,18 +4708,6 @@ snapshots:
     dependencies:
       tslib: 2.9.1
     optional: true
-
-  '@expressive-code/core@0.44.3':
-    dependencies:
-      '@ctrl/tinycolor': 4.3.2
-      hast-util-select: 6.0.5
-      hast-util-to-html: 9.0.7
-      hast-util-to-text: 4.0.5
-      hastscript: 9.0.3
-      postcss: 8.5.34
-      postcss-nested: 7.0.2(postcss@8.5.34)
-      unist-util-visit: 5.2.0
-      unist-util-visit-parents: 6.1.0
 
   '@expressive-code/core@0.44.4':
     dependencies:
