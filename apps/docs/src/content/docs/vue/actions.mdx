@@ -1,0 +1,676 @@
+---
+title: Actions & HUD
+description: Buttons, toggles, display components, feedback, data and HUD surfaces of @nightwire/vue, with live examples and source-backed API references.
+sidebar:
+  label: Actions & HUD
+  order: 1
+---
+
+import { Code } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import ButtonDemo from '../../../components/vue-docs/actions/ButtonDemo.vue'
+import buttonSource from '../../../components/vue-docs/actions/ButtonDemo.vue?raw'
+import IconButtonDemo from '../../../components/vue-docs/actions/IconButtonDemo.vue'
+import iconButtonSource from '../../../components/vue-docs/actions/IconButtonDemo.vue?raw'
+import ToggleDemo from '../../../components/vue-docs/actions/ToggleDemo.vue'
+import toggleSource from '../../../components/vue-docs/actions/ToggleDemo.vue?raw'
+import ToolbarDemo from '../../../components/vue-docs/actions/ToolbarDemo.vue'
+import toolbarSource from '../../../components/vue-docs/actions/ToolbarDemo.vue?raw'
+import BadgeDemo from '../../../components/vue-docs/actions/BadgeDemo.vue'
+import badgeSource from '../../../components/vue-docs/actions/BadgeDemo.vue?raw'
+import ChipDemo from '../../../components/vue-docs/actions/ChipDemo.vue'
+import chipSource from '../../../components/vue-docs/actions/ChipDemo.vue?raw'
+import KbdDemo from '../../../components/vue-docs/actions/KbdDemo.vue'
+import kbdSource from '../../../components/vue-docs/actions/KbdDemo.vue?raw'
+import KeyHintDemo from '../../../components/vue-docs/actions/KeyHintDemo.vue'
+import keyHintSource from '../../../components/vue-docs/actions/KeyHintDemo.vue?raw'
+import CardDemo from '../../../components/vue-docs/actions/CardDemo.vue'
+import cardSource from '../../../components/vue-docs/actions/CardDemo.vue?raw'
+import SeparatorDemo from '../../../components/vue-docs/actions/SeparatorDemo.vue'
+import separatorSource from '../../../components/vue-docs/actions/SeparatorDemo.vue?raw'
+import AvatarDemo from '../../../components/vue-docs/actions/AvatarDemo.vue'
+import avatarSource from '../../../components/vue-docs/actions/AvatarDemo.vue?raw'
+import AspectRatioDemo from '../../../components/vue-docs/actions/AspectRatioDemo.vue'
+import aspectRatioSource from '../../../components/vue-docs/actions/AspectRatioDemo.vue?raw'
+import SkeletonDemo from '../../../components/vue-docs/actions/SkeletonDemo.vue'
+import skeletonSource from '../../../components/vue-docs/actions/SkeletonDemo.vue?raw'
+import LoadingDemo from '../../../components/vue-docs/actions/LoadingDemo.vue'
+import loadingSource from '../../../components/vue-docs/actions/LoadingDemo.vue?raw'
+import AlertDemo from '../../../components/vue-docs/actions/AlertDemo.vue'
+import alertSource from '../../../components/vue-docs/actions/AlertDemo.vue?raw'
+import LinkDemo from '../../../components/vue-docs/actions/LinkDemo.vue'
+import linkSource from '../../../components/vue-docs/actions/LinkDemo.vue?raw'
+import ProgressDemo from '../../../components/vue-docs/actions/ProgressDemo.vue'
+import progressSource from '../../../components/vue-docs/actions/ProgressDemo.vue?raw'
+import MeterDemo from '../../../components/vue-docs/actions/MeterDemo.vue'
+import meterSource from '../../../components/vue-docs/actions/MeterDemo.vue?raw'
+import RatingDemo from '../../../components/vue-docs/actions/RatingDemo.vue'
+import ratingSource from '../../../components/vue-docs/actions/RatingDemo.vue?raw'
+import TableDemo from '../../../components/vue-docs/actions/TableDemo.vue'
+import tableSource from '../../../components/vue-docs/actions/TableDemo.vue?raw'
+import DataTableDemo from '../../../components/vue-docs/actions/DataTableDemo.vue'
+import dataTableSource from '../../../components/vue-docs/actions/DataTableDemo.vue?raw'
+import StatDemo from '../../../components/vue-docs/actions/StatDemo.vue'
+import statSource from '../../../components/vue-docs/actions/StatDemo.vue?raw'
+import HudDemo from '../../../components/vue-docs/actions/HudDemo.vue'
+import hudSource from '../../../components/vue-docs/actions/HudDemo.vue?raw'
+import CodeDemo from '../../../components/vue-docs/actions/CodeDemo.vue'
+import codeSource from '../../../components/vue-docs/actions/CodeDemo.vue?raw'
+import ListDemo from '../../../components/vue-docs/actions/ListDemo.vue'
+import listSource from '../../../components/vue-docs/actions/ListDemo.vue?raw'
+import EmptyDemo from '../../../components/vue-docs/actions/EmptyDemo.vue'
+import emptySource from '../../../components/vue-docs/actions/EmptyDemo.vue?raw'
+import LayoutDemo from '../../../components/vue-docs/actions/LayoutDemo.vue'
+import layoutSource from '../../../components/vue-docs/actions/LayoutDemo.vue?raw'
+
+Import these components from `@nightwire/vue`. Each example is a separate `client:visible` island with its own `NwProvider`; [Vue overview](/vue/) covers the shared stylesheet and provider.
+
+The tables list Nightwire's additions and overrides. Every component documented with a `class` prop merges it with the theme through `cn()`; components without one pass `class` through as a plain attribute. Components wrapping Reka forward the remaining props and declared emits of the named primitive; components built from native elements do not acquire a Reka model or keyboard behavior.
+
+Here, **Intent** means `'primary' | 'secondary' | 'tertiary' | 'neutral' | 'info' | 'success' | 'warning' | 'danger'`. **Appearance** means the shared props `intent` (Intent), `variant` (`'solid' | 'soft' | 'outline' | 'ghost' | 'link'`), `size` (`'xs' | 'sm' | 'md' | 'lg'`), `cut` (chamfered top-right and bottom-left corners), `wire` (gradient edge) and `glow` (`'sm' | 'md' | 'lg'`). Boolean flags default to `false` unless stated otherwise; optional labels default to unset. Defaults below include theme defaults.
+
+## NwButton + NwButtonGroup
+
+`NwButton` renders Reka `Primitive` as a native button by default. `NwButtonGroup` is a labelled `div` with `role="group"` that joins adjacent buttons without introducing roving focus.
+
+<Demo label="Button demo">
+  <ButtonDemo client:visible />
+</Demo>
+<Code code={buttonSource} lang="vue" title="ButtonDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwButtonGroup>
+  <NwButton />
+  <NwButton />
+</NwButtonGroup>
+```
+
+| Component / prop        | Type                                                  | Default        | Effect                                                                 |
+| ----------------------- | ----------------------------------------------------- | -------------- | ---------------------------------------------------------------------- |
+| Button `variant`        | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'link'` | `'solid'`      | Surface treatment                                                      |
+| Button `intent`         | Intent                                                | `'primary'`    | Semantic color                                                         |
+| Button `size`           | `'xs' \| 'sm' \| 'md' \| 'lg'`                        | `'md'`         | Control height                                                         |
+| Button `cut`, `wire`    | `boolean`                                             | `false`        | Chamfered corners / gradient edge                                      |
+| Button `glow`           | `'sm' \| 'md' \| 'lg'`                                | unset          | Neon bloom in the intent color; hovering adds a small glow regardless  |
+| Button `icon`, `block`  | `boolean`                                             | `false`        | Square icon control / full width                                       |
+| Button `loading`        | `boolean`                                             | `false`        | Disables, sets `aria-busy`, overlays a spinner while keeping the label |
+| Button `disabled`       | `boolean`                                             | `false`        | Native `disabled`; `aria-disabled` when rendered as another element    |
+| Button `as`, `as-child` | `PrimitiveProps`                                      | `'button'`     | Rendered element                                                       |
+| Button `type`           | `'button' \| 'submit' \| 'reset'`                     | `'button'`     | Native button type, set only when the element is a button              |
+| Group `orientation`     | `'horizontal' \| 'vertical'`                          | `'horizontal'` | Attached-button direction, mirrored in `data-orientation`              |
+| Group `label`           | `string`                                              | unset          | Accessible group name                                                  |
+
+Tab reaches each enabled button; Enter and Space activate native buttons. Icon-only buttons need an accessible name, which [`NwIconButton`](#nwiconbutton) enforces. With `as="a"` or `as-child`, the child keeps its own semantics and you handle disabled activation: `aria-disabled` alone does not stop a click.
+
+## NwIconButton
+
+`NwIconButton` is an `NwButton` with `icon` set and a required `label`, which becomes both its `aria-label` and its tooltip-style `title`. Put a single icon in the default slot.
+
+<Demo label="Icon button demo">
+  <IconButtonDemo client:visible />
+</Demo>
+<Code code={iconButtonSource} lang="vue" title="IconButtonDemo.vue" />
+
+| Prop                  | Type      | Default                        | Effect                              |
+| --------------------- | --------- | ------------------------------ | ----------------------------------- |
+| `label`               | `string`  | required                       | Accessible name and `title`         |
+| Appearance            | see above | `'primary'`, `'solid'`, `'md'` | Same appearance props as `NwButton` |
+| `disabled`, `loading` | `boolean` | `false`                        | Forwarded to `NwButton`             |
+
+Mark the icon itself decorative with `aria-hidden="true"` so the label is the only name. The square sizes are 1.75, 2, 2.5 and 3 rem for `xs` to `lg`, so `sm` and up meet the 24 px target size.
+
+## NwToggle + NwToggleGroup
+
+`NwToggle` wraps Reka `Toggle` for a pressed state. `NwToggleGroup` wraps `ToggleGroupRoot`; its items inherit the group's `variant` and `size` unless they set their own.
+
+<Demo label="Toggle demo">
+  <ToggleDemo client:visible />
+</Demo>
+<Code code={toggleSource} lang="vue" title="ToggleDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwToggle />
+<NwToggleGroup>
+  <NwToggleGroupItem value="graph" />
+</NwToggleGroup>
+```
+
+| Component / prop                | Type                                 | Default                                       | Effect                                                         |
+| ------------------------------- | ------------------------------------ | --------------------------------------------- | -------------------------------------------------------------- |
+| Toggle / Group / Item `variant` | `'default' \| 'outline'`             | `'default'`                                   | Toggle surface; the pressed state fills with the soft primary  |
+| Toggle / Group / Item `size`    | `'xs' \| 'sm' \| 'md' \| 'lg'`       | `'md'`                                        | Item dimensions                                                |
+| Toggle `modelValue`             | `boolean`                            | unset                                         | `v-model`; emits `update:modelValue`                           |
+| Group `type`                    | `'single' \| 'multiple'`             | inferred from the value, otherwise `'single'` | Selection mode; set it explicitly for an initially empty group |
+| Group `modelValue`              | `ToggleGroupRootProps['modelValue']` | uncontrolled, from `defaultValue`             | Selected value(s); emits `update:modelValue`                   |
+| Group `orientation`             | `'horizontal' \| 'vertical'`         | `'horizontal'`                                | Layout and arrow-key axis                                      |
+
+Space and Enter toggle `aria-pressed`; disabled items do not activate. In a group, arrow keys move roving focus between items, so the group is one tab stop. Give the group an accessible name and each item visible text or `aria-label`. A single group lets the user clear the selection by pressing the active item, so handle an empty value.
+
+## NwToolbar
+
+`NwToolbar` wraps Reka `ToolbarRoot` to group related commands into one tab stop. Use its own button, link, toggle and separator parts so arrow navigation can find them.
+
+<Demo label="Toolbar demo">
+  <ToolbarDemo client:visible />
+</Demo>
+<Code code={toolbarSource} lang="vue" title="ToolbarDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwToolbar>
+  <NwToolbarToggleGroup>
+    <NwToolbarToggleItem value="stable" />
+  </NwToolbarToggleGroup>
+  <NwToolbarSeparator />
+  <NwToolbarButton />
+  <NwToolbarLink />
+</NwToolbar>
+```
+
+| Component / prop                     | Type                         | Default                        | Effect                                         |
+| ------------------------------------ | ---------------------------- | ------------------------------ | ---------------------------------------------- |
+| Toolbar `orientation`                | `'horizontal' \| 'vertical'` | `'horizontal'`                 | Layout, arrow-key axis and separator direction |
+| ToolbarButton appearance             | Appearance                   | `'neutral'`, `'ghost'`, `'sm'` | Command appearance, with the button motifs     |
+| ToolbarButton `icon`                 | `boolean`                    | `false`                        | Square command; name it with `aria-label`      |
+| ToolbarToggleGroup `variant`, `size` | Toggle variants above        | `'default'`, `'sm'`            | Appearance inherited by its items              |
+| ToolbarToggleItem `variant`, `size`  | Toggle variants above        | inherited, then `'sm'`         | Per-item override                              |
+
+The root exposes `role="toolbar"`. Tab enters it once; arrows move between commands, Home and End jump to the ends, and Enter or Space activates the focused command. Separators orient across the toolbar's flow. Set `aria-label` on the toolbar and on each toggle group.
+
+## NwBadge
+
+`NwBadge` renders Reka `Primitive` as a `span` for a status or category. It has no interaction or live announcement of its own.
+
+<Demo label="Badge demo">
+  <BadgeDemo client:visible />
+</Demo>
+<Code code={badgeSource} lang="vue" title="BadgeDemo.vue" />
+
+| Prop       | Type                   | Default                       | Effect                                                                |
+| ---------- | ---------------------- | ----------------------------- | --------------------------------------------------------------------- |
+| Appearance | see above              | `'neutral'`, `'soft'`, `'sm'` | Tone, surface, size and motifs                                        |
+| `accent`   | `AccentName`           | unset                         | One of the 12 palette accents (`indigo` … `steel`); replaces `intent` |
+| `dot`      | `boolean`              | `false`                       | Leading diamond marker, glowing on non-solid badges                   |
+| `as`       | `PrimitiveProps['as']` | `'span'`                      | Rendered element                                                      |
+
+Keep the status in text: the dot and the color alone do not convey meaning to a screen reader or in forced colors. A badge that changes at runtime is not announced; put it in a live region, as the demo's neighbors do, when the change matters.
+
+## NwChip
+
+`NwChip` is a removable tag: a `span` with the badge face and, when `removeLabel` is set, a native remove button that emits `remove`.
+
+<Demo label="Chip demo">
+  <ChipDemo client:visible />
+</Demo>
+<Code code={chipSource} lang="vue" title="ChipDemo.vue" />
+
+| Prop          | Type      | Default                       | Effect                                                       |
+| ------------- | --------- | ----------------------------- | ------------------------------------------------------------ |
+| Appearance    | see above | `'neutral'`, `'soft'`, `'sm'` | Tone, surface, size and motifs                               |
+| `removeLabel` | `string`  | unset                         | Shows the remove button and names it (`aria-label`, `title`) |
+| `disabled`    | `boolean` | `false`                       | Disables the remove button                                   |
+
+The chip does not remove itself: handle `remove` and drop the item from your state. Tab reaches each remove button and Enter or Space activates it. Name each button after its chip (`Remove eu-west`), since several identical "Remove" buttons are ambiguous. For editable tag lists with keyboard entry, use `NwTagsInput` from [Forms](/vue/forms/).
+
+## NwKbd
+
+`NwKbd` is a native `kbd` keycap. It renders a key; it does not register a shortcut.
+
+<Demo label="Keycap demo">
+  <KbdDemo client:visible />
+</Demo>
+<Code code={kbdSource} lang="vue" title="KbdDemo.vue" />
+
+| Prop        | Type                   | Default | Effect                                          |
+| ----------- | ---------------------- | ------- | ----------------------------------------------- |
+| `size`      | `'sm' \| 'md' \| 'lg'` | `'md'`  | Keycap height and text size                     |
+| `highlight` | `boolean`              | `false` | Primary ink and glow for a bound or pressed key |
+
+Write key names as users see them (`Ctrl`, `Esc`, `Enter`); screen readers read the text as is. The demo's key tester is a focusable group that records `keydown`; it lets Tab through so focus never gets stuck.
+
+## NwKeyHint
+
+`NwKeyHint` composes keycaps joined by a decorative plus and an action label in a `span`. Like `NwKbd`, it only describes a shortcut.
+
+<Demo label="Keyboard hint demo">
+  <KeyHintDemo client:visible />
+</Demo>
+<Code code={keyHintSource} lang="vue" title="KeyHintDemo.vue" />
+
+| Prop        | Type                   | Default  | Effect                                       |
+| ----------- | ---------------------- | -------- | -------------------------------------------- |
+| `keys`      | `readonly string[]`    | required | Key combination, e.g. `['Ctrl', 'K']`        |
+| `label`     | `string`               | unset    | Action text; the default slot can replace it |
+| `size`      | `'sm' \| 'md' \| 'lg'` | `'md'`   | Keycap size                                  |
+| `highlight` | `boolean`              | `false`  | Highlighted keycaps, dropped while disabled  |
+| `disabled`  | `boolean`              | `false`  | Muted state and `aria-disabled="true"`       |
+
+Bind the actual shortcut in your app, and keep `disabled` in sync with it. Avoid single-letter shortcuts that fire while the user types in a field.
+
+## NwCard
+
+`NwCard` and its parts render Reka `Primitive` for a composed content surface. The default card is a `div`, not a button.
+
+<Demo label="Card demo" layout="stack">
+  <CardDemo client:visible />
+</Demo>
+<Code code={cardSource} lang="vue" title="CardDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwCard>
+  <NwCardHeader>
+    <NwCardTitle />
+    <NwCardDescription />
+  </NwCardHeader>
+  <NwCardContent />
+  <NwCardFooter />
+</NwCard>
+```
+
+| Prop          | Type                                              | Default     | Effect                                                    |
+| ------------- | ------------------------------------------------- | ----------- | --------------------------------------------------------- |
+| `variant`     | `'default' \| 'flat' \| 'glass' \| 'interactive'` | `'default'` | Panel, sunken, blurred translucent, or hover-lift surface |
+| `selected`    | `boolean`                                         | `false`     | Primary edge and glow, and `data-selected`                |
+| `cut`, `wire` | `boolean`                                         | `false`     | Chamfered corners / gradient edge                         |
+| `glow`        | `'sm' \| 'md' \| 'lg'`                            | unset       | Primary bloom                                             |
+| `as`          | `PrimitiveProps['as']`                            | `'div'`     | Root element                                              |
+
+`NwCardTitle` defaults to `h3` and `NwCardDescription` to `p`; choose `as` to fit the document outline. `variant="interactive"` only changes styling and adds a focus ring: when the whole card is actionable, render it `as="a"` or `as="button"` and do not nest other controls. `selected` is visual plus a data attribute; expose the selection on the control that sets it, as the demo does with `aria-pressed`.
+
+## NwSeparator
+
+`NwSeparator` wraps Reka `Separator` for horizontal or vertical division, optionally with a centered label.
+
+<Demo label="Separator demo">
+  <SeparatorDemo client:visible />
+</Demo>
+<Code code={separatorSource} lang="vue" title="SeparatorDemo.vue" />
+
+| Prop          | Type                         | Default        | Effect                                        |
+| ------------- | ---------------------------- | -------------- | --------------------------------------------- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction                                     |
+| `label`       | `string`                     | unset          | Text in the middle of a horizontal separator  |
+| `wire`        | `boolean`                    | `false`        | Wire gradient line with a glow                |
+| `decorative`  | `boolean`                    | `false`        | Reka prop: hides it from assistive technology |
+
+Without `decorative`, Reka renders `role="separator"` with `aria-orientation`; set `decorative` when the line is purely visual. A vertical separator stretches to its row, so give the parent a height.
+
+## NwAvatar + NwAvatarGroup
+
+`NwAvatar` wraps Reka `AvatarRoot`, with image and fallback parts. Given `name`, it composes them itself and names the avatar. `NwAvatarGroup` is a labelled native group that caps the visible children and adds a `+N` overflow avatar.
+
+<Demo label="Avatar demo">
+  <AvatarDemo client:visible />
+</Demo>
+<Code code={avatarSource} lang="vue" title="AvatarDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwAvatarGroup>
+  <NwAvatar>
+    <NwAvatarImage />
+    <NwAvatarFallback />
+  </NwAvatar>
+</NwAvatarGroup>
+```
+
+| Component / prop      | Type                                            | Default                | Effect                                                               |
+| --------------------- | ----------------------------------------------- | ---------------------- | -------------------------------------------------------------------- |
+| Avatar / Group `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`                 | Group size is inherited unless an avatar sets its own                |
+| Avatar `name`         | `string`                                        | unset                  | `role="img"` with `aria-label` (status appended), seeds the initials |
+| Avatar `src`          | `string`                                        | unset                  | Image of the default composition                                     |
+| Avatar `fallback`     | `string`                                        | first letter of `name` | Initials of the default composition                                  |
+| Avatar `square`       | `boolean`                                       | `false`                | Cut-corner square instead of a circle                                |
+| Avatar `status`       | `'online' \| 'away' \| 'busy' \| 'offline'`     | unset                  | Status dot, plus screen-reader text when unnamed                     |
+| Avatar `decorative`   | `boolean`                                       | `false`                | `aria-hidden` when a visible name sits next to it                    |
+| Image `alt`           | `string`                                        | `''`                   | Image alternative text                                               |
+| Group `max`           | `number`                                        | unset                  | Avatars shown before the overflow count                              |
+| Group `label`         | `string`                                        | unset                  | Accessible group name                                                |
+
+The fallback shows until the image loads and stays when it fails. The overflow avatar reads "+2 more" but does not expose the hidden members' names, so offer the full list elsewhere, as the demo's toggle does.
+
+## NwAspectRatio
+
+`NwAspectRatio` wraps Reka `AspectRatio` to reserve media space before it loads. `ratio` and the remaining props pass through to Reka.
+
+<Demo label="Aspect ratio demo">
+  <AspectRatioDemo client:visible />
+</Demo>
+<Code code={aspectRatioSource} lang="vue" title="AspectRatioDemo.vue" />
+
+| Prop    | Type      | Default | Effect                  |
+| ------- | --------- | ------- | ----------------------- |
+| `ratio` | `number`  | `1`     | Width divided by height |
+| `cut`   | `boolean` | `false` | Chamfered media frame   |
+
+Set `ratio` explicitly. The wrapper adds no keyboard stop and does not replace an image's alt text.
+
+## NwSkeleton
+
+`NwSkeleton` renders Reka `Primitive` as an `aria-hidden` placeholder with a primary shimmer.
+
+<Demo label="Skeleton demo">
+  <SkeletonDemo client:visible />
+</Demo>
+<Code code={skeletonSource} lang="vue" title="SkeletonDemo.vue" />
+
+| Prop     | Type                                                | Default   | Effect                                                                  |
+| -------- | --------------------------------------------------- | --------- | ----------------------------------------------------------------------- |
+| `shape`  | `'block' \| 'text' \| 'line' \| 'circle' \| 'rect'` | `'block'` | Full-width block, 1em text, 1rem line, 2.5rem circle, or cut 16:9 media |
+| `static` | `boolean`                                           | `false`   | Turns the shimmer off; reduced motion always does                       |
+| `as`     | `PrimitiveProps['as']`                              | `'div'`   | Placeholder element                                                     |
+
+Skeletons are invisible to assistive technology, so announce the loading state elsewhere (a status message or `aria-busy` on the region). Size placeholders like the content they stand for to avoid layout shift.
+
+## NwSpinner
+
+`NwSpinner` is a native `span` with `role="status"` and a visually hidden label, or a decorative span when another element owns the announcement, as in `NwButton`'s `loading` state.
+
+<Demo label="Spinner demo">
+  <LoadingDemo client:visible />
+</Demo>
+<Code code={loadingSource} lang="vue" title="LoadingDemo.vue" />
+
+| Prop         | Type                                   | Default     | Effect                                                       |
+| ------------ | -------------------------------------- | ----------- | ------------------------------------------------------------ |
+| `size`       | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`      | Spinner dimensions                                           |
+| `intent`     | Intent or `'current'`                  | `'current'` | Spinner color; `current` follows the text color              |
+| `label`      | `string`                               | `'Loading'` | Screen-reader status text                                    |
+| `decorative` | `boolean`                              | `false`     | Drops the status role and hides it from assistive technology |
+
+A spinner does not take focus. Name the operation (`Loading relays`) rather than mounting several identical "Loading" statuses. Under `prefers-reduced-motion` it stops rotating and shows a static arc; the status text still carries the busy state.
+
+## NwAlert
+
+`NwAlert` is a native feedback surface with title and description parts. It uses `role="alert"` for `warning` and `danger` (or when `urgent`) and `role="status"` otherwise; it is not an alert dialog.
+
+<Demo label="Alert demo" layout="stack">
+  <AlertDemo client:visible />
+</Demo>
+<Code code={alertSource} lang="vue" title="AlertDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwAlert>
+  <template #icon />
+  <NwAlertTitle />
+  <NwAlertDescription />
+  <template #actions />
+</NwAlert>
+```
+
+| Prop           | Type      | Default                    | Effect                                             |
+| -------------- | --------- | -------------------------- | -------------------------------------------------- |
+| Appearance     | see above | `'info'`, `'soft'`, `'md'` | Tone, surface, padding and motifs                  |
+| `title`        | `string`  | unset                      | Shortcut for an `NwAlertTitle` before the slot     |
+| `urgent`       | `boolean` | `false`                    | Forces `role="alert"`                              |
+| `hideIcon`     | `boolean` | `false`                    | Hides the intent icon; the `icon` slot replaces it |
+| `dismissible`  | `boolean` | `false`                    | Adds a native dismiss button that emits `dismiss`  |
+| `dismissLabel` | `string`  | `'Dismiss'`                | Dismiss button name                                |
+
+The dismiss button emits `dismiss` without removing the alert; you control visibility. Tab and Enter or Space operate it. An alert role announces content that appears after load; one present at page load is read in place. It does not trap focus or replace a confirmation dialog: use `NwAlertDialog` from [Overlays](/vue/overlays/) for that.
+
+## NwLink
+
+`NwLink` renders Reka `Primitive` as an anchor. External links add an arrow, a screen-reader hint and safe new-tab attributes.
+
+<Demo label="Link demo">
+  <LinkDemo client:visible />
+</Demo>
+<Code code={linkSource} lang="vue" title="LinkDemo.vue" />
+
+| Prop            | Type                               | Default                  | Effect                                             |
+| --------------- | ---------------------------------- | ------------------------ | -------------------------------------------------- |
+| `variant`       | `'default' \| 'muted' \| 'subtle'` | `'default'`              | Link ink (`link` role color) and underline         |
+| `href`          | `string`                           | unset                    | Destination                                        |
+| `external`      | `boolean`                          | `false`                  | `target="_blank"` with `rel="noopener noreferrer"` |
+| `externalLabel` | `string`                           | `'(opens in a new tab)'` | Hidden external-link hint                          |
+| `disabled`      | `boolean`                          | `false`                  | Drops `href` and sets `aria-disabled`              |
+| `as`            | `PrimitiveProps['as']`             | `'a'`                    | Rendered element; use `as-child` for a router link |
+
+Links activate with Enter. A disabled link has no `href`, so it leaves the tab order; explain nearby why it is unavailable. With `as-child`, the child owns its content and the external hint is not added.
+
+## NwProgress
+
+`NwProgress` wraps Reka `ProgressRoot` and supplies the `ProgressIndicator`. Pass `null` or omit `modelValue` for an indeterminate operation.
+
+<Demo label="Progress demo" layout="stack">
+  <ProgressDemo client:visible />
+</Demo>
+<Code code={progressSource} lang="vue" title="ProgressDemo.vue" />
+
+| Prop         | Type                           | Default     | Effect                                      |
+| ------------ | ------------------------------ | ----------- | ------------------------------------------- |
+| `modelValue` | `number \| null`               | unset       | Current value; `null` is indeterminate      |
+| `max`        | `number`                       | `100`       | Scale of the indicator                      |
+| `intent`     | Intent                         | `'primary'` | Indicator tone                              |
+| `size`       | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'`      | Track height                                |
+| `glow`       | `boolean`                      | `false`     | Glow around the track                       |
+| `label`      | `string`                       | unset       | `aria-label` when no visible label names it |
+
+The remaining `ProgressRootProps` and emits pass through. Determinate progress exposes `role="progressbar"` with `aria-valuenow`; indeterminate progress omits the value and sweeps instead, or shows a steady tinted track under reduced motion. It takes no keyboard input and does not announce each change.
+
+## NwMeter
+
+`NwMeter` is a native `<meter>` for a measurement within a known range (disk use, load), as opposed to task progress. The browser colors it from `low`, `high` and `optimum`.
+
+<Demo label="Meter demo" layout="stack">
+  <MeterDemo client:visible />
+</Demo>
+<Code code={meterSource} lang="vue" title="MeterDemo.vue" />
+
+| Prop          | Type     | Default    | Effect                                                                                             |
+| ------------- | -------- | ---------- | -------------------------------------------------------------------------------------------------- |
+| `label`       | `string` | required   | `aria-label` of the meter                                                                          |
+| `value`       | `number` | required   | Current measurement                                                                                |
+| `min`, `max`  | `number` | `0`, `100` | Range                                                                                              |
+| `low`, `high` | `number` | unset      | Thresholds of the low and high regions                                                             |
+| `optimum`     | `number` | unset      | Preferred value: the region holding it fills primary, the next one warning and the farthest danger |
+
+Native meters expose `role="meter"` with their value. Show the number in text as well, as the demo does, because the bar's color alone does not tell the value.
+
+## NwRating
+
+`NwRating` composes Reka `RatingRoot`, `RatingItem` and `RatingItemIndicator`. Readonly mode instead renders a single labelled `role="img"` and accepts fractional values.
+
+<Demo label="Rating demo">
+  <RatingDemo client:visible />
+</Demo>
+<Code code={ratingSource} lang="vue" title="RatingDemo.vue" />
+
+| Prop         | Type                      | Default                                 | Effect                                                 |
+| ------------ | ------------------------- | --------------------------------------- | ------------------------------------------------------ |
+| `modelValue` | `number`                  | unset                                   | `v-model`; emits `update:modelValue`                   |
+| `size`       | `'sm' \| 'md' \| 'lg'`    | `'md'`                                  | Star dimensions                                        |
+| `readonly`   | `boolean`                 | `false`                                 | Display-only `role="img"` reading "3.5 out of 5 stars" |
+| `label`      | `string`                  | unset (interactive fallback `'Rating'`) | Accessible name                                        |
+| `length`     | `number`                  | `5`                                     | Number of stars                                        |
+| `step`       | `RatingRootProps['step']` | `1`                                     | Selection step                                         |
+
+The remaining Reka rating props and emits pass through, except `as` and `asChild`. Each star is named "N stars". Arrow keys move between stars and Space selects; readonly mode has no interactive stops. Label the rating with what is being rated.
+
+## NwTable
+
+`NwTable` and its parts render Reka `Primitive` with native table elements. The root adds a horizontal scroll wrapper, not a grid keyboard model or a sorting engine.
+
+<Demo label="Table demo" layout="stack">
+  <TableDemo client:visible />
+</Demo>
+<Code code={tableSource} lang="vue" title="TableDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwTable>
+  <NwTableCaption />
+  <NwTableHeader><NwTableRow><NwTableHead /></NwTableRow></NwTableHeader>
+  <NwTableBody><NwTableRow><NwTableCell /></NwTableRow></NwTableBody>
+  <NwTableFooter><NwTableRow><NwTableCell /></NwTableRow></NwTableFooter>
+</NwTable>
+```
+
+| Component / prop                    | Type                                    | Default   | Effect                                                                                  |
+| ----------------------------------- | --------------------------------------- | --------- | --------------------------------------------------------------------------------------- |
+| Table `striped`, `hover`, `compact` | `boolean`                               | `false`   | Alternate rows, hover fill, reduced padding                                             |
+| Table `caption`                     | `string`                                | unset     | Renders an `NwTableCaption` and turns the scroll wrapper into a named, focusable region |
+| Table `as`                          | `PrimitiveProps['as']`                  | `'table'` | Table element                                                                           |
+| TableHead `sort`                    | `'ascending' \| 'descending' \| 'none'` | unset     | `aria-sort` and direction icon                                                          |
+| TableRow `selected`                 | `boolean`                               | `false`   | Selection bar, `data-selected` and `aria-selected`                                      |
+
+Keep a caption and column headings (`NwTableHead` sets `scope="col"`). With `caption`, the wrapper is a tab stop so keyboard users can scroll a wide table. `sort` only describes the order: put a button in the heading, as the demo does, and sort your rows. Do not make a clickable row the only way to open a record.
+
+## NwDataTable
+
+`NwDataTable` builds an `NwTable` from typed rows and column accessors and sorts them itself. Sortable headings become buttons; clicking one sorts ascending, then toggles the direction.
+
+<Demo label="Data table demo" layout="stack">
+  <DataTableDemo client:visible />
+</Demo>
+<Code code={dataTableSource} lang="vue" title="DataTableDemo.vue" />
+
+| Prop                          | Type                             | Default     | Effect                                                   |
+| ----------------------------- | -------------------------------- | ----------- | -------------------------------------------------------- |
+| `caption`                     | `string`                         | required    | Caption and region name                                  |
+| `rows`                        | `readonly Row[]`                 | required    | Data, never mutated                                      |
+| `columns`                     | `readonly NwColumn<Row>[]`       | required    | `key`, `label`, `cell(row)`, `sortable`, `compare(a, b)` |
+| `rowKey`                      | `(row: Row) => string \| number` | required    | Stable key of each row                                   |
+| `v-model:sort`                | `NwSort` (`{ key, direction }`)  | unset       | Active sort; unset keeps the input order                 |
+| `emptyText`                   | `string`                         | `'No rows'` | Single cell shown when `rows` is empty                   |
+| `striped`, `hover`, `compact` | `boolean`                        | `false`     | Forwarded to `NwTable`                                   |
+
+The `cell` slot receives `{ row, column }` to render rich cells, such as the demo's badges. Without `compare`, numbers sort numerically and strings with a numeric-aware `localeCompare`. Sorted headings carry `aria-sort`; unsorted sortable ones read `none`.
+
+## NwStat
+
+`NwStat` is a description list (`dl`) that pairs a label with a headline value and an optional detail line.
+
+<Demo label="Stat demo" layout="stack">
+  <StatDemo client:visible />
+</Demo>
+<Code code={statSource} lang="vue" title="StatDemo.vue" />
+
+| Prop     | Type               | Default  | Effect                |
+| -------- | ------------------ | -------- | --------------------- |
+| `label`  | `string`           | required | Term (`dt`)           |
+| `value`  | `string \| number` | required | Headline value (`dd`) |
+| `detail` | `string`           | unset    | Secondary line (`dd`) |
+
+Format numbers before passing them (units, separators). Stats are static text: updates are not announced unless you wrap them in a live region.
+
+## NwHudPanel + NwStatBar + NwNeonText
+
+`NwHudPanel` renders Reka `Primitive` as a `section` with a cut-corner frame, a header label and a status readout; `NwNeonText` renders it as a `span`. `NwStatBar` is a native, labelled `role="meter"` with a segmented fill. This demo runs on the circuit grid to check legibility.
+
+<Demo label="HUD demo" backdrop="grid">
+  <HudDemo client:visible />
+</Demo>
+<Code code={hudSource} lang="vue" title="HudDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwHudPanel>
+  <template #header />
+  <template #status />
+  <template #actions />
+  <NwNeonText />
+  <NwStatBar><template #icon /></NwStatBar>
+  <template #footer />
+</NwHudPanel>
+```
+
+| Component / prop                        | Type                                                    | Default             | Effect                                                                |
+| --------------------------------------- | ------------------------------------------------------- | ------------------- | --------------------------------------------------------------------- |
+| HudPanel `intent`                       | Intent                                                  | `'primary'`         | Header and frame tone                                                 |
+| HudPanel `size`                         | `'xs' \| 'sm' \| 'md' \| 'lg'`                          | `'md'`              | Padding of header, body and footer                                    |
+| HudPanel `title`                        | `string`                                                | unset               | Header title; also names the panel (`aria-labelledby`)                |
+| HudPanel `titleAs`                      | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'span'` | `'h3'`              | Title element                                                         |
+| HudPanel `status`                       | `string`                                                | unset               | Status readout led by a diamond marker; the `status` slot replaces it |
+| HudPanel `alarm`                        | `boolean`                                               | `false`             | Pulses the status marker; the text stays steady                       |
+| HudPanel `cut`                          | `boolean`                                               | `true`              | Chamfered corners                                                     |
+| HudPanel `wire`, `scanlines`, `solid`   | `boolean`                                               | `false`             | Gradient edge / scanline overlay / opaque sunken fill                 |
+| HudPanel `glow`                         | `'sm' \| 'md' \| 'lg'`                                  | unset               | Intent bloom                                                          |
+| HudPanel `as`                           | `PrimitiveProps['as']`                                  | `'section'`         | Root element                                                          |
+| StatBar `label`, `value`                | `string`, `number`                                      | required            | Meter name and current value                                          |
+| StatBar `max`, `segments`               | `number`                                                | `100`, `10`         | Maximum value and segment count                                       |
+| StatBar `intent`, `size`                | Intent, `'sm' \| 'md' \| 'lg'`                          | `'primary'`, `'md'` | Tone and dimensions                                                   |
+| StatBar `glow`, `critical`, `hideValue` | `boolean`                                               | `false`             | Glowing readout, pulsing danger readout, hidden number                |
+| StatBar `valueText`                     | `string`                                                | unset               | `aria-valuetext`, e.g. "42 percent shield"                            |
+| NeonText `intent`                       | Intent                                                  | `'primary'`         | Ink and glow color                                                    |
+| NeonText `glow`                         | `'text' \| 'halo' \| 'none'`                            | `'text'`            | Glyph glow, whole-word halo, or flat ink                              |
+| NeonText `wire`                         | `boolean`                                               | `false`             | Fills the text with the wire gradient                                 |
+| NeonText `glitch`                       | `boolean`                                               | `false`             | Glitch burst on hover and focus                                       |
+| NeonText `as`                           | `PrimitiveProps['as']`                                  | `'span'`            | Text element                                                          |
+
+The stat bar clamps `value` between zero and `max` and exposes `aria-valuemin`, `aria-valuemax` and `aria-valuenow`; its visible number is `aria-hidden` because the meter already carries it. These displays do not take focus or announce every update, and the panel's status marker is decorative, so keep the status in text. Pulses, flicker and glitch stop under `prefers-reduced-motion`. Use `solid` when the content behind the panel makes the translucent fill hard to read.
+
+## NwCode
+
+`NwCode` renders inline code, or with `block` a `pre` that keeps whitespace and scrolls horizontally.
+
+<Demo label="Code demo" layout="stack">
+  <CodeDemo client:visible />
+</Demo>
+<Code code={codeSource} lang="vue" title="CodeDemo.vue" />
+
+| Prop    | Type      | Default | Effect                                                      |
+| ------- | --------- | ------- | ----------------------------------------------------------- |
+| `block` | `boolean` | `false` | `<pre tabindex="0"><code>` block instead of inline `<code>` |
+
+The block is a tab stop so keyboard users can scroll long lines. It does not highlight syntax; for highlighted listings in Astro, use Expressive Code like the source panels on this page.
+
+## NwList
+
+`NwList` renders a styled `ul` or `ol`, from an `items` array or from your own `li` elements.
+
+<Demo label="List demo" layout="stack">
+  <ListDemo client:visible />
+</Demo>
+<Code code={listSource} lang="vue" title="ListDemo.vue" />
+
+| Prop      | Type                | Default | Effect                                         |
+| --------- | ------------------- | ------- | ---------------------------------------------- |
+| `ordered` | `boolean`           | `false` | `ol` with numbers instead of `ul` with markers |
+| `items`   | `readonly string[]` | unset   | Text items; the default slot replaces them     |
+
+Lists keep their native semantics, so screen readers announce the item count. Use `ordered` only when the order matters, such as steps.
+
+## NwEmpty
+
+`NwEmpty` is the placeholder for a collection with no items: a title, an optional description and a slot for the next action.
+
+<Demo label="Empty state demo" layout="stack">
+  <EmptyDemo client:visible />
+</Demo>
+<Code code={emptySource} lang="vue" title="EmptyDemo.vue" />
+
+| Prop          | Type     | Default  | Effect                       |
+| ------------- | -------- | -------- | ---------------------------- |
+| `title`       | `string` | required | Bold heading text (`strong`) |
+| `description` | `string` | unset    | Supporting paragraph         |
+
+Put the primary way forward in the slot, as a real button or link. The empty state is not a live region; when it replaces content after an action, announce the change separately if it matters.
+
+## NwLayout
+
+`NwLayout` is a `div` that arranges its children with one of the four layout primitives of the CSS layer.
+
+<Demo label="Layout demo" layout="stack">
+  <LayoutDemo client:visible />
+</Demo>
+<Code code={layoutSource} lang="vue" title="LayoutDemo.vue" />
+
+| Prop     | Type                                            | Default   | Effect                                                                                         |
+| -------- | ----------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------- |
+| `layout` | `'container' \| 'stack' \| 'cluster' \| 'grid'` | `'stack'` | Centered 72rem column, vertical stack, wrapping row, or auto-fit grid of 16rem minimum columns |
+
+The arrangement changes only visual placement; DOM order stays the reading and tab order, so keep it meaningful. Every arrangement wraps or reflows down to 320 px.

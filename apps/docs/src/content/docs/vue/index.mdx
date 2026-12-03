@@ -1,0 +1,165 @@
+---
+title: Vue overview
+description: Install @nightwire/vue, register its Tailwind source, wrap the app in NwProvider, and use the components in Vite apps and Astro islands.
+sidebar:
+  label: Overview
+  order: 0
+---
+
+import { Steps } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import FlavorSelectDemo from '../../../components/demos/FlavorSelectDemo.vue'
+
+`@nightwire/vue` is a Vue 3 component library built on [Reka UI](https://reka-ui.com/), the headless primitives that provide keyboard support, focus management and ARIA. Every component is styled with the Nightwire Tailwind theme, so it matches the corresponding `nw-*` CSS class and follows the flavor and accent of its scope.
+
+<Demo label="NwFlavorSelect island">
+  <FlavorSelectDemo client:load />
+</Demo>
+
+This is `NwFlavorSelect` driven by `useFlavor()`, hydrated as an Astro island. Change it and the header picker follows, because both talk to the same page runtime.
+
+## Conventions
+
+- Every export is prefixed `Nw`, and compound components mirror Reka's anatomy: `NwSelect`, `NwSelectTrigger`, `NwSelectContent`, `NwSelectItem`.
+- Components that wrap a Reka primitive forward its props and events, so `v-model`, `as-child` and the Reka options work as Reka documents them.
+- Styled components share the appearance props of the CSS classes: `intent` (`primary`, `secondary`, `tertiary`, `neutral`, `info`, `success`, `warning`, `danger`), `variant` (`solid`, `soft`, `outline`, `ghost`, `link`) and `size` (`xs` to `lg`), plus the Nightwire motifs `cut` (chamfered corners), `wire` (gradient edge) and `glow` (`sm`, `md`, `lg`).
+- Every component that takes `class` merges it with [`cn()`](/tailwind/merging/), so your utilities replace the component's own instead of fighting them.
+- Popups (select lists, menus, popovers, tooltips, dialogs, toasts) render in the page through Reka portals, never as browser-drawn popups.
+
+## Install
+
+<Steps>
+
+1. Install the components, the Tailwind theme they are styled with, and Tailwind.
+
+   ```sh
+   pnpm add @nightwire/vue @nightwire/tailwind vue
+   pnpm add -D tailwindcss @tailwindcss/vite @vitejs/plugin-vue
+   ```
+
+   Reka UI, tailwind-variants, tailwind-merge, `@lucide/vue`, `@vueuse/core` and `@internationalized/date` are dependencies of the package; Vue 3.5 or later and Tailwind CSS 4 are peer dependencies. Add `@lucide/vue` to your own dependencies too if your code imports [icons](/foundations/icons/).
+
+2. Register the Vue and Tailwind plugins.
+
+   ```ts title="vite.config.ts"
+   import { defineConfig } from 'vite'
+   import vue from '@vitejs/plugin-vue'
+   import tailwindcss from '@tailwindcss/vite'
+
+   export default defineConfig({ plugins: [vue(), tailwindcss()] })
+   ```
+
+3. Import Tailwind, the theme, and the component sources in your stylesheet.
+
+   ```css title="src/style.css"
+   @import 'tailwindcss';
+   @import '@nightwire/tailwind';
+   @import '@nightwire/vue/tailwind.css';
+   ```
+
+   The second line brings the tokens, the four flavors and the bundled fonts. The last line is an `@source` for the package's built files, so Tailwind generates every class the components use. The components do not need the plain `@nightwire/css` component classes.
+
+4. Wrap the app in `NwProvider` and set a flavor on `<html>`.
+
+   ```vue title="src/App.vue"
+   <script setup lang="ts">
+   import { NwButton, NwFlavorSelect, NwProvider, useFlavor } from '@nightwire/vue'
+
+   const { resolvedFlavor, setFlavor } = useFlavor()
+   </script>
+
+   <template>
+     <NwProvider>
+       <NwFlavorSelect
+         :model-value="resolvedFlavor"
+         @update:model-value="(next) => next && setFlavor(next)"
+       />
+       <NwButton cut>Deploy</NwButton>
+     </NwProvider>
+   </template>
+   ```
+
+   ```html title="index.html"
+   <html lang="en" data-flavor="nocturne" data-theme="dark"></html>
+   ```
+
+</Steps>
+
+## NwProvider
+
+`NwProvider` wraps Reka's `ConfigProvider`, `TooltipProvider` and `ToastProvider`, and renders one `div` that carries the scope. Put one at the root of every Vue app, and one in every Astro island, since each island is its own app.
+
+| Prop             | Default   | Effect                                                                        |
+| ---------------- | --------- | ----------------------------------------------------------------------------- |
+| `v-model:flavor` | inherited | Scopes a flavor to the subtree with `data-flavor` on the provider's wrapper   |
+| `v-model:accent` | inherited | Scopes an accent to the subtree with `data-accent` (`indigo`, `volt`, `ice`…) |
+| `dir`            | `'ltr'`   | Reading direction for every Reka primitive, also set as `dir` on the wrapper  |
+| `locale`         | `'en'`    | Locale for every Reka primitive, dates included, also set as `lang`           |
+| `tooltipDelay`   | `300`     | Tooltip open delay in ms                                                      |
+| `toastDuration`  | `5000`    | How long a toast stays visible, in ms                                         |
+
+A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree, so a dialog opened from a `twilight` panel is `twilight` too. Other attributes (`class`, `id`, `data-*`) land on the wrapper. The provider also hands Vue's `useId` to Reka, so generated ids match between the server render and hydration, and it owns the toast queue that `useToast()` and `NwToaster` share.
+
+```vue
+<NwProvider flavor="lumen" accent="volt" class="rounded-lg p-6">
+  <NwButton>Light preview with a volt accent</NwButton>
+</NwProvider>
+```
+
+## Plugin or named imports
+
+Import components where you use them. The package ships one ES module per component and marks only its CSS as a side effect, so a bundler keeps just what you import:
+
+```ts
+import {
+  NwSelect,
+  NwSelectContent,
+  NwSelectItem,
+  NwSelectTrigger,
+  NwSelectValue,
+} from '@nightwire/vue'
+```
+
+`NightwirePlugin` registers every `Nw*` component globally instead. It suits prototypes; it also pulls every component into the bundle.
+
+```ts title="src/main.ts"
+import { createApp } from 'vue'
+import { NightwirePlugin } from '@nightwire/vue'
+import App from './App.vue'
+import './style.css'
+
+createApp(App).use(NightwirePlugin).mount('#app')
+```
+
+## Flavors in Vue
+
+`useFlavor()` reads and sets the flavor: it returns `flavor` (the preference, `auto` included), `resolvedFlavor`, `isDark`, `flavors` and `setFlavor()`. It shares the `nightwire-flavor` storage key and the `nightwire:flavor` event with every other package; [Flavors & theming](/foundations/flavors/#vue-useflavor) covers the composable and its options.
+
+`NwFlavorSelect` is its picker: a labelled native `<select>` listing `abyss`, `nocturne`, `twilight` and `lumen`. Bind it with `v-model`; without a model it shows the provider's flavor, then `nocturne`.
+
+| `NwFlavorSelect` prop | Default    | Effect                                     |
+| --------------------- | ---------- | ------------------------------------------ |
+| `v-model`             | unset      | Selected flavor; emits `update:modelValue` |
+| `label`               | `'Flavor'` | Visible label, tied to the select by id    |
+| `disabled`            | `false`    | Disables the select                        |
+
+The package also exports `cn` and `tv`, configured with the Nightwire merge rules: see [Class merging](/tailwind/merging/#in-vue).
+
+## Server rendering and Astro islands
+
+The components render on the server. `useFlavor` touches neither `window` nor `document` until a component mounts, and ids come from Vue's `useId`. In Astro, each `client:*` component is a separate Vue app: wrap its content in `NwProvider`, and use `client:visible` unless the component is interactive above the fold. When the page has a flavor runtime (`window.nightwire`, installed by the Astro integration or the Starlight plugin), `useFlavor` delegates to it, which is how the island above follows the header. [Vue islands](/astro/vue-islands/) has a complete example.
+
+## Component families
+
+| Family                           | Components                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Foundations](/vue/composables/) | `NwProvider`, `NwFlavorSelect`, `useFlavor`, `NightwirePlugin`, `cn`, `tv`                                                                                                                                                                                                                                                                                                                          |
+| [Actions & HUD](/vue/actions/)   | `NwButton`, `NwButtonGroup`, `NwIconButton`, `NwToggle`, `NwToggleGroup`, `NwToolbar`, `NwBadge`, `NwChip`, `NwKbd`, `NwKeyHint`, `NwCard`, `NwSeparator`, `NwAvatar`, `NwAspectRatio`, `NwSkeleton`, `NwSpinner`, `NwAlert`, `NwLink`, `NwProgress`, `NwMeter`, `NwRating`, `NwTable`, `NwDataTable`, `NwStat`, `NwHudPanel`, `NwStatBar`, `NwNeonText`, `NwCode`, `NwList`, `NwEmpty`, `NwLayout` |
+| [Forms](/vue/forms/)             | `NwLabel`, `NwInput`, `NwInputGroup`, `NwTextarea`, `NwField`, `NwForm`, `NwCheckbox`, `NwCheckboxGroup`, `NwChoiceLabel`, `NwRadioGroup`, `NwSwitch`, `NwSlider`, `NwNumberField`, `NwPinInput`, `NwTagsInput`, `NwEditable`, `NwTagGroup`                                                                                                                                                         |
+| [Selection](/vue/selection/)     | `NwSelect`, `NwCombobox`, `NwAutocomplete`, `NwListbox`                                                                                                                                                                                                                                                                                                                                             |
+| [Date and time](/vue/datetime/)  | `NwCalendar`, `NwRangeCalendar`, `NwDateField`, `NwDateRangeField`, `NwTimeField`, `NwTimeRangeField`, `NwDatePicker`, `NwDateRangePicker`, `NwMonthPicker`, `NwMonthRangePicker`, `NwYearPicker`, `NwYearRangePicker`                                                                                                                                                                              |
+| [Color](/vue/color/)             | `NwColorArea`, `NwColorField`, `NwColorSlider`, `NwColorSwatch`, `NwColorSwatchPicker`, `NwColorPicker`                                                                                                                                                                                                                                                                                             |
+| [Overlays](/vue/overlays/)       | `NwDialog`, `NwAlertDialog`, `NwSheet`, `NwDrawer`, `NwPopover`, `NwTooltip`, `NwHoverCard`, `NwDropdownMenu`, `NwContextMenu`, `NwMenubar`, `NwToast`, `NwToaster`, `useToast`, `NwCommandPalette`                                                                                                                                                                                                 |
+| [Navigation](/vue/navigation/)   | `NwTabs`, `NwAccordion`, `NwCollapsible`, `NwNavigationMenu`, `NwPagination`, `NwBreadcrumb`, `NwStepper`, `NwTree`, `NwScrollArea`, `NwSplitterGroup`, `NwNavbar`, `NwSidenav`                                                                                                                                                                                                                     |
+
+Each family also exports the compound parts of its components, such as `NwTabsList`, `NwTabsTrigger` and `NwTabsContent`.

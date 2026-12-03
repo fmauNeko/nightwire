@@ -1,0 +1,418 @@
+---
+title: Overlays & menus
+description: Dialogs, alert dialogs, sheets, drawers, popovers, tooltips, hover cards, dropdown and context menus, menubars, toasts and the command palette from @nightwire/vue, all rendered in the page through Reka portals.
+sidebar:
+  label: Overlays & menus
+  order: 6
+---
+
+import { Code } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import DialogDemo from '../../../components/vue-docs/overlays/DialogDemo.vue'
+import dialogSource from '../../../components/vue-docs/overlays/DialogDemo.vue?raw'
+import AlertDialogDemo from '../../../components/vue-docs/overlays/AlertDialogDemo.vue'
+import alertDialogSource from '../../../components/vue-docs/overlays/AlertDialogDemo.vue?raw'
+import SheetDemo from '../../../components/vue-docs/overlays/SheetDemo.vue'
+import sheetSource from '../../../components/vue-docs/overlays/SheetDemo.vue?raw'
+import DrawerDemo from '../../../components/vue-docs/overlays/DrawerDemo.vue'
+import drawerSource from '../../../components/vue-docs/overlays/DrawerDemo.vue?raw'
+import PopoverDemo from '../../../components/vue-docs/overlays/PopoverDemo.vue'
+import popoverSource from '../../../components/vue-docs/overlays/PopoverDemo.vue?raw'
+import TooltipDemo from '../../../components/vue-docs/overlays/TooltipDemo.vue'
+import tooltipSource from '../../../components/vue-docs/overlays/TooltipDemo.vue?raw'
+import HoverCardDemo from '../../../components/vue-docs/overlays/HoverCardDemo.vue'
+import hoverCardSource from '../../../components/vue-docs/overlays/HoverCardDemo.vue?raw'
+import DropdownMenuDemo from '../../../components/vue-docs/overlays/DropdownMenuDemo.vue'
+import dropdownMenuSource from '../../../components/vue-docs/overlays/DropdownMenuDemo.vue?raw'
+import ContextMenuDemo from '../../../components/vue-docs/overlays/ContextMenuDemo.vue'
+import contextMenuSource from '../../../components/vue-docs/overlays/ContextMenuDemo.vue?raw'
+import MenubarDemo from '../../../components/vue-docs/overlays/MenubarDemo.vue'
+import menubarSource from '../../../components/vue-docs/overlays/MenubarDemo.vue?raw'
+import ToastDemo from '../../../components/vue-docs/overlays/ToastDemo.vue'
+import toastSource from '../../../components/vue-docs/overlays/ToastDemo.vue?raw'
+import toastControlsSource from '../../../components/vue-docs/overlays/ToastControls.vue?raw'
+import CommandPaletteDemo from '../../../components/vue-docs/overlays/CommandPaletteDemo.vue'
+import commandPaletteSource from '../../../components/vue-docs/overlays/CommandPaletteDemo.vue?raw'
+
+Every overlay in this family is a Reka UI primitive whose content is portalled into `<body>`. None relies on a native `<dialog>`, the Popover API or a `title` tooltip, so focus handling, stacking and styling are the same in every browser. Portalled panels copy the flavor and accent of the nearest `NwProvider` onto themselves, so a dialog opened from a `lumen` scope stays `lumen` even though it renders at the end of `<body>`.
+
+Root components (`NwDialog`, `NwPopover`, `NwDropdownMenu`, …) forward every Reka root prop and emit, including `v-model:open`. Triggers, closes and anchors are unstyled and accept `as-child`, so an `NwButton` can be the trigger. Every styled part takes `class`, merged with [`cn()`](/tailwind/merging/).
+
+## NwDialog
+
+A modal window for a focused task, wrapping Reka `Dialog`. `NwDialogContent` renders the portal, a blurred backdrop and a cut-corner panel with a wire hairline along its top edge, plus a close button in the top-end corner.
+
+<Demo label="Dialog demo">
+  <DialogDemo client:visible />
+</Demo>
+
+<Code code={dialogSource} lang="vue" title="DialogDemo.vue" />
+
+```text title="Anatomy"
+NwDialog
+├─ NwDialogTrigger
+└─ NwDialogContent
+   ├─ NwDialogHeader
+   │  ├─ NwDialogTitle
+   │  └─ NwDialogDescription
+   ├─ NwDialogBody
+   └─ NwDialogFooter
+      └─ NwDialogClose
+```
+
+| `NwDialogContent` prop | Type                                     | Default   | Effect                                                                       |
+| ---------------------- | ---------------------------------------- | --------- | ---------------------------------------------------------------------------- |
+| `size`                 | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'`    | Maximum width 24rem, 32rem, 48rem, 64rem, or the whole viewport without cuts |
+| `showClose`            | `boolean`                                | `true`    | Renders the icon close button                                                |
+| `closeLabel`           | `string`                                 | `'Close'` | Accessible name of the close button                                          |
+| `class`                | `HTMLAttributes['class']`                | none      | Merged onto the panel                                                        |
+
+`NwDialog` takes Reka's `open`, `defaultOpen` and `modal`. The other Reka `DialogContent` props and emits (`@escape-key-down`, `@pointer-down-outside`, …) pass through. The body scrolls on its own when the panel reaches the viewport height.
+
+**Keyboard and accessibility.** The panel has `role="dialog"`, labelled by the title and described by the description. Opening focuses the first focusable element; Tab and Shift+Tab stay inside; Escape or a click on the backdrop closes it and returns focus to the trigger.
+
+## NwAlertDialog
+
+A confirmation that interrupts, wrapping Reka `AlertDialog`. It has no close button, cannot be dismissed by clicking outside, and focus starts on the safe choice.
+
+<Demo label="Alert dialog demo">
+  <AlertDialogDemo client:visible />
+</Demo>
+
+<Code code={alertDialogSource} lang="vue" title="AlertDialogDemo.vue" />
+
+```text title="Anatomy"
+NwAlertDialog
+├─ NwAlertDialogTrigger
+└─ NwAlertDialogContent
+   ├─ NwAlertDialogHeader
+   │  ├─ NwAlertDialogTitle
+   │  └─ NwAlertDialogDescription
+   └─ NwAlertDialogFooter
+      ├─ NwAlertDialogCancel
+      └─ NwAlertDialogAction
+```
+
+| Part                   | Prop     | Type                                                                                                  | Default     | Effect                                                   |
+| ---------------------- | -------- | ----------------------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------- |
+| `NwAlertDialogContent` | `size`   | `'sm' \| 'md' \| 'lg'`                                                                                | `'sm'`      | Maximum width 24rem, 32rem or 48rem                      |
+|                        | `intent` | `'primary' \| 'secondary' \| 'tertiary' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'primary'` | Colors the top hairline (`primary` is the wire gradient) |
+| `NwAlertDialogAction`  | `intent` | same as above                                                                                         | `'primary'` | Color of the solid confirming button                     |
+| `NwAlertDialogCancel`  | `class`  | `HTMLAttributes['class']`                                                                             | none        | A ghost button                                           |
+
+**Keyboard and accessibility.** The panel has `role="alertdialog"` with its description. `NwAlertDialogCancel` receives focus when it opens, so Enter never confirms by accident. Escape closes it and restores focus; a pointer down outside does not. The action runs its click handler, then closes the dialog.
+
+## NwSheet
+
+A dialog docked to an edge of the viewport, for settings and secondary panels. Only `NwSheetContent` differs from the dialog: `NwSheet`, `NwSheetTrigger`, `NwSheetHeader`, `NwSheetBody`, `NwSheetFooter`, `NwSheetTitle`, `NwSheetDescription` and `NwSheetClose` are the dialog parts under sheet names. The wire hairline runs along the edge that faces the page.
+
+<Demo label="Sheet demo">
+  <SheetDemo client:visible />
+</Demo>
+
+<Code code={sheetSource} lang="vue" title="SheetDemo.vue" />
+
+| `NwSheetContent` prop | Type                                     | Default   | Effect                                                                     |
+| --------------------- | ---------------------------------------- | --------- | -------------------------------------------------------------------------- |
+| `side`                | `'top' \| 'right' \| 'bottom' \| 'left'` | `'right'` | Edge it docks to; side panels are at most 26rem wide, top and bottom 85dvh |
+| `showClose`           | `boolean`                                | `true`    | Renders the icon close button                                              |
+| `closeLabel`          | `string`                                 | `'Close'` | Accessible name of the close button                                        |
+| `class`               | `HTMLAttributes['class']`                | none      | Merged onto the panel                                                      |
+
+Keyboard behavior is the dialog's: focus is trapped, and Escape or the close button closes the sheet and returns focus to the trigger.
+
+## NwDrawer
+
+A swipeable panel, wrapping Reka `Drawer`. It slides from the bottom by default and follows the pointer while it is dragged. `NwDrawerBody` and `NwDrawerFooter` are the dialog's layout parts under drawer names.
+
+<Demo label="Drawer demo">
+  <DrawerDemo client:visible />
+</Demo>
+
+<Code code={drawerSource} lang="vue" title="DrawerDemo.vue" />
+
+```text title="Anatomy"
+NwDrawer
+├─ NwDrawerTrigger
+└─ NwDrawerContent
+   ├─ NwDrawerHandle (rendered for you unless show-handle is false)
+   ├─ NwDrawerHeader
+   │  ├─ NwDrawerTitle
+   │  └─ NwDrawerDescription
+   ├─ NwDrawerBody
+   └─ NwDrawerFooter
+      └─ NwDrawerClose
+```
+
+| Part              | Prop             | Type                                  | Default   | Effect                                                                        |
+| ----------------- | ---------------- | ------------------------------------- | --------- | ----------------------------------------------------------------------------- |
+| `NwDrawer`        | `swipeDirection` | `'down' \| 'up' \| 'left' \| 'right'` | `'down'`  | Edge and dismiss direction: bottom sheet, top sheet, side panels (Reka)       |
+|                   | `modal`          | `boolean \| 'trap-focus'`             | `true`    | `'trap-focus'` keeps focus inside but lets the page take pointer input (Reka) |
+|                   | `snapPoints`     | `(number \| string)[]`                | none      | Snap positions: fractions, pixels, or CSS lengths (Reka)                      |
+| `NwDrawerContent` | `showHandle`     | `boolean`                             | `true`    | Renders the grab bar on the edge facing the page                              |
+|                   | `showClose`      | `boolean`                             | `false`   | Renders an icon close button, useful without touch input                      |
+|                   | `closeLabel`     | `string`                              | `'Close'` | Accessible name of the close button                                           |
+
+The other Reka `DrawerRoot` props (`v-model:open`, `v-model:snapPoint`, `snapToSequentialPoints`) and `DrawerContent` emits pass through. The handle is decorative (`aria-hidden`).
+
+**Keyboard and accessibility.** The drawer opens from its trigger as a described dialog; Escape closes it and restores focus. Swiping is pointer-only, so keep a close control (`show-close` or an `NwDrawerClose`) for keyboard users.
+
+## NwPopover
+
+A non-modal, cut-corner panel anchored to its trigger, wrapping Reka `Popover`. Use it for small forms and details that do not need a dialog. It sits on the popover layer, so it also opens above a dialog.
+
+<Demo label="Popover demo">
+  <PopoverDemo client:visible />
+</Demo>
+
+<Code code={popoverSource} lang="vue" title="PopoverDemo.vue" />
+
+```text title="Anatomy"
+NwPopover
+├─ NwPopoverAnchor (optional: position against another element)
+├─ NwPopoverTrigger
+└─ NwPopoverContent
+   └─ NwPopoverClose (optional)
+```
+
+| `NwPopoverContent` prop | Type                      | Default   | Effect                                             |
+| ----------------------- | ------------------------- | --------- | -------------------------------------------------- |
+| `size`                  | `'sm' \| 'md' \| 'lg'`    | `'md'`    | Minimum width 12rem, 16rem or 22rem                |
+| `variant`               | `'solid' \| 'glass'`      | `'solid'` | `glass` blurs what is behind the panel             |
+| `arrow`                 | `boolean`                 | `false`   | Draws an arrow pointing at the trigger             |
+| `showClose`             | `boolean`                 | `false`   | Renders an icon close button in the top-end corner |
+| `closeLabel`            | `string`                  | `'Close'` | Accessible name of the close button                |
+| `sideOffset`            | `number`                  | `6`       | Distance from the trigger in px (Reka)             |
+| `arrowPadding`          | `number`                  | `12`      | Keeps the arrow away from the cut corners (Reka)   |
+| `class`                 | `HTMLAttributes['class']` | none      | Merged onto the panel                              |
+
+`side`, `align`, collision options and the other Reka `PopoverContent` props and emits pass through.
+
+**Keyboard and accessibility.** The trigger toggles `aria-expanded`; opening moves focus into the content, and Escape closes it and returns focus to the trigger. Give the content an `aria-label` or a heading.
+
+## NwTooltip
+
+A short label shown on hover or keyboard focus, wrapping Reka `Tooltip`. It relies on the `TooltipProvider` inside `NwProvider`, whose `tooltip-delay` (300 ms) sets the opening delay; never add a second provider.
+
+<Demo label="Tooltip demo">
+  <TooltipDemo client:visible />
+</Demo>
+
+<Code code={tooltipSource} lang="vue" title="TooltipDemo.vue" />
+
+```text title="Anatomy"
+NwTooltip
+├─ NwTooltipTrigger
+└─ NwTooltipContent
+```
+
+| `NwTooltipContent` prop | Type                      | Default | Effect                                 |
+| ----------------------- | ------------------------- | ------- | -------------------------------------- |
+| `arrow`                 | `boolean`                 | `true`  | Draws an arrow pointing at the trigger |
+| `sideOffset`            | `number`                  | `6`     | Distance from the trigger in px (Reka) |
+| `arrowPadding`          | `number`                  | `8`     | Keeps the arrow off the corners (Reka) |
+| `class`                 | `HTMLAttributes['class']` | none    | Merged onto the bubble                 |
+
+`NwTooltip` forwards Reka's root props, such as `delayDuration` and `disabled`.
+
+**Keyboard and accessibility.** Keyboard focus opens the tooltip, and the tooltip describes its trigger. Escape hides it while the trigger keeps focus. Put only a label in a tooltip; an icon-only trigger still needs its own `aria-label`.
+
+## NwHoverCard
+
+A preview card for sighted pointer users, wrapping Reka `HoverCard`: it opens after the pointer rests on the trigger (700 ms) and closes 300 ms after it leaves.
+
+<Demo label="Hover card demo">
+  <HoverCardDemo client:visible />
+</Demo>
+
+<Code code={hoverCardSource} lang="vue" title="HoverCardDemo.vue" />
+
+```text title="Anatomy"
+NwHoverCard
+├─ NwHoverCardTrigger (renders a link)
+└─ NwHoverCardContent
+```
+
+| `NwHoverCardContent` prop | Type                      | Default   | Effect                                 |
+| ------------------------- | ------------------------- | --------- | -------------------------------------- |
+| `variant`                 | `'solid' \| 'glass'`      | `'solid'` | `glass` blurs what is behind the card  |
+| `arrow`                   | `boolean`                 | `false`   | Draws an arrow pointing at the trigger |
+| `sideOffset`              | `number`                  | `8`       | Distance from the trigger in px (Reka) |
+| `arrowPadding`            | `number`                  | `12`      | Keeps the arrow off the corners (Reka) |
+| `class`                   | `HTMLAttributes['class']` | none      | Merged onto the card                   |
+
+`NwHoverCard` forwards Reka's `openDelay`, `closeDelay` and the other root props.
+
+**Keyboard and accessibility.** Keyboard focus on the trigger opens the card too. The card is supplementary: put nothing in it that is not reachable elsewhere.
+
+## NwDropdownMenu
+
+A menu of actions opened from a button, wrapping Reka `DropdownMenu`, with items, checkbox and radio items, labels, groups, separators, shortcuts and submenus. A highlighted item gets the primary soft fill and a primary rail on its inline-start edge.
+
+<Demo label="Dropdown menu demo">
+  <DropdownMenuDemo client:visible />
+</Demo>
+
+<Code code={dropdownMenuSource} lang="vue" title="DropdownMenuDemo.vue" />
+
+```text title="Anatomy"
+NwDropdownMenu
+├─ NwDropdownMenuTrigger
+└─ NwDropdownMenuContent
+   ├─ NwDropdownMenuLabel
+   ├─ NwDropdownMenuGroup
+   │  ├─ NwDropdownMenuItem
+   │  │  └─ NwDropdownMenuShortcut
+   │  └─ NwDropdownMenuSub
+   │     ├─ NwDropdownMenuSubTrigger
+   │     └─ NwDropdownMenuSubContent
+   ├─ NwDropdownMenuSeparator
+   ├─ NwDropdownMenuCheckboxItem
+   └─ NwDropdownMenuRadioGroup
+      └─ NwDropdownMenuRadioItem
+```
+
+| Part                                          | Prop          | Type                    | Default     | Effect                                                                   |
+| --------------------------------------------- | ------------- | ----------------------- | ----------- | ------------------------------------------------------------------------ |
+| `NwDropdownMenu`                              | `modal`       | `boolean`               | `false`     | `true` blocks outside interaction and hides the page from assistive tech |
+| `NwDropdownMenuContent`, `…SubContent`        | `variant`     | `'solid' \| 'glass'`    | `'solid'`   | `glass` blurs what is behind the menu                                    |
+|                                               | `sideOffset`  | `number`                | `4`         | Distance from the trigger (Reka)                                         |
+| `NwDropdownMenuSubContent`                    | `alignOffset` | `number`                | `-5`        | Lines the first sub item up with its sub trigger (Reka)                  |
+| `NwDropdownMenuItem`                          | `intent`      | `'default' \| 'danger'` | `'default'` | `danger` paints a destructive item                                       |
+| `NwDropdownMenuItem`, `…Label`, `…SubTrigger` | `inset`       | `boolean`               | `false`     | Indents the label to line up with checkbox and radio items               |
+
+Items emit `@select`; `NwDropdownMenuCheckboxItem` binds `v-model` (boolean) and `NwDropdownMenuRadioGroup` binds `v-model` (the selected value). The other Reka props and emits pass through.
+
+`modal` defaults to `false` here, unlike in Reka: a modal menu sets `aria-hidden` on the rest of the page while its focusable trigger stays inside that hidden tree.
+
+**Keyboard.** Enter, Space or ArrowDown on the trigger opens the menu on its first item. Arrow keys move between items and skip disabled ones; Enter selects. ArrowRight opens a submenu on its first item and ArrowLeft returns to the sub trigger. Escape or a pointer down outside closes the menu.
+
+## NwContextMenu
+
+The same menu opened by a right-click (or a long press) on an area, wrapping Reka `ContextMenu`. Its parts mirror the dropdown's under `NwContextMenu*` names, with `NwContextMenuTrigger` as the area.
+
+<Demo label="Context menu demo">
+  <ContextMenuDemo client:visible />
+</Demo>
+
+<Code code={contextMenuSource} lang="vue" title="ContextMenuDemo.vue" />
+
+```text title="Anatomy"
+NwContextMenu
+├─ NwContextMenuTrigger (the area that listens for right-click)
+└─ NwContextMenuContent
+   └─ same items as NwDropdownMenuContent, prefixed NwContextMenu
+```
+
+The props match the dropdown menu's: `modal` defaults to `false`; content and sub content take `variant`; items take `intent` and `inset`; labels and sub triggers take `inset`; sub content defaults to `sideOffset` 4 and `alignOffset` -5. The content itself opens at the pointer, so it has no `sideOffset` default.
+
+**Keyboard.** The menu opens next to the pointer. ArrowDown focuses the first item, Enter selects, ArrowRight and ArrowLeft open and close submenus, Escape closes. A right-click has no keyboard equivalent on every platform, so offer every context action somewhere else as well.
+
+## NwMenubar
+
+A horizontal row of menus, as in a desktop application, wrapping Reka `Menubar`. Each `NwMenubarMenu` has a trigger and its content; `v-model` on `NwMenubar` holds the value of the open menu.
+
+<Demo label="Menubar demo">
+  <MenubarDemo client:visible />
+</Demo>
+
+<Code code={menubarSource} lang="vue" title="MenubarDemo.vue" />
+
+```text title="Anatomy"
+NwMenubar
+└─ NwMenubarMenu (value)
+   ├─ NwMenubarTrigger
+   └─ NwMenubarContent
+      └─ same items as NwDropdownMenuContent, prefixed NwMenubar
+```
+
+| Part                                     | Prop                        | Type                           | Default     | Effect                                               |
+| ---------------------------------------- | --------------------------- | ------------------------------ | ----------- | ---------------------------------------------------- |
+| `NwMenubar`                              | `class`                     | `HTMLAttributes['class']`      | none        | Merged onto the bar                                  |
+| `NwMenubarContent`                       | `variant`                   | `'solid' \| 'glass'`           | `'solid'`   | `glass` blurs what is behind the menu                |
+|                                          | `sideOffset`                | `number`                       | `6`         | Distance from the trigger (Reka)                     |
+|                                          | `align`                     | `'start' \| 'center' \| 'end'` | `'start'`   | Aligns the menu with the trigger's start edge (Reka) |
+| `NwMenubarSubContent`                    | `sideOffset`, `alignOffset` | `number`                       | `4`, `-5`   | Sub menu placement (Reka)                            |
+| `NwMenubarItem`                          | `intent`                    | `'default' \| 'danger'`        | `'default'` | `danger` paints a destructive item                   |
+| `NwMenubarItem`, `…Label`, `…SubTrigger` | `inset`                     | `boolean`                      | `false`     | Indents the label                                    |
+
+**Keyboard and accessibility.** The bar has the `menubar` role, and ArrowLeft and ArrowRight move between its triggers. Enter opens a menu on its first item; with a menu open, ArrowRight moves to the next menu. ArrowRight on a sub trigger opens its submenu, ArrowLeft closes it. Escape closes the open menu and returns focus to its trigger.
+
+## NwToaster and toasts
+
+Short, non-blocking notifications, built on Reka `Toast`. Mount one `NwToaster` inside `NwProvider` (which holds Reka's `ToastProvider` and the toast queue), then queue toasts with [`useToast`](/vue/composables/#usetoast). `useToast()` must run in a component rendered inside that provider, not in the one that renders it, which is why the demo splits its buttons into `ToastControls.vue`. Each toast is a cut-corner card with a glowing intent bar on its inline-start edge.
+
+<Demo label="Toast demo">
+  <ToastDemo client:visible />
+</Demo>
+
+<Code code={toastSource} lang="vue" title="ToastDemo.vue" />
+
+<Code code={toastControlsSource} lang="vue" title="ToastControls.vue" />
+
+```text title="Anatomy (NwToaster renders one per queued toast)"
+NwToaster
+├─ NwToast (intent, variant)
+│  ├─ intent icon (info, success, warning, danger)
+│  ├─ NwToastTitle
+│  ├─ NwToastDescription
+│  ├─ NwToastAction
+│  └─ NwToastClose
+└─ viewport (the notifications region)
+```
+
+| `NwToaster` prop | Type                                                                                              | Default                      | Effect                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------- |
+| `position`       | `'top-right' \| 'top-left' \| 'top-center' \| 'bottom-right' \| 'bottom-left' \| 'bottom-center'` | `'bottom-right'`             | Corner or edge the stack docks to; the newest toast sits nearest the edge |
+| `variant`        | `'solid' \| 'glass'`                                                                              | `'solid'`                    | Surface of every toast                                                    |
+| `label`          | `string`                                                                                          | `'Notifications ({hotkey})'` | Name of the region; `{hotkey}` becomes the focus shortcut                 |
+| `closeLabel`     | `string`                                                                                          | `'Dismiss notification'`     | Name of every close button                                                |
+| `class`          | `HTMLAttributes['class']`                                                                         | none                         | Merged onto the viewport                                                  |
+
+`toast()` takes `title`, `description`, `intent`, `duration` (ms, `0` keeps it until dismissed), `action` (`{ label, onClick }`) and `icon`, and returns the toast's id; `dismiss(id?)` closes one toast or all of them. The default visible time is the `NwProvider` prop `toast-duration` (5000 ms). Each `NwProvider` owns its own queue, and the queue is cleared when its last toaster unmounts.
+
+The parts are exported for a hand-built toast: `NwToast` takes `intent` (`'primary'`, `'secondary'`, `'tertiary'`, `'neutral'`, `'info'`, `'success'`, `'warning'`, `'danger'`, default `'primary'`) and `variant`, plus Reka's `ToastRoot` props such as `v-model:open`; `NwToastClose` takes `label` (default `'Dismiss notification'`); `NwToastAction` takes Reka's required `alt-text`.
+
+**Accessibility.** Toasts are announced through a live region: `danger` and `warning` toasts interrupt (`foreground`), the others wait (`background`). Every toast has a labelled close button, and an action button runs its callback, then closes the toast. The hotkey in `label` (F8 by default in Reka) moves focus to the region. Toasts slide in from their edge and simply appear under `prefers-reduced-motion: reduce`.
+
+## NwCommandPalette
+
+A Nightwire-only composite: a dialog with a search field over a filtered list of commands, built from `NwDialog` parts and Reka `Listbox`. Every word typed must match the command's label or one of its `keywords`. Picking a command closes the palette and emits `select` with its value.
+
+<Demo label="Command palette demo">
+  <CommandPaletteDemo client:visible />
+</Demo>
+
+<Code code={commandPaletteSource} lang="vue" title="CommandPaletteDemo.vue" />
+
+```text title="Anatomy"
+NwCommandPalette
+├─ trigger (outline button from trigger-label, or the trigger slot)
+└─ NwDialogContent
+   ├─ NwDialogHeader (title, description)
+   └─ NwDialogBody
+      ├─ search field (combobox)
+      ├─ results (listbox of commands)
+      └─ empty status
+```
+
+| Prop           | Type                   | Default                          | Effect                                                                 |
+| -------------- | ---------------------- | -------------------------------- | ---------------------------------------------------------------------- |
+| `commands`     | `readonly NwCommand[]` | required                         | `{ value, label, disabled?, keywords? }` entries                       |
+| `open`         | `boolean`              | `false`                          | `v-model:open`; the query is cleared when the palette closes           |
+| `title`        | `string`               | `'Command palette'`              | Dialog title, also the name of the results list                        |
+| `description`  | `string`               | `'Search for a command to run.'` | Dialog description                                                     |
+| `triggerLabel` | `string`               | none                             | Renders an outline trigger button; without it and the slot, no trigger |
+| `searchLabel`  | `string`               | `'Search commands'`              | Accessible name and placeholder of the search field                    |
+| `emptyText`    | `string`               | `'No matching commands'`         | Status text when nothing matches                                       |
+
+Emits `select` with the chosen command's `value`. Without a trigger, open it from your own shortcut by binding `v-model:open`.
+
+**Keyboard and accessibility.** The search field is a `combobox` that controls the results `listbox`. ArrowDown and ArrowUp move through the results, skipping disabled commands, and Enter runs the highlighted one. The empty message is a `status`, so screen readers announce it. Escape closes the dialog and returns focus to the trigger.
+
+## Notes
+
+- Portals mount in `<body>`. Each panel copies the flavor and accent of the nearest `NwProvider`, so menus and dialogs keep a scoped flavor without extra setup.
+- Menus and popovers share the popover layer, so they open above dialogs; toasts use their own `--nw-z-toast` layer.
+- Pick `variant="glass"` for popovers, menus and toasts over busy backgrounds such as the circuit grid; `solid` keeps maximum contrast.
+- Keep a visible close control on drawers and toasts: swipe gestures are pointer-only.

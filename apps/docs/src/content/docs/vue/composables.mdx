@@ -1,0 +1,210 @@
+---
+title: Composables & utilities
+description: The full API of useFlavor, useToast, useNightwireTheme, useNwFieldControl, cn, tv and NightwirePlugin from @nightwire/vue.
+sidebar:
+  label: Composables & utilities
+  order: 8
+---
+
+import { Code } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import UseFlavorDemo from '../../../components/vue-docs/composables/UseFlavorDemo.vue'
+import useFlavorSource from '../../../components/vue-docs/composables/UseFlavorDemo.vue?raw'
+import UseToastDemo from '../../../components/vue-docs/composables/UseToastDemo.vue'
+import useToastSource from '../../../components/vue-docs/composables/UseToastDemo.vue?raw'
+import toastQueueSource from '../../../components/vue-docs/composables/ToastQueue.vue?raw'
+import TvDemo from '../../../components/vue-docs/composables/TvDemo.vue'
+import tvSource from '../../../components/vue-docs/composables/TvDemo.vue?raw'
+
+Besides components, `@nightwire/vue` exports four composables, two class helpers and a plugin. Everything on this page is a named export of the package root.
+
+```ts
+import {
+  NightwirePlugin,
+  cn,
+  tv,
+  useFlavor,
+  useNightwireTheme,
+  useNwFieldControl,
+  useToast,
+} from '@nightwire/vue'
+```
+
+## useFlavor
+
+Reads and sets the flavor. [Flavors](/foundations/flavors/#vue-useflavor) explains the flavors themselves; this section is the reference.
+
+<Demo label="useFlavor demo">
+  <UseFlavorDemo client:visible />
+</Demo>
+
+<Code code={useFlavorSource} lang="vue" title="UseFlavorDemo.vue" />
+
+On this site the buttons drive the page runtime, so the header's flavor select and every other island follow.
+
+### Returned values
+
+| Name             | Type                                     | Description                                                                  |
+| ---------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| `flavor`         | `Readonly<Ref<FlavorPreference>>`        | The preference: `'auto'`, `'abyss'`, `'nocturne'`, `'twilight'` or `'lumen'` |
+| `resolvedFlavor` | `ComputedRef<FlavorName>`                | The flavor actually applied; `'auto'` resolved through the system preference |
+| `isDark`         | `ComputedRef<boolean>`                   | Whether `resolvedFlavor` is a dark flavor (every flavor except Lumen)        |
+| `flavors`        | `readonly FlavorMeta[]`                  | `{ id, label, dark }` for the four flavors                                   |
+| `setFlavor`      | `(preference: FlavorPreference) => void` | Changes the preference                                                       |
+
+### Options
+
+Options are read by the first `useFlavor` call in a Vue app, which creates the app's shared state. Later calls in the same app return that state and ignore their options.
+
+| Option          | Type                                                 | Default                                | Effect                                                       |
+| --------------- | ---------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------ |
+| `defaults`      | `{ dark?: DarkFlavorName; light?: LightFlavorName }` | `{ dark: 'nocturne', light: 'lumen' }` | Flavors that `'auto'` resolves to                            |
+| `defaultFlavor` | `FlavorPreference`                                   | `'auto'`                               | Preference used when nothing is stored                       |
+| `storageKey`    | `string`                                             | `'nightwire-flavor'`                   | `localStorage` key of the preference                         |
+| `storage`       | `{ getItem; setItem } \| null`                       | `window.localStorage`                  | Where the preference persists; `null` disables persistence   |
+| `target`        | `HTMLElement \| (() => HTMLElement \| null) \| null` | `document.documentElement`             | Element that receives the attributes; `null` applies nothing |
+| `matchMedia`    | `(query: string) => MediaQueryLike \| null`          | `window.matchMedia`                    | Source of `prefers-color-scheme`, replaceable in tests       |
+| `runtime`       | `FlavorRuntimeLike \| null`                          | `window.nightwire`                     | Page runtime to delegate to; `null` forces standalone mode   |
+
+Storage errors such as a blocked `localStorage` are ignored: the flavor still applies, it just does not persist.
+
+### Two modes
+
+**With a page runtime.** When `window.nightwire` exists (installed by the [Astro integration](/astro/integration/) or the [Starlight plugin](/starlight/setup/)), the runtime owns `<html>`, storage and the media query. `useFlavor` reads its current preference on mount, `setFlavor` calls `nightwire.setFlavor()`, and the change comes back through the runtime's event. Storage, target and media options are not used in this mode. A runtime without `resolve()` only accepts concrete flavors; then `useFlavor` follows the system preference itself while the preference is `'auto'` and hands the runtime the resolved flavor.
+
+**Standalone.** A Vite app has no runtime. Then `useFlavor` loads the stored preference, follows `prefers-color-scheme` while the preference is `'auto'`, writes each change to storage, and sets `data-flavor`, `data-theme` and `color-scheme` on the target.
+
+### Synchronization
+
+Every instance listens on `document` for the `nightwire:flavor` event, a `CustomEvent` whose `detail` holds `{ flavor, resolved, theme, accent }`. The runtime dispatches it whenever the flavor changes, so all islands on a page, the header select and `NwFlavorSelect` stay in agreement. Code outside Vue can listen to it too:
+
+```ts
+import { FLAVOR_CHANGE_EVENT } from '@nightwire/vue'
+
+document.addEventListener(FLAVOR_CHANGE_EVENT, (event) => {
+  if (event instanceof CustomEvent) console.log(event.detail.flavor, event.detail.resolved)
+})
+```
+
+In standalone mode `useFlavor` does not dispatch the event itself; it only mirrors changes that another source announces.
+
+### Lifecycle and server rendering
+
+- `useFlavor` touches neither `window` nor `document` until the calling component mounts, so it renders on the server.
+- Every call inside one Vue app shares a single state, removed when the app unmounts. Each Astro island is its own app, with its own state, kept in step by the runtime event.
+- Called outside a component, it uses one detached state for the whole page and starts it at once.
+
+### Related exports
+
+| Export                                               | Value or signature                               |
+| ---------------------------------------------------- | ------------------------------------------------ |
+| `FLAVOR_STORAGE_KEY`                                 | `'nightwire-flavor'`                             |
+| `FLAVOR_CHANGE_EVENT`                                | `'nightwire:flavor'`                             |
+| `flavors`                                            | Flavor metadata, `{ id, label, dark }[]`         |
+| `flavorNames`                                        | The four flavor names, in palette order          |
+| `flavorPreferences`                                  | `'auto'` followed by the flavor names            |
+| `defaultFlavor`                                      | `'nocturne'`                                     |
+| `accentNames`                                        | The 12 accent names, `indigo` to `steel`         |
+| `isFlavorName`, `isFlavorPreference`, `isAccentName` | Type guards for untrusted strings                |
+| `isDarkFlavor(flavor)`                               | `true` for Abyss, Nocturne and Twilight          |
+| `themeOf(flavor)`                                    | `'dark'` or `'light'`, the value of `data-theme` |
+
+The types `FlavorName`, `FlavorPreference`, `DarkFlavorName`, `LightFlavorName`, `ThemeName`, `AccentName`, `FlavorMeta`, `UseFlavorOptions` and `UseFlavorReturn` are exported too.
+
+## useToast
+
+Queues toasts for the `NwToaster` of the nearest `NwProvider`. Toast components and the toaster's props are documented in [Overlays & menus](/vue/overlays/).
+
+<Demo label="useToast demo">
+  <UseToastDemo client:visible />
+</Demo>
+
+<Code code={useToastSource} lang="vue" title="UseToastDemo.vue" />
+<Code code={toastQueueSource} lang="vue" title="ToastQueue.vue" />
+
+Each `NwProvider` owns its queue, and `useToast()` injects it, so call it in a component rendered inside the provider, never in the component that renders the provider: there it throws `useToast requires an ancestor NwProvider`. That is why the demo splits into two files. `useToast()` takes no arguments and returns:
+
+| Name      | Type                                  | Description                                                                   |
+| --------- | ------------------------------------- | ----------------------------------------------------------------------------- |
+| `toast`   | `(options: NwToastOptions) => string` | Queues a toast and returns its id                                             |
+| `dismiss` | `(id?: string) => void`               | Closes the toast with that id, or every open toast without one                |
+| `toasts`  | `ComputedRef<readonly NwToastItem[]>` | The live queue, including toasts playing their exit animation (`open: false`) |
+
+### Toast options
+
+| Option        | Type                                                                                                  | Default                                | Effect                                                                            |
+| ------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------- |
+| `title`       | `string`                                                                                              | required                               | First line of the toast                                                           |
+| `description` | `string`                                                                                              | none                                   | Second line                                                                       |
+| `intent`      | `'primary' \| 'secondary' \| 'tertiary' \| 'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'primary'`                            | Glowing edge bar and icon color; `warning` and `danger` are announced assertively |
+| `duration`    | `number`                                                                                              | `NwProvider`'s `toast-duration` (5000) | Visible time in ms; `0` keeps the toast until it is dismissed                     |
+| `action`      | `{ label: string; onClick: () => void }`                                                              | none                                   | A button; the toast closes after `onClick` runs                                   |
+| `icon`        | `Component`                                                                                           | intent icon                            | Leading icon; `info`, `success`, `warning` and `danger` get one by default        |
+
+An `NwToastItem` is the options plus a readonly `id` and `open`. The types are exported as `NwToastOptions`, `NwToastItem`, `NwToastIntent`, `NwToastActionOptions` and `UseToastReturn`.
+
+### Placement and lifetime
+
+- Any component under the provider can call `toast()`; the toasts appear in that provider's `NwToaster`. Mount exactly one per provider.
+- `NwToaster`'s `position` picks the corner or edge: `'top-right'`, `'top-left'`, `'top-center'`, `'bottom-right'` (default), `'bottom-left'` or `'bottom-center'`. The demo uses `'top-right'`. Its `variant` is `'solid'` (default) or `'glass'`.
+- A closed toast leaves the queue 600 ms after it closes, once its exit animation is over.
+- When the last `NwToaster` of a provider unmounts, the queue is cleared, so toasts never outlive their viewport.
+
+## useNightwireTheme
+
+Returns the theme scope of the nearest `NwProvider`, as a `ComputedRef<ThemeScope>` of `{ flavor?, accent?, provided? }`. `flavor` and `accent` are set when a provider (or one of its ancestors) scopes them with `v-model:flavor` or `v-model:accent`, and `provided` is `true` inside any provider. Outside a provider it returns an empty scope.
+
+Portalled overlays use it to carry the scope onto content that leaves the provider's subtree, so a dialog opened from a Lumen panel stays Lumen. Use it the same way when you teleport your own content:
+
+```vue
+<script setup lang="ts">
+import { useNightwireTheme } from '@nightwire/vue'
+
+const theme = useNightwireTheme()
+</script>
+
+<template>
+  <Teleport to="body">
+    <div :data-flavor="theme.flavor" :data-accent="theme.accent">Floating HUD</div>
+  </Teleport>
+</template>
+```
+
+## useNwFieldControl
+
+Returns the attributes that join a control to the surrounding `NwField`, as a `ComputedRef<NwFieldControlAttrs>`: `id`, `name`, `disabled`, `required`, `aria-labelledby`, `aria-describedby` and `aria-invalid`. Outside a field it is empty. `NwField`'s default slot exposes the same value as `control`. [Forms](/vue/forms/#nwfield) shows it wiring a select trigger; bind it on the focusable element of any custom control.
+
+## cn
+
+`cn(...classes)` joins class values (strings, arrays, objects) and resolves Tailwind conflicts with the Nightwire tailwind-merge configuration, so a later utility replaces an earlier one, theme utilities such as `glow-sm`, `cut` or `text-fg-muted` included. It is the same function as `@nightwire/tailwind/merge`'s `cn`, documented in [Class merging](/tailwind/merging/#cn). Every component merges its `class` prop with it.
+
+```ts
+cn('rounded-md glow-sm px-3 text-fg-muted', isActive && 'text-primary glow-md', 'rounded-full')
+// → 'px-3 text-primary glow-md rounded-full' when isActive is true
+```
+
+## tv
+
+`tv` is tailwind-variants' `tv`, created with `createTV({ twMergeConfig })` from `@nightwire/tailwind/merge`. Recipes you build with it merge classes exactly like the components' own recipes, so variant classes and the `class` you pass at call time override the base without duplicates. [Recipes with tailwind-variants](/tailwind/merging/#recipes-with-tailwind-variants) covers the API.
+
+<Demo label="tv and cn demo">
+  <TvDemo client:visible />
+</Demo>
+
+<Code code={tvSource} lang="vue" title="TvDemo.vue" />
+
+The merged class list is printed under the chip. Turn on Cut corners and `rounded-md` and `border` leave it: `cut` draws its own chamfered edge from `--nw-edge` and `--nw-fill`, which the recipe sets per status. Use `tv` to style your own components in the same idiom as the library. The package also re-exports the `VariantProps` and `ClassValue` types.
+
+## NightwirePlugin
+
+A Vue plugin that registers every `Nw*` component globally, from every family: foundations, actions, forms, selection, date and time, color, overlays and navigation. Composables and helpers are not registered; import them.
+
+```ts title="src/main.ts"
+import { createApp } from 'vue'
+import { NightwirePlugin } from '@nightwire/vue'
+import App from './App.vue'
+
+createApp(App).use(NightwirePlugin).mount('#app')
+```
+
+It takes no options. Registering everything pulls every component into the bundle, so prefer named imports outside prototypes. You still need `NwProvider` at the root of the app.

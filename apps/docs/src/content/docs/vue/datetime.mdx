@@ -1,0 +1,523 @@
+---
+title: Date & time
+description: Calendars, segmented date and time fields, popup date pickers and month and year grids for Vue, built on Reka and @internationalized/date values.
+sidebar:
+  label: Date & time
+  order: 4
+---
+
+import { Code } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import CalendarDemo from '../../../components/vue-docs/datetime/CalendarDemo.vue'
+import calendarSource from '../../../components/vue-docs/datetime/CalendarDemo.vue?raw'
+import RangeCalendarDemo from '../../../components/vue-docs/datetime/RangeCalendarDemo.vue'
+import rangeCalendarSource from '../../../components/vue-docs/datetime/RangeCalendarDemo.vue?raw'
+import DateFieldDemo from '../../../components/vue-docs/datetime/DateFieldDemo.vue'
+import dateFieldSource from '../../../components/vue-docs/datetime/DateFieldDemo.vue?raw'
+import DateRangeFieldDemo from '../../../components/vue-docs/datetime/DateRangeFieldDemo.vue'
+import dateRangeFieldSource from '../../../components/vue-docs/datetime/DateRangeFieldDemo.vue?raw'
+import TimeFieldDemo from '../../../components/vue-docs/datetime/TimeFieldDemo.vue'
+import timeFieldSource from '../../../components/vue-docs/datetime/TimeFieldDemo.vue?raw'
+import TimeRangeFieldDemo from '../../../components/vue-docs/datetime/TimeRangeFieldDemo.vue'
+import timeRangeFieldSource from '../../../components/vue-docs/datetime/TimeRangeFieldDemo.vue?raw'
+import DatePickerDemo from '../../../components/vue-docs/datetime/DatePickerDemo.vue'
+import datePickerSource from '../../../components/vue-docs/datetime/DatePickerDemo.vue?raw'
+import DateRangePickerDemo from '../../../components/vue-docs/datetime/DateRangePickerDemo.vue'
+import dateRangePickerSource from '../../../components/vue-docs/datetime/DateRangePickerDemo.vue?raw'
+import MonthPickerDemo from '../../../components/vue-docs/datetime/MonthPickerDemo.vue'
+import monthPickerSource from '../../../components/vue-docs/datetime/MonthPickerDemo.vue?raw'
+import MonthRangePickerDemo from '../../../components/vue-docs/datetime/MonthRangePickerDemo.vue'
+import monthRangePickerSource from '../../../components/vue-docs/datetime/MonthRangePickerDemo.vue?raw'
+import YearPickerDemo from '../../../components/vue-docs/datetime/YearPickerDemo.vue'
+import yearPickerSource from '../../../components/vue-docs/datetime/YearPickerDemo.vue?raw'
+import YearRangePickerDemo from '../../../components/vue-docs/datetime/YearRangePickerDemo.vue'
+import yearRangePickerSource from '../../../components/vue-docs/datetime/YearRangePickerDemo.vue?raw'
+import FieldsDemo from '../../../components/vue-docs/datetime/FieldsDemo.vue'
+import fieldsSource from '../../../components/vue-docs/datetime/FieldsDemo.vue?raw'
+import PickerDemo from '../../../components/vue-docs/datetime/PickerDemo.vue'
+import pickerSource from '../../../components/vue-docs/datetime/PickerDemo.vue?raw'
+import MonthYearDemo from '../../../components/vue-docs/datetime/MonthYearDemo.vue'
+import monthYearSource from '../../../components/vue-docs/datetime/MonthYearDemo.vue?raw'
+
+These components use Reka's date values and draw every control in the page; none of them opens a native date or time popup. Each example starts empty, shows the current month or year, prints its model under the control, and has its own `NwProvider` with `locale="en-US"`. The provider's locale sets the segment order, month and weekday names, and the first day of the week.
+
+Every root accepts a `class` that is merged with tailwind-merge (`HTMLAttributes['class']`, unset by default). Each root extends its Reka `*RootProps` and forwards the remaining props and declared emits, and `v-model` listens to `update:modelValue`. The tables list the wrapper's own props, its defaults and the forwarded props you will use most. They do not copy Reka's full root interfaces.
+
+Values are `DateValue` objects from `@internationalized/date`, not JS `Date` objects or ISO strings. Use a `CalendarDate` for a date without a time. `TimeValue` covers Reka's time values, including `Time`. A `DateRange` has `start` and `end` dates, and either can be `undefined` while the range is incomplete; a `TimeRange` has the same shape with time values. The examples type their refs with the wrapper's own props (`NwDatePickerProps['modelValue']`) and never construct a date. If your app does construct dates, install `@internationalized/date` and keep controlled values in a `shallowRef`.
+
+Each anatomy block shows the parts the wrapper puts in its default slot. It shows how they nest, not a complete custom implementation: a custom grid also needs the dates, rows, segments and bindings that the root's slot provides.
+
+## NwCalendar
+
+`NwCalendar` wraps Reka `CalendarRoot` and fills its default slot with a header (previous, heading, next), a weekday row and one date grid per visible month. Use it when the calendar stays on screen. Selecting a date in the demo updates the readout below it.
+
+<Demo label="Calendar demo">
+  <CalendarDemo client:visible />
+</Demo>
+<Code code={calendarSource} lang="vue" title="CalendarDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwCalendar>
+  <NwCalendarHeader>
+    <NwCalendarPrev /><NwCalendarHeading /><NwCalendarNext />
+  </NwCalendarHeader>
+  <NwCalendarGrid>
+    <NwCalendarGridHead><NwCalendarGridRow><NwCalendarHeadCell /></NwCalendarGridRow></NwCalendarGridHead>
+    <NwCalendarGridBody><NwCalendarGridRow>
+      <NwCalendarCell><NwCalendarCellTrigger /></NwCalendarCell>
+    </NwCalendarGridRow></NwCalendarGridBody>
+  </NwCalendarGrid>
+</NwCalendar>
+```
+
+| Prop                                   | Type                               | Default | Effect                                        |
+| -------------------------------------- | ---------------------------------- | ------- | --------------------------------------------- |
+| `disableDaysOutsideCurrentView`        | `boolean`                          | `true`  | Disables dates outside the displayed month    |
+| `modelValue`                           | `DateValue \| DateValue[] \| null` | unset   | Selected date(s)                              |
+| `defaultValue`                         | `DateValue`                        | unset   | Initial selection                             |
+| `multiple`                             | `boolean`                          | `false` | Multiple selected dates                       |
+| `numberOfMonths`                       | `number`                           | `1`     | Visible months                                |
+| `calendarLabel`                        | `string`                           | unset   | Accessible calendar label                     |
+| `minValue`, `maxValue`                 | `DateValue`                        | unset   | Selectable bounds                             |
+| `isDateDisabled`, `isDateUnavailable`  | `(date: DateValue) => boolean`     | unset   | Date restrictions                             |
+| `disabled`, `readonly`, `initialFocus` | `boolean`                          | `false` | Interaction lock / read-only / focus on mount |
+
+The other `CalendarRootProps` and emits pass through. `placeholder` sets which month is shown, independently of the selection; `defaultPlaceholder` sets the first one shown. The uncomposed `NwCalendarRoot` is exported too. `NwCalendarCell` marks a cell `aria-disabled` and `data-disabled` when its date is disabled, unavailable or outside the current view, so those days dim and ignore the pointer.
+
+**Keyboard and accessibility.** ArrowLeft and ArrowRight move one day, ArrowUp and ArrowDown one week, PageUp and PageDown one month, and Home and End go to the start or end of the week. Enter or Space selects the focused day. Dates outside the bounds and unavailable dates cannot be selected. The previous and next buttons are named "Previous month" and "Next month". Pass `calendar-label` to name the grid, and set the provider's `locale` to control weekday names and the first day of the week.
+
+## NwRangeCalendar
+
+`NwRangeCalendar` wraps Reka `RangeCalendarRoot` with the same grid layout and selects a start and an end date. The days between the two endpoints get the range fill.
+
+<Demo label="Range calendar demo">
+  <RangeCalendarDemo client:visible />
+</Demo>
+<Code code={rangeCalendarSource} lang="vue" title="RangeCalendarDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwRangeCalendar>
+  <NwRangeCalendarHeader>
+    <NwRangeCalendarPrev /><NwRangeCalendarHeading /><NwRangeCalendarNext />
+  </NwRangeCalendarHeader>
+  <NwRangeCalendarGrid>
+    <NwRangeCalendarGridHead><NwRangeCalendarGridRow><NwRangeCalendarHeadCell /></NwRangeCalendarGridRow></NwRangeCalendarGridHead>
+    <NwRangeCalendarGridBody><NwRangeCalendarGridRow>
+      <NwRangeCalendarCell><NwRangeCalendarCellTrigger /></NwRangeCalendarCell>
+    </NwRangeCalendarGridRow></NwRangeCalendarGridBody>
+  </NwRangeCalendarGrid>
+</NwRangeCalendar>
+```
+
+| Prop                            | Type                | Default                                | Effect                                     |
+| ------------------------------- | ------------------- | -------------------------------------- | ------------------------------------------ |
+| `disableDaysOutsideCurrentView` | `boolean`           | `true`                                 | Disables outside-month dates               |
+| `modelValue`                    | `DateRange \| null` | uncontrolled                           | Controlled range                           |
+| `defaultValue`                  | `DateRange`         | `{ start: undefined, end: undefined }` | Initial range                              |
+| `numberOfMonths`                | `number`            | `1`                                    | Visible month count                        |
+| `calendarLabel`                 | `string`            | unset                                  | Accessible name                            |
+| `allowNonContiguousRanges`      | `boolean`           | `false`                                | Allows ranges containing unavailable dates |
+| `maximumDays`                   | `number`            | unset                                  | Maximum range length                       |
+| `fixedDate`                     | `'start' \| 'end'`  | unset                                  | Fixed endpoint                             |
+| `minValue`, `maxValue`          | `DateValue`         | unset                                  | Selectable bounds                          |
+
+The other `RangeCalendarRootProps` and emits pass through, including the date matchers and the disabled and readonly states. The first click sets the start, the second sets the end, and the model is emitted once the range is complete.
+
+**Keyboard and accessibility.** Navigation works as in `NwCalendar`: arrows move by day and week, PageUp and PageDown by month, and Enter selects an endpoint. Keep the header controls and the grid parts together when you compose your own layout, so the named navigation buttons stay in place.
+
+## NwDateField
+
+`NwDateField` wraps Reka `DateFieldRoot` and renders one `NwDateFieldInput` per segment, in the order the provider's locale uses. The field gets a wire edge while one of its segments has focus.
+
+<Demo label="Date field demo">
+  <DateFieldDemo client:visible />
+</Demo>
+<Code code={dateFieldSource} lang="vue" title="DateFieldDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwDateField>
+  <NwDateFieldInput /> <!-- repeated for each segment, using its part and value -->
+</NwDateField>
+```
+
+| Prop                   | Type                   | Default | Effect                                |
+| ---------------------- | ---------------------- | ------- | ------------------------------------- |
+| `size`                 | `'sm' \| 'md' \| 'lg'` | `'md'`  | Field dimensions                      |
+| `invalid`              | `boolean`              | `false` | Invalid appearance and `aria-invalid` |
+| `modelValue`           | `DateValue \| null`    | unset   | Controlled date                       |
+| `defaultValue`         | `DateValue`            | unset   | Initial date                          |
+| `minValue`, `maxValue` | `DateValue`            | unset   | Valid bounds                          |
+| `disabled`, `readonly` | `boolean`              | `false` | Prevent interaction / editing         |
+
+The other `DateFieldRootProps` and emits pass through. The value is emitted only when every segment is filled.
+
+**Keyboard and accessibility.** Give the field an `aria-label` or connect a label. Tab and the arrow keys move between segments. ArrowUp and ArrowDown step the focused segment, typing digits replaces it, and Backspace clears it. The locale decides the segment order. Disabled and read-only fields cannot be edited.
+
+## NwDateRangeField
+
+`NwDateRangeField` wraps Reka `DateRangeFieldRoot`. It renders the start segments, a decorative en dash, then the end segments.
+
+<Demo label="Date range field demo">
+  <DateRangeFieldDemo client:visible />
+</Demo>
+<Code code={dateRangeFieldSource} lang="vue" title="DateRangeFieldDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwDateRangeField>
+  <NwDateRangeFieldInput type="start" /> <!-- start segments -->
+  <NwDateRangeFieldInput type="end" /> <!-- end segments -->
+</NwDateRangeField>
+```
+
+| Prop                   | Type                   | Default                            | Effect                                |
+| ---------------------- | ---------------------- | ---------------------------------- | ------------------------------------- |
+| `size`                 | `'sm' \| 'md' \| 'lg'` | `'md'`                             | Field dimensions                      |
+| `invalid`              | `boolean`              | `false`                            | Invalid appearance and `aria-invalid` |
+| `modelValue`           | `DateRange \| null`    | uncontrolled                       | Controlled endpoints                  |
+| `defaultValue`         | `DateRange`            | unset (empty endpoints internally) | Initial range                         |
+| `minValue`, `maxValue` | `DateValue`            | unset                              | Date bounds                           |
+| `disabled`, `readonly` | `boolean`              | `false`                            | Interaction / editing lock            |
+
+The other `DateRangeFieldRootProps` and emits pass through. You can edit each endpoint without touching the other.
+
+**Keyboard and accessibility.** Name the range as a whole. If you compose the inputs yourself, keep `type="start"` and `type="end"` on them and let Reka move focus between segments. The dash is hidden from assistive technology.
+
+## NwTimeField
+
+`NwTimeField` wraps Reka `TimeFieldRoot` and renders an `NwTimeFieldInput` for each formatted time segment.
+
+<Demo label="Time field demo">
+  <TimeFieldDemo client:visible />
+</Demo>
+<Code code={timeFieldSource} lang="vue" title="TimeFieldDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwTimeField>
+  <NwTimeFieldInput /> <!-- repeated for each segment -->
+</NwTimeField>
+```
+
+| Prop                   | Type                             | Default           | Effect                                |
+| ---------------------- | -------------------------------- | ----------------- | ------------------------------------- |
+| `size`                 | `'sm' \| 'md' \| 'lg'`           | `'md'`            | Field dimensions                      |
+| `invalid`              | `boolean`                        | `false`           | Invalid appearance and `aria-invalid` |
+| `modelValue`           | `TimeValue \| null`              | unset             | Controlled time                       |
+| `defaultValue`         | `TimeValue`                      | unset             | Initial time                          |
+| `hourCycle`            | `12 \| 24`                       | locale preference | Hour display                          |
+| `granularity`          | `'hour' \| 'minute' \| 'second'` | `'minute'`        | Last displayed segment                |
+| `minValue`, `maxValue` | `TimeValue`                      | unset             | Time bounds                           |
+| `disabled`, `readonly` | `boolean`                        | `false`           | Interaction / editing lock            |
+
+The other `TimeFieldRootProps` and emits pass through. The demo uses 24-hour entry. Without `hour-cycle`, the locale decides, and a 12-hour field adds an AM/PM segment.
+
+**Keyboard and accessibility.** Name the field with `aria-label`. ArrowUp and ArrowDown step the focused segment, and typing digits replaces it. A time value says nothing about time zones, so decide whether it means server time or local time before you store it.
+
+## NwTimeRangeField
+
+`NwTimeRangeField` wraps Reka `TimeRangeFieldRoot` for a start time and an end time, separated by an en dash.
+
+<Demo label="Time range field demo">
+  <TimeRangeFieldDemo client:visible />
+</Demo>
+<Code code={timeRangeFieldSource} lang="vue" title="TimeRangeFieldDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwTimeRangeField>
+  <NwTimeRangeFieldInput type="start" /> <!-- start segments -->
+  <NwTimeRangeFieldInput type="end" /> <!-- end segments -->
+</NwTimeRangeField>
+```
+
+| Prop                   | Type                             | Default           | Effect                                |
+| ---------------------- | -------------------------------- | ----------------- | ------------------------------------- |
+| `size`                 | `'sm' \| 'md' \| 'lg'`           | `'md'`            | Field dimensions                      |
+| `invalid`              | `boolean`                        | `false`           | Invalid appearance and `aria-invalid` |
+| `modelValue`           | `TimeRange \| null`              | uncontrolled      | Controlled endpoints                  |
+| `defaultValue`         | `TimeRange`                      | unset             | Initial range                         |
+| `hourCycle`            | `12 \| 24`                       | locale preference | Hour display                          |
+| `granularity`          | `'hour' \| 'minute' \| 'second'` | `'minute'`        | Last displayed segment                |
+| `disabled`, `readonly` | `boolean`                        | `false`           | Interaction / editing lock            |
+
+The other `TimeRangeFieldRootProps` and emits pass through. You can change the end without moving the start.
+
+**Keyboard and accessibility.** Name the whole range, and keep `type="start"` and `type="end"` on the inputs when you compose them yourself. Segments follow the same keys as `NwTimeField`.
+
+## NwDatePicker
+
+`NwDatePicker` wraps Reka `DatePickerRoot`. It renders a segmented field with a calendar button and opens a portalled calendar dialog from that button.
+
+<Demo label="Date picker demo">
+  <DatePickerDemo client:visible />
+</Demo>
+<Code code={datePickerSource} lang="vue" title="DatePickerDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwDatePicker>
+  <NwDatePickerAnchor>
+    <NwDatePickerField>
+      <NwDatePickerInput />
+      <NwDatePickerTrigger />
+    </NwDatePickerField>
+  </NwDatePickerAnchor>
+  <NwDatePickerContent>
+    <NwDatePickerCalendar>
+      <NwDatePickerHeader><NwDatePickerPrev /><NwDatePickerHeading /><NwDatePickerNext /></NwDatePickerHeader>
+      <NwDatePickerGrid>
+        <NwDatePickerGridHead><NwDatePickerGridRow><NwDatePickerHeadCell /></NwDatePickerGridRow></NwDatePickerGridHead>
+        <NwDatePickerGridBody><NwDatePickerGridRow>
+          <NwDatePickerCell><NwDatePickerCellTrigger /></NwDatePickerCell>
+        </NwDatePickerGridRow></NwDatePickerGridBody>
+      </NwDatePickerGrid>
+    </NwDatePickerCalendar>
+  </NwDatePickerContent>
+</NwDatePicker>
+```
+
+| Prop                         | Type                   | Default           | Effect                               |
+| ---------------------------- | ---------------------- | ----------------- | ------------------------------------ |
+| `size`                       | `'sm' \| 'md' \| 'lg'` | `'md'`            | Field dimensions                     |
+| `invalid`                    | `boolean`              | `false`           | Field `aria-invalid` and styling     |
+| `label`                      | `string`               | `'Date'`          | Field and dialog name                |
+| `triggerLabel`               | `string`               | `'Open calendar'` | Trigger name                         |
+| `modelValue`, `defaultValue` | `DateValue`            | unset             | Controlled / initial selection       |
+| `closeOnSelect`              | `boolean`              | `false`           | Close after selection                |
+| `defaultOpen`, `modal`       | `boolean`              | `false`           | Initial popup state / modal behavior |
+| `numberOfMonths`             | `number`               | `1`               | Calendar month count                 |
+
+The other `DatePickerRootProps` and emits pass through, including `v-model:open`, the bounds and the unavailable-date matchers. The popup calendar disables days outside its current view. `NwDatePickerContent` defaults to `align="start"` and an 8px `sideOffset`, and it takes its name from `label`. `NwDatePickerRoot`, `NwDatePickerArrow` and `NwDatePickerClose` (named "Close calendar") are exported for your own compositions.
+
+**Keyboard and accessibility.** The field segments can be edited directly. The calendar button is named by `trigger-label` and opens a portalled `dialog` named by `label`. Inside it, the calendar keys apply. Escape closes the dialog and returns focus to the button. With `close-on-select`, picking a date emits it and closes the dialog.
+
+## NwDateRangePicker
+
+`NwDateRangePicker` wraps Reka `DateRangePickerRoot`. It renders a field with both endpoints and opens a portalled range calendar.
+
+<Demo label="Date range picker demo">
+  <DateRangePickerDemo client:visible />
+</Demo>
+<Code code={dateRangePickerSource} lang="vue" title="DateRangePickerDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwDateRangePicker>
+  <NwDateRangePickerAnchor>
+    <NwDateRangePickerField>
+      <NwDateRangePickerInput type="start" />
+      <NwDateRangePickerInput type="end" />
+      <NwDateRangePickerTrigger />
+    </NwDateRangePickerField>
+  </NwDateRangePickerAnchor>
+  <NwDateRangePickerContent>
+    <NwDateRangePickerCalendar>
+      <NwDateRangePickerHeader><NwDateRangePickerPrev /><NwDateRangePickerHeading /><NwDateRangePickerNext /></NwDateRangePickerHeader>
+      <NwDateRangePickerGrid>
+        <NwDateRangePickerGridHead><NwDateRangePickerGridRow><NwDateRangePickerHeadCell /></NwDateRangePickerGridRow></NwDateRangePickerGridHead>
+        <NwDateRangePickerGridBody><NwDateRangePickerGridRow>
+          <NwDateRangePickerCell><NwDateRangePickerCellTrigger /></NwDateRangePickerCell>
+        </NwDateRangePickerGridRow></NwDateRangePickerGridBody>
+      </NwDateRangePickerGrid>
+    </NwDateRangePickerCalendar>
+  </NwDateRangePickerContent>
+</NwDateRangePicker>
+```
+
+| Prop                   | Type                   | Default                                | Effect                               |
+| ---------------------- | ---------------------- | -------------------------------------- | ------------------------------------ |
+| `size`                 | `'sm' \| 'md' \| 'lg'` | `'md'`                                 | Field dimensions                     |
+| `invalid`              | `boolean`              | `false`                                | Field `aria-invalid` and styling     |
+| `label`                | `string`               | `'Date range'`                         | Field and dialog name                |
+| `triggerLabel`         | `string`               | `'Open calendar'`                      | Trigger name                         |
+| `modelValue`           | `DateRange`            | uncontrolled                           | Selected endpoints                   |
+| `defaultValue`         | `DateRange`            | `{ start: undefined, end: undefined }` | Initial endpoints                    |
+| `closeOnSelect`        | `boolean`              | `false`                                | Close on completed selection         |
+| `numberOfMonths`       | `number`               | `1`                                    | Visible months                       |
+| `defaultOpen`, `modal` | `boolean`              | `false`                                | Initial popup state / modal behavior |
+
+The other `DateRangePickerRootProps` and emits pass through. The popup calendar disables days outside its current view, and its content defaults to `align="start"` and an 8px `sideOffset`. `NwDateRangePickerClose` adds an explicit close button for compositions that need one. On a narrow layout, keep `number-of-months` at 1.
+
+**Keyboard and accessibility.** Each endpoint's segments can be edited directly. The trigger opens a portalled dialog named by `label`. Escape closes it and returns focus to the trigger. Keep `type="start"` and `type="end"` on the inputs when you compose them yourself.
+
+## NwMonthPicker
+
+`NwMonthPicker` wraps Reka `MonthPickerRoot`. It shows the twelve months of one year, with previous and next year buttons.
+
+<Demo label="Month picker demo">
+  <MonthPickerDemo client:visible />
+</Demo>
+<Code code={monthPickerSource} lang="vue" title="MonthPickerDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwMonthPicker>
+  <NwMonthPickerHeader><NwMonthPickerPrev /><NwMonthPickerHeading /><NwMonthPickerNext /></NwMonthPickerHeader>
+  <NwMonthPickerGrid><NwMonthPickerGridBody><NwMonthPickerGridRow>
+    <NwMonthPickerCell><NwMonthPickerCellTrigger /></NwMonthPickerCell>
+  </NwMonthPickerGridRow></NwMonthPickerGridBody></NwMonthPickerGrid>
+</NwMonthPicker>
+```
+
+| Prop                                    | Type                               | Default | Effect                                        |
+| --------------------------------------- | ---------------------------------- | ------- | --------------------------------------------- |
+| `modelValue`                            | `DateValue \| DateValue[] \| null` | unset   | Selected month(s)                             |
+| `defaultValue`                          | `DateValue`                        | unset   | Initial selection                             |
+| `calendarLabel`                         | `string`                           | unset   | Accessible calendar name                      |
+| `multiple`, `preventDeselect`           | `boolean`                          | `false` | Multiple selection / prevent deselection      |
+| `minValue`, `maxValue`                  | `DateValue`                        | unset   | Selection bounds                              |
+| `isMonthDisabled`, `isMonthUnavailable` | `(date: DateValue) => boolean`     | unset   | Month restrictions                            |
+| `disabled`, `readonly`, `initialFocus`  | `boolean`                          | `false` | Interaction lock / read-only / focus on mount |
+
+The other `MonthPickerRootProps` and emits pass through. Selecting a month emits a date value in that month. Its day comes from the placeholder (today's day by default), so read only `year` and `month`, as the demo does. The cells show short month names ("Jan"). Nightwire names each cell with the short month and the year ("Jan 2026"), so the accessible name contains the visible word, as WCAG's label-in-name rule requires. Reka would name it with the long month.
+
+**Keyboard and accessibility.** Arrow keys move between months, and Enter or Space selects. The previous and next buttons are named "Previous year" and "Next year". The grid is always on screen, so there is no Escape behavior. Name it with `calendar-label`.
+
+## NwMonthRangePicker
+
+`NwMonthRangePicker` wraps Reka `MonthRangePickerRoot` and selects a start month and an end month.
+
+<Demo label="Month range picker demo">
+  <MonthRangePickerDemo client:visible />
+</Demo>
+<Code code={monthRangePickerSource} lang="vue" title="MonthRangePickerDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwMonthRangePicker>
+  <NwMonthRangePickerHeader><NwMonthRangePickerPrev /><NwMonthRangePickerHeading /><NwMonthRangePickerNext /></NwMonthRangePickerHeader>
+  <NwMonthRangePickerGrid><NwMonthRangePickerGridBody><NwMonthRangePickerGridRow>
+    <NwMonthRangePickerCell><NwMonthRangePickerCellTrigger /></NwMonthRangePickerCell>
+  </NwMonthRangePickerGridRow></NwMonthRangePickerGridBody></NwMonthRangePickerGrid>
+</NwMonthRangePicker>
+```
+
+| Prop                                          | Type                | Default                                | Effect                                        |
+| --------------------------------------------- | ------------------- | -------------------------------------- | --------------------------------------------- |
+| `modelValue`                                  | `DateRange \| null` | uncontrolled                           | Selected month endpoints                      |
+| `defaultValue`                                | `DateRange`         | `{ start: undefined, end: undefined }` | Initial endpoints                             |
+| `calendarLabel`                               | `string`            | unset                                  | Accessible name                               |
+| `maximumMonths`                               | `number`            | unset                                  | Range length limit                            |
+| `allowNonContiguousRanges`, `preventDeselect` | `boolean`           | `false`                                | Unavailable-month ranges / deselection policy |
+| `fixedDate`                                   | `'start' \| 'end'`  | unset                                  | Fixed endpoint                                |
+| `disabled`, `readonly`, `initialFocus`        | `boolean`           | `false`                                | Interaction lock / read-only / focus on mount |
+
+The other `MonthRangePickerRootProps` and emits pass through, including the month matchers and bounds. The first selection sets the start month and the second sets the end. The cells use the same short-month names as `NwMonthPicker`.
+
+**Keyboard and accessibility.** Keep Reka's cell triggers when you customize the grid, because they carry focus and selection. Name the grid with `calendar-label`.
+
+## NwYearPicker
+
+`NwYearPicker` wraps Reka `YearPickerRoot` for values that only need a year, such as a fiscal or archive year.
+
+<Demo label="Year picker demo">
+  <YearPickerDemo client:visible />
+</Demo>
+<Code code={yearPickerSource} lang="vue" title="YearPickerDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwYearPicker>
+  <NwYearPickerHeader><NwYearPickerPrev /><NwYearPickerHeading /><NwYearPickerNext /></NwYearPickerHeader>
+  <NwYearPickerGrid><NwYearPickerGridBody><NwYearPickerGridRow>
+    <NwYearPickerCell><NwYearPickerCellTrigger /></NwYearPickerCell>
+  </NwYearPickerGridRow></NwYearPickerGridBody></NwYearPickerGrid>
+</NwYearPicker>
+```
+
+| Prop                                   | Type                               | Default | Effect                                        |
+| -------------------------------------- | ---------------------------------- | ------- | --------------------------------------------- |
+| `modelValue`                           | `DateValue \| DateValue[] \| null` | unset   | Selected year(s)                              |
+| `defaultValue`                         | `DateValue`                        | unset   | Initial selection                             |
+| `yearsPerPage`                         | `number`                           | `12`    | Years in a view                               |
+| `calendarLabel`                        | `string`                           | unset   | Accessible name                               |
+| `multiple`, `preventDeselect`          | `boolean`                          | `false` | Multiple selection / deselection policy       |
+| `isYearDisabled`, `isYearUnavailable`  | `(date: DateValue) => boolean`     | unset   | Year restrictions                             |
+| `disabled`, `readonly`, `initialFocus` | `boolean`                          | `false` | Interaction lock / read-only / focus on mount |
+
+The other `YearPickerRootProps` and emits pass through, including the date bounds. Choosing a year emits a date value in that year. Its month and day come from the placeholder, so read only `year`.
+
+**Keyboard and accessibility.** Arrow keys move between years, and Enter or Space selects. The page buttons are named "Previous years" and "Next years". Name the grid with `calendar-label`.
+
+## NwYearRangePicker
+
+`NwYearRangePicker` wraps Reka `YearRangePickerRoot` and selects a start year and an end year.
+
+<Demo label="Year range picker demo">
+  <YearRangePickerDemo client:visible />
+</Demo>
+<Code code={yearRangePickerSource} lang="vue" title="YearRangePickerDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwYearRangePicker>
+  <NwYearRangePickerHeader><NwYearRangePickerPrev /><NwYearRangePickerHeading /><NwYearRangePickerNext /></NwYearRangePickerHeader>
+  <NwYearRangePickerGrid><NwYearRangePickerGridBody><NwYearRangePickerGridRow>
+    <NwYearRangePickerCell><NwYearRangePickerCellTrigger /></NwYearRangePickerCell>
+  </NwYearRangePickerGridRow></NwYearRangePickerGridBody></NwYearRangePickerGrid>
+</NwYearRangePicker>
+```
+
+| Prop                                          | Type                | Default                                | Effect                                        |
+| --------------------------------------------- | ------------------- | -------------------------------------- | --------------------------------------------- |
+| `modelValue`                                  | `DateRange \| null` | uncontrolled                           | Selected year endpoints                       |
+| `defaultValue`                                | `DateRange`         | `{ start: undefined, end: undefined }` | Initial endpoints                             |
+| `yearsPerPage`                                | `number`            | `12`                                   | Years per view                                |
+| `maximumYears`                                | `number`            | unset                                  | Range length limit                            |
+| `calendarLabel`                               | `string`            | unset                                  | Accessible name                               |
+| `allowNonContiguousRanges`, `preventDeselect` | `boolean`           | `false`                                | Unavailable-year ranges / deselection policy  |
+| `fixedDate`                                   | `'start' \| 'end'`  | unset                                  | Fixed endpoint                                |
+| `disabled`, `readonly`, `initialFocus`        | `boolean`           | `false`                                | Interaction lock / read-only / focus on mount |
+
+The other `YearRangePickerRootProps` and emits pass through, including the year matchers and bounds. The model is emitted once both endpoints are set.
+
+**Keyboard and accessibility.** Keep the cell triggers when you compose the grid, and name the grid with `calendar-label`.
+
+## States and combinations
+
+These three examples show the props from the tables together: sizes, granularity, invalid and disabled fields, unavailable dates, multiple selection and read-only grids.
+
+### Fields
+
+`size` changes the height and text size of every segmented field. `granularity="second"` adds a seconds segment. `invalid` sets `aria-invalid` and the danger edge, so point an error message at the field with `aria-describedby`. A disabled field takes its segments out of the tab order.
+
+<Demo label="Field states demo">
+  <FieldsDemo client:visible />
+</Demo>
+<Code code={fieldsSource} lang="vue" title="FieldsDemo.vue" />
+
+### Pickers
+
+`is-date-unavailable` takes a function that receives each `DateValue`. In this example it strikes weekends from the release calendar, and those days cannot be picked. `number-of-months="2"` shows two months side by side in the range popup. `invalid` marks the picker field.
+
+<Demo label="Picker states demo">
+  <PickerDemo client:visible />
+</Demo>
+<Code code={pickerSource} lang="vue" title="PickerDemo.vue" />
+
+### Month and year grids
+
+`multiple` turns the month model into an array; clicking a selected month again removes it. `is-month-unavailable` blocks December here. `maximum-months` limits how long a range can be. `years-per-page` sets how many years one page shows. A `readonly` grid still takes focus but does not select.
+
+<Demo label="Month and year states demo">
+  <MonthYearDemo client:visible />
+</Demo>
+<Code code={monthYearSource} lang="vue" title="MonthYearDemo.vue" />
+
+All of these controls draw their popups in the page and portal them to `<body>`, so they inherit the page flavor. If an island scopes a different flavor with `NwProvider`, point the popup's `portalProps` at an element inside that scope when you compose the parts yourself.

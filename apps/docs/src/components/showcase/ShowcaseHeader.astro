@@ -1,0 +1,99 @@
+---
+import HeaderFlavor from './HeaderFlavor.vue'
+import ShowcaseIcon from './ShowcaseIcon.vue'
+
+const links = [
+  { href: '#routing', label: 'Routing' },
+  { href: '#relays', label: 'Relays' },
+  { href: '#console', label: 'Console' },
+  { href: '#install', label: 'Install' },
+]
+---
+
+<a class="skip nw-btn nw-btn-sm" href="#main">Skip to content</a>
+<p class="notice">
+  Showcase: Patchbay is a fictional product, built with the <code>@nightwire/astro</code> layout, the CSS components
+  and Vue islands. <a class="nw-link" href="/">Back to the docs</a>
+</p>
+<header class="nw-navbar nw-navbar-sticky nw-navbar-glass bar">
+  <div class="nw-navbar-inner">
+    <a class="nw-navbar-brand" href="#top">
+      <ShowcaseIcon name="brand" />
+      <span class="nw-glitch">PATCHBAY</span>
+    </a>
+    <button
+      type="button"
+      class="nw-navbar-toggle"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="showcase-nav"
+      data-nav-toggle></button>
+    <div class="nw-navbar-collapse" id="showcase-nav" data-state="closed">
+      <nav class="nw-navbar-nav" aria-label="Sections">
+        {
+          links.map((link) => (
+            <a class="nw-navbar-link" href={link.href}>
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="nw-navbar-actions">
+        <HeaderFlavor client:load />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // The navbar's collapse contract: aria-expanded on the toggle, data-state on the region.
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]')
+  const region = document.getElementById('showcase-nav')
+
+  if (toggle && region) {
+    const isOpen = (): boolean => toggle.getAttribute('aria-expanded') === 'true'
+    const setOpen = (open: boolean): void => {
+      toggle.setAttribute('aria-expanded', String(open))
+      region.dataset.state = open ? 'open' : 'closed'
+    }
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()))
+    region.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a[href^="#"]')) setOpen(false)
+    })
+    // An open popup inside the region (the flavor select) handles Escape first and prevents the default.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || !isOpen()) return
+      setOpen(false)
+      toggle.focus()
+    })
+  }
+</script>
+
+<style>
+  .skip {
+    position: absolute;
+    inset-block-start: var(--nw-space-2);
+    inset-inline-start: var(--nw-space-2);
+    z-index: var(--nw-z-overlay);
+    transform: translateY(-200%);
+  }
+
+  .skip:focus-visible {
+    transform: none;
+  }
+
+  .notice {
+    padding: var(--nw-space-2) var(--nw-container-pad);
+    font-size: var(--nw-text-xs);
+    text-align: center;
+    color: var(--nw-fg-muted);
+    background-color: var(--nw-canvas-sunken);
+    border-block-end: 1px solid var(--nw-line);
+  }
+
+  /* Same content edges as .nw-container: its gutter, then its 72rem measure. */
+  .bar {
+    padding-inline: max(var(--nw-container-pad), (100% - 72rem) / 2);
+  }
+</style>

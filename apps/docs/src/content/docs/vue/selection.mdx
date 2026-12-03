@@ -1,0 +1,186 @@
+---
+title: Selection
+description: Selects, searchable comboboxes, free-text autocomplete and persistent listboxes for Vue, drawn in the page with Nightwire's wire-edge focus.
+sidebar:
+  label: Selection
+  order: 3
+---
+
+import { Code } from '@astrojs/starlight/components'
+import Demo from '../../../components/Demo.astro'
+import SelectDemo from '../../../components/vue-docs/selection/SelectDemo.vue'
+import selectSource from '../../../components/vue-docs/selection/SelectDemo.vue?raw'
+import ComboboxDemo from '../../../components/vue-docs/selection/ComboboxDemo.vue'
+import comboboxSource from '../../../components/vue-docs/selection/ComboboxDemo.vue?raw'
+import AutocompleteDemo from '../../../components/vue-docs/selection/AutocompleteDemo.vue'
+import autocompleteSource from '../../../components/vue-docs/selection/AutocompleteDemo.vue?raw'
+import ListboxDemo from '../../../components/vue-docs/selection/ListboxDemo.vue'
+import listboxSource from '../../../components/vue-docs/selection/ListboxDemo.vue?raw'
+
+Pick the component by how the value is chosen. A select holds a known set of values. A combobox searches that set. Autocomplete accepts any text and only suggests values. A listbox keeps its options on screen. Each example imports from `@nightwire/vue` and has its own `NwProvider`.
+
+The tables list wrapper props and overrides only. Each root adds `class` to its Reka root interface and forwards the rest, including `v-model` through `update:modelValue`. Every part takes a `class` (`HTMLAttributes['class']`, unset by default) that is merged with tailwind-merge. Size and invalid props belong to the trigger, input or filter, not to the root. Popup content is portalled to `<body>` and uses the page's flavor.
+
+## NwSelect
+
+`NwSelect` wraps Reka `SelectRoot`. The trigger shows the current value. The content brings its own portal, viewport and scroll buttons. Reka renders a hidden native `<select>` for a named root, so `NwSelect` passes Reka an empty `name` and submits the value through hidden inputs instead, one per selected value.
+
+<Demo label="Select demo">
+  <SelectDemo client:visible />
+</Demo>
+<Code code={selectSource} lang="vue" title="SelectDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwSelect>
+  <NwSelectTrigger><NwSelectValue /></NwSelectTrigger>
+  <NwSelectContent>
+    <NwSelectGroup>
+      <NwSelectLabel />
+      <NwSelectItem value="arc" />
+    </NwSelectGroup>
+    <NwSelectSeparator />
+    <NwSelectItem value="steel" />
+  </NwSelectContent>
+</NwSelect>
+```
+
+`NwSelectContent` renders `NwSelectScrollUpButton` and `NwSelectScrollDownButton` itself. Both are also exported for custom content.
+
+| Component / prop      | Type                             | Default    | Effect                                                            |
+| --------------------- | -------------------------------- | ---------- | ----------------------------------------------------------------- |
+| Root `class`          | `HTMLAttributes['class']`        | unset      | Accepted by the interface; the root is renderless, so style parts |
+| Root `name`           | `string`                         | field name | Hidden input name; falls back to the surrounding `NwField`        |
+| Trigger `size`        | `'sm' \| 'md' \| 'lg'`           | `'md'`     | Trigger height and padding                                        |
+| Trigger `invalid`     | `boolean`                        | `false`    | Danger edge and `aria-invalid`                                    |
+| Content `position`    | `SelectContentProps['position']` | `'popper'` | `'popper'` or `'item-aligned'` positioning                        |
+| Content `sideOffset`  | `number`                         | `4`        | Distance from the trigger in popper mode                          |
+| Content `portalProps` | `SelectPortalProps`              | unset      | Portal configuration, including the destination                   |
+
+In popper mode the content is at least as wide as the trigger and is capped at the available height. A disabled root, or a disabled surrounding field, disables the hidden inputs too.
+
+**Keyboard and accessibility.** Label `NwSelectTrigger` with a `<label for>` or `aria-label`, because the placeholder is not its accessible name. ArrowDown, Enter or Space opens the list. Arrow keys move through the options and skip disabled ones. Typing jumps to a matching option, and Enter selects the highlighted one. Escape closes the list and returns focus to the trigger, which leaves the tab order while the list is open. The trigger exposes `aria-expanded` and the selected option exposes `aria-selected`.
+
+## NwCombobox
+
+`NwCombobox` wraps Reka `ComboboxRoot` so the user can search item text to choose a value. The model holds the selected item, or the selected items with `multiple`. The search text in the input is separate.
+
+<Demo label="Combobox demo">
+  <ComboboxDemo client:visible />
+</Demo>
+<Code code={comboboxSource} lang="vue" title="ComboboxDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwCombobox>
+  <NwComboboxAnchor>
+    <NwComboboxInput />
+    <NwComboboxCancel />
+    <NwComboboxTrigger />
+  </NwComboboxAnchor>
+  <NwComboboxContent>
+    <NwComboboxGroup>
+      <NwComboboxLabel />
+      <NwComboboxItem value="Arc relay" />
+    </NwComboboxGroup>
+    <NwComboboxSeparator />
+    <NwComboboxEmpty />
+  </NwComboboxContent>
+</NwCombobox>
+```
+
+| Component / prop      | Type                               | Default             | Effect                                                   |
+| --------------------- | ---------------------------------- | ------------------- | -------------------------------------------------------- |
+| Root `class`          | `HTMLAttributes['class']`          | unset               | Merged root styling; other props are `ComboboxRootProps` |
+| Input `size`          | `'sm' \| 'md' \| 'lg'`             | `'md'`              | Input height and padding                                 |
+| Input `invalid`       | `boolean`                          | `false`             | Danger edge and `aria-invalid`                           |
+| Trigger `label`       | `string`                           | `'Show options'`    | Accessible name of the chevron button                    |
+| Cancel `label`        | `string`                           | `'Clear selection'` | Accessible name of the clear button                      |
+| Content `position`    | `ComboboxContentProps['position']` | `'popper'`          | Popup positioning mode                                   |
+| Content `sideOffset`  | `number`                           | `4`                 | Distance from the anchor                                 |
+| Content `align`       | `ComboboxContentProps['align']`    | `'start'`           | Popup alignment                                          |
+| Content `portalProps` | `ComboboxPortalProps`              | unset               | Portal configuration                                     |
+
+For several selections, set `multiple` on the root and use an array model. Items filter on their text, and `NwComboboxEmpty` shows when nothing matches. Selected items show a check. Items under a disabled root carry `aria-disabled`.
+
+**Keyboard and accessibility.** Label the input. When several comboboxes share a page, give each clear and show button its own name. ArrowDown opens the list and moves through it, and Enter selects the highlighted item. Escape closes the list and keeps focus on the input. The input exposes `aria-expanded`, and items expose their selected and disabled states.
+
+## NwAutocomplete
+
+`NwAutocomplete` wraps Reka `AutocompleteRoot`. Its `v-model` is the typed string, so text that matches no suggestion is still a valid value. Choosing a suggestion fills the text in.
+
+<Demo label="Autocomplete demo">
+  <AutocompleteDemo client:visible />
+</Demo>
+<Code code={autocompleteSource} lang="vue" title="AutocompleteDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwAutocomplete>
+  <NwAutocompleteAnchor>
+    <NwAutocompleteInput />
+    <NwAutocompleteCancel />
+    <NwAutocompleteTrigger />
+  </NwAutocompleteAnchor>
+  <NwAutocompleteContent>
+    <NwAutocompleteGroup>
+      <NwAutocompleteLabel />
+      <NwAutocompleteItem value="Arc district" />
+    </NwAutocompleteGroup>
+    <NwAutocompleteSeparator />
+    <NwAutocompleteEmpty />
+  </NwAutocompleteContent>
+</NwAutocomplete>
+```
+
+| Component / prop      | Type                               | Default             | Effect                                                                |
+| --------------------- | ---------------------------------- | ------------------- | --------------------------------------------------------------------- |
+| Root `class`          | `HTMLAttributes['class']`          | unset               | Root styling; remaining props/emits are `AutocompleteRootProps`/emits |
+| Input `size`          | `'sm' \| 'md' \| 'lg'`             | `'md'`              | Input height and padding                                              |
+| Input `invalid`       | `boolean`                          | `false`             | Danger edge and `aria-invalid`                                        |
+| Trigger `label`       | `string`                           | `'Show options'`    | Accessible name of the chevron button                                 |
+| Cancel `label`        | `string`                           | `'Clear selection'` | Accessible name of the clear button                                   |
+| Content `position`    | `ComboboxContentProps['position']` | `'popper'`          | Positioning mode                                                      |
+| Content `sideOffset`  | `number`                           | `4`                 | Distance from the anchor                                              |
+| Content `align`       | `ComboboxContentProps['align']`    | `'start'`           | Alignment                                                             |
+| Content `portalProps` | `ComboboxPortalProps`              | unset               | Portal destination and options                                        |
+
+Autocomplete takes free text and cannot hold several values. `NwAutocompleteEmpty` explains that nothing matched and still lets the user keep a custom value. A suggestion is a hint, not a validation. If the text has to name a real record, resolve and check it where the form is submitted.
+
+**Keyboard and accessibility.** ArrowDown opens the suggestions, and Enter chooses the highlighted one. Escape closes the list and keeps the typed text. The clear button empties the text and returns focus to the input. Label the input, and use the placeholder only as a hint.
+
+## NwListbox
+
+`NwListbox` wraps Reka `ListboxRoot` for a list that stays visible. `NwListboxFilter` only holds the query text: you filter your own array with it, as this example does.
+
+<Demo label="Listbox demo">
+  <ListboxDemo client:visible />
+</Demo>
+<Code code={listboxSource} lang="vue" title="ListboxDemo.vue" />
+
+### Anatomy
+
+```vue
+<NwListbox>
+  <NwListboxFilter />
+  <NwListboxContent>
+    <NwListboxGroup>
+      <NwListboxGroupLabel />
+      <NwListboxItem value="TLS" />
+    </NwListboxGroup>
+  </NwListboxContent>
+</NwListbox>
+```
+
+| Component / prop | Type                      | Default | Effect                                                       |
+| ---------------- | ------------------------- | ------- | ------------------------------------------------------------ |
+| Root `class`     | `HTMLAttributes['class']` | unset   | Root styling; other props/emits are `ListboxRootProps`/emits |
+| Filter `size`    | `'sm' \| 'md' \| 'lg'`    | `'md'`  | Filter height and padding                                    |
+| Filter `invalid` | `boolean`                 | `false` | Danger edge and `aria-invalid`                               |
+
+The root's `v-model` holds the selected values and the filter's `v-model` holds the query. With `multiple`, the root model is an array, clicking an option toggles it, and the list exposes `aria-multiselectable`. A disabled root blocks selection and marks every item `aria-disabled`. Selected items show a check.
+
+**Keyboard and accessibility.** Name the content and the filter separately. The options are always in the document, so there is no popup and no focus trap. Arrow keys move the highlight, Enter or Space selects it, and typing jumps to a match. Keep focus in the filter while the user types, and show a visible message when the filter matches nothing, as the example does.
