@@ -9,5 +9,5 @@ resources:
 images:
   - name: nyxwire
     newName: ghcr.io/fmauneko/nyxwire
-    newTag: sha-8d036a4
-    digest: sha256:5061d11db06483fab9eb859b65d8181ae503833639d3200a8b234756259607bf
+    newTag: sha-3f4aa23
+    digest: sha256:c8d58fde2c0a940cd0b58bc025bd41fa985c5df493bce4d1859bcf3bbcef7e90
