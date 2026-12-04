@@ -573,4 +573,12 @@ npx @nyxwire/cli mcp --http
 | `--host <addr>` | `127.0.0.1` | Address to listen on; `0.0.0.0` listens on every interface |
 | `--port <n>`    | `8080`      | Port to listen on                                          |
 
-The server answers at `/mcp`, and at `/healthz` for health checks. On a loopback address it refuses any `Host` or `Origin` header that is not loopback, so a web page cannot reach it through DNS rebinding; on any other address it answers every host and origin. Each request gets its own server, so replicas need no sticky sessions behind a load balancer. The [`Dockerfile`](https://github.com/fmauNeko/nyxwire/blob/main/Dockerfile) builds it as an image with `--target mcp`, and [`deploy/kubernetes`](https://github.com/fmauNeko/nyxwire/tree/main/deploy/kubernetes) runs it next to the docs, as the hosted server does.
+The server answers at `/mcp`, and at `/healthz` for health checks. On a loopback address it refuses any `Host` or `Origin` header that is not loopback, so a web page cannot reach it through DNS rebinding; on any other address it answers every host and origin. Each request gets its own server, so replicas need no sticky sessions behind a load balancer.
+
+The `ghcr.io/fmauneko/nyxwire-mcp` image runs the same server on port 8080 with the docs of `main`, like the hosted server, and needs no Node.js:
+
+```sh
+docker run --rm -p 8080:8080 ghcr.io/fmauneko/nyxwire-mcp
+```
+
+The [`Dockerfile`](https://github.com/fmauNeko/nyxwire/blob/main/Dockerfile) builds it with `--target mcp`, and [`deploy/kubernetes`](https://github.com/fmauNeko/nyxwire/tree/main/deploy/kubernetes) runs it next to the docs, as the hosted server does.

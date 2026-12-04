@@ -69,6 +69,9 @@ The HTTP server keeps no session and answers `/healthz` for health checks. On a 
 it refuses any `Host` or `Origin` header that is not loopback, so a web page cannot reach it
 through DNS rebinding.
 
+The `ghcr.io/fmauneko/nyxwire-mcp` image runs the HTTP server, with the docs of the repository's
+`main` branch: `docker run --rm -p 8080:8080 ghcr.io/fmauneko/nyxwire-mcp`.
+
 [MCP server](https://nyxwire.dissidence.ovh/getting-started/mcp/) has the hosted and local setup
 for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed,
 JetBrains AI Assistant, Kiro, Cline, Amp, Goose, Crush and Claude Desktop. The tools:

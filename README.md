@@ -170,18 +170,18 @@ docker build --build-arg SITE_URL=https://nyxwire.example.com -t nyxwire .
 docker run --rm -p 8080:8080 nyxwire   # http://localhost:8080
 ```
 
-Its `mcp` target runs the [MCP server](https://nyxwire.dissidence.ovh/getting-started/mcp/) instead, `nyxwire mcp --http` on Node, also on port 8080:
+Its `mcp` target runs the [MCP server](https://nyxwire.dissidence.ovh/getting-started/mcp/) instead, `nyxwire mcp --http` on Node, also on port 8080. CI publishes it as `ghcr.io/fmauneko/nyxwire-mcp`, so it runs without a build:
 
 ```sh
-docker build --target mcp -t nyxwire-mcp .
-docker run --rm -p 8080:8080 nyxwire-mcp   # http://localhost:8080/mcp
+docker run --rm -p 8080:8080 ghcr.io/fmauneko/nyxwire-mcp   # http://localhost:8080/mcp
+docker build --target mcp -t nyxwire-mcp .                   # or build it yourself
 ```
 
-CI ([`.github/workflows/image.yaml`](.github/workflows/image.yaml)) builds both images for amd64 and arm64 on pull requests and on pushes to `main` that change them. On `main` it pushes `ghcr.io/fmauneko/nyxwire:sha-<commit>`, built with the `SITE_URL` repository variable, and the MCP server as `ghcr.io/fmauneko/nyxwire:sha-<commit>-mcp`, a tag of the same public package since GHCR creates new packages private. Then it commits both tags and their digests to [`deploy/kubernetes/kustomization.yaml`](deploy/kubernetes/kustomization.yaml). That commit lands on `main` after each image build, so pull before you push.
+CI ([`.github/workflows/image.yaml`](.github/workflows/image.yaml)) builds both images for amd64 and arm64 on pull requests and on pushes to `main` that change them. On `main` it pushes `ghcr.io/fmauneko/nyxwire:sha-<commit>`, built with the `SITE_URL` repository variable, and the MCP server as `ghcr.io/fmauneko/nyxwire-mcp:sha-<commit>`, which is also tagged `latest`. Then it commits both tags and their digests to [`deploy/kubernetes/kustomization.yaml`](deploy/kubernetes/kustomization.yaml). That commit lands on `main` after each image build, so pull before you push.
 
 ## Kubernetes
 
-[`deploy/kubernetes`](deploy/kubernetes) runs the images CI pinned: for the site, a Deployment (two replicas, non-root, read-only root filesystem with `/tmp` on an `emptyDir`, probes on `/healthz`) and a Service on port 80; for the MCP server, `nyxwire-mcp`, the same pair without the `emptyDir`. Point an Argo CD Application at it (`path: deploy/kubernetes`, `targetRevision: main`) and every new pin rolls out on the next sync; to roll back, revert a pin commit. The repository and the GHCR image are public, so neither Argo CD nor the pods need credentials.
+[`deploy/kubernetes`](deploy/kubernetes) runs the images CI pinned: for the site, a Deployment (two replicas, non-root, read-only root filesystem with `/tmp` on an `emptyDir`, probes on `/healthz`) and a Service on port 80; for the MCP server, `nyxwire-mcp`, the same pair without the `emptyDir`. Point an Argo CD Application at it (`path: deploy/kubernetes`, `targetRevision: main`) and every new pin rolls out on the next sync; to roll back, revert a pin commit. The repository and both GHCR images are public, so neither Argo CD nor the pods need credentials.
 
 It ships no route: add your own next to it (for example as a second source of the same Application) that sends `/mcp` to the `nyxwire-mcp` Service and everything else to `nyxwire`, or use [`deploy/ingress`](deploy/ingress), the same workloads with a standard Ingress that does so. Set your host and TLS Secret in `deploy/ingress/ingress.yaml`, then run `kubectl apply -k deploy/ingress`. nginx and the MCP server listen on IPv4 only; on an IPv6-only or IPv6-first cluster, add `listen [::]:8080;` to `deploy/nginx.conf` and start the MCP server with `--host ::`.
 
