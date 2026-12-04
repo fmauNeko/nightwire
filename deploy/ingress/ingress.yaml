@@ -17,6 +17,13 @@ spec:
     - host: nyxwire.example.com
       http:
         paths:
+          - path: /mcp
+            pathType: Exact
+            backend:
+              service:
+                name: nyxwire-mcp
+                port:
+                  name: http
           - path: /
             pathType: Prefix
             backend:
