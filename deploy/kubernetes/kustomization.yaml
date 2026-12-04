@@ -10,10 +10,10 @@ resources:
   - mcp-service.yaml
 images:
   - name: nyxwire-mcp
-    newName: ghcr.io/fmauneko/nyxwire
-    newTag: sha-4b65e16-mcp
-    digest: sha256:06ec2a699fec5da65d93280056dd9245e50968fb88bc9f1c69e297841517712f
+    newName: ghcr.io/fmauneko/nyxwire-mcp
+    newTag: sha-122a458
+    digest: sha256:8cf525b20781d9df3d227ab89587dc99365f80288548463eca64956514d683b3
   - name: nyxwire
     newName: ghcr.io/fmauneko/nyxwire
-    newTag: sha-4b65e16
-    digest: sha256:41d184f0ebbc279329512885a8b2d8c130534a5c27621448cc2d8d9ccbc8f00a
+    newTag: sha-122a458
+    digest: sha256:58b93a56699f08d20f1d43ab94e23c8ed2f3281e793c70517ced273948661c7d
