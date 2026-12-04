@@ -9,15 +9,28 @@ const USAGE = `Usage: nyxwire <command> [options]
 
 Commands:
   agents-md   Write the Nyxwire docs index of the installed packages into AGENTS.md
-  mcp         Serve the Nyxwire docs over MCP (stdio)
+  mcp         Serve the Nyxwire docs over MCP (stdio, or Streamable HTTP with --http)
 
 Options for agents-md:
   --cwd <dir>     Project directory (default: the current directory)
   --file <name>   File to write, relative to --cwd (default: AGENTS.md)
   --dry-run       Print the index without writing anything
 
+Options for mcp:
+  --http          Serve Streamable HTTP at /mcp instead of stdio
+  --host <addr>   Address to listen on (default: 127.0.0.1; 0.0.0.0 for every interface)
+  --port <n>      Port to listen on (default: 8080)
+
   -h, --help      Show this help
   -v, --version   Show the version`
+
+const DEFAULT_PORT = 8080
+
+function parsePort(value: string | undefined): number | undefined {
+  if (value === undefined) return DEFAULT_PORT
+  const port = /^\d{1,5}$/.test(value) ? Number(value) : Number.NaN
+  return port <= 65_535 ? port : undefined
+}
 
 function version(): string {
   const file = path.join(import.meta.dirname, '..', 'package.json')
@@ -34,6 +47,9 @@ export async function main(argv: readonly string[]): Promise<number> {
         cwd: { type: 'string' },
         file: { type: 'string' },
         'dry-run': { type: 'boolean' },
+        http: { type: 'boolean' },
+        host: { type: 'string' },
+        port: { type: 'string' },
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'v' },
       },
@@ -64,8 +80,22 @@ export async function main(argv: readonly string[]): Promise<number> {
         dryRun: values['dry-run'] === true,
       })
     case 'mcp': {
-      const { runMcp } = await import('./mcp.ts')
-      await runMcp()
+      if (values.http !== true) {
+        if (values.host !== undefined || values.port !== undefined) {
+          console.error(`--host and --port need --http\n\n${USAGE}`)
+          return 1
+        }
+        const { runMcp } = await import('./mcp.ts')
+        await runMcp()
+        return 0
+      }
+      const port = parsePort(values.port)
+      if (port === undefined) {
+        console.error(`Invalid --port: ${values.port}\n\n${USAGE}`)
+        return 1
+      }
+      const { runHttp } = await import('./http.ts')
+      await runHttp({ host: values.host ?? '127.0.0.1', port })
       return 0
     }
     default:
