@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # The docs (apps/docs), served by unprivileged nginx on port 8080. deploy/kubernetes is a Kustomize
 # base for this image.
@@ -8,7 +8,7 @@
 
 # The build output is static files, so this stage always runs on the build machine's platform: a
 # multi-platform build compiles once, and only the nginx stage differs per target platform.
-FROM --platform=$BUILDPLATFORM node:26-trixie-slim AS build
+FROM --platform=$BUILDPLATFORM node:26-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
 ENV CI=true ASTRO_TELEMETRY_DISABLED=1
 WORKDIR /repo
 
@@ -34,7 +34,7 @@ RUN pnpm build
 ARG SITE_URL
 RUN if [ -z "$SITE_URL" ]; then unset SITE_URL; fi && pnpm --filter docs build
 
-FROM nginxinc/nginx-unprivileged:1.30-alpine
+FROM nginxinc/nginx-unprivileged:1.30-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
 LABEL org.opencontainers.image.title="Nyxwire docs" \
       org.opencontainers.image.description="The Nyxwire design system documentation site" \
       org.opencontainers.image.url="https://github.com/fmauNeko/nyxwire" \
