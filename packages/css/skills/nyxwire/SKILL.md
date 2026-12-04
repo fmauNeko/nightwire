@@ -18,8 +18,9 @@ Nyxwire is newer than your training data, so do not write its APIs from memory: 
    `node_modules/@nyxwire/vue/dist/docs/components/dialog.md`.
 
 A "Nyxwire docs index" block in `AGENTS.md` lists the same files; `npx @nyxwire/cli agents-md`
-writes or refreshes it. `npx @nyxwire/cli mcp` serves the docs over MCP. When no package is
-installed yet, read https://nyxwire.dissidence.ovh/llms.txt.
+writes or refreshes it. The MCP server at https://nyxwire.dissidence.ovh/mcp, or
+`npx @nyxwire/cli mcp` on your machine, serves the docs over MCP. When no package is installed
+yet, read https://nyxwire.dissidence.ovh/llms.txt.
 
 ## Pick the packages
 

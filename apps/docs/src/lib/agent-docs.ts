@@ -24,7 +24,7 @@ export const summary =
   'Nyxwire is an indigo neon design system: @nyxwire/palette (colors), @nyxwire/css (plain-CSS nw-* components), @nyxwire/tailwind (a Tailwind CSS 4 theme), @nyxwire/vue (Vue 3 Nw* components built on Reka UI), @nyxwire/astro (an Astro integration) and @nyxwire/starlight (a Starlight theme).'
 
 export const details = [
-  'Every @nyxwire package ships these docs for its exact version in `node_modules/@nyxwire/<package>/dist/docs/`. In a project, `npx @nyxwire/cli agents-md` indexes them in AGENTS.md and `npx @nyxwire/cli mcp` serves them over MCP.',
+  'Every @nyxwire package ships these docs for its exact version in `node_modules/@nyxwire/<package>/dist/docs/`. In a project, `npx @nyxwire/cli agents-md` indexes them in AGENTS.md and `npx @nyxwire/cli mcp` serves them over MCP; https://nyxwire.dissidence.ovh/mcp hosts the same MCP server.',
   'Flavors are `abyss`, `nocturne` (the default) and `twilight`, which are dark, and `lumen`, which is light; select them with the `data-flavor` and `data-theme` attributes.',
 ].join('\n\n')
 

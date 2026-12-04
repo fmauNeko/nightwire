@@ -6,15 +6,13 @@ sidebar:
   order: 3
 ---
 
-import { TabItem, Tabs } from '@astrojs/starlight/components'
-
 Nyxwire is newer than the training data of today's models, so an agent left to its memory invents props and class names. Every `@nyxwire/*` package therefore ships Markdown docs for its exact version in `dist/docs/`: an `index.md` with the setup and the conventions, then one file per component or topic, generated from this site and from the component types. The tools below point agents at those files.
 
 | Tool                               | Serves                                                          | Setup                                 |
 | ---------------------------------- | --------------------------------------------------------------- | ------------------------------------- |
 | [AGENTS.md index](#agentsmd-index) | coding agents in a project: Claude Code, Codex, Cursor, Copilot | one command, run again after upgrades |
 | [Agent skill](#agent-skill)        | agents that load skills, for setup and theming tasks            | one command                           |
-| [MCP server](#mcp-server)          | chat clients, and agents without the packages on disk           | one configuration entry               |
+| [MCP server](#mcp-server)          | any MCP client, hosted or on your machine                       | one configuration entry               |
 | [llms.txt](#llmstxt)               | chat assistants and tools that read a URL                       | none                                  |
 
 ## AGENTS.md index
@@ -47,39 +45,13 @@ The skill also ships inside the packages: `npx skills sync` links it from `node_
 
 ## MCP server
 
-`npx @nyxwire/cli mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio. It bundles the docs of its own version, so it works outside any project. Its tools search the components (`search-components`, `get-component`, `get-component-api`), the docs pages (`search-docs`, `get-docs-page`) and the palette (`get-tokens`).
-
-<Tabs syncKey="mcp-client">
-  <TabItem label="Claude Code">
+The [Model Context Protocol](https://modelcontextprotocol.io) server gives agents tools to search the components (`search-components`, `get-component`, `get-component-api`), the docs pages (`search-docs`, `get-docs-page`) and the palette (`get-tokens`). Nyxwire hosts it at `https://nyxwire.dissidence.ovh/mcp`, so an agent needs one configuration entry and nothing installed:
 
 ```sh
-claude mcp add nyxwire -- npx -y @nyxwire/cli mcp
+claude mcp add --transport http nyxwire https://nyxwire.dissidence.ovh/mcp
 ```
 
-  </TabItem>
-  <TabItem label="Cursor">
-
-```json title=".cursor/mcp.json"
-{
-  "mcpServers": {
-    "nyxwire": { "command": "npx", "args": ["-y", "@nyxwire/cli", "mcp"] }
-  }
-}
-```
-
-  </TabItem>
-  <TabItem label="VS Code">
-
-```json title=".vscode/mcp.json"
-{
-  "servers": {
-    "nyxwire": { "type": "stdio", "command": "npx", "args": ["-y", "@nyxwire/cli", "mcp"] }
-  }
-}
-```
-
-  </TabItem>
-</Tabs>
+`npx @nyxwire/cli mcp` runs the same server on your machine over stdio, with the docs of the CLI's own version. [MCP server](/getting-started/mcp/) has the setup for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed, JetBrains AI Assistant, Kiro, Cline, Amp, Goose, Crush and Claude Desktop.
 
 ## llms.txt
 

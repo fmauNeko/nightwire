@@ -43,11 +43,35 @@ command prints a reminder when it finds a `CLAUDE.md` that does not mention `AGE
 
 ## MCP server
 
+The same docs over the Model Context Protocol, for agents that prefer tools. Nyxwire hosts the
+server at `https://nyxwire.dissidence.ovh/mcp` (Streamable HTTP, no sign-in), so most agents need
+one configuration entry and nothing installed:
+
 ```sh
-npx @nyxwire/cli mcp
+claude mcp add --transport http nyxwire https://nyxwire.dissidence.ovh/mcp
 ```
 
-A stdio server over the docs bundled in the CLI itself, so it works outside any project. Its tools:
+The CLI runs the same server on your machine, with the docs of its own version bundled, so it
+works outside any project:
+
+```sh
+npx @nyxwire/cli mcp          # stdio, for an agent that starts the server itself
+npx @nyxwire/cli mcp --http   # Streamable HTTP at http://127.0.0.1:8080/mcp
+```
+
+| Option          | Default     | Effect                                                     |
+| --------------- | ----------- | ---------------------------------------------------------- |
+| `--http`        | off         | Serve Streamable HTTP at `/mcp` instead of stdio           |
+| `--host <addr>` | `127.0.0.1` | Address to listen on; `0.0.0.0` listens on every interface |
+| `--port <n>`    | `8080`      | Port to listen on                                          |
+
+The HTTP server keeps no session and answers `/healthz` for health checks. On a loopback address
+it refuses any `Host` or `Origin` header that is not loopback, so a web page cannot reach it
+through DNS rebinding.
+
+[MCP server](https://nyxwire.dissidence.ovh/getting-started/mcp/) has the hosted and local setup
+for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed,
+JetBrains AI Assistant, Kiro, Cline, Amp, Goose, Crush and Claude Desktop. The tools:
 
 | Tool                | Arguments            | Returns                                                                    |
 | ------------------- | -------------------- | -------------------------------------------------------------------------- |
@@ -59,41 +83,6 @@ A stdio server over the docs bundled in the CLI itself, so it works outside any 
 | `get-tokens`        | `flavor?`            | Semantic color roles and palette colors with their hex values              |
 
 An unknown name returns an error that lists the closest matches.
-
-### Claude Code
-
-```sh
-claude mcp add nyxwire -- npx -y @nyxwire/cli mcp
-```
-
-### Cursor
-
-```json
-// .cursor/mcp.json
-{
-  "mcpServers": {
-    "nyxwire": {
-      "command": "npx",
-      "args": ["-y", "@nyxwire/cli", "mcp"]
-    }
-  }
-}
-```
-
-### VS Code
-
-```json
-// .vscode/mcp.json
-{
-  "servers": {
-    "nyxwire": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@nyxwire/cli", "mcp"]
-    }
-  }
-}
-```
 
 ## Agent skill
 
