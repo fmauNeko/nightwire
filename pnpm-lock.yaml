@@ -91,8 +91,8 @@ catalogs:
       specifier: 2.11.0
       version: 2.11.0
     tailwind-merge:
-      specifier: 3.7.2
-      version: 3.7.2
+      specifier: 3.7.3
+      version: 3.7.3
     tailwind-variants:
       specifier: 4.1.0
       version: 4.1.0
@@ -362,7 +362,7 @@ importers:
         version: link:../css
       tailwind-merge:
         specifier: 'catalog:'
-        version: 3.7.2
+        version: 3.7.3
     devDependencies:
       '@tailwindcss/cli':
         specifier: 'catalog:'
@@ -402,7 +402,7 @@ importers:
         version: 2.11.0(vue@3.5.46(typescript@6.0.3))
       tailwind-merge:
         specifier: 'catalog:'
-        version: 3.7.2
+        version: 3.7.3
       tailwind-variants:
         specifier: 'catalog:'
         version: 4.1.0
@@ -3435,8 +3435,8 @@ packages:
     engines: {node: '>=16'}
     hasBin: true
 
-  tailwind-merge@3.7.2:
-    resolution: {integrity: sha512-iChEpEKqfjoBSXyv5GskXgJ6KaXqRyeOTpnP2U+Kjj2JPEAp2w5VKaHtV2VziHdOvFJXnEpV0rTh/uMsZxBAgg==}
+  tailwind-merge@3.7.3:
+    resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
 
   tailwind-variants@4.1.0:
     resolution: {integrity: sha512-oAYpaB3eFFpitkhcaVD+q9Q+evW2L2AHC6uNuIMHqa8WZGVi17OanN4j5d1l99fGDYBWq9LYg0ew/458XVXWlQ==}
@@ -7382,7 +7382,7 @@ snapshots:
       picocolors: 1.1.1
       sax: 1.6.1
 
-  tailwind-merge@3.7.2: {}
+  tailwind-merge@3.7.3: {}
 
   tailwind-variants@4.1.0: {}
 
