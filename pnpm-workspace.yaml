@@ -19,7 +19,7 @@ catalog:
   '@tailwindcss/vite': 4.3.5
   tailwind-merge: 3.7.2
   tailwind-variants: 4.1.0
-  astro: 7.4.13
+  astro: 7.4.14
   vue: 3.5.46
   reka-ui: 2.11.0
   '@internationalized/date': ^3.12.4
